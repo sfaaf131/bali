@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tacto",
+  "homepage": "http://localhost:5173",
+  "items": [
+    {
+      "name": "agent-steps",
+      "type": "registry:block",
+      "title": "Pasos del agente",
+      "description": "Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja."
+    },
+    {
+      "name": "burst-like",
+      "type": "registry:block",
+      "title": "Me gusta con chispas",
+      "description": "Botón de reacción que lanza partículas al activarse y hace rodar el contador."
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:block",
+      "title": "Medidor de contexto",
+      "description": "Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar."
+    },
+    {
+      "name": "count-ticker",
+      "type": "registry:block",
+      "title": "Contador rodante",
+      "description": "Número donde cada dígito rueda en su propia columna hasta el nuevo valor."
+    },
+    {
+      "name": "elastic-slider",
+      "type": "registry:block",
+      "title": "Deslizador elástico",
+      "description": "Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite."
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:block",
+      "title": "Botón de mantener",
+      "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena."
+    },
+    {
+      "name": "otp-field",
+      "type": "registry:block",
+      "title": "Campo de código",
+      "description": "Entrada de código de un solo uso con verificación, estado correcto y sacudida cuando no coincide."
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:block",
+      "title": "Caja de prompt",
+      "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener."
+    },
+    {
+      "name": "slide-tabs",
+      "type": "registry:block",
+      "title": "Pestañas deslizantes",
+      "description": "Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves."
+    },
+    {
+      "name": "sort-list",
+      "type": "registry:block",
+      "title": "Lista reordenable",
+      "description": "Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan."
+    },
+    {
+      "name": "spring-switch",
+      "type": "registry:block",
+      "title": "Interruptor con resorte",
+      "description": "Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte."
+    },
+    {
+      "name": "stream-text",
+      "type": "registry:block",
+      "title": "Texto en streaming",
+      "description": "Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado \"Pensando\" que se puede abrir."
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:block",
+      "title": "Avisos apilados",
+      "description": "Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor."
+    },
+    {
+      "name": "tool-approval",
+      "type": "registry:block",
+      "title": "Aprobación de herramienta",
+      "description": "Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado."
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:block",
+      "title": "Orbe de voz",
+      "description": "Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-box",
+  "type": "registry:block",
+  "title": "Caja de prompt",
+  "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/PromptBox.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/PromptBox.tsx",
+      "content": "import { useEffect, useRef, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { ArrowUp, ChevronDown, Paperclip, Square, X } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { replyMs?: number; placeholder?: string }\nconst models = ['Rápido', 'Equilibrado', 'Profundo']\n\nexport default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo al agente…' }: Props) {\n  const [text, setText] = useState('')\n  const [busy, setBusy] = useState(false)\n  const [model, setModel] = useState(models[1])\n  const [menu, setMenu] = useState(false)\n  const [file, setFile] = useState(false)\n  const area = useRef<HTMLTextAreaElement>(null)\n  const timer = useRef<number | undefined>(undefined)\n\n  useEffect(() => {\n    const el = area.current\n    if (!el) return\n    el.style.height = 'auto'\n    el.style.height = `${Math.min(el.scrollHeight, 140)}px`\n  }, [text])\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  const send = () => {\n    if (busy) { clearTimeout(timer.current); setBusy(false); play('off'); return }\n    if (!text.trim()) return\n    play('send'); setText(''); setFile(false); setBusy(true)\n    timer.current = window.setTimeout(() => { setBusy(false); play('pop') }, replyMs)\n  }\n  const ready = busy || text.trim().length > 0\n\n  return (\n    <motion.div className=\"tb-prompt\" layout data-busy={busy}>\n      <AnimatePresence initial={false}>\n        {file && (\n          <motion.span className=\"tb-chip\" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>\n            informe-ventas.csv\n            <button aria-label=\"Quitar archivo\" onClick={() => setFile(false)}><X size={12} /></button>\n          </motion.span>\n        )}\n      </AnimatePresence>\n      <textarea\n        ref={area}\n        rows={1}\n        value={text}\n        placeholder={busy ? 'Generando respuesta…' : placeholder}\n        disabled={busy}\n        onChange={(e) => setText(e.target.value)}\n        onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}\n      />\n      <div className=\"tb-prompt-bar\">\n        <button className=\"tb-icon-btn\" aria-label=\"Adjuntar archivo\" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>\n        <div className=\"tb-prompt-model\">\n          <button className=\"tb-ghost\" aria-expanded={menu} onClick={() => setMenu(!menu)}>{model} <ChevronDown size={14} /></button>\n          <AnimatePresence>\n            {menu && (\n              <motion.ul className=\"tb-menu\" initial={{ opacity: 0, y: 6, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.94 }}>\n                {models.map((m) => (\n                  <li key={m}><button data-on={m === model} onClick={() => { setModel(m); setMenu(false); play('tick') }}>{m}</button></li>\n                ))}\n              </motion.ul>\n            )}\n          </AnimatePresence>\n        </div>\n        <motion.button\n          className=\"tb-send\"\n          aria-label={busy ? 'Detener' : 'Enviar'}\n          disabled={!ready}\n          animate={{ scale: ready ? 1 : 0.86, opacity: ready ? 1 : 0.4 }}\n          whileTap={{ scale: 0.9 }}\n          onClick={send}\n        >\n          <AnimatePresence mode=\"popLayout\" initial={false}>\n            <motion.span key={busy ? 'stop' : 'send'} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }}>\n              {busy ? <Square size={13} fill=\"currentColor\" /> : <ArrowUp size={17} />}\n            </motion.span>\n          </AnimatePresence>\n        </motion.button>\n      </div>\n      {busy && <motion.span className=\"tb-prompt-progress\" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: replyMs / 1000, ease: 'linear' }} />}\n    </motion.div>\n  )\n}\n"
+    }
+  ]
+}

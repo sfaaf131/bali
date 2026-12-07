@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elastic-slider",
+  "type": "registry:block",
+  "title": "Deslizador elástico",
+  "description": "Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/ElasticSlider.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/ElasticSlider.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { Volume1, Volume2 } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { stretch?: number; initial?: number }\n\nexport default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {\n  const { spring } = useFeel()\n  const track = useRef<HTMLDivElement>(null)\n  const [value, setValue] = useState(initial)\n  const [active, setActive] = useState(false)\n  const over = useMotionValue(0) // píxeles arrastrados fuera de la pista\n  const scaleX = useTransform(over, (o) => 1 + (Math.abs(o) / 260) * stretch)\n  const scaleY = useTransform(over, (o) => 1 - (Math.abs(o) / 260) * stretch * 0.45)\n  const origin = useTransform(over, (o) => (o < 0 ? 'right center' : 'left center'))\n  const lastStep = useRef(Math.round(initial / 5))\n\n  const move = (clientX: number) => {\n    const r = track.current!.getBoundingClientRect()\n    const raw = ((clientX - r.left) / r.width) * 100\n    const next = Math.round(Math.max(0, Math.min(100, raw)))\n    over.set(clientX < r.left ? clientX - r.left : clientX > r.right ? clientX - r.right : 0)\n    const step = Math.round(next / 5)\n    if (step !== lastStep.current) { lastStep.current = step; play('tick') }\n    setValue(next)\n  }\n  const end = () => { setActive(false); animate(over, 0, spring) }\n\n  return (\n    <div className=\"tb-elastic\">\n      <Volume1 size={18} className=\"tb-elastic-icon\" />\n      <motion.div\n        ref={track}\n        className=\"tb-elastic-track\"\n        role=\"slider\"\n        tabIndex={0}\n        aria-valuemin={0}\n        aria-valuemax={100}\n        aria-valuenow={value}\n        aria-label=\"Volumen\"\n        style={{ scaleX, scaleY, transformOrigin: origin }}\n        animate={{ height: active ? 22 : 12 }}\n        onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setActive(true); move(e.clientX) }}\n        onPointerMove={(e) => { if (active) move(e.clientX) }}\n        onPointerUp={end}\n        onPointerCancel={end}\n        onKeyDown={(e) => {\n          const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0\n          if (d) { e.preventDefault(); play('tick'); setValue((v) => Math.max(0, Math.min(100, v + d))) }\n        }}\n      >\n        <motion.div className=\"tb-elastic-fill\" animate={{ width: `${value}%` }} transition={active ? { duration: 0 } : spring} />\n      </motion.div>\n      <Volume2 size={18} className=\"tb-elastic-icon\" />\n      <span className=\"tb-elastic-value\">{value}</span>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-field",
+  "type": "registry:block",
+  "title": "Campo de código",
+  "description": "Entrada de código de un solo uso con verificación, estado correcto y sacudida cuando no coincide.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/OtpField.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/OtpField.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { AnimatePresence, motion, useAnimationControls } from 'motion/react'\nimport { Check } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { length?: number; code?: string }\ntype Status = 'idle' | 'checking' | 'ok' | 'bad'\n\nexport default function OtpField({ length = 6, code = '246810' }: Props) {\n  const [value, setValue] = useState('')\n  const [status, setStatus] = useState<Status>('idle')\n  const [focused, setFocused] = useState(false)\n  const shake = useAnimationControls()\n  const input = useRef<HTMLInputElement>(null)\n  const expected = code.slice(0, length).padEnd(length, '0')\n\n  const change = (raw: string) => {\n    if (status === 'checking' || status === 'ok') return\n    const next = raw.replace(/\\D/g, '').slice(0, length)\n    if (next.length > value.length) play('tick')\n    setValue(next)\n    setStatus('idle')\n    if (next.length === length) {\n      setStatus('checking')\n      setTimeout(() => {\n        if (next === expected) { setStatus('ok'); play('success') }\n        else {\n          setStatus('bad'); play('error')\n          void shake.start({ x: [0, -9, 8, -6, 4, 0], transition: { duration: 0.36 } })\n          setTimeout(() => { setValue(''); setStatus('idle'); input.current?.focus() }, 900)\n        }\n      }, 650)\n    }\n  }\n\n  return (\n    <div className=\"tb-otp\">\n      <motion.div className=\"tb-otp-boxes\" data-status={status} animate={shake} onClick={() => input.current?.focus()}>\n        <input\n          ref={input}\n          className=\"tb-otp-input\"\n          inputMode=\"numeric\"\n          autoComplete=\"one-time-code\"\n          aria-label={`Código de ${length} dígitos`}\n          value={value}\n          onChange={(e) => change(e.target.value)}\n          onFocus={() => setFocused(true)}\n          onBlur={() => setFocused(false)}\n        />\n        {Array.from({ length }, (_, i) => (\n          <span key={i} className=\"tb-otp-box\" data-active={focused && i === Math.min(value.length, length - 1) && status === 'idle'}>\n            <AnimatePresence mode=\"popLayout\">\n              {value[i] && (\n                <motion.span key={value[i] + i} initial={{ y: 12, opacity: 0, scale: 0.6 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -10, opacity: 0 }}>\n                  {value[i]}\n                </motion.span>\n              )}\n            </AnimatePresence>\n          </span>\n        ))}\n      </motion.div>\n      <p className=\"tb-otp-hint\" aria-live=\"polite\">\n        {status === 'ok' ? <><Check size={14} /> Código verificado</>\n          : status === 'bad' ? 'Ese código no coincide'\n          : status === 'checking' ? 'Verificando…'\n          : <>Prueba con <code>{expected}</code></>}\n      </p>\n      {status === 'ok' && <button className=\"tb-link\" onClick={() => { setValue(''); setStatus('idle') }}>Reiniciar</button>}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

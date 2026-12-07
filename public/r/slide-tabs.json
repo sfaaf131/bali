@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-tabs",
+  "type": "registry:block",
+  "title": "Pestañas deslizantes",
+  "description": "Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SlideTabs.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SlideTabs.tsx",
+      "content": "import { useId, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { travel?: number }\nconst tabs = [\n  { id: 'resumen', label: 'Resumen', title: '12 archivos cambiados', body: 'El agente refactorizó el cliente de pagos y agregó 9 pruebas.' },\n  { id: 'diff', label: 'Diff', title: '+248 / −91 líneas', body: 'La mayor parte del cambio está en checkout/session.ts.' },\n  { id: 'pruebas', label: 'Pruebas', title: '86 de 86 pasando', body: 'La suite completa corrió en 41 segundos.' },\n]\n\nexport default function SlideTabs({ travel = 18 }: Props) {\n  const id = useId()\n  const { spring } = useFeel()\n  const [index, setIndex] = useState(0)\n  const [dir, setDir] = useState(1)\n  const go = (i: number) => { if (i === index) return; setDir(i > index ? 1 : -1); setIndex(i); play('tick') }\n  const tab = tabs[index]\n  return (\n    <div className=\"tb-tabs\">\n      <div className=\"tb-tabs-list\" role=\"tablist\">\n        {tabs.map((t, i) => (\n          <button key={t.id} role=\"tab\" aria-selected={i === index} className=\"tb-tab\" onClick={() => go(i)}>\n            {i === index && <motion.span layoutId={`${id}-pill`} className=\"tb-tab-pill\" />}\n            <span>{t.label}</span>\n          </button>\n        ))}\n      </div>\n      <div className=\"tb-tabs-panel\" role=\"tabpanel\">\n        <AnimatePresence mode=\"popLayout\" initial={false} custom={dir}>\n          <motion.div\n            key={tab.id}\n            custom={dir}\n            initial={{ opacity: 0, x: dir * travel, filter: 'blur(4px)' }}\n            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}\n            exit={{ opacity: 0, x: -dir * travel, filter: 'blur(4px)' }}\n            transition={{ ...spring, filter: { duration: 0.2 }, opacity: { duration: 0.2 } }}\n          >\n            <strong>{tab.title}</strong>\n            <p>{tab.body}</p>\n          </motion.div>\n        </AnimatePresence>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

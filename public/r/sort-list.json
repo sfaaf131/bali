@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sort-list",
+  "type": "registry:block",
+  "title": "Lista reordenable",
+  "description": "Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SortList.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SortList.tsx",
+      "content": "import { useState } from 'react'\nimport { Reorder, useDragControls } from 'motion/react'\nimport { GripVertical } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { lift?: number }\nconst initial = ['Escribir la migración', 'Actualizar el esquema', 'Correr las pruebas', 'Abrir el pull request']\n\nfunction Row({ item, index, lift }: { item: string; index: number; lift: number }) {\n  const controls = useDragControls()\n  return (\n    <Reorder.Item\n      value={item}\n      className=\"tb-sort-row\"\n      dragListener={false}\n      dragControls={controls}\n      whileDrag={{ scale: lift, boxShadow: '0 14px 30px -12px rgb(0 0 0 / 0.35)', zIndex: 2 }}\n      onDragStart={() => play('lift')}\n      onDragEnd={() => play('drop')}\n    >\n      <span className=\"tb-sort-num\">{index + 1}</span>\n      <span>{item}</span>\n      <button className=\"tb-sort-grip\" aria-label={`Mover ${item}`} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>\n    </Reorder.Item>\n  )\n}\n\nexport default function SortList({ lift = 1.04 }: Props) {\n  const [items, setItems] = useState(initial)\n  return (\n    <Reorder.Group axis=\"y\" values={items} onReorder={(v) => { play('tick'); setItems(v) }} className=\"tb-sort\">\n      {items.map((it, i) => <Row key={it} item={it} index={i} lift={lift} />)}\n    </Reorder.Group>\n  )\n}\n"
+    }
+  ]
+}

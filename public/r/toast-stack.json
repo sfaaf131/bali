@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-stack",
+  "type": "registry:block",
+  "title": "Avisos apilados",
+  "description": "Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/ToastStack.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/ToastStack.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Bell, X } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { max?: number; gap?: number }\nconst texts = ['Despliegue listo en producción', 'Rama actualizada con main', '3 pruebas nuevas pasando', 'Copia de seguridad creada', 'Revisión solicitada a Carla']\n\nexport default function ToastStack({ max = 3, gap = 10 }: Props) {\n  const [items, setItems] = useState([{ id: 1, text: texts[0] }, { id: 2, text: texts[1] }])\n  const [open, setOpen] = useState(false)\n  const next = useRef(3)\n  const add = () => {\n    play('pop')\n    const id = next.current++\n    setItems((l) => [{ id, text: texts[id % texts.length] }, ...l].slice(0, max + 2))\n  }\n  const remove = (id: number) => { play('whoosh'); setItems((l) => l.filter((t) => t.id !== id)) }\n\n  return (\n    <div className=\"tb-toasts\">\n      <ol className=\"tb-toasts-stack\" onPointerEnter={() => setOpen(true)} onPointerLeave={() => setOpen(false)} style={{ height: open ? Math.min(items.length, max) * (48 + gap) : 48 + (Math.min(items.length, max) - 1) * 8 }}>\n        <AnimatePresence initial={false}>\n          {items.slice(0, max).map((t, i) => (\n            <motion.li\n              key={t.id}\n              className=\"tb-toast\"\n              style={{ zIndex: max - i }}\n              initial={{ opacity: 0, y: -34, scale: 0.9 }}\n              animate={{ opacity: open ? 1 : 1 - i * 0.22, y: open ? i * (48 + gap) : i * 9, scale: open ? 1 : 1 - i * 0.05 }}\n              exit={{ opacity: 0, x: 60, transition: { duration: 0.18 } }}\n            >\n              <Bell size={14} />\n              <span>{t.text}</span>\n              <button aria-label=\"Cerrar aviso\" onClick={() => remove(t.id)}><X size={13} /></button>\n            </motion.li>\n          ))}\n        </AnimatePresence>\n      </ol>\n      <motion.button className=\"tb-btn tb-btn-solid\" whileTap={{ scale: 0.96 }} onClick={add}>Mostrar aviso</motion.button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "burst-like",
+  "type": "registry:block",
+  "title": "Me gusta con chispas",
+  "description": "Botón de reacción que lanza partículas al activarse y hace rodar el contador.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/BurstLike.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/BurstLike.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Heart } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { particles?: number; spread?: number }\n\nexport default function BurstLike({ particles = 10, spread = 44 }: Props) {\n  const [on, setOn] = useState(false)\n  const [count, setCount] = useState(128)\n  const [burst, setBurst] = useState(0)\n  const toggle = () => {\n    if (!on) { play('pop'); setBurst((b) => b + 1) } else play('tick')\n    setCount((c) => c + (on ? -1 : 1))\n    setOn(!on)\n  }\n  return (\n    <motion.button className=\"tb-like\" data-on={on} aria-pressed={on} whileTap={{ scale: 0.92 }} onClick={toggle}>\n      <span className=\"tb-like-icon\">\n        <motion.span key={String(on)} initial={{ scale: 0.4 }} animate={{ scale: 1 }} style={{ display: 'inline-flex' }}>\n          <Heart size={18} fill={on ? 'currentColor' : 'none'} />\n        </motion.span>\n        <AnimatePresence>\n          {on && Array.from({ length: particles }, (_, i) => {\n            const a = (i / particles) * Math.PI * 2\n            return (\n              <motion.i\n                key={`${burst}-${i}`}\n                initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}\n                animate={{ x: Math.cos(a) * spread, y: Math.sin(a) * spread, scale: 0, opacity: 0 }}\n                transition={{ duration: 0.6, ease: 'easeOut' }}\n              />\n            )\n          })}\n        </AnimatePresence>\n      </span>\n      <span className=\"tb-like-count\">\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          <motion.span key={count} initial={{ y: on ? 12 : -12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: on ? -12 : 12, opacity: 0 }}>{count}</motion.span>\n        </AnimatePresence>\n      </span>\n    </motion.button>\n  )\n}\n"
+    }
+  ]
+}

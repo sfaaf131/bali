@@ -1,0 +1,30 @@
+# Tacto
+
+> Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un solo resorte global. Cada bloque es un archivo que se copia al proyecto.
+
+## Instalación
+- Dependencias: `npm install motion lucide-react`
+- Copiar `src/lib/feel.tsx` y `src/lib/sound.ts`; envolver la app en `<FeelProvider>`.
+- Los estilos usan variables CSS (`--bg`, `--surface`, `--sunken`, `--ink`, `--muted`, `--line`, `--accent`, `--ok`, `--bad`) y clases con prefijo `tb-`.
+
+## Reglas para agentes
+- Usa `useFeel().spring` para toda transición; no escribas resortes propios.
+- Un sonido por interacción. `success` y `error` solo en resultados.
+- No cambies los nombres de clases `tb-`.
+
+## Bloques
+- /b/prompt-box: Caja de prompt (Agentes, gratis)
+- /b/tool-approval: Aprobación de herramienta (Agentes, gratis)
+- /b/context-meter: Medidor de contexto (Agentes, gratis)
+- /b/stream-text: Texto en streaming (Agentes, pro)
+- /b/agent-steps: Pasos del agente (Agentes, pro)
+- /b/voice-orb: Orbe de voz (Agentes, pro)
+- /b/hold-button: Botón de mantener (Entradas, gratis)
+- /b/elastic-slider: Deslizador elástico (Entradas, gratis)
+- /b/spring-switch: Interruptor con resorte (Entradas, gratis)
+- /b/otp-field: Campo de código (Entradas, pro)
+- /b/slide-tabs: Pestañas deslizantes (Navegación, gratis)
+- /b/sort-list: Lista reordenable (Navegación, pro)
+- /b/toast-stack: Avisos apilados (Respuesta, pro)
+- /b/count-ticker: Contador rodante (Respuesta, gratis)
+- /b/burst-like: Me gusta con chispas (Respuesta, pro)

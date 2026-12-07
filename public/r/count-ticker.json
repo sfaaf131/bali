@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-ticker",
+  "type": "registry:block",
+  "title": "Contador rodante",
+  "description": "Número donde cada dígito rueda en su propia columna hasta el nuevo valor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/CountTicker.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/CountTicker.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { motion } from 'motion/react'\nimport { Minus, Plus } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { start?: number; step?: number }\n\nfunction Digit({ char }: { char: string }) {\n  if (!/\\d/.test(char)) return <span className=\"tb-ticker-sep\">{char}</span>\n  return (\n    <span className=\"tb-ticker-col\">\n      <motion.span className=\"tb-ticker-reel\" animate={{ y: `${-Number(char) * 10}%` }}>\n        {Array.from({ length: 10 }, (_, n) => <span key={n}>{n}</span>)}\n      </motion.span>\n    </span>\n  )\n}\n\nexport default function CountTicker({ start = 48215, step = 1379 }: Props) {\n  const [value, setValue] = useState(start)\n  useEffect(() => setValue(start), [start])\n  const chars = value.toLocaleString('es-CL').split('')\n  const bump = (d: number) => { play('tick'); setValue((v) => Math.max(0, v + d)) }\n  return (\n    <div className=\"tb-ticker\">\n      <span className=\"tb-ticker-label\">Tokens usados hoy</span>\n      <div className=\"tb-ticker-value\" aria-live=\"polite\" aria-label={String(value)}>\n        {chars.map((c, i) => <Digit key={chars.length - i} char={c} />)}\n      </div>\n      <div className=\"tb-ticker-actions\">\n        <motion.button className=\"tb-icon-btn\" whileTap={{ scale: 0.88 }} aria-label=\"Restar\" onClick={() => bump(-step)}><Minus size={15} /></motion.button>\n        <motion.button className=\"tb-icon-btn\" whileTap={{ scale: 0.88 }} aria-label=\"Sumar\" onClick={() => bump(step)}><Plus size={15} /></motion.button>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

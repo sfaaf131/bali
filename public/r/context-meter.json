@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-meter",
+  "type": "registry:block",
+  "title": "Medidor de contexto",
+  "description": "Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/ContextMeter.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/ContextMeter.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { Shrink } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { used?: number; warnAt?: number; windowK?: number }\nconst parts = [\n  { label: 'Sistema', share: 0.08, tone: 'var(--ink)' },\n  { label: 'Historial', share: 0.46, tone: 'var(--accent)' },\n  { label: 'Herramientas', share: 0.28, tone: 'var(--muted)' },\n  { label: 'Archivos', share: 0.18, tone: 'var(--line-strong)' },\n]\n\nexport default function ContextMeter({ used = 72, warnAt = 80, windowK = 200 }: Props) {\n  const { spring } = useFeel()\n  const [pct, setPct] = useState(used)\n  useEffect(() => setPct(used), [used])\n  const mv = useMotionValue(0)\n  useEffect(() => { const c = animate(mv, pct, spring); return () => c.stop() }, [pct, mv, spring])\n  const R = 34\n  const C = 2 * Math.PI * R\n  const dash = useTransform(mv, (v) => C - (C * Math.max(0, Math.min(100, v))) / 100)\n  const shown = useTransform(mv, (v) => `${Math.round(v)}%`)\n  const tokens = useTransform(mv, (v) => `${((v / 100) * windowK).toFixed(1)}k de ${windowK}k tokens`)\n  const warn = pct >= warnAt\n\n  return (\n    <div className=\"tb-meter\" data-warn={warn}>\n      <div className=\"tb-meter-top\">\n        <svg width=\"84\" height=\"84\" viewBox=\"0 0 84 84\" role=\"img\" aria-label={`Contexto usado: ${pct}%`}>\n          <circle cx=\"42\" cy=\"42\" r={R} className=\"tb-meter-rail\" />\n          <motion.circle cx=\"42\" cy=\"42\" r={R} className=\"tb-meter-arc\" strokeDasharray={C} style={{ strokeDashoffset: dash }} />\n          <motion.text x=\"42\" y=\"47\" textAnchor=\"middle\" className=\"tb-meter-num\">{shown}</motion.text>\n        </svg>\n        <div>\n          <strong>Ventana de contexto</strong>\n          <motion.span className=\"tb-meter-sub\">{tokens}</motion.span>\n          <span className=\"tb-meter-badge\">{warn ? 'Cerca del límite' : 'Con espacio'}</span>\n        </div>\n      </div>\n      <div className=\"tb-meter-bar\">\n        {parts.map((p) => (\n          <motion.span key={p.label} title={p.label} style={{ background: p.tone }} animate={{ width: `${p.share * pct}%` }} />\n        ))}\n      </div>\n      <ul className=\"tb-meter-legend\">\n        {parts.map((p) => <li key={p.label}><i style={{ background: p.tone }} />{p.label}</li>)}\n      </ul>\n      <motion.button\n        className=\"tb-btn\"\n        whileTap={{ scale: 0.97 }}\n        onClick={() => { play(pct > 30 ? 'whoosh' : 'pop'); setPct((p) => (p > 30 ? 24 : used)) }}\n      >\n        <Shrink size={15} /> {pct > 30 ? 'Compactar' : 'Restaurar'}\n      </motion.button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-button",
+  "type": "registry:block",
+  "title": "Botón de mantener",
+  "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/HoldButton.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/HoldButton.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { Check, Trash2 } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { duration?: number; label?: string; doneLabel?: string }\n\nexport default function HoldButton({ duration = 1200, label = 'Mantén para borrar', doneLabel = 'Borrado' }: Props) {\n  const { spring } = useFeel()\n  const [done, setDone] = useState(false)\n  const progress = useMotionValue(0)\n  const clip = useTransform(progress, (p) => `inset(0 ${100 - p * 100}% 0 0)`)\n  const run = useRef<ReturnType<typeof animate> | null>(null)\n\n  const press = () => {\n    if (done) return\n    play('lift')\n    run.current?.stop()\n    run.current = animate(progress, 1, {\n      duration: (duration / 1000) * (1 - progress.get()),\n      ease: 'linear',\n      onComplete: () => {\n        setDone(true)\n        play('success')\n        setTimeout(() => { setDone(false); progress.set(0) }, 1800)\n      },\n    })\n  }\n  const release = () => {\n    if (done || progress.get() === 0) return\n    run.current?.stop()\n    run.current = animate(progress, 0, spring)\n  }\n\n  const face = (\n    <span className=\"tb-hold-face\">\n      {done ? <Check size={16} /> : <Trash2 size={16} />}\n      {done ? doneLabel : label}\n    </span>\n  )\n\n  return (\n    <motion.button\n      className=\"tb-hold\"\n      data-done={done}\n      whileTap={{ scale: 0.97 }}\n      onPointerDown={press}\n      onPointerUp={release}\n      onPointerLeave={release}\n      onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press() }}\n      onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') release() }}\n      aria-label={label}\n    >\n      {face}\n      <motion.span className=\"tb-hold-fill\" style={{ clipPath: clip }} aria-hidden>\n        {face}\n      </motion.span>\n    </motion.button>\n  )\n}\n"
+    }
+  ]
+}
