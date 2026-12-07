@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback-bar",
+  "type": "registry:block",
+  "title": "Acciones de respuesta",
+  "description": "Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/FeedbackBar.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/FeedbackBar.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Check, Copy, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { lift?: number }\nconst reasons = ['Incorrecta', 'Muy larga', 'No siguió la instrucción']\n\nexport default function FeedbackBar({ lift = 5 }: Props) {\n  const { spring } = useFeel()\n  const [vote, setVote] = useState<'up' | 'down' | null>(null)\n  const [reason, setReason] = useState<string | null>(null)\n  const [copied, setCopied] = useState(false)\n  const [spin, setSpin] = useState(0)\n  const choose = (v: 'up' | 'down') => { setVote(vote === v ? null : v); setReason(null); play(vote === v ? 'off' : v === 'up' ? 'success' : 'tick') }\n  return (\n    <div className=\"tb-feedback\">\n      <p>El fallo venía de la caché: conservaba el token anterior después de renovar la sesión.</p>\n      <div className=\"tb-feedback-bar\" role=\"toolbar\" aria-label=\"Acciones de la respuesta\">\n        <motion.button aria-label=\"Copiar\" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>\n        <motion.button aria-label=\"Buena respuesta\" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>\n        <motion.button aria-label=\"Mala respuesta\" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>\n        <motion.button aria-label=\"Regenerar\" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>\n      </div>\n      <AnimatePresence initial={false}>\n        {vote === 'down' && (\n          <motion.div className=\"tb-feedback-why\" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>\n            <div>\n              {reason ? <span role=\"status\">Gracias, lo anotamos.</span> : reasons.map((r, i) => (\n                <motion.button key={r} className=\"tb-btn\" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} onClick={() => { setReason(r); play('pop') }}>{r}</motion.button>\n              ))}\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

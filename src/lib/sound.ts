@@ -71,8 +71,14 @@ const recipes: Record<SoundName, (a: AudioContext) => void> = {
   drop: (a) => tone(a, { f: 260, to: 120, d: 0.1, g: 0.22 }),
 }
 
+let hushed = false
+// Ejecuta algo sin sonido: los demos que se abren solos no deben sonar.
+export function quiet(fn: () => void) { hushed = true; try { fn() } finally { hushed = false } }
+
 export function play(name: SoundName) {
-  if (muted) return
+  if (hushed) return
+  // Sin un gesto previo el navegador bloquea el audio: los demos que arrancan solos quedan en silencio.
+  if (muted || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return
   try { recipes[name](audio()) } catch { /* sin audio disponible */ }
 }
 

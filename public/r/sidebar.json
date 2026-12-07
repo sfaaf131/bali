@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar",
+  "type": "registry:block",
+  "title": "Barra lateral plegable",
+  "description": "Barra lateral que se contrae a iconos, con indicador activo y contadores.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Sidebar.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Sidebar.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Bot, FolderGit2, History, PanelLeft, Settings } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { wide?: number; narrow?: number }\nconst links = [{ Icon: Bot, text: 'Agentes', n: 3 }, { Icon: FolderGit2, text: 'Repositorios' }, { Icon: History, text: 'Historial', n: 12 }, { Icon: Settings, text: 'Ajustes' }]\n\nexport default function Sidebar({ wide = 190, narrow = 52 }: Props) {\n  const { spring } = useFeel()\n  const [open, setOpen] = useState(true)\n  const [active, setActive] = useState(0)\n  return (\n    <div className=\"tb-side\">\n      <motion.nav aria-label=\"Secciones\" animate={{ width: open ? wide : narrow }} transition={spring}>\n        <button className=\"tb-side-toggle\" aria-expanded={open} aria-label={open ? 'Contraer menú' : 'Expandir menú'} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}><PanelLeft size={16} /></button>\n        {links.map(({ Icon, text, n }, i) => (\n          <button key={text} aria-current={active === i ? 'page' : undefined} title={open ? undefined : text} onClick={() => { setActive(i); play('tick') }}>\n            {active === i && <motion.i layoutId=\"tb-side-on\" transition={spring} />}\n            <Icon size={16} />\n            <AnimatePresence initial={false}>\n              {open && <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: 0.06 } }}>{text}{n && <b>{n}</b>}</motion.span>}\n            </AnimatePresence>\n          </button>\n        ))}\n      </motion.nav>\n      <div className=\"tb-side-main\"><strong>{links[active].text}</strong><i /><i /><i /></div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

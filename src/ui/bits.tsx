@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
-import { FEELS, useFeel, type FeelName } from '../lib/feel'
+import { FEELS, SKINS, useFeel, type FeelName, type SkinName } from '../lib/feel'
 import { play } from '../lib/sound'
 
 export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true }: { text: string; label?: string; className?: string; icon?: boolean }) {
@@ -42,6 +42,20 @@ export function FeelPicker({ id = 'feel' }: { id?: string }) {
         <button key={f} role="radio" aria-checked={feel === f} className="seg-item" onClick={() => { setFeel(f); play('tick') }}>
           {feel === f && <motion.span layoutId={`${id}-seg`} className="seg-pill" />}
           <span>{FEELS[f].label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function SkinPicker({ labels = false, id = 'skin' }: { labels?: boolean; id?: string }) {
+  const { skin, setSkin } = useFeel()
+  return (
+    <div className="skins" data-labels={labels} role="radiogroup" aria-label="Piel del sitio">
+      {(Object.keys(SKINS) as SkinName[]).map((s) => (
+        <button key={s} role="radio" aria-checked={skin === s} aria-label={SKINS[s].label} title={SKINS[s].label} onClick={() => { setSkin(s); play('pop') }}>
+          <i style={{ background: SKINS[s].swatch }}>{skin === s && <motion.b layoutId={`${id}-ring`} />}</i>
+          {labels && <span>{SKINS[s].label}</span>}
         </button>
       ))}
     </div>

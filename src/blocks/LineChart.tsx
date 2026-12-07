@@ -1,0 +1,33 @@
+import { useId, useMemo, useState } from 'react'
+import { motion } from 'motion/react'
+
+type Props = { points?: number; smooth?: number }
+const W = 300, H = 120
+
+export default function LineChart({ points = 12, smooth = 35 }: Props) {
+  const id = useId()
+  const [hover, setHover] = useState<number | null>(null)
+  const data = useMemo(() => Array.from({ length: points }, (_, i) => 30 + i * (50 / points) + Math.sin(i * 1.7) * 16 + Math.cos(i * 0.6) * 9), [points])
+  const xy = data.map((v, i) => [(i / (points - 1)) * W, H - (v / 110) * H] as const)
+  const k = smooth / 100
+  const d = xy.reduce((acc, [x, y], i) => {
+    if (i === 0) return `M${x},${y}`
+    const [px, py] = xy[i - 1], dx = (x - px) * k
+    return `${acc} C${px + dx},${py} ${x - dx},${y} ${x},${y}`
+  }, '')
+  const i = hover ?? points - 1
+  return (
+    <div className="tb-chart">
+      <header><div><small>Latencia media</small><strong>{Math.round(420 - data[i] * 2.6)} ms</strong></div><span className="tb-chart-delta">−18 %</span></header>
+      <svg viewBox={`0 0 ${W} ${H}`} className="tb-line" role="img" aria-label="Latencia media en las últimas horas"
+        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.round(((e.clientX - r.left) / r.width) * (points - 1))) }}
+        onPointerLeave={() => setHover(null)}>
+        <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></linearGradient></defs>
+        <motion.path key={`a${d}`} d={`${d} L${W},${H} L0,${H} Z`} fill={`url(#${id})`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.5 }} />
+        <motion.path key={d} d={d} className="tb-line-path" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }} />
+        <motion.line className="tb-line-guide" y1="0" y2={H} animate={{ x1: xy[i][0], x2: xy[i][0], opacity: hover === null ? 0 : 1 }} />
+        <motion.circle r="4.5" className="tb-line-dot" animate={{ cx: xy[i][0], cy: xy[i][1] }} />
+      </svg>
+    </div>
+  )
+}

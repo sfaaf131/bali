@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:block",
+  "title": "Tarjeta inclinable",
+  "description": "Tarjeta que rota en 3D hacia el cursor con un brillo que lo sigue.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/TiltCard.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/TiltCard.tsx",
+      "content": "import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'\nimport { useFeel } from '../lib/feel'\n\ntype Props = { tilt?: number; glare?: number }\n\nexport default function TiltCard({ tilt = 14, glare = 45 }: Props) {\n  const { spring } = useFeel()\n  const px = useMotionValue(0.5), py = useMotionValue(0.5)\n  const rx = useSpring(useTransform(py, [0, 1], [tilt, -tilt]), spring)\n  const ry = useSpring(useTransform(px, [0, 1], [-tilt, tilt]), spring)\n  const gx = useTransform(px, (v) => `${v * 100}%`), gy = useTransform(py, (v) => `${v * 100}%`)\n  const shine = useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, rgb(255 255 255 / ${glare / 100}), transparent 55%)`\n  return (\n    <div className=\"tb-tilt-scene\"\n      onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); px.set((e.clientX - r.left) / r.width); py.set((e.clientY - r.top) / r.height) }}\n      onPointerLeave={() => { px.set(0.5); py.set(0.5) }}>\n      <motion.div className=\"tb-tilt\" style={{ rotateX: rx, rotateY: ry }}>\n        <span className=\"tb-tilt-chip\" />\n        <span className=\"tb-tilt-num\">4821 •••• •••• 0375</span>\n        <span className=\"tb-tilt-row\"><b>Plan Pro</b><i>12/29</i></span>\n        <motion.span className=\"tb-tilt-glare\" style={{ background: shine }} />\n      </motion.div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

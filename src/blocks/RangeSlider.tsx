@@ -1,0 +1,40 @@
+import { useRef, useState } from 'react'
+import { motion } from 'motion/react'
+import { useFeel } from '../lib/feel'
+import { play } from '../lib/sound'
+
+type Props = { max?: number; gap?: number }
+
+export default function RangeSlider({ max = 100, gap = 10 }: Props) {
+  const { spring } = useFeel()
+  const [v, setV] = useState<[number, number]>([Math.round(max * 0.2), Math.round(max * 0.7)])
+  const [held, setHeld] = useState<number | null>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const set = (i: number, n: number) => setV((cur) => {
+    const next: [number, number] = [...cur]
+    next[i] = i === 0 ? Math.max(0, Math.min(n, cur[1] - gap)) : Math.min(max, Math.max(n, cur[0] + gap))
+    if (next[i] !== cur[i] && next[i] % 5 === 0) play('tick')
+    return next
+  })
+  const fromPointer = (e: React.PointerEvent) => { const r = track.current!.getBoundingClientRect(); return Math.round(((e.clientX - r.left) / r.width) * max) }
+  const down = (e: React.PointerEvent) => {
+    const n = fromPointer(e), i = Math.abs(n - v[0]) <= Math.abs(n - v[1]) ? 0 : 1
+    e.currentTarget.setPointerCapture(e.pointerId); setHeld(i); set(i, n); play('lift')
+  }
+  const pct = (n: number) => `${(n / max) * 100}%`
+  return (
+    <div className="tb-range">
+      <header><span>Presupuesto de tokens</span><output>{v[0]}k – {v[1]}k</output></header>
+      <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={() => { setHeld(null); play('drop') }}>
+        <i style={{ left: pct(v[0]), right: `${100 - (v[1] / max) * 100}%` }} />
+        {v.map((n, i) => (
+          <span key={i} className="tb-range-thumb" style={{ left: pct(n) }}>
+            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Mínimo' : 'Máximo'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}
+              animate={{ scale: held === i ? 1.25 : 1 }} transition={spring}
+              onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(i, n + 1); if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(i, n - 1) }} />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}

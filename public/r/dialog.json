@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:block",
+  "title": "Diálogo de confirmación",
+  "description": "Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Dialog.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Dialog.tsx",
+      "content": "import { useEffect, useRef, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { TriangleAlert } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { scale?: number; blur?: number }\n\nexport default function Dialog({ scale = 92, blur = 3 }: Props) {\n  const { spring } = useFeel()\n  const [open, setOpen] = useState(false)\n  const [result, setResult] = useState('')\n  const panel = useRef<HTMLDivElement>(null)\n  const trigger = useRef<HTMLButtonElement>(null)\n  const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto.current) trigger.current?.focus() }\n  const auto = useRef(false)\n  useEffect(() => { if (open && !auto.current) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open])\n  // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.\n  const trap = (e: React.KeyboardEvent) => {\n    if (e.key === 'Escape') return close('Cancelado', 'off')\n    if (e.key !== 'Tab') return\n    const f = [...panel.current!.querySelectorAll<HTMLElement>('button')]\n    const first = f[0], last = f[f.length - 1]\n    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }\n    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }\n  }\n  return (\n    <div className=\"tb-dialog-host\">\n      <button ref={trigger} data-demo className=\"tb-btn\" onClick={(e) => { auto.current = !e.isTrusted; setOpen(true); play('on') }}>Borrar rama</button>\n      <small aria-live=\"polite\">{result || 'Abre el diálogo'}</small>\n      <AnimatePresence>\n        {open && (\n          <motion.div className=\"tb-dialog-veil\" initial={{ opacity: 0, backdropFilter: 'blur(0px)' }} animate={{ opacity: 1, backdropFilter: `blur(${blur}px)` }} exit={{ opacity: 0, backdropFilter: 'blur(0px)' }} transition={{ duration: 0.18 }} onPointerDown={(e) => e.target === e.currentTarget && close('Cancelado', 'off')}>\n            <motion.div ref={panel} className=\"tb-dialog\" role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"tb-dialog-t\" aria-describedby=\"tb-dialog-d\" onKeyDown={trap}\n              initial={{ opacity: 0, scale: scale / 100, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: scale / 100, y: 8, transition: { duration: 0.12 } }} transition={spring}>\n              <span className=\"tb-dialog-ico\"><TriangleAlert size={17} /></span>\n              <strong id=\"tb-dialog-t\">¿Borrar la rama?</strong>\n              <p id=\"tb-dialog-d\">Se eliminará <code>arreglo/sesion</code> con sus 4 commits. No se puede deshacer.</p>\n              <footer>\n                <button className=\"tb-btn\" data-first onClick={() => close('Cancelado', 'off')}>Cancelar</button>\n                <button className=\"tb-btn tb-btn-danger\" onClick={() => close('Rama borrada', 'success')}>Borrar</button>\n              </footer>\n            </motion.div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

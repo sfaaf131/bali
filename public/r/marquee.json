@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:block",
+  "title": "Cinta continua",
+  "description": "Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Marquee.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Marquee.tsx",
+      "content": "import type { CSSProperties } from 'react'\n\ntype Props = { seconds?: number; gap?: number }\nconst rows = [\n  ['Resortes', 'Sonido', 'Teclado', 'Tema oscuro', 'Prompts', 'Registro', 'TypeScript'],\n  ['Agentes', 'Streaming', 'Gráficos', 'Fondos', 'Formularios', 'Accesible', 'Sin runtime'],\n]\n\nexport default function Marquee({ seconds = 22, gap = 10 }: Props) {\n  return (\n    <div className=\"tb-marquee\" style={{ '--tb-dur': `${seconds}s`, '--tb-gap': `${gap}px` } as CSSProperties}>\n      {rows.map((row, r) => (\n        <div key={r} className=\"tb-marquee-row\" data-reverse={r % 2 === 1}>\n          {[0, 1].map((copy) => (\n            <ul key={copy} aria-hidden={copy === 1}>\n              {row.map((w, i) => <li key={w} data-accent={(i + r) % 4 === 0}>{w}</li>)}\n            </ul>\n          ))}\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

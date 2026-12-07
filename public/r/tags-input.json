@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tags-input",
+  "type": "registry:block",
+  "title": "Campo de etiquetas",
+  "description": "Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/TagsInput.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/TagsInput.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion, useAnimationControls } from 'motion/react'\nimport { X } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { max?: number }\n\nexport default function TagsInput({ max = 6 }: Props) {\n  const [tags, setTags] = useState(['react', 'motion', 'agentes'])\n  const [text, setText] = useState('')\n  const shake = useAnimationControls()\n  const add = () => {\n    const t = text.trim().toLowerCase()\n    if (!t) return\n    if (tags.includes(t) || tags.length >= max) { play('error'); void shake.start({ x: [0, -6, 6, -4, 4, 0], transition: { duration: 0.3 } }); return }\n    play('pop'); setTags([...tags, t]); setText('')\n  }\n  return (\n    <motion.label layout className=\"tb-tags\" animate={shake}>\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        {tags.map((t) => (\n          <motion.span key={t} layout className=\"tb-tag\" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }}>\n            {t}<button aria-label={`Quitar ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>\n          </motion.span>\n        ))}\n      </AnimatePresence>\n      <motion.input layout=\"position\" value={text} placeholder={tags.length >= max ? `Máximo ${max}` : 'Agrega una etiqueta…'} aria-label=\"Nueva etiqueta\" onChange={(e) => setText(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add() }\n          if (e.key === 'Backspace' && !text && tags.length) { play('off'); setTags(tags.slice(0, -1)) }\n        }} />\n    </motion.label>\n  )\n}\n"
+    }
+  ]
+}

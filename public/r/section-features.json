@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-features",
+  "type": "registry:block",
+  "title": "Funciones en mosaico",
+  "description": "Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionFeatures.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionFeatures.tsx",
+      "content": "import { motion } from 'motion/react'\nimport { GitBranch, ShieldCheck, Zap } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\n\ntype Props = { lift?: number }\n\nexport default function SectionFeatures({ lift = 4 }: Props) {\n  const { spring } = useFeel()\n  const hover = { whileHover: { y: -lift }, transition: spring }\n  return (\n    <section className=\"tb-sec tb-feat\">\n      <header><small>Por qué funciona</small><h2>Tres piezas, ningún paso manual.</h2></header>\n      <div className=\"tb-feat-grid\">\n        <motion.article className=\"tb-feat-wide\" {...hover}>\n          <div><GitBranch size={18} /><h3>Ramas aisladas</h3><p>Cada tarea vive en su propia rama. Nada toca tu trabajo hasta que lo apruebas.</p></div>\n          <svg viewBox=\"0 0 200 90\" aria-hidden>\n            <path d=\"M10 60 H190\" className=\"tb-feat-base\" />\n            <motion.path d=\"M50 60 C70 60 70 24 96 24 H140 C162 24 162 60 178 60\" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, ease: 'easeInOut' }} />\n            {[50, 96, 140, 178].map((x, i) => <motion.circle key={x} cx={x} cy={i === 0 || i === 3 ? 60 : 24} r=\"5\" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.15 + i * 0.3 }} />)}\n          </svg>\n        </motion.article>\n        <motion.article {...hover}>\n          <Zap size={18} /><h3>Respuesta inmediata</h3><p>Verás el primer cambio en segundos.</p>\n          <div className=\"tb-feat-bars\" aria-hidden>{[38, 62, 46, 84, 58, 96].map((h, i) => <motion.i key={i} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ ...spring, delay: i * 0.05 }} style={{ height: `${h}%` }} />)}</div>\n        </motion.article>\n        <motion.article {...hover}>\n          <ShieldCheck size={18} /><h3>Permisos claros</h3><p>Tú decides qué puede ejecutar.</p>\n          <ul className=\"tb-feat-perms\" aria-hidden>{['leer', 'escribir', 'desplegar'].map((p, i) => <li key={p} data-on={i < 2}><i />{p}</li>)}</ul>\n        </motion.article>\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

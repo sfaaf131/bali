@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart",
+  "type": "registry:block",
+  "title": "Gráfico de anillo",
+  "description": "Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/DonutChart.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/DonutChart.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { thickness?: number; gap?: number }\nconst parts = [{ name: 'Entrada', value: 46 }, { name: 'Salida', value: 31 }, { name: 'Caché', value: 15 }, { name: 'Herramientas', value: 8 }]\nconst total = parts.reduce((s, p) => s + p.value, 0)\nconst R = 42, C = 2 * Math.PI * R\n\nexport default function DonutChart({ thickness = 14, gap = 3 }: Props) {\n  const { spring } = useFeel()\n  const [hover, setHover] = useState<number | null>(null)\n  let start = 0\n  const shown = hover === null ? { name: 'Tokens', value: total } : parts[hover]\n  return (\n    <div className=\"tb-donut\">\n      <div className=\"tb-donut-ring\">\n        <svg viewBox=\"0 0 100 100\" role=\"img\" aria-label={`Uso de tokens: ${parts.map((p) => `${p.name} ${p.value} %`).join(', ')}`}>\n          {parts.map((p, i) => {\n            const len = (p.value / total) * C, offset = start\n            start += len\n            return (\n              <motion.circle key={p.name} cx=\"50\" cy=\"50\" r={R} fill=\"none\" data-i={i} strokeLinecap=\"butt\" transform=\"rotate(-90 50 50)\"\n                strokeDashoffset={-offset} initial={{ strokeDasharray: `0 ${C}`, strokeWidth: thickness }} animate={{ strokeDasharray: `${Math.max(0, len - gap)} ${C}`, strokeWidth: hover === i ? thickness + 4 : thickness, opacity: hover === null || hover === i ? 1 : 0.35 }}\n                transition={{ ...spring, strokeDasharray: { duration: 0.7, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] } }}\n                onPointerEnter={() => { setHover(i); play('tick') }} onPointerLeave={() => setHover(null)} />\n            )\n          })}\n        </svg>\n        <div aria-live=\"polite\"><strong>{shown.value}{hover === null ? 'k' : ' %'}</strong><small>{shown.name}</small></div>\n      </div>\n      <ul>\n        {parts.map((p, i) => (\n          <li key={p.name} data-i={i} data-dim={hover !== null && hover !== i} tabIndex={0} onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>\n            <i />{p.name}<b>{p.value} %</b>\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

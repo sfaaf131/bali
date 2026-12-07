@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sources",
+  "type": "registry:block",
+  "title": "Fuentes citadas",
+  "description": "Píldora con las fuentes apiladas que se abre en una lista numerada.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Sources.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Sources.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { play } from '../lib/sound'\n\ntype Props = { overlap?: number }\nconst sources = [\n  { site: 'docs.ejemplo.dev', title: 'Tiempos de espera del cliente de pagos', hue: 18 },\n  { site: 'github.com', title: 'Issue 482: la sesión expira antes del banco', hue: 220 },\n  { site: 'blog.ejemplo.dev', title: 'Reintentos con respaldo exponencial', hue: 150 },\n  { site: 'rfc.ejemplo.org', title: 'Idempotencia en peticiones de cobro', hue: 280 },\n]\n\nexport default function Sources({ overlap = 9 }: Props) {\n  const [open, setOpen] = useState(false)\n  return (\n    <motion.div layout className=\"tb-sources\" data-open={open}>\n      <motion.button layout=\"position\" className=\"tb-sources-head\" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>\n        <span className=\"tb-sources-dots\">\n          {sources.map((s, i) => <motion.i key={s.site} animate={{ marginLeft: i === 0 ? 0 : open ? 4 : -overlap }} style={{ background: `oklch(0.7 0.15 ${s.hue})`, zIndex: sources.length - i }}>{s.site[0].toUpperCase()}</motion.i>)}\n        </span>\n        {sources.length} fuentes\n      </motion.button>\n      <AnimatePresence initial={false}>\n        {open && (\n          <motion.ol initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>\n            {sources.map((s, i) => (\n              <motion.li key={s.site} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>\n                <b>{i + 1}</b><span><strong>{s.title}</strong><small>{s.site}</small></span>\n              </motion.li>\n            ))}\n          </motion.ol>\n        )}\n      </AnimatePresence>\n    </motion.div>\n  )\n}\n"
+    }
+  ]
+}

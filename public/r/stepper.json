@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper",
+  "type": "registry:block",
+  "title": "Asistente por pasos",
+  "description": "Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Stepper.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Stepper.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Check } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { travel?: number }\nconst steps = [\n  { name: 'Repositorio', text: 'Conecta el repositorio donde trabajará el agente.' },\n  { name: 'Permisos', text: 'Elige qué comandos puede correr sin preguntar.' },\n  { name: 'Modelo', text: 'Selecciona el modelo y el límite de gasto.' },\n  { name: 'Listo', text: 'Todo configurado. El agente puede empezar.' },\n]\n\nexport default function Stepper({ travel = 28 }: Props) {\n  const [i, setI] = useState(0)\n  const [dir, setDir] = useState(1)\n  const go = (n: number) => { const next = Math.max(0, Math.min(steps.length - 1, n)); if (next === i) return; setDir(next > i ? 1 : -1); setI(next); play(next === steps.length - 1 ? 'success' : 'tick') }\n  return (\n    <div className=\"tb-wizard\">\n      <ol>\n        {steps.map((s, n) => (\n          <li key={s.name} data-state={n < i ? 'done' : n === i ? 'now' : 'next'} aria-current={n === i ? 'step' : undefined}>\n            <button onClick={() => go(n)} aria-label={`Paso ${n + 1}: ${s.name}`}>\n              {n < i ? <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }}><Check size={12} /></motion.span> : n + 1}\n            </button>\n            {n < steps.length - 1 && <span className=\"tb-wizard-rail\"><motion.i animate={{ scaleX: n < i ? 1 : 0 }} /></span>}\n          </li>\n        ))}\n      </ol>\n      <div className=\"tb-wizard-body\">\n        <AnimatePresence mode=\"popLayout\" initial={false} custom={dir}>\n          <motion.div key={i} custom={dir} variants={{ in: (d: number) => ({ x: d * travel, opacity: 0 }), on: { x: 0, opacity: 1 }, out: (d: number) => ({ x: d * -travel, opacity: 0 }) }} initial=\"in\" animate=\"on\" exit=\"out\">\n            <strong>{steps[i].name}</strong><p>{steps[i].text}</p>\n          </motion.div>\n        </AnimatePresence>\n      </div>\n      <footer>\n        <button className=\"tb-btn\" disabled={i === 0} onClick={() => go(i - 1)}>Atrás</button>\n        <button className=\"tb-btn tb-btn-solid\" onClick={() => go(i === steps.length - 1 ? 0 : i + 1)}>{i === steps.length - 1 ? 'Reiniciar' : 'Continuar'}</button>\n      </footer>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

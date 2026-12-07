@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aurora",
+  "type": "registry:block",
+  "title": "Aurora",
+  "description": "Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Aurora.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Aurora.tsx",
+      "content": "import type { CSSProperties } from 'react'\n\ntype Props = { seconds?: number; blur?: number }\n\nexport default function Aurora({ seconds = 14, blur = 46 }: Props) {\n  return (\n    <div className=\"tb-bg tb-aurora\" style={{ '--tb-dur': `${seconds}s`, '--tb-blur': `${blur}px` } as CSSProperties}>\n      <i /><i /><i />\n      <strong>Aurora</strong>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

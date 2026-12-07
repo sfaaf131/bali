@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "type": "registry:block",
+  "title": "Calificación",
+  "description": "Estrellas que se llenan escalonadas y describen la nota con una palabra.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Rating.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Rating.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { Star } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { stars?: number; stagger?: number }\nconst words = ['Sin calificar', 'Mala', 'Regular', 'Buena', 'Muy buena', 'Excelente']\n\nexport default function Rating({ stars = 5, stagger = 45 }: Props) {\n  const [value, setValue] = useState(3)\n  const [hover, setHover] = useState(0)\n  const shown = hover || value\n  return (\n    <div className=\"tb-rating\">\n      <div role=\"radiogroup\" aria-label=\"Califica la respuesta\" onPointerLeave={() => setHover(0)}>\n        {Array.from({ length: stars }, (_, i) => {\n          const n = i + 1, on = n <= shown\n          return (\n            <motion.button key={n} role=\"radio\" aria-checked={value === n} aria-label={`${n} de ${stars}`} data-on={on}\n              onPointerEnter={() => setHover(n)} onClick={() => { setValue(n === value ? 0 : n); play(n === stars ? 'success' : 'pop') }}\n              animate={{ scale: on ? 1 : 0.86, rotate: on ? 0 : -12 }} whileHover={{ scale: 1.18 }} whileTap={{ scale: 0.8 }} transition={{ type: 'spring', stiffness: 500, damping: 16, delay: on ? (i * stagger) / 1000 : 0 }}>\n              <Star size={26} fill={on ? 'currentColor' : 'none'} />\n            </motion.button>\n          )\n        })}\n      </div>\n      <small aria-live=\"polite\">{words[Math.round((shown / stars) * 5)]}</small>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

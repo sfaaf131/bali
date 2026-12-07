@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:block",
+  "title": "Acordeón",
+  "description": "Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Accordion.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Accordion.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Plus } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { rise?: number }\nconst items = [\n  ['¿Qué puede ejecutar el agente?', 'Solo los comandos de la lista permitida. Todo lo demás pide aprobación.'],\n  ['¿Dónde se guardan los cambios?', 'En una rama aparte. Nada llega a main sin un pull request.'],\n  ['¿Puedo detenerlo a mitad de tarea?', 'Sí. Detener conserva lo hecho y deja el plan donde quedó.'],\n]\n\nexport default function Accordion({ rise = 8 }: Props) {\n  const [open, setOpen] = useState<number | null>(0)\n  return (\n    <div className=\"tb-acc\">\n      {items.map(([q, a], i) => (\n        <div key={q} data-open={open === i}>\n          <button aria-expanded={open === i} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>\n            {q}<motion.span animate={{ rotate: open === i ? 45 : 0 }}><Plus size={15} /></motion.span>\n          </button>\n          <AnimatePresence initial={false}>\n            {open === i && (\n              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>\n                <motion.p initial={{ y: rise }} animate={{ y: 0 }} exit={{ y: rise }}>{a}</motion.p>\n              </motion.div>\n            )}\n          </AnimatePresence>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

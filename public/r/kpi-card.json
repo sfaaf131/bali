@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kpi-card",
+  "type": "registry:block",
+  "title": "Tarjeta de métrica",
+  "description": "Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/KpiCard.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/KpiCard.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { TrendingDown, TrendingUp } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { value?: number; delta?: number }\nconst ranges = ['7 d', '30 d', '90 d']\nconst shape = [[8, 14, 11, 19, 16, 24, 30], [20, 12, 22, 18, 27, 23, 34], [30, 26, 31, 20, 24, 15, 12]]\n\nexport default function KpiCard({ value = 12840, delta = 12 }: Props) {\n  const { spring } = useFeel()\n  const [range, setRange] = useState(0)\n  const factor = [1, 4.2, 11.6][range]\n  const d = range === 2 ? -Math.abs(delta) / 2 : delta * (range + 1) / 2\n  const mv = useMotionValue(0)\n  useEffect(() => { const c = animate(mv, value * factor, spring); return () => c.stop() }, [value, factor, mv, spring])\n  const shown = useTransform(mv, (v) => `$${Math.round(v).toLocaleString('es')}`)\n  const pts = shape[range].map((y, i) => `${i * 20},${40 - y}`).join(' ')\n  const up = d >= 0\n  return (\n    <div className=\"tb-kpi\">\n      <header>\n        <small>Ingresos</small>\n        <div className=\"tb-kpi-seg\" role=\"radiogroup\" aria-label=\"Periodo\">\n          {ranges.map((r, i) => (\n            <button key={r} role=\"radio\" aria-checked={range === i} onClick={() => { setRange(i); play('tick') }}>\n              {range === i && <motion.i layoutId=\"tb-kpi-on\" />}<span>{r}</span>\n            </button>\n          ))}\n        </div>\n      </header>\n      <motion.strong>{shown}</motion.strong>\n      <footer>\n        <span className=\"tb-kpi-delta\" data-up={up}>{up ? <TrendingUp size={13} /> : <TrendingDown size={13} />}{up ? '+' : ''}{d.toFixed(1)} %</span>\n        <svg viewBox=\"0 0 120 40\" aria-hidden><motion.polyline animate={{ points: pts }} data-up={up} /></svg>\n      </footer>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

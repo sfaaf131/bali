@@ -14,7 +14,10 @@ export function highlight(src: string) {
   return out + esc(src.slice(last))
 }
 
-export default function Code({ children, max }: { children: string; max?: number }) {
-  const html = useMemo(() => highlight(children.trimEnd()), [children])
-  return <pre className="code" style={max ? { maxHeight: max } : undefined}><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
+export default function Code({ children, max, lines }: { children: string; max?: number; lines?: boolean }) {
+  const html = useMemo(() => {
+    const h = highlight(children.trimEnd())
+    return lines ? h.split('\n').map((l) => `<span class="ln">${l || ' '}</span>`).join('\n') : h
+  }, [children, lines])
+  return <pre className="code" data-lines={lines} style={max ? { maxHeight: max } : undefined}><code dangerouslySetInnerHTML={{ __html: html }} /></pre>
 }

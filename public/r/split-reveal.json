@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-reveal",
+  "type": "registry:block",
+  "title": "Entrada por letras",
+  "description": "Titular donde cada letra sube con un resorte y un retraso escalonado.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SplitReveal.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SplitReveal.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { play } from '../lib/sound'\n\ntype Props = { stagger?: number; rise?: number }\nconst text = 'Cada letra llega a su tiempo'\n\nexport default function SplitReveal({ stagger = 28, rise = 34 }: Props) {\n  const [run, setRun] = useState(0)\n  let k = 0\n  return (\n    <button className=\"tb-split\" aria-label={text} onClick={() => { play('whoosh'); setRun((r) => r + 1) }}>\n      <span key={run} aria-hidden>\n        {text.split(' ').map((word, w) => (\n          <span key={w} className=\"tb-split-word\">\n            {word.split('').map((ch) => {\n              const i = k++\n              return (\n                <motion.i key={i} initial={{ y: rise, opacity: 0, rotate: 8 }} animate={{ y: 0, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 20, delay: (i * stagger) / 1000 }}>{ch}</motion.i>\n              )\n            })}\n          </span>\n        ))}\n      </span>\n      <small>Pulsa para repetir</small>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

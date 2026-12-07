@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropzone",
+  "type": "registry:block",
+  "title": "Zona de carga",
+  "description": "Área para soltar archivos con respuesta al arrastre y progreso por archivo.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Dropzone.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Dropzone.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Check, FileText, UploadCloud } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { uploadMs?: number }\nconst samples = ['informe-q3.pdf', 'logs-agente.txt', 'captura.png', 'esquema.sql']\n\nexport default function Dropzone({ uploadMs = 1400 }: Props) {\n  const [over, setOver] = useState(false)\n  const [files, setFiles] = useState<{ id: number; name: string; done: boolean }[]>([])\n  const add = (name?: string) => {\n    const id = Date.now()\n    play('drop')\n    setFiles((f) => [{ id, name: name ?? samples[f.length % samples.length], done: false }, ...f].slice(0, 3))\n  }\n  useEffect(() => {\n    const pending = files.find((f) => !f.done)\n    if (!pending) return\n    const t = setTimeout(() => { play('success'); setFiles((f) => f.map((x) => (x.id === pending.id ? { ...x, done: true } : x))) }, uploadMs)\n    return () => clearTimeout(t)\n  }, [files, uploadMs])\n  return (\n    <div className=\"tb-drop\">\n      <motion.button className=\"tb-drop-zone\" data-over={over} animate={{ scale: over ? 1.03 : 1 }} onClick={() => add()}\n        onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}\n        onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files[0]?.name) }}>\n        <motion.span animate={{ y: over ? -5 : 0 }}><UploadCloud size={22} /></motion.span>\n        <strong>Suelta un archivo o pulsa</strong>\n        <small>Hasta 3 archivos de ejemplo</small>\n      </motion.button>\n      <ul>\n        <AnimatePresence initial={false}>\n          {files.map((f) => (\n            <motion.li key={f.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 36 }} exit={{ opacity: 0, height: 0 }}>\n              <FileText size={14} /><span>{f.name}</span>\n              {f.done ? <motion.i initial={{ scale: 0 }} animate={{ scale: 1 }}><Check size={12} /></motion.i>\n                : <span className=\"tb-drop-bar\"><motion.b initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: uploadMs / 1000, ease: 'linear' }} /></span>}\n            </motion.li>\n          ))}\n        </AnimatePresence>\n      </ul>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

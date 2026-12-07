@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-text",
+  "type": "registry:block",
+  "title": "Texto descifrado",
+  "description": "Línea que se revela carácter a carácter pasando por glifos aleatorios.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/ScrambleText.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/ScrambleText.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { play } from '../lib/sound'\n\ntype Props = { speed?: number; trail?: number }\nconst lines = ['Desplegando a producción', 'Compilando 214 módulos', 'Todas las pruebas en verde']\nconst glyphs = '▚▞▙▟▛▜01<>/=+*#'\n\nexport default function ScrambleText({ speed = 34, trail = 7 }: Props) {\n  const [line, setLine] = useState(0)\n  const [n, setN] = useState(0)\n  const target = lines[line]\n  useEffect(() => {\n    setN(0)\n    const id = setInterval(() => setN((v) => { if (v >= target.length + trail) { clearInterval(id); return v } return v + 1 }), speed)\n    return () => clearInterval(id)\n  }, [target, speed, trail])\n  const text = target.split('').map((ch, i) => {\n    if (i < n - trail || ch === ' ') return ch\n    if (i < n) return glyphs[(i * 7 + n * 3) % glyphs.length]\n    return '\\u00a0'\n  })\n  return (\n    <button className=\"tb-scramble\" aria-label={target} onClick={() => { play('tick'); setLine((l) => (l + 1) % lines.length) }}>\n      <span aria-hidden>{text.map((ch, i) => <i key={i} data-done={i < n - trail}>{ch}</i>)}</span>\n      <small>Pulsa para la siguiente línea</small>\n    </button>\n  )\n}\n"
+    }
+  ]
+}

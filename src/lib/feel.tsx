@@ -10,10 +10,21 @@ export const FEELS = {
 } as const
 export type FeelName = keyof typeof FEELS
 
+// Una piel cambia acento, radios, tipografía de títulos y tinte del fondo sin tocar los bloques.
+export const SKINS = {
+  tacto: { label: 'Tacto', swatch: '#ff5b22' },
+  cobalto: { label: 'Cobalto', swatch: '#2f5bff' },
+  bosque: { label: 'Bosque', swatch: '#0e8f5b' },
+  chicle: { label: 'Chicle', swatch: '#f0357f' },
+  lima: { label: 'Lima', swatch: '#9bd10f' },
+} as const
+export type SkinName = keyof typeof SKINS
+
 type Ctx = {
   feel: FeelName; setFeel: (f: FeelName) => void
   spring: { type: 'spring'; stiffness: number; damping: number; mass: number }
   theme: 'claro' | 'oscuro'; toggleTheme: () => void
+  skin: SkinName; setSkin: (s: SkinName) => void
   muted: boolean; toggleMuted: () => void
 }
 const FeelContext = createContext<Ctx | null>(null)
@@ -21,12 +32,17 @@ const FeelContext = createContext<Ctx | null>(null)
 export function FeelProvider({ children }: { children: ReactNode }) {
   const [feel, setFeel] = useState<FeelName>(() => (localStorage.getItem('tacto-feel') as FeelName) || 'elastico')
   const [theme, setTheme] = useState<'claro' | 'oscuro'>(() => (localStorage.getItem('tacto-theme') as 'claro' | 'oscuro') || 'claro')
+  const [skin, setSkin] = useState<SkinName>(() => { const s = localStorage.getItem('tacto-skin') as SkinName; return s in SKINS ? s : 'tacto' })
   const [muted, setMuted] = useState(isMuted())
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('tacto-theme', theme)
   }, [theme])
+  useEffect(() => {
+    document.documentElement.dataset.skin = skin
+    localStorage.setItem('tacto-skin', skin)
+  }, [skin])
   useEffect(() => {
     document.documentElement.dataset.feel = feel
     localStorage.setItem('tacto-feel', feel)
@@ -38,9 +54,10 @@ export function FeelProvider({ children }: { children: ReactNode }) {
       feel, setFeel,
       spring: { type: 'spring', stiffness, damping, mass },
       theme, toggleTheme: () => setTheme((t) => (t === 'claro' ? 'oscuro' : 'claro')),
+      skin, setSkin,
       muted, toggleMuted: () => setMuted((m) => { persistMuted(!m); return !m }),
     }
-  }, [feel, theme, muted])
+  }, [feel, theme, skin, muted])
 
   return (
     <FeelContext.Provider value={value}>

@@ -5,6 +5,7 @@ import { Moon, Search, Sun, Volume2, VolumeX } from 'lucide-react'
 import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 import Palette from './Palette'
+import { SkinPicker } from './bits'
 
 const nav = [['/bloques', 'Bloques'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/precios', 'Precios'], ['/novedades', 'Novedades']]
 
@@ -39,6 +40,7 @@ export default function Header() {
             <Search size={14} /> <span>Buscar bloques</span> <kbd>Ctrl K</kbd>
           </button>
           <div className="header-tools">
+            <SkinPicker id="header" />
             <button className="tool" aria-label={muted ? 'Activar sonidos' : 'Silenciar sonidos'} onClick={() => { toggleMuted(); if (muted) setTimeout(() => play('on'), 0) }}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-slider",
+  "type": "registry:block",
+  "title": "Comparador",
+  "description": "Dos versiones de una misma vista separadas por un tirador que se arrastra.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/CompareSlider.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/CompareSlider.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { ChevronsLeftRight } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { start?: number }\n\nfunction Mock({ polished }: { polished?: boolean }) {\n  return (\n    <div className=\"tb-compare-mock\" data-polished={polished}>\n      <b>{polished ? 'Con tacto' : 'Sin tacto'}</b>\n      <span /><span /><span />\n      <i>Continuar</i>\n    </div>\n  )\n}\n\nexport default function CompareSlider({ start = 50 }: Props) {\n  const [pos, setPos] = useState(start)\n  const ref = useRef<HTMLDivElement>(null)\n  const drag = useRef(false)\n  const at = (clientX: number) => { const r = ref.current!.getBoundingClientRect(); setPos(Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100))) }\n  return (\n    <div ref={ref} className=\"tb-compare\"\n      onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); at(e.clientX); play('lift') }}\n      onPointerMove={(e) => drag.current && at(e.clientX)}\n      onPointerUp={() => { drag.current = false; play('drop') }}>\n      <Mock />\n      <div className=\"tb-compare-top\" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}><Mock polished /></div>\n      <div className=\"tb-compare-handle\" role=\"slider\" tabIndex={0} aria-label=\"Comparar antes y después\" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pos)} style={{ left: `${pos}%` }}\n        onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(0, p - 5)); if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5)) }}>\n        <span><ChevronsLeftRight size={14} /></span>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

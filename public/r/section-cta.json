@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-cta",
+  "type": "registry:block",
+  "title": "Llamado final",
+  "description": "Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionCta.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionCta.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { ArrowRight, Check } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { seconds?: number }\n\nexport default function SectionCta({ seconds = 9 }: Props) {\n  const { spring } = useFeel()\n  const [mail, setMail] = useState('')\n  const [state, setState] = useState<'idle' | 'bad' | 'ok'>('idle')\n  const send = (e: React.FormEvent) => {\n    e.preventDefault()\n    if (!/^\\S+@\\S+\\.\\S+$/.test(mail)) { setState('bad'); play('error'); return }\n    setState('ok'); play('success')\n  }\n  return (\n    <section className=\"tb-sec tb-cta\" style={{ ['--tb-dur' as string]: `${seconds}s` }}>\n      <i aria-hidden /><i aria-hidden />\n      <h2>Tu próximo lanzamiento, <em>antes</em>.</h2>\n      <p>Déjanos tu correo y te avisamos cuando abramos más cupos.</p>\n      <AnimatePresence mode=\"wait\" initial={false}>\n        {state === 'ok' ? (\n          <motion.p key=\"ok\" className=\"tb-cta-ok\" role=\"status\" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring}>\n            <span><Check size={14} strokeWidth={3} /></span> Anotado. <button className=\"tb-link\" onClick={() => { setState('idle'); setMail('') }}>Usar otro correo</button>\n          </motion.p>\n        ) : (\n          <motion.form key=\"form\" noValidate onSubmit={send} exit={{ opacity: 0, scale: 0.96 }} animate={state === 'bad' ? { x: [0, -7, 7, -4, 4, 0] } : { x: 0 }} transition={{ duration: 0.3 }}>\n            <input type=\"email\" value={mail} placeholder=\"tu@correo.com\" aria-label=\"Correo\" aria-invalid={state === 'bad'} aria-describedby=\"tb-cta-err\" onChange={(e) => { setMail(e.target.value); setState('idle') }} />\n            <motion.button type=\"submit\" whileTap={{ scale: 0.95 }}>Avísame <ArrowRight size={14} /></motion.button>\n            <small id=\"tb-cta-err\" role=\"alert\">{state === 'bad' ? 'Escribe un correo válido.' : ''}</small>\n          </motion.form>\n        )}\n      </AnimatePresence>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

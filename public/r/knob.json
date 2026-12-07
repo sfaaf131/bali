@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "knob",
+  "type": "registry:block",
+  "title": "Perilla",
+  "description": "Dial que se gira arrastrando en vertical, con marcas que se encienden.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Knob.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Knob.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { motion } from 'motion/react'\nimport { play } from '../lib/sound'\n\ntype Props = { steps?: number; sweep?: number }\n\nexport default function Knob({ steps = 20, sweep = 270 }: Props) {\n  const [v, setV] = useState(Math.round(steps * 0.35))\n  const start = useRef<{ y: number; v: number } | null>(null)\n  const set = (next: number) => setV((cur) => { const n = Math.max(0, Math.min(steps, next)); if (n !== cur) play('tick'); return n })\n  const angle = -sweep / 2 + (v / steps) * sweep\n  return (\n    <div className=\"tb-knob\">\n      <div className=\"tb-knob-dial\" role=\"slider\" tabIndex={0} aria-label=\"Temperatura del modelo\" aria-valuemin={0} aria-valuemax={steps} aria-valuenow={v}\n        onPointerDown={(e) => { start.current = { y: e.clientY, v }; e.currentTarget.setPointerCapture(e.pointerId) }}\n        onPointerMove={(e) => start.current && set(start.current.v + Math.round((start.current.y - e.clientY) / 6))}\n        onPointerUp={() => (start.current = null)}\n        onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(v + 1); if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(v - 1) }}>\n        {Array.from({ length: steps + 1 }, (_, i) => (\n          <i key={i} data-on={i <= v} style={{ transform: `rotate(${-sweep / 2 + (i / steps) * sweep}deg) translateY(-52px)` }} />\n        ))}\n        <motion.span className=\"tb-knob-cap\" animate={{ rotate: angle }}><b /></motion.span>\n      </div>\n      <div><strong>{(v / steps).toFixed(2)}</strong><small>Temperatura · arrastra</small></div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

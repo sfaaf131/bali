@@ -15,20 +15,21 @@ import VoiceOrb from './VoiceOrb'
 import BurstLike from './BurstLike'
 import SortList from './SortList'
 import AgentSteps from './AgentSteps'
+import { more } from './more'
+import { more2 } from './more2'
 
-const sources = import.meta.glob('./*.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 export type Control = { key: string; label: string; min: number; max: number; step: number; value: number; unit?: string }
-export type Category = 'Agentes' | 'Entradas' | 'Respuesta' | 'Navegación'
+export type Category = 'Agentes' | 'Entradas' | 'Respuesta' | 'Navegación' | 'Datos' | 'Texto' | 'Fondos' | 'Efectos' | 'Secciones'
 export type Block = {
   slug: string; file: string; name: string; desc: string; category: Category; tier: 'gratis' | 'pro'
   Component: ComponentType<Record<string, number>>
+  wide?: boolean
   controls: Control[]; sounds: SoundName[]
   motion: string; a11y: string; ai: string; use: string; avoid: string
-  source: string
 }
 
-type Def = Omit<Block, 'source' | 'Component'> & { Component: ComponentType<never> }
+export type Def = Omit<Block, 'Component'> & { Component: ComponentType<never> }
 const c = (key: string, label: string, min: number, max: number, step: number, value: number, unit?: string): Control => ({ key, label, min, max, step, value, unit })
 
 const defs: Def[] = [
@@ -169,12 +170,24 @@ const defs: Def[] = [
   },
 ]
 
-export const blocks: Block[] = defs.map((d) => ({
+const order: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación', 'Datos', 'Texto', 'Fondos', 'Efectos', 'Secciones']
+export const blocks: Block[] = [...defs, ...more, ...more2].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category)).map((d) => ({
   ...d,
   Component: d.Component as unknown as ComponentType<Record<string, number>>,
-  source: sources[`./${d.file}.tsx`],
 }))
-export const categories: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación']
+export const categories: Category[] = order
+export const blurbs: Record<Category, string> = {
+  Agentes: 'Lo que un agente necesita mostrar: lo que piensa, lo que pide y lo que cambió.',
+  Entradas: 'Controles que responden al dedo antes de que termine el gesto.',
+  Respuesta: 'Confirmaciones, avisos y cifras que reaccionan a lo que pasó.',
+  Navegación: 'Moverse entre vistas sin perder el hilo.',
+  Datos: 'Gráficos y tablas que se dibujan solos y se dejan explorar.',
+  Texto: 'Tipografía en movimiento para titulares y estados.',
+  Fondos: 'Superficies vivas que no compiten con el contenido.',
+  Efectos: 'Detalles de cursor y profundidad para las piezas destacadas.',
+  Secciones: 'Partes completas de una página, listas para cambiarles el texto.',
+}
+export const featured = ['chat-thread', 'voice-orb', 'line-chart', 'tool-approval', 'aurora', 'knob', 'diff-view', 'word-rotate', 'date-picker', 'tilt-card', 'context-meter', 'donut-chart', 'slide-confirm', 'code-block', 'dock', 'dot-field', 'password-field', 'activity-pill', 'kpi-card', 'rank-bars', 'dialog', 'count-ticker', 'reasoning', 'progress-button']
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'gratis').length

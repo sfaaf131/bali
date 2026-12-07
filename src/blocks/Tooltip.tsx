@@ -1,0 +1,37 @@
+import { useId, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Bold, Italic, Link2, Sparkles } from 'lucide-react'
+import { useFeel } from '../lib/feel'
+
+type Props = { delayMs?: number; offset?: number }
+const tools = [
+  { Icon: Bold, tip: 'Negrita', keys: 'Ctrl B' }, { Icon: Italic, tip: 'Cursiva', keys: 'Ctrl I' },
+  { Icon: Link2, tip: 'Enlace', keys: 'Ctrl K' }, { Icon: Sparkles, tip: 'Reescribir con IA', keys: 'Ctrl J' },
+]
+
+export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
+  const { spring } = useFeel()
+  const id = useId()
+  const [open, setOpen] = useState<number | null>(null)
+  const timer = useRef(0)
+  const warm = useRef(false)
+  // Tras el primer tooltip los siguientes aparecen sin espera, como en un menú nativo.
+  const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
+  const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
+  return (
+    <div className="tb-tips" role="toolbar" aria-label="Formato" onKeyDown={(e) => e.key === 'Escape' && leave()}>
+      {tools.map(({ Icon, tip, keys }, i) => (
+        <span key={tip} className="tb-tip-anchor">
+          <button aria-describedby={open === i ? id : undefined} aria-label={tip} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => enter(i)} onBlur={leave}><Icon size={16} /></button>
+          <AnimatePresence>
+            {open === i && (
+              <motion.span id={id} role="tooltip" className="tb-tip" style={{ bottom: `calc(100% + ${offset}px)`, x: '-50%' }} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.1 } }} transition={spring}>
+                {tip}<kbd>{keys}</kbd>
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </span>
+      ))}
+    </div>
+  )
+}

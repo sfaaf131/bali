@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "type": "registry:block",
+  "title": "Bloque de código",
+  "description": "Código con pestañas por archivo, líneas destacadas y botón de copiar.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/CodeBlock.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/CodeBlock.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { Check, Copy } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { holdMs?: number }\nconst files = [\n  { name: 'renovar.ts', mark: [3], code: ['export async function renovar(s: Sesion) {', '  const token = await pedirToken(s.id)', '  cache.borrar(s.id)', '  return { ...s, token }', '}'] },\n  { name: 'renovar.test.ts', mark: [2, 3], code: [\"test('limpia la caché', async () => {\", '  const s = await renovar(sesion)', '  expect(cache.tiene(s.id)).toBe(false)', '})'] },\n]\nconst paint = (line: string) => line.split(/(\\b(?:export|async|function|const|await|return|test)\\b|'[^']*')/).map((p, i) =>\n  /^(export|async|function|const|await|return|test)$/.test(p) ? <b key={i}>{p}</b> : p.startsWith(\"'\") ? <em key={i}>{p}</em> : p)\n\nexport default function CodeBlock({ holdMs = 1500 }: Props) {\n  const [tab, setTab] = useState(0)\n  const [copied, setCopied] = useState(false)\n  const timer = useRef(0)\n  const file = files[tab]\n  const copy = () => {\n    void navigator.clipboard?.writeText(file.code.join('\\n')).catch(() => {})\n    play('pop'); setCopied(true); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), holdMs)\n  }\n  return (\n    <div className=\"tb-code\">\n      <header>\n        <div role=\"tablist\" aria-label=\"Archivos\">\n          {files.map((f, i) => (\n            <button key={f.name} role=\"tab\" aria-selected={tab === i} onClick={() => { setTab(i); play('tick') }}>\n              {tab === i && <motion.i layoutId=\"tb-code-tab\" />}<span>{f.name}</span>\n            </button>\n          ))}\n        </div>\n        <button className=\"tb-code-copy\" onClick={copy} aria-label={copied ? 'Copiado' : 'Copiar código'}>\n          <AnimatePresence mode=\"wait\" initial={false}>\n            <motion.span key={String(copied)} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.12 }}>{copied ? <Check size={13} /> : <Copy size={13} />}</motion.span>\n          </AnimatePresence>\n        </button>\n      </header>\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.pre key={tab} role=\"tabpanel\" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>\n          {file.code.map((line, i) => <span key={i} data-mark={file.mark.includes(i + 1)}><i>{i + 1}</i>{paint(line)}{'\\n'}</span>)}\n        </motion.pre>\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

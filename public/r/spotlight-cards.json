@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-cards",
+  "type": "registry:block",
+  "title": "Tarjetas con foco",
+  "description": "Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SpotlightCards.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SpotlightCards.tsx",
+      "content": "import type { CSSProperties, PointerEvent } from 'react'\nimport { Gauge, Layers, Waves } from 'lucide-react'\n\ntype Props = { size?: number }\nconst items = [\n  { icon: Waves, title: 'Movimiento', text: 'Un resorte para todo.' },\n  { icon: Layers, title: 'Capas', text: 'Sombras con jerarquía.' },\n  { icon: Gauge, title: 'Ritmo', text: 'Tiempos medidos.' },\n]\n\nexport default function SpotlightCards({ size = 180 }: Props) {\n  const move = (e: PointerEvent<HTMLDivElement>) => {\n    for (const el of e.currentTarget.children as HTMLCollectionOf<HTMLElement>) {\n      const r = el.getBoundingClientRect()\n      el.style.setProperty('--tb-x', `${e.clientX - r.left}px`)\n      el.style.setProperty('--tb-y', `${e.clientY - r.top}px`)\n    }\n  }\n  return (\n    <div className=\"tb-spot\" onPointerMove={move} style={{ '--tb-size': `${size}px` } as CSSProperties}>\n      {items.map(({ icon: Icon, title, text }) => (\n        <article key={title}><div><Icon size={18} /><strong>{title}</strong><p>{text}</p></div></article>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

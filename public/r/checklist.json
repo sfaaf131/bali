@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checklist",
+  "type": "registry:block",
+  "title": "Lista de verificación",
+  "description": "Casillas con check que se dibuja y texto que se tacha de izquierda a derecha.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Checklist.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Checklist.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { drawMs?: number }\nconst seed = [{ id: 1, text: 'Correr las pruebas', done: true }, { id: 2, text: 'Revisar el diff', done: false }, { id: 3, text: 'Avisar al equipo', done: false }]\n\nexport default function Checklist({ drawMs = 220 }: Props) {\n  const { spring } = useFeel()\n  const [items, setItems] = useState(seed)\n  const left = items.filter((i) => !i.done).length\n  const toggle = (id: number) => setItems((list) => list.map((i) => {\n    if (i.id !== id) return i\n    play(i.done ? 'off' : list.filter((x) => !x.done).length === 1 ? 'success' : 'on')\n    return { ...i, done: !i.done }\n  }))\n  return (\n    <div className=\"tb-check\">\n      <header><strong>Antes de publicar</strong><span aria-live=\"polite\">{left ? `Faltan ${left}` : 'Todo listo'}</span></header>\n      {items.map((i) => (\n        <label key={i.id} data-done={i.done}>\n          <input type=\"checkbox\" checked={i.done} onChange={() => toggle(i.id)} />\n          <motion.span className=\"tb-check-box\" animate={{ scale: i.done ? [1, 0.82, 1] : 1 }} transition={{ duration: 0.25 }}>\n            <svg viewBox=\"0 0 16 16\" aria-hidden><motion.path d=\"M3.5 8.5l3 3 6-7\" initial={false} animate={{ pathLength: i.done ? 1 : 0, opacity: i.done ? 1 : 0 }} transition={{ duration: drawMs / 1000 }} /></svg>\n          </motion.span>\n          <span className=\"tb-check-text\">{i.text}<motion.i animate={{ scaleX: i.done ? 1 : 0 }} transition={spring} /></span>\n        </label>\n      ))}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

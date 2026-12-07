@@ -3,28 +3,120 @@
 > Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un solo resorte global. Cada bloque es un archivo que se copia al proyecto.
 
 ## Instalación
-- Dependencias: `npm install motion lucide-react`
-- Copiar `src/lib/feel.tsx` y `src/lib/sound.ts`; envolver la app en `<FeelProvider>`.
-- Los estilos usan variables CSS (`--bg`, `--surface`, `--sunken`, `--ink`, `--muted`, `--line`, `--accent`, `--ok`, `--bad`) y clases con prefijo `tb-`.
+- Con el registro: `npx shadcn@latest add http://localhost:5173/r/<bloque>.json` (instala también el núcleo).
+- A mano: `npm install motion lucide-react`, copiar `src/lib/feel.tsx`, `src/lib/sound.ts`, `src/lib/canvas.ts` y `src/blocks/blocks.css`; envolver la app en `<FeelProvider>`.
+- Los estilos usan variables CSS (`--bg`, `--surface`, `--sunken`, `--ink`, `--muted`, `--line`, `--line-strong`, `--accent`, `--accent-ink`, `--ok`, `--bad`) y clases con prefijo `tb-`.
 
 ## Reglas para agentes
-- Usa `useFeel().spring` para toda transición; no escribas resortes propios.
-- Un sonido por interacción. `success` y `error` solo en resultados.
-- No cambies los nombres de clases `tb-`.
+- Usa `useFeel().spring` para toda transición con resorte; no escribas resortes propios.
+- Un sonido por interacción con `play(nombre)`. `success` y `error` solo en resultados.
+- No cambies los nombres de clases `tb-` ni fijes colores: usa las variables.
+- Lee "cuándo no usarlo" antes de elegir un bloque.
 
 ## Bloques
-- /b/prompt-box: Caja de prompt (Agentes, gratis)
-- /b/tool-approval: Aprobación de herramienta (Agentes, gratis)
-- /b/context-meter: Medidor de contexto (Agentes, gratis)
-- /b/stream-text: Texto en streaming (Agentes, pro)
-- /b/agent-steps: Pasos del agente (Agentes, pro)
-- /b/voice-orb: Orbe de voz (Agentes, pro)
-- /b/hold-button: Botón de mantener (Entradas, gratis)
-- /b/elastic-slider: Deslizador elástico (Entradas, gratis)
-- /b/spring-switch: Interruptor con resorte (Entradas, gratis)
-- /b/otp-field: Campo de código (Entradas, pro)
-- /b/slide-tabs: Pestañas deslizantes (Navegación, gratis)
-- /b/sort-list: Lista reordenable (Navegación, pro)
-- /b/toast-stack: Avisos apilados (Respuesta, pro)
-- /b/count-ticker: Contador rodante (Respuesta, gratis)
-- /b/burst-like: Me gusta con chispas (Respuesta, pro)
+### Navegación
+- [Acordeón](http://localhost:5173/b/accordion) (gratis): Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.
+- [Píldora de actividad](http://localhost:5173/b/activity-pill) (pro): Píldora que se transforma entre reposo, trabajo en curso y terminado.
+- [Diálogo de confirmación](http://localhost:5173/b/dialog) (gratis): Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.
+- [Barra con lupa](http://localhost:5173/b/dock) (pro): Barra de accesos donde los iconos crecen según la cercanía del cursor.
+- [Hoja inferior](http://localhost:5173/b/drawer) (pro): Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
+- [Menú de acciones](http://localhost:5173/b/dropdown-menu) (gratis): Menú contextual con atajos, entrada escalonada y acción destructiva separada.
+- [Paginación](http://localhost:5173/b/pagination) (gratis): Paginación compacta con indicador que se desliza y puntos suspensivos.
+- [Barra lateral plegable](http://localhost:5173/b/sidebar) (pro): Barra lateral que se contrae a iconos, con indicador activo y contadores.
+- [Pestañas deslizantes](http://localhost:5173/b/slide-tabs) (gratis): Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.
+- [Lista reordenable](http://localhost:5173/b/sort-list) (pro): Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.
+- [Asistente por pasos](http://localhost:5173/b/stepper) (pro): Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.
+
+### Agentes
+- [Pasos del agente](http://localhost:5173/b/agent-steps) (pro): Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.
+- [Hilo de chat](http://localhost:5173/b/chat-thread) (gratis): Conversación completa: escribe, envía y la respuesta llega palabra por palabra.
+- [Bloque de código](http://localhost:5173/b/code-block) (gratis): Código con pestañas por archivo, líneas destacadas y botón de copiar.
+- [Medidor de contexto](http://localhost:5173/b/context-meter) (gratis): Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar.
+- [Revisión de cambios](http://localhost:5173/b/diff-view) (gratis): Cambios del agente por archivo, con aceptar o rechazar cada bloque.
+- [Acciones de respuesta](http://localhost:5173/b/feedback-bar) (gratis): Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
+- [Árbol de archivos](http://localhost:5173/b/file-tree) (gratis): Árbol plegable que marca los archivos que el agente modificó o creó.
+- [Selector de modelo](http://localhost:5173/b/model-picker) (pro): Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.
+- [Caja de prompt](http://localhost:5173/b/prompt-box) (gratis): Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.
+- [Razonamiento plegable](http://localhost:5173/b/reasoning) (gratis): Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al terminar.
+- [Versiones de respuesta](http://localhost:5173/b/response-pager) (pro): Navegación entre respuestas regeneradas, con contador y puntos.
+- [Fuentes citadas](http://localhost:5173/b/sources) (pro): Píldora con las fuentes apiladas que se abre en una lista numerada.
+- [Texto en streaming](http://localhost:5173/b/stream-text) (pro): Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.
+- [Sugerencias de prompt](http://localhost:5173/b/suggestions) (gratis): Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
+- [Terminal en vivo](http://localhost:5173/b/terminal) (gratis): Ventana de terminal que escribe el comando y va soltando la salida línea a línea.
+- [Aprobación de herramienta](http://localhost:5173/b/tool-approval) (gratis): Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.
+- [Orbe de voz](http://localhost:5173/b/voice-orb) (pro): Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.
+
+### Respuesta
+- [Aviso en línea](http://localhost:5173/b/alert-banner) (gratis): Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
+- [Me gusta con chispas](http://localhost:5173/b/burst-like) (pro): Botón de reacción que lanza partículas al activarse y hace rodar el contador.
+- [Confeti](http://localhost:5173/b/confetti) (pro): Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.
+- [Campo para copiar](http://localhost:5173/b/copy-field) (gratis): Comando con botón de copiar que confirma con un check y una etiqueta flotante.
+- [Contador rodante](http://localhost:5173/b/count-ticker) (gratis): Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
+- [Estado vacío](http://localhost:5173/b/empty-state) (pro): Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.
+- [Botón con progreso](http://localhost:5173/b/progress-button) (gratis): Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.
+- [Esqueleto de carga](http://localhost:5173/b/skeleton) (gratis): Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño.
+- [Avisos apilados](http://localhost:5173/b/toast-stack) (pro): Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor.
+- [Tooltip](http://localhost:5173/b/tooltip) (gratis): Tooltip con espera inicial que desaparece al pasar de un botón a otro.
+- [Burbuja escribiendo](http://localhost:5173/b/typing-dots) (gratis): Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.
+
+### Fondos
+- [Aurora](http://localhost:5173/b/aurora) (gratis): Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
+- [Campo de puntos](http://localhost:5173/b/dot-field) (gratis): Rejilla de puntos en canvas que respira y se aparta del cursor.
+- [Líneas de flujo](http://localhost:5173/b/flow-lines) (pro): Ondas horizontales en canvas que se curvan hacia el cursor.
+- [Rejilla con haces](http://localhost:5173/b/grid-beams) (pro): Cuadrícula fina por la que viajan haces de luz horizontales y verticales.
+
+### Datos
+- [Barras animadas](http://localhost:5173/b/bar-chart) (gratis): Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
+- [Tabla ordenable](http://localhost:5173/b/data-table) (pro): Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
+- [Gráfico de anillo](http://localhost:5173/b/donut-chart) (gratis): Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.
+- [Indicador de aguja](http://localhost:5173/b/gauge) (pro): Medio círculo con arco, marcas y aguja que oscila hasta el valor.
+- [Mapa de actividad](http://localhost:5173/b/heatmap) (pro): Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.
+- [Tarjeta de métrica](http://localhost:5173/b/kpi-card) (gratis): Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.
+- [Línea con cursor](http://localhost:5173/b/line-chart) (gratis): Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.
+- [Ranking en vivo](http://localhost:5173/b/rank-bars) (pro): Barras horizontales que cambian de valor y se reordenan solas.
+- [Línea de tiempo](http://localhost:5173/b/timeline) (gratis): Eventos que aparecen en orden mientras la línea que los une se dibuja.
+
+### Efectos
+- [Pila de tarjetas](http://localhost:5173/b/card-stack) (pro): Tarjetas apiladas que se descartan arrastrando y vuelven al fondo de la pila.
+- [Comparador](http://localhost:5173/b/compare-slider) (pro): Dos versiones de una misma vista separadas por un tirador que se arrastra.
+- [Botón magnético](http://localhost:5173/b/magnetic-button) (pro): Botón que se deja atraer por el cursor cuando está cerca.
+- [Cinta continua](http://localhost:5173/b/marquee) (gratis): Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
+- [Tarjetas con foco](http://localhost:5173/b/spotlight-cards) (gratis): Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.
+- [Tarjeta inclinable](http://localhost:5173/b/tilt-card) (gratis): Tarjeta que rota en 3D hacia el cursor con un brillo que lo sigue.
+
+### Entradas
+- [Lista de verificación](http://localhost:5173/b/checklist) (gratis): Casillas con check que se dibuja y texto que se tacha de izquierda a derecha.
+- [Buscador con lista](http://localhost:5173/b/combobox) (gratis): Campo que filtra una lista mientras escribes, con teclado y estado sin resultados.
+- [Calendario](http://localhost:5173/b/date-picker) (pro): Calendario mensual con meses que entran de lado y selección que viaja entre días.
+- [Zona de carga](http://localhost:5173/b/dropzone) (pro): Área para soltar archivos con respuesta al arrastre y progreso por archivo.
+- [Deslizador elástico](http://localhost:5173/b/elastic-slider) (gratis): Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.
+- [Botón de mantener](http://localhost:5173/b/hold-button) (gratis): Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.
+- [Perilla](http://localhost:5173/b/knob) (pro): Dial que se gira arrastrando en vertical, con marcas que se encienden.
+- [Contador de pasos](http://localhost:5173/b/number-stepper) (gratis): Selector numérico donde el valor rueda en el sentido del cambio y se repite al mantener.
+- [Campo de código](http://localhost:5173/b/otp-field) (pro): Entrada de código de un solo uso con verificación, estado correcto y sacudida cuando no coincide.
+- [Contraseña con medidor](http://localhost:5173/b/password-field) (gratis): Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse.
+- [Rango doble](http://localhost:5173/b/range-slider) (pro): Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
+- [Calificación](http://localhost:5173/b/rating) (gratis): Estrellas que se llenan escalonadas y describen la nota con una palabra.
+- [Deslizar para confirmar](http://localhost:5173/b/slide-confirm) (pro): Tirador que hay que arrastrar hasta el final para confirmar una acción.
+- [Interruptor con resorte](http://localhost:5173/b/spring-switch) (gratis): Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.
+- [Campo de etiquetas](http://localhost:5173/b/tags-input) (gratis): Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
+
+### Texto
+- [Texto descifrado](http://localhost:5173/b/scramble-text) (gratis): Línea que se revela carácter a carácter pasando por glifos aleatorios.
+- [Estado pensando](http://localhost:5173/b/shimmer-text) (gratis): Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
+- [Entrada por letras](http://localhost:5173/b/split-reveal) (pro): Titular donde cada letra sube con un resorte y un retraso escalonado.
+- [Palabra rotativa](http://localhost:5173/b/word-rotate) (gratis): Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
+
+### Secciones
+- [Llamado final](http://localhost:5173/b/section-cta) (gratis): Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.
+- [Funciones en mosaico](http://localhost:5173/b/section-features) (pro): Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.
+- [Pie de página](http://localhost:5173/b/section-footer) (gratis): Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
+- [Portada](http://localhost:5173/b/section-hero) (gratis): Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.
+- [Franja de logos](http://localhost:5173/b/section-logos) (gratis): Fila de marcas que aparecen escalonadas al entrar en pantalla.
+- [Franja de cifras](http://localhost:5173/b/section-stats) (gratis): Cuatro cifras que cuentan desde cero al entrar en pantalla.
+- [Testimonios](http://localhost:5173/b/section-testimonials) (pro): Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.
+
+## Más
+- [Ficha completa de todos los bloques, con código](http://localhost:5173/llms-full.txt)
+- [Índice del registro](http://localhost:5173/r/registry.json)
+- MCP y skill: en desarrollo.

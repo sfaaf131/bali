@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-hero",
+  "type": "registry:block",
+  "title": "Portada",
+  "description": "Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionHero.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionHero.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { ArrowRight, Play } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { stagger?: number; rise?: number }\n\nexport default function SectionHero({ stagger = 70, rise = 22 }: Props) {\n  const { spring } = useFeel()\n  const [run, setRun] = useState(0)\n  const item = (i: number) => ({ initial: { opacity: 0, y: rise, filter: 'blur(6px)' }, animate: { opacity: 1, y: 0, filter: 'blur(0px)' }, transition: { duration: 0.55, delay: (i * stagger) / 1000, ease: [0.2, 0.8, 0.2, 1] as const } })\n  return (\n    <section className=\"tb-sec tb-hero\" key={run}>\n      <i className=\"tb-hero-glow\" aria-hidden />\n      <motion.span className=\"tb-hero-pill\" {...item(0)}><b>Nuevo</b> Agentes en segundo plano</motion.span>\n      <h2>{['Entrega', 'software', 'mientras'].map((w, i) => <motion.span key={w} {...item(1 + i)}>{w} </motion.span>)}<motion.em {...item(4)}>duermes.</motion.em></h2>\n      <motion.p {...item(5)}>Asigna la tarea, revisa el diff por la mañana. Tu agente trabaja en una rama aislada y te avisa cuando termina.</motion.p>\n      <motion.div className=\"tb-hero-actions\" {...item(6)}>\n        <motion.button className=\"tb-btn tb-btn-accent\" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring} onClick={() => play('success')}>Empezar gratis <ArrowRight size={14} /></motion.button>\n        <motion.button className=\"tb-btn\" whileTap={{ scale: 0.96 }} onClick={() => { setRun((r) => r + 1); play('whoosh') }}><Play size={13} /> Repetir entrada</motion.button>\n      </motion.div>\n      <motion.ul className=\"tb-hero-proof\" {...item(7)}><li><b>12 min</b> tarea promedio</li><li><b>94 %</b> diffs aceptados</li><li><b>0</b> configuración</li></motion.ul>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

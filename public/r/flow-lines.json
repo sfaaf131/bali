@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "flow-lines",
+  "type": "registry:block",
+  "title": "Líneas de flujo",
+  "description": "Ondas horizontales en canvas que se curvan hacia el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/FlowLines.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/FlowLines.tsx",
+      "content": "import { useCanvas } from '../lib/canvas'\n\ntype Props = { lines?: number; amplitude?: number }\n\nexport default function FlowLines({ lines = 14, amplitude = 18 }: Props) {\n  const ref = useCanvas(({ ctx, w, h, t, pointer, css }) => {\n    const accent = css('--accent'), ink = css('--line-strong')\n    ctx.lineWidth = 1.2\n    for (let i = 0; i < lines; i++) {\n      const base = ((i + 0.5) / lines) * h\n      ctx.beginPath()\n      for (let x = 0; x <= w; x += 6) {\n        const pull = pointer.in ? Math.exp(-((x - pointer.x) ** 2) / 9000) * (pointer.y - base) * 0.35 : 0\n        const y = base + Math.sin(x * 0.012 + t * 1.1 + i * 0.55) * amplitude * Math.sin(x / w * Math.PI) + pull\n        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y)\n      }\n      ctx.strokeStyle = i % 4 === 1 ? accent : ink\n      ctx.globalAlpha = i % 4 === 1 ? 0.9 : 0.7\n      ctx.stroke()\n    }\n    ctx.globalAlpha = 1\n  })\n  return <div className=\"tb-bg\"><canvas ref={ref} aria-hidden /><span>Las líneas siguen al cursor</span></div>\n}\n"
+    }
+  ]
+}

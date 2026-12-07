@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-beams",
+  "type": "registry:block",
+  "title": "Rejilla con haces",
+  "description": "Cuadrícula fina por la que viajan haces de luz horizontales y verticales.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/GridBeams.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/GridBeams.tsx",
+      "content": "import type { CSSProperties } from 'react'\n\ntype Props = { beams?: number; seconds?: number }\n\nexport default function GridBeams({ beams = 6, seconds = 3.2 }: Props) {\n  return (\n    <div className=\"tb-bg tb-beams\">\n      {Array.from({ length: beams }, (_, i) => {\n        const vertical = i % 2 === 0\n        const lane = ((i * 37) % 9) + 1\n        return <i key={i} data-v={vertical} style={{ '--tb-lane': `${lane * 28}px`, animationDuration: `${seconds + (i % 3) * 0.7}s`, animationDelay: `${-i * 0.9}s` } as CSSProperties} />\n      })}\n      <strong>Rejilla con haces</strong>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-banner",
+  "type": "registry:block",
+  "title": "Aviso en línea",
+  "description": "Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/AlertBanner.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/AlertBanner.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { CircleAlert, CircleCheck, Info, X } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { rise?: number }\nconst tones = {\n  info: { Icon: Info, title: 'Hay una versión nueva', text: 'Recarga para usar el agente 2.4.', sound: 'pop' },\n  ok: { Icon: CircleCheck, title: 'Cambios guardados', text: 'Tu configuración ya está activa.', sound: 'success' },\n  bad: { Icon: CircleAlert, title: 'Sin conexión', text: 'Reintentaremos en unos segundos.', sound: 'error' },\n} as const\ntype Tone = keyof typeof tones\n\nexport default function AlertBanner({ rise = 12 }: Props) {\n  const { spring } = useFeel()\n  const [tone, setTone] = useState<Tone | null>('info')\n  const show = (t: Tone) => { setTone(t); play(tones[t].sound) }\n  return (\n    <div className=\"tb-alert-wrap\">\n      <div className=\"tb-alert-slot\">\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          {tone && (() => {\n            const { Icon, title, text } = tones[tone]\n            return (\n              <motion.div key={tone} className=\"tb-alert\" data-tone={tone} role={tone === 'bad' ? 'alert' : 'status'} initial={{ opacity: 0, y: -rise, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise, scale: 0.97 }} transition={spring}>\n                <Icon size={17} />\n                <div><strong>{title}</strong><p>{text}</p></div>\n                <button className=\"tb-icon-btn\" aria-label=\"Cerrar aviso\" onClick={() => { setTone(null); play('off') }}><X size={14} /></button>\n              </motion.div>\n            )\n          })()}\n        </AnimatePresence>\n      </div>\n      <div className=\"tb-alert-pick\">\n        {(Object.keys(tones) as Tone[]).map((t) => <button key={t} className=\"tb-btn\" data-tone={t} onClick={() => show(t)}><i />{t === 'info' ? 'Información' : t === 'ok' ? 'Éxito' : 'Error'}</button>)}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

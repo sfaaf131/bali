@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock",
+  "type": "registry:block",
+  "title": "Barra con lupa",
+  "description": "Barra de accesos donde los iconos crecen según la cercanía del cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Dock.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Dock.tsx",
+      "content": "import { useRef } from 'react'\nimport { motion, useMotionValue, useSpring, useTransform, type MotionValue } from 'motion/react'\nimport { Bot, FolderOpen, GitBranch, Settings, SquareTerminal } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { magnify?: number; reach?: number }\nconst items = [\n  { icon: Bot, label: 'Agente' }, { icon: SquareTerminal, label: 'Terminal' }, { icon: FolderOpen, label: 'Archivos' },\n  { icon: GitBranch, label: 'Ramas' }, { icon: Settings, label: 'Ajustes' },\n]\n\nfunction Item({ mouse, magnify, reach, icon: Icon, label }: { mouse: MotionValue<number>; magnify: number; reach: number } & (typeof items)[number]) {\n  const { spring } = useFeel()\n  const ref = useRef<HTMLButtonElement>(null)\n  const dist = useTransform(mouse, (x) => { const r = ref.current?.getBoundingClientRect(); return r ? x - (r.left + r.width / 2) : Infinity })\n  const size = useSpring(useTransform(dist, [-reach, 0, reach], [40, magnify, 40]), spring)\n  return (\n    <motion.button ref={ref} className=\"tb-dock-item\" style={{ width: size, height: size }} aria-label={label} title={label} onClick={() => play('pop')} whileTap={{ y: -6 }}>\n      <Icon size={18} />\n    </motion.button>\n  )\n}\n\nexport default function Dock({ magnify = 62, reach = 110 }: Props) {\n  const mouse = useMotionValue(Infinity)\n  return (\n    <div className=\"tb-dock\" role=\"toolbar\" aria-label=\"Accesos\" onPointerMove={(e) => mouse.set(e.clientX)} onPointerLeave={() => mouse.set(Infinity)}>\n      {items.map((it) => <Item key={it.label} mouse={mouse} magnify={magnify} reach={reach} {...it} />)}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

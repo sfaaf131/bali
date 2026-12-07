@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rank-bars",
+  "type": "registry:block",
+  "title": "Ranking en vivo",
+  "description": "Barras horizontales que cambian de valor y se reordenan solas.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/RankBars.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/RankBars.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\n\ntype Props = { everyMs?: number; rows?: number }\nconst names = ['agente-web', 'agente-api', 'revisor', 'migrador', 'documentador', 'probador']\nconst seedValues = [82, 64, 51, 38, 27, 19]\n\nexport default function RankBars({ everyMs = 2200, rows = 5 }: Props) {\n  const { spring } = useFeel()\n  const [values, setValues] = useState(seedValues)\n  useEffect(() => {\n    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return\n    const t = setInterval(() => setValues((v) => v.map((n) => Math.max(8, Math.min(99, n + Math.round((Math.random() - 0.45) * 26))))), everyMs)\n    return () => clearInterval(t)\n  }, [everyMs])\n  const data = names.slice(0, rows).map((name, i) => ({ name, value: values[i] })).sort((a, b) => b.value - a.value)\n  const top = data[0].value\n  return (\n    <div className=\"tb-rank\">\n      <header><strong>Tareas por agente</strong><small>en vivo</small></header>\n      <ol>\n        {data.map((d, i) => (\n          <motion.li key={d.name} layout transition={spring}>\n            <span className=\"tb-rank-pos\">{i + 1}</span>\n            <span className=\"tb-rank-name\">{d.name}</span>\n            <span className=\"tb-rank-bar\"><motion.i data-top={i === 0} animate={{ width: `${(d.value / top) * 100}%` }} transition={spring} /></span>\n            <b>{d.value}</b>\n          </motion.li>\n        ))}\n      </ol>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

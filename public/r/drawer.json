@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:block",
+  "title": "Hoja inferior",
+  "description": "Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Drawer.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Drawer.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion, useDragControls } from 'motion/react'\nimport { GitBranch, Share2, Star } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { closeAt?: number }\nconst actions = [{ Icon: Share2, text: 'Compartir sesión' }, { Icon: GitBranch, text: 'Crear rama' }, { Icon: Star, text: 'Guardar como favorita' }]\n\nexport default function Drawer({ closeAt = 70 }: Props) {\n  const { spring } = useFeel()\n  const [open, setOpen] = useState(false)\n  const [auto, setAuto] = useState(false)\n  const drag = useDragControls()\n  const close = () => { setOpen(false); play('off') }\n  return (\n    <div className=\"tb-drawer-host\" onKeyDown={(e) => e.key === 'Escape' && open && close()}>\n      <button data-demo className=\"tb-btn\" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Abrir hoja</button>\n      <AnimatePresence>\n        {open && (\n          <>\n            <motion.div className=\"tb-drawer-veil\" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close} />\n            <motion.div className=\"tb-drawer\" role=\"dialog\" aria-label=\"Acciones de la sesión\" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}\n              drag=\"y\" dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.8 }}\n              onDragEnd={(_, info) => (info.offset.y > closeAt || info.velocity.y > 500) && close()}>\n              <button className=\"tb-drawer-grip\" aria-label=\"Cerrar hoja\" onPointerDown={(e) => drag.start(e)} onClick={close}><i /></button>\n              <ul>{actions.map(({ Icon, text }, i) => (\n                <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>\n                  <button autoFocus={i === 0 && !auto} onClick={close}><Icon size={15} />{text}</button>\n                </motion.li>\n              ))}</ul>\n            </motion.div>\n          </>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

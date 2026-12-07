@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typing-dots",
+  "type": "registry:block",
+  "title": "Burbuja escribiendo",
+  "description": "Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/TypingDots.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/TypingDots.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { bounce?: number; typeMs?: number }\nconst replies = ['Listo, ya corrí las pruebas.', 'Encontré dos archivos sin usar.', 'Abrí el pull request.']\n\nexport default function TypingDots({ bounce = 5, typeMs = 1700 }: Props) {\n  const { spring } = useFeel()\n  const [n, setN] = useState(0)\n  const [typing, setTyping] = useState(true)\n  useEffect(() => {\n    const t = setTimeout(() => {\n      if (typing) { setTyping(false); play('pop') } else { setN((v) => (v + 1) % replies.length); setTyping(true) }\n    }, typing ? typeMs : 2200)\n    return () => clearTimeout(t)\n  }, [typing, typeMs])\n  return (\n    <div className=\"tb-typing\" aria-live=\"polite\">\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.div key={`${n}-${typing}`} layout className=\"tb-bubble\" style={{ originX: 0, originY: 1 }} initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.1 } }} transition={spring}>\n          {typing\n            ? <span className=\"tb-dots\" role=\"status\" aria-label=\"El agente está escribiendo\">{[0, 1, 2].map((i) => <motion.i key={i} animate={{ y: [0, -bounce, 0], opacity: [0.4, 1, 0.4] }} transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.14, ease: 'easeInOut' }} />)}</span>\n            : replies[n]}\n        </motion.div>\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

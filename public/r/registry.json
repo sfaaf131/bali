@@ -4,10 +4,40 @@
   "homepage": "http://localhost:5173",
   "items": [
     {
+      "name": "accordion",
+      "type": "registry:block",
+      "title": "Acordeón",
+      "description": "Lista de preguntas donde solo una está abierta y el contenido sube al aparecer."
+    },
+    {
+      "name": "activity-pill",
+      "type": "registry:block",
+      "title": "Píldora de actividad",
+      "description": "Píldora que se transforma entre reposo, trabajo en curso y terminado."
+    },
+    {
       "name": "agent-steps",
       "type": "registry:block",
       "title": "Pasos del agente",
       "description": "Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja."
+    },
+    {
+      "name": "alert-banner",
+      "type": "registry:block",
+      "title": "Aviso en línea",
+      "description": "Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar."
+    },
+    {
+      "name": "aurora",
+      "type": "registry:block",
+      "title": "Aurora",
+      "description": "Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS."
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:block",
+      "title": "Barras animadas",
+      "description": "Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos."
     },
     {
       "name": "burst-like",
@@ -16,10 +46,58 @@
       "description": "Botón de reacción que lanza partículas al activarse y hace rodar el contador."
     },
     {
+      "name": "card-stack",
+      "type": "registry:block",
+      "title": "Pila de tarjetas",
+      "description": "Tarjetas apiladas que se descartan arrastrando y vuelven al fondo de la pila."
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:block",
+      "title": "Hilo de chat",
+      "description": "Conversación completa: escribe, envía y la respuesta llega palabra por palabra."
+    },
+    {
+      "name": "checklist",
+      "type": "registry:block",
+      "title": "Lista de verificación",
+      "description": "Casillas con check que se dibuja y texto que se tacha de izquierda a derecha."
+    },
+    {
+      "name": "code-block",
+      "type": "registry:block",
+      "title": "Bloque de código",
+      "description": "Código con pestañas por archivo, líneas destacadas y botón de copiar."
+    },
+    {
+      "name": "combobox",
+      "type": "registry:block",
+      "title": "Buscador con lista",
+      "description": "Campo que filtra una lista mientras escribes, con teclado y estado sin resultados."
+    },
+    {
+      "name": "compare-slider",
+      "type": "registry:block",
+      "title": "Comparador",
+      "description": "Dos versiones de una misma vista separadas por un tirador que se arrastra."
+    },
+    {
+      "name": "confetti",
+      "type": "registry:block",
+      "title": "Confeti",
+      "description": "Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento."
+    },
+    {
       "name": "context-meter",
       "type": "registry:block",
       "title": "Medidor de contexto",
       "description": "Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar."
+    },
+    {
+      "name": "copy-field",
+      "type": "registry:block",
+      "title": "Campo para copiar",
+      "description": "Comando con botón de copiar que confirma con un check y una etiqueta flotante."
     },
     {
       "name": "count-ticker",
@@ -28,10 +106,112 @@
       "description": "Número donde cada dígito rueda en su propia columna hasta el nuevo valor."
     },
     {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Tabla ordenable",
+      "description": "Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden."
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:block",
+      "title": "Calendario",
+      "description": "Calendario mensual con meses que entran de lado y selección que viaja entre días."
+    },
+    {
+      "name": "dialog",
+      "type": "registry:block",
+      "title": "Diálogo de confirmación",
+      "description": "Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape."
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:block",
+      "title": "Revisión de cambios",
+      "description": "Cambios del agente por archivo, con aceptar o rechazar cada bloque."
+    },
+    {
+      "name": "dock",
+      "type": "registry:block",
+      "title": "Barra con lupa",
+      "description": "Barra de accesos donde los iconos crecen según la cercanía del cursor."
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:block",
+      "title": "Gráfico de anillo",
+      "description": "Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor."
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:block",
+      "title": "Campo de puntos",
+      "description": "Rejilla de puntos en canvas que respira y se aparta del cursor."
+    },
+    {
+      "name": "drawer",
+      "type": "registry:block",
+      "title": "Hoja inferior",
+      "description": "Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto."
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:block",
+      "title": "Menú de acciones",
+      "description": "Menú contextual con atajos, entrada escalonada y acción destructiva separada."
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:block",
+      "title": "Zona de carga",
+      "description": "Área para soltar archivos con respuesta al arrastre y progreso por archivo."
+    },
+    {
       "name": "elastic-slider",
       "type": "registry:block",
       "title": "Deslizador elástico",
       "description": "Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite."
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Estado vacío",
+      "description": "Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento."
+    },
+    {
+      "name": "feedback-bar",
+      "type": "registry:block",
+      "title": "Acciones de respuesta",
+      "description": "Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra."
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:block",
+      "title": "Árbol de archivos",
+      "description": "Árbol plegable que marca los archivos que el agente modificó o creó."
+    },
+    {
+      "name": "flow-lines",
+      "type": "registry:block",
+      "title": "Líneas de flujo",
+      "description": "Ondas horizontales en canvas que se curvan hacia el cursor."
+    },
+    {
+      "name": "gauge",
+      "type": "registry:block",
+      "title": "Indicador de aguja",
+      "description": "Medio círculo con arco, marcas y aguja que oscila hasta el valor."
+    },
+    {
+      "name": "grid-beams",
+      "type": "registry:block",
+      "title": "Rejilla con haces",
+      "description": "Cuadrícula fina por la que viajan haces de luz horizontales y verticales."
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:block",
+      "title": "Mapa de actividad",
+      "description": "Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor."
     },
     {
       "name": "hold-button",
@@ -40,16 +220,178 @@
       "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena."
     },
     {
+      "name": "knob",
+      "type": "registry:block",
+      "title": "Perilla",
+      "description": "Dial que se gira arrastrando en vertical, con marcas que se encienden."
+    },
+    {
+      "name": "kpi-card",
+      "type": "registry:block",
+      "title": "Tarjeta de métrica",
+      "description": "Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo."
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:block",
+      "title": "Línea con cursor",
+      "description": "Curva que se dibuja sola, con área degradada y un punto que sigue al cursor."
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:block",
+      "title": "Botón magnético",
+      "description": "Botón que se deja atraer por el cursor cuando está cerca."
+    },
+    {
+      "name": "marquee",
+      "type": "registry:block",
+      "title": "Cinta continua",
+      "description": "Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor."
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:block",
+      "title": "Selector de modelo",
+      "description": "Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo."
+    },
+    {
+      "name": "number-stepper",
+      "type": "registry:block",
+      "title": "Contador de pasos",
+      "description": "Selector numérico donde el valor rueda en el sentido del cambio y se repite al mantener."
+    },
+    {
       "name": "otp-field",
       "type": "registry:block",
       "title": "Campo de código",
       "description": "Entrada de código de un solo uso con verificación, estado correcto y sacudida cuando no coincide."
     },
     {
+      "name": "pagination",
+      "type": "registry:block",
+      "title": "Paginación",
+      "description": "Paginación compacta con indicador que se desliza y puntos suspensivos."
+    },
+    {
+      "name": "password-field",
+      "type": "registry:block",
+      "title": "Contraseña con medidor",
+      "description": "Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse."
+    },
+    {
+      "name": "progress-button",
+      "type": "registry:block",
+      "title": "Botón con progreso",
+      "description": "Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar."
+    },
+    {
       "name": "prompt-box",
       "type": "registry:block",
       "title": "Caja de prompt",
       "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener."
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:block",
+      "title": "Rango doble",
+      "description": "Deslizador con dos extremos que no se cruzan, para elegir un intervalo."
+    },
+    {
+      "name": "rank-bars",
+      "type": "registry:block",
+      "title": "Ranking en vivo",
+      "description": "Barras horizontales que cambian de valor y se reordenan solas."
+    },
+    {
+      "name": "rating",
+      "type": "registry:block",
+      "title": "Calificación",
+      "description": "Estrellas que se llenan escalonadas y describen la nota con una palabra."
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:block",
+      "title": "Razonamiento plegable",
+      "description": "Bloque \"Pensando…\" que muestra los pasos mientras llegan y se pliega solo al terminar."
+    },
+    {
+      "name": "response-pager",
+      "type": "registry:block",
+      "title": "Versiones de respuesta",
+      "description": "Navegación entre respuestas regeneradas, con contador y puntos."
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:block",
+      "title": "Texto descifrado",
+      "description": "Línea que se revela carácter a carácter pasando por glifos aleatorios."
+    },
+    {
+      "name": "section-cta",
+      "type": "registry:block",
+      "title": "Llamado final",
+      "description": "Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación."
+    },
+    {
+      "name": "section-features",
+      "type": "registry:block",
+      "title": "Funciones en mosaico",
+      "description": "Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla."
+    },
+    {
+      "name": "section-footer",
+      "type": "registry:block",
+      "title": "Pie de página",
+      "description": "Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor."
+    },
+    {
+      "name": "section-hero",
+      "type": "registry:block",
+      "title": "Portada",
+      "description": "Portada completa con píldora, titular por palabras, acciones y cifras de respaldo."
+    },
+    {
+      "name": "section-logos",
+      "type": "registry:block",
+      "title": "Franja de logos",
+      "description": "Fila de marcas que aparecen escalonadas al entrar en pantalla."
+    },
+    {
+      "name": "section-stats",
+      "type": "registry:block",
+      "title": "Franja de cifras",
+      "description": "Cuatro cifras que cuentan desde cero al entrar en pantalla."
+    },
+    {
+      "name": "section-testimonials",
+      "type": "registry:block",
+      "title": "Testimonios",
+      "description": "Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor."
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:block",
+      "title": "Estado pensando",
+      "description": "Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque."
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:block",
+      "title": "Barra lateral plegable",
+      "description": "Barra lateral que se contrae a iconos, con indicador activo y contadores."
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:block",
+      "title": "Esqueleto de carga",
+      "description": "Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño."
+    },
+    {
+      "name": "slide-confirm",
+      "type": "registry:block",
+      "title": "Deslizar para confirmar",
+      "description": "Tirador que hay que arrastrar hasta el final para confirmar una acción."
     },
     {
       "name": "slide-tabs",
@@ -64,16 +406,70 @@
       "description": "Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan."
     },
     {
+      "name": "sources",
+      "type": "registry:block",
+      "title": "Fuentes citadas",
+      "description": "Píldora con las fuentes apiladas que se abre en una lista numerada."
+    },
+    {
+      "name": "split-reveal",
+      "type": "registry:block",
+      "title": "Entrada por letras",
+      "description": "Titular donde cada letra sube con un resorte y un retraso escalonado."
+    },
+    {
+      "name": "spotlight-cards",
+      "type": "registry:block",
+      "title": "Tarjetas con foco",
+      "description": "Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor."
+    },
+    {
       "name": "spring-switch",
       "type": "registry:block",
       "title": "Interruptor con resorte",
       "description": "Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte."
     },
     {
+      "name": "stepper",
+      "type": "registry:block",
+      "title": "Asistente por pasos",
+      "description": "Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas."
+    },
+    {
       "name": "stream-text",
       "type": "registry:block",
       "title": "Texto en streaming",
       "description": "Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado \"Pensando\" que se puede abrir."
+    },
+    {
+      "name": "suggestions",
+      "type": "registry:block",
+      "title": "Sugerencias de prompt",
+      "description": "Sugerencias que entran escalonadas; la elegida vuela a la caja de envío."
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:block",
+      "title": "Campo de etiquetas",
+      "description": "Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado."
+    },
+    {
+      "name": "terminal",
+      "type": "registry:block",
+      "title": "Terminal en vivo",
+      "description": "Ventana de terminal que escribe el comando y va soltando la salida línea a línea."
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:block",
+      "title": "Tarjeta inclinable",
+      "description": "Tarjeta que rota en 3D hacia el cursor con un brillo que lo sigue."
+    },
+    {
+      "name": "timeline",
+      "type": "registry:block",
+      "title": "Línea de tiempo",
+      "description": "Eventos que aparecen en orden mientras la línea que los une se dibuja."
     },
     {
       "name": "toast-stack",
@@ -88,10 +484,28 @@
       "description": "Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado."
     },
     {
+      "name": "tooltip",
+      "type": "registry:block",
+      "title": "Tooltip",
+      "description": "Tooltip con espera inicial que desaparece al pasar de un botón a otro."
+    },
+    {
+      "name": "typing-dots",
+      "type": "registry:block",
+      "title": "Burbuja escribiendo",
+      "description": "Burbuja de chat con tres puntos que se convierte en el mensaje al llegar."
+    },
+    {
       "name": "voice-orb",
       "type": "registry:block",
       "title": "Orbe de voz",
       "description": "Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando."
+    },
+    {
+      "name": "word-rotate",
+      "type": "registry:block",
+      "title": "Palabra rotativa",
+      "description": "Frase donde una palabra gira en su propio hueco y el resto se reacomoda."
     }
   ]
 }

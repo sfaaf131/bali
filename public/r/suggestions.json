@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "suggestions",
+  "type": "registry:block",
+  "title": "Sugerencias de prompt",
+  "description": "Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Suggestions.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Suggestions.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { CornerDownLeft, X } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { stagger?: number }\nconst ideas = ['Explica este error', 'Escribe las pruebas', 'Resume el pull request', 'Busca código duplicado', 'Mejora los nombres']\n\nexport default function Suggestions({ stagger = 60 }: Props) {\n  const [picked, setPicked] = useState<string | null>(null)\n  return (\n    <div className=\"tb-suggest\">\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        {picked ? (\n          <motion.div key=\"picked\" layoutId={picked} className=\"tb-suggest-picked\">\n            <span>{picked}</span>\n            <button aria-label=\"Quitar\" onClick={() => { setPicked(null); play('off') }}><X size={13} /></button>\n            <CornerDownLeft size={14} />\n          </motion.div>\n        ) : (\n          <motion.ul key=\"list\">\n            {ideas.map((t, i) => (\n              <motion.li key={t} layoutId={t} initial={{ opacity: 0, y: 10, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: (i * stagger) / 1000 }}>\n                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} onClick={() => { setPicked(t); play('pop') }}>{t}</motion.button>\n              </motion.li>\n            ))}\n          </motion.ul>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

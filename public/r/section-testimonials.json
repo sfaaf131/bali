@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-testimonials",
+  "type": "registry:block",
+  "title": "Testimonios",
+  "description": "Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionTestimonials.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionTestimonials.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { everyMs?: number }\nconst quotes = [\n  { text: 'Dejamos de revisar interfaces a medio terminar. Ahora llegan con el detalle puesto.', name: 'Camila Soto', role: 'Líder de producto', hue: 18 },\n  { text: 'El agente dejó de inventar animaciones: usa las que ya definimos y se nota.', name: 'Diego Paredes', role: 'Ingeniero de interfaz', hue: 210 },\n  { text: 'Pasamos de tres días a una tarde para tener un panel presentable.', name: 'Laura Muñoz', role: 'Fundadora', hue: 150 },\n]\n\nexport default function SectionTestimonials({ everyMs = 4200 }: Props) {\n  const { spring } = useFeel()\n  const [i, setI] = useState(0)\n  const [paused, setPaused] = useState(false)\n  useEffect(() => {\n    if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return\n    const t = setTimeout(() => setI((v) => (v + 1) % quotes.length), everyMs)\n    return () => clearTimeout(t)\n  }, [i, paused, everyMs])\n  const q = quotes[i]\n  return (\n    <section className=\"tb-sec tb-quote\" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>\n      <AnimatePresence mode=\"wait\" initial={false}>\n        <motion.figure key={i} initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }} transition={{ duration: 0.28 }}>\n          <blockquote>“{q.text}”</blockquote>\n          <figcaption><i style={{ background: `oklch(0.72 0.14 ${q.hue})` }}>{q.name.split(' ').map((w) => w[0]).join('')}</i><span><strong>{q.name}</strong><small>{q.role}</small></span></figcaption>\n        </motion.figure>\n      </AnimatePresence>\n      <div className=\"tb-quote-nav\" role=\"tablist\" aria-label=\"Testimonios\">\n        {quotes.map((x, n) => (\n          <button key={x.name} role=\"tab\" aria-selected={n === i} aria-label={`Testimonio de ${x.name}`} onClick={() => { setI(n); play('tick') }}>\n            {n === i && <motion.i key={`${i}-${paused}`} initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={paused ? spring : { duration: everyMs / 1000, ease: 'linear' }} />}\n          </button>\n        ))}\n      </div>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

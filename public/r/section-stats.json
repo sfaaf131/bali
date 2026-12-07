@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-stats",
+  "type": "registry:block",
+  "title": "Franja de cifras",
+  "description": "Cuatro cifras que cuentan desde cero al entrar en pantalla.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionStats.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionStats.tsx",
+      "content": "import { useEffect, useRef, useState } from 'react'\nimport { animate, useInView } from 'motion/react'\nimport { RotateCcw } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { seconds?: number }\nconst stats = [\n  { to: 4.2, dec: 1, unit: ' M', label: 'líneas revisadas' },\n  { to: 94, dec: 0, unit: ' %', label: 'cambios aceptados' },\n  { to: 12, dec: 0, unit: ' min', label: 'por tarea' },\n  { to: 310, dec: 0, unit: '', label: 'equipos' },\n]\n\nfunction Stat({ to, dec, unit, label, seconds, delay, run }: (typeof stats)[number] & { seconds: number; delay: number; run: number }) {\n  const ref = useRef<HTMLElement>(null)\n  const seen = useInView(ref, { once: true })\n  useEffect(() => {\n    if (!seen || !ref.current) return\n    const el = ref.current\n    const fmt = (v: number) => (el.textContent = v.toLocaleString('es', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + unit)\n    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fmt(to); return }\n    const c = animate(0, to, { duration: seconds, delay, ease: [0.16, 1, 0.3, 1], onUpdate: fmt })\n    return () => c.stop()\n  }, [seen, run, to, dec, unit, seconds, delay])\n  return <li><strong ref={ref}>0{unit}</strong><span>{label}</span></li>\n}\n\nexport default function SectionStats({ seconds = 1.6 }: Props) {\n  const [run, setRun] = useState(0)\n  return (\n    <section className=\"tb-sec tb-stats\">\n      <ul>{stats.map((s, i) => <Stat key={s.label} {...s} seconds={seconds} delay={i * 0.12} run={run} />)}</ul>\n      <button className=\"tb-icon-btn\" aria-label=\"Repetir conteo\" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

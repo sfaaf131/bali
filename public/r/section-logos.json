@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-logos",
+  "type": "registry:block",
+  "title": "Franja de logos",
+  "description": "Fila de marcas que aparecen escalonadas al entrar en pantalla.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SectionLogos.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SectionLogos.tsx",
+      "content": "import { motion } from 'motion/react'\nimport { Aperture, Box, Hexagon, Layers3, Orbit, Triangle } from 'lucide-react'\n\ntype Props = { stagger?: number }\n// Marcas ficticias: sustitúyelas por los logos de tus clientes.\nconst marks = [{ Icon: Hexagon, name: 'Panal' }, { Icon: Orbit, name: 'Órbita' }, { Icon: Layers3, name: 'Estrato' }, { Icon: Triangle, name: 'Vértice' }, { Icon: Aperture, name: 'Iris' }, { Icon: Box, name: 'Cubo' }]\n\nexport default function SectionLogos({ stagger = 60 }: Props) {\n  return (\n    <section className=\"tb-sec tb-logos\">\n      <p>Equipos que ya construyen con agentes</p>\n      <ul>\n        {marks.map(({ Icon, name }, i) => (\n          <motion.li key={name} initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true }} transition={{ duration: 0.4, delay: (i * stagger) / 1000 }}>\n            <Icon size={18} /><span>{name}</span>\n          </motion.li>\n        ))}\n      </ul>\n    </section>\n  )\n}\n"
+    }
+  ]
+}

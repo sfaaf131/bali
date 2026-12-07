@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal",
+  "type": "registry:block",
+  "title": "Terminal en vivo",
+  "description": "Ventana de terminal que escribe el comando y va soltando la salida línea a línea.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Terminal.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Terminal.tsx",
+      "content": "import { useEffect, useState } from 'react'\nimport { motion } from 'motion/react'\nimport { RotateCcw } from 'lucide-react'\nimport { play } from '../lib/sound'\n\ntype Props = { typeMs?: number; lineMs?: number }\nconst command = 'npm run pruebas'\nconst output = [\n  ['dim', '> vitest run'], ['ok', '✓ pagos/cliente.test.ts (12)'], ['ok', '✓ pagos/sesion.test.ts (9)'],\n  ['bad', '✗ ui/Aviso.test.tsx (1 falló)'], ['dim', ''], ['', '21 pasan · 1 falla · 1.8 s'],\n]\n\nexport default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {\n  const [run, setRun] = useState(0)\n  const [typed, setTyped] = useState(0)\n  const [lines, setLines] = useState(0)\n  useEffect(() => {\n    setTyped(0); setLines(0)\n    let n = 0, l = 0, id2 = 0\n    const id = window.setInterval(() => {\n      n++; setTyped(n)\n      if (n >= command.length) {\n        clearInterval(id)\n        id2 = window.setInterval(() => { l++; setLines(l); if (l >= output.length) { clearInterval(id2); play('error') } }, lineMs)\n      }\n    }, typeMs)\n    return () => { clearInterval(id); clearInterval(id2) }\n  }, [run, typeMs, lineMs])\n  return (\n    <div className=\"tb-term\">\n      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label=\"Repetir\" onClick={() => { play('tick'); setRun((r) => r + 1) }}><RotateCcw size={12} /></button></header>\n      <pre aria-live=\"polite\">\n        <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className=\"tb-caret\" />}</span>{'\\n'}\n        {output.slice(0, lines).map(([tone, text], i) => (\n          <motion.span key={`${run}-${i}`} data-tone={tone} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>{text}{'\\n'}</motion.span>\n        ))}\n        {lines >= output.length && <span><b>›</b> <span className=\"tb-caret\" /></span>}\n      </pre>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

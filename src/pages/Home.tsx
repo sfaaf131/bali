@@ -2,32 +2,41 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Plus } from 'lucide-react'
-import { blocks, categories, freeCount, type Category } from '../blocks'
+import { blocks, bySlug, categories, featured, freeCount, type Block, type Category } from '../blocks'
 import { soundNames, play } from '../lib/sound'
 import BlockCard from '../ui/BlockCard'
-import { Command, Eyebrow, FeelPicker, Reveal } from '../ui/bits'
+import { Command, Eyebrow, FeelPicker, Reveal, SkinPicker } from '../ui/bits'
+import { SKINS } from '../lib/feel'
+import Marquee from '../blocks/Marquee'
+import KpiCard from '../blocks/KpiCard'
+import SpringSwitch from '../blocks/SpringSwitch'
+import Rating from '../blocks/Rating'
 import { AgentTerminal, SoundPads, SpringCurve } from '../ui/widgets'
 import { Plans } from './Pricing'
+import Studio from '../ui/Studio'
+import Versus from '../ui/Versus'
+import Explorer from '../ui/Explorer'
 
 const faqs = [
   ['¿Qué es Tacto?', 'Una colección de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.'],
-  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar prompt" con el código, las dependencias y las reglas de uso. El sitio publica además un llms.txt con el índice completo. El servidor MCP y la skill están en desarrollo.'],
+  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar prompt" con el código, las dependencias y las reglas de uso. El sitio publica además un llms.txt con el índice completo. También hay un registro compatible con shadcn. El servidor MCP y la skill están en desarrollo.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react. Los sonidos no necesitan archivos: se generan con Web Audio en el navegador.'],
   ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Los bloques gratis son MIT. Los bloques Pro se pueden usar en proyectos propios y de clientes sin límite; lo único que no se permite es revenderlos como otra librería de componentes.'],
   ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
-  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez. Pruébalo con el selector de arriba.'],
+  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
 ]
 
 export default function Home() {
   const [cat, setCat] = useState<Category | 'Todos'>('Todos')
   const [faq, setFaq] = useState<number | null>(0)
-  const shown = blocks.filter((b) => cat === 'Todos' || b.category === cat)
+  const shown = cat === 'Todos' ? featured.map((s) => bySlug(s)).filter((b): b is Block => !!b) : blocks.filter((b) => b.category === cat)
   const words = ['Interfaces', 'que', 'se']
   return (
     <>
       <section className="hero wrap">
+        <i className="hero-glow" aria-hidden /><i className="hero-grid" aria-hidden />
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          <Link to="/novedades" className="pill-link"><b>Nuevo</b> {blocks.length} bloques y {soundNames.length} sonidos en la versión 0.1 <ArrowRight size={13} /></Link>
+          <Link to="/novedades" className="pill-link"><b>Nuevo</b> {blocks.length} bloques y {soundNames.length} sonidos en la versión 0.3 <ArrowRight size={13} /></Link>
         </motion.div>
         <h1 className="display">
           {words.map((w, i) => (
@@ -43,15 +52,26 @@ export default function Home() {
           Bloques React con movimiento medido y sonido propio. Tu agente de código los encuentra, los instala y sabe cuándo usarlos.
         </motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
-          <Link to="/bloques" className="btn btn-solid btn-lg" onClick={() => play('pop')}>Ver los bloques</Link>
+          <Link to="/bloques" className="btn btn-solid btn-lg" onClick={() => play('pop')}>Ver los {blocks.length} bloques <ArrowRight size={15} /></Link>
           <Command>npx shadcn@latest add @tacto/prompt-box</Command>
         </motion.div>
-        <motion.p className="hero-note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }}>
-          Pensado para Claude Code, Cursor, Codex y cualquier agente que lea Markdown.
-        </motion.p>
+        <motion.div className="hero-studio" initial={{ opacity: 0, y: 60, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 90, damping: 18, delay: 0.75 }}>
+          <Studio />
+        </motion.div>
+        <ul className="figures">
+          {[[blocks.length, 'bloques vivos'], [categories.length, 'categorías'], [soundNames.length, 'sonidos sin archivos'], [3, 'resortes globales'], [Object.keys(SKINS).length, 'pieles']].map(([n, l], i) => (
+            <Reveal key={l} delay={i * 0.05}><li><strong>{n}</strong><span>{l}</span></li></Reveal>
+          ))}
+        </ul>
       </section>
 
-      <section className="wrap" id="bloques">
+      <section className="wrap section">
+        <Reveal><Eyebrow>La diferencia</Eyebrow><h2 className="h2">El mismo control, con y sin <em>tacto</em>.</h2></Reveal>
+        <Reveal><Versus /></Reveal>
+      </section>
+
+      <section className="wrap section" id="bloques">
+        <Reveal><Eyebrow>Bloques</Eyebrow><h2 className="h2">Todo lo que ves aquí está <em>vivo</em>. Tócalo.</h2></Reveal>
         <div className="toolbar">
           <div className="chips">
             {(['Todos', ...categories] as const).map((c) => (
@@ -63,16 +83,35 @@ export default function Home() {
           </div>
           <div className="toolbar-feel"><span>Cómo se mueve todo</span><FeelPicker id="home" /></div>
         </div>
-        <div className="masonry">
+        <div className="masonry" data-wide={shown.every((b) => b.wide)}>
           <AnimatePresence mode="popLayout">
             {shown.map((b) => (
-              <motion.div key={b.slug} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}>
+              <motion.div key={b.slug} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}>
                 <BlockCard block={b} />
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
-        <p className="center-note">{freeCount} bloques son gratis y de código abierto. <Link to="/bloques">Ver el catálogo completo</Link></p>
+        <p className="center-note">{cat === 'Todos' ? `Estos son ${shown.length} de ${blocks.length}. ` : ''}{freeCount} bloques son gratis y de código abierto. <Link to="/bloques">Ver los {blocks.length} en el catálogo</Link></p>
+      </section>
+
+      <section className="strip" aria-hidden><Marquee seconds={40} gap={12} /></section>
+
+      <section className="wrap section">
+        <Reveal><Eyebrow>Categorías</Eyebrow><h2 className="h2">Nueve familias, un mismo <em>pulso</em>.</h2></Reveal>
+        <Reveal><Explorer /></Reveal>
+      </section>
+
+      <section className="wrap section">
+        <Reveal><Eyebrow>Pieles</Eyebrow><h2 className="h2">Cambia la piel y todo el sistema te <em>sigue</em>.</h2></Reveal>
+        <Reveal className="skin-demo">
+          <div className="bento-copy">
+            <h3>{Object.keys(SKINS).length} pieles, las mismas piezas</h3>
+            <p>Una piel son unas pocas variables CSS: acento, radios, tipografía de títulos y tinte del fondo. Los bloques no cambian una línea. Elige una y mira esta página entera.</p>
+            <SkinPicker labels id="home" />
+          </div>
+          <div className="skin-stage"><KpiCard /><SpringSwitch /><Rating /></div>
+        </Reveal>
       </section>
 
       <section className="wrap section">

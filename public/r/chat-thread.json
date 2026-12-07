@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-thread",
+  "type": "registry:block",
+  "title": "Hilo de chat",
+  "description": "Conversación completa: escribe, envía y la respuesta llega palabra por palabra.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/ChatThread.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/ChatThread.tsx",
+      "content": "import { useEffect, useRef, useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { ArrowUp } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { thinkMs?: number; wordMs?: number }\ntype Msg = { id: number; from: 'yo' | 'agente'; text: string }\nconst answers = ['Claro. Moví la lógica de reintentos a un módulo aparte y agregué tres pruebas.', 'Hecho. El tiempo de espera ahora se lee de la configuración.', 'Revisé los logs: el fallo viene de una sesión vencida, no del cliente.']\nconst seed: Msg[] = [{ id: 1, from: 'yo', text: '¿Puedes ordenar el cliente de pagos?' }, { id: 2, from: 'agente', text: 'Sí. Empiezo por separar los reintentos.' }]\n\nexport default function ChatThread({ thinkMs = 900, wordMs = 45 }: Props) {\n  const { spring } = useFeel()\n  const [msgs, setMsgs] = useState(seed)\n  const [text, setText] = useState('')\n  const [busy, setBusy] = useState(false)\n  const list = useRef<HTMLDivElement>(null)\n  const timers = useRef<number[]>([])\n  useEffect(() => () => timers.current.forEach(clearTimeout), [])\n  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }) }, [msgs, busy])\n\n  const send = () => {\n    const t = text.trim()\n    if (!t || busy) return\n    const id = Date.now()\n    play('send'); setText(''); setBusy(true)\n    setMsgs((m) => [...m.slice(-5), { id, from: 'yo', text: t }])\n    const words = answers[id % answers.length].split(' ')\n    timers.current = [window.setTimeout(() => {\n      play('pop')\n      words.forEach((_, i) => timers.current.push(window.setTimeout(() => {\n        const part = words.slice(0, i + 1).join(' ')\n        setMsgs((m) => (m.some((x) => x.id === id + 1) ? m.map((x) => (x.id === id + 1 ? { ...x, text: part } : x)) : [...m, { id: id + 1, from: 'agente', text: part }]))\n        if (i === words.length - 1) setBusy(false)\n      }, i * wordMs)))\n    }, thinkMs)]\n  }\n\n  return (\n    <div className=\"tb-chat\">\n      <div ref={list} className=\"tb-chat-list\" role=\"log\" aria-live=\"polite\" tabIndex={0} aria-label=\"Conversación\">\n        <AnimatePresence initial={false}>\n          {msgs.map((m) => (\n            <motion.p key={m.id} layout=\"position\" data-from={m.from} style={{ originX: m.from === 'yo' ? 1 : 0, originY: 1 }} initial={{ opacity: 0, scale: 0.8, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={spring}>{m.text}</motion.p>\n          ))}\n          {busy && msgs[msgs.length - 1].from === 'yo' && (\n            <motion.p key=\"wait\" data-from=\"agente\" className=\"tb-chat-wait\" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.05 } }} aria-label=\"Escribiendo\"><i /><i /><i /></motion.p>\n          )}\n        </AnimatePresence>\n      </div>\n      <form className=\"tb-chat-form\" onSubmit={(e) => { e.preventDefault(); send() }}>\n        <input value={text} onChange={(e) => setText(e.target.value)} placeholder=\"Escribe un mensaje…\" aria-label=\"Mensaje\" />\n        <motion.button type=\"submit\" aria-label=\"Enviar\" disabled={!text.trim() || busy} animate={{ scale: text.trim() && !busy ? 1 : 0.86 }} whileTap={{ scale: 0.8 }}><ArrowUp size={15} /></motion.button>\n      </form>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

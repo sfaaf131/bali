@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dot-field",
+  "type": "registry:block",
+  "title": "Campo de puntos",
+  "description": "Rejilla de puntos en canvas que respira y se aparta del cursor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/DotField.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/DotField.tsx",
+      "content": "import { useCanvas } from '../lib/canvas'\n\ntype Props = { gap?: number; reach?: number }\n\nexport default function DotField({ gap = 18, reach = 90 }: Props) {\n  const ref = useCanvas(({ ctx, w, h, t, pointer, css }) => {\n    const ink = css('--line-strong'), accent = css('--accent')\n    for (let y = gap / 2; y < h; y += gap) {\n      for (let x = gap / 2; x < w; x += gap) {\n        const dx = x - pointer.x, dy = y - pointer.y, d = Math.hypot(dx, dy)\n        const near = Math.max(0, 1 - d / reach)\n        const wave = 0.5 + 0.5 * Math.sin(t * 1.4 + x * 0.03 + y * 0.05)\n        const push = near * 10\n        ctx.beginPath()\n        ctx.arc(x + (d ? (dx / d) * push : 0), y + (d ? (dy / d) * push : 0), 1.1 + wave * 0.7 + near * 2.4, 0, Math.PI * 2)\n        ctx.fillStyle = near > 0.05 ? accent : ink\n        ctx.globalAlpha = near > 0.05 ? 0.35 + near * 0.65 : 0.45 + wave * 0.4\n        ctx.fill()\n      }\n    }\n    ctx.globalAlpha = 1\n  })\n  return <div className=\"tb-bg\"><canvas ref={ref} aria-hidden /><span>Mueve el cursor</span></div>\n}\n"
+    }
+  ]
+}

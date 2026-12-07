@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:block",
+  "title": "Estado vacío",
+  "description": "Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/EmptyState.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/EmptyState.tsx",
+      "content": "import { useState } from 'react'\nimport { AnimatePresence, motion } from 'motion/react'\nimport { FileText, Plus, Trash2 } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { float?: number; seconds?: number }\n\nexport default function EmptyState({ float = 6, seconds = 3.2 }: Props) {\n  const { spring } = useFeel()\n  const [items, setItems] = useState<number[]>([])\n  return (\n    <div className=\"tb-empty\">\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        {items.length === 0 ? (\n          <motion.div key=\"empty\" className=\"tb-empty-body\" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={spring}>\n            <div className=\"tb-empty-art\" aria-hidden>\n              {[-1, 0, 1].map((n) => (\n                <motion.i key={n} style={{ rotate: n * 9, x: n * 20, zIndex: n === 0 ? 1 : 0 }} animate={{ y: [0, -float * (n === 0 ? 1 : 0.5), 0] }} transition={{ duration: seconds, repeat: Infinity, ease: 'easeInOut', delay: (n + 1) * 0.25 }}>\n                  <FileText size={18} />\n                </motion.i>\n              ))}\n            </div>\n            <strong>Aún no hay tareas</strong>\n            <p>Crea la primera y el agente la tomará.</p>\n            <button className=\"tb-btn tb-btn-solid\" onClick={() => { setItems([1]); play('pop') }}><Plus size={14} /> Nueva tarea</button>\n          </motion.div>\n        ) : (\n          <motion.ul key=\"list\" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>\n            <AnimatePresence initial={false}>\n              {items.map((n) => (\n                <motion.li key={n} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={spring}>\n                  <span><FileText size={14} /> Tarea {n}</span>\n                  <button className=\"tb-icon-btn\" aria-label={`Borrar tarea ${n}`} onClick={() => { setItems(items.filter((x) => x !== n)); play('off') }}><Trash2 size={14} /></button>\n                </motion.li>\n              ))}\n            </AnimatePresence>\n            {items.length < 3 && <li><button className=\"tb-link\" onClick={() => { setItems([...items, Math.max(...items) + 1]); play('pop') }}>Agregar otra</button></li>}\n          </motion.ul>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

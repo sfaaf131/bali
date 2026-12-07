@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:block",
+  "title": "Paginación",
+  "description": "Paginación compacta con indicador que se desliza y puntos suspensivos.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Pagination.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Pagination.tsx",
+      "content": "import { useState } from 'react'\nimport { motion } from 'motion/react'\nimport { ChevronLeft, ChevronRight } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { pages?: number }\n\nexport default function Pagination({ pages = 9 }: Props) {\n  const { spring } = useFeel()\n  const [page, setPage] = useState(1)\n  const go = (p: number) => { const n = Math.max(1, Math.min(pages, p)); if (n !== page) { setPage(n); play('tick') } }\n  // Siempre cinco casillas: primera, última y una ventana alrededor de la actual.\n  const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]\n  const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]\n  return (\n    <nav className=\"tb-pages\" aria-label=\"Paginación\" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(page - 1); if (e.key === 'ArrowRight') go(page + 1) }}>\n      <button aria-label=\"Anterior\" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>\n      {shown.map((p, i) => (\n        <span key={i} className=\"tb-pages-cell\">\n          {i > 0 && p - shown[i - 1] > 1 && <em aria-hidden>…</em>}\n          <button aria-current={p === page ? 'page' : undefined} aria-label={`Página ${p}`} onClick={() => go(p)}>\n            {p === page && <motion.i layoutId=\"tb-pages-on\" transition={spring} />}\n            <span>{p}</span>\n          </button>\n        </span>\n      ))}\n      <button aria-label=\"Siguiente\" disabled={page === pages} onClick={() => go(page + 1)}><ChevronRight size={15} /></button>\n    </nav>\n  )\n}\n"
+    }
+  ]
+}

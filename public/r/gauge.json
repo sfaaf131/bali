@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gauge",
+  "type": "registry:block",
+  "title": "Indicador de aguja",
+  "description": "Medio círculo con arco, marcas y aguja que oscila hasta el valor.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/Gauge.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/Gauge.tsx",
+      "content": "import { useEffect } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { useFeel } from '../lib/feel'\n\ntype Props = { value?: number; ticks?: number }\nconst R = 70, C = Math.PI * R\n\nexport default function Gauge({ value = 68, ticks = 21 }: Props) {\n  const { spring } = useFeel()\n  const mv = useMotionValue(0)\n  useEffect(() => { const c = animate(mv, value, spring); return () => c.stop() }, [value, mv, spring])\n  const offset = useTransform(mv, (v) => C - (C * Math.max(0, Math.min(100, v))) / 100)\n  const angle = useTransform(mv, (v) => -90 + (Math.max(0, Math.min(100, v)) / 100) * 180)\n  const label = useTransform(mv, (v) => `${Math.round(v)}`)\n  return (\n    <div className=\"tb-gauge\">\n      <svg viewBox=\"0 0 180 104\" role=\"img\" aria-label={`Puntaje de rendimiento: ${value} de 100`}>\n        {Array.from({ length: ticks }, (_, i) => {\n          const a = Math.PI - (i / (ticks - 1)) * Math.PI\n          return <line key={i} className=\"tb-gauge-tick\" data-on={i / (ticks - 1) <= value / 100} x1={90 + Math.cos(a) * 82} y1={92 - Math.sin(a) * 82} x2={90 + Math.cos(a) * 88} y2={92 - Math.sin(a) * 88} />\n        })}\n        <path d=\"M20,92 A70,70 0 0 1 160,92\" className=\"tb-gauge-rail\" />\n        <motion.path d=\"M20,92 A70,70 0 0 1 160,92\" className=\"tb-gauge-arc\" strokeDasharray={C} style={{ strokeDashoffset: offset }} />\n        <motion.g style={{ rotate: angle, transformOrigin: '90px 92px' }}><line x1=\"90\" y1=\"92\" x2=\"90\" y2=\"38\" className=\"tb-gauge-needle\" /></motion.g>\n        <circle cx=\"90\" cy=\"92\" r=\"6\" className=\"tb-gauge-hub\" />\n      </svg>\n      <div><motion.strong>{label}</motion.strong><small>Rendimiento</small></div>\n    </div>\n  )\n}\n"
+    }
+  ]
+}

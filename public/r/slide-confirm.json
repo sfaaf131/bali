@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slide-confirm",
+  "type": "registry:block",
+  "title": "Deslizar para confirmar",
+  "description": "Tirador que hay que arrastrar hasta el final para confirmar una acción.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "http://localhost:5173/r/core.json"
+  ],
+  "files": [
+    {
+      "path": "src/blocks/SlideConfirm.tsx",
+      "type": "registry:file",
+      "target": "src/blocks/SlideConfirm.tsx",
+      "content": "import { useRef, useState } from 'react'\nimport { animate, motion, useMotionValue, useTransform } from 'motion/react'\nimport { Check, ChevronsRight } from 'lucide-react'\nimport { useFeel } from '../lib/feel'\nimport { play } from '../lib/sound'\n\ntype Props = { threshold?: number }\n\nexport default function SlideConfirm({ threshold = 85 }: Props) {\n  const { spring } = useFeel()\n  const track = useRef<HTMLDivElement>(null)\n  const x = useMotionValue(0)\n  const [done, setDone] = useState(false)\n  const max = () => (track.current?.offsetWidth ?? 260) - 52\n  const fill = useTransform(x, (v) => `${v + 48}px`)\n  const fade = useTransform(x, [0, 120], [1, 0])\n  const finish = (ok: boolean) => {\n    if (ok) { setDone(true); play('success'); animate(x, max(), spring); setTimeout(() => { setDone(false); animate(x, 0, spring) }, 1800) }\n    else { play('drop'); animate(x, 0, spring) }\n  }\n  return (\n    <div ref={track} className=\"tb-slide\" data-done={done}>\n      <motion.span className=\"tb-slide-fill\" style={{ width: fill }} />\n      <motion.span className=\"tb-slide-label\" style={{ opacity: fade }}>{done ? '' : 'Desliza para desplegar'}</motion.span>\n      {done && <motion.span className=\"tb-slide-label\" data-done initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>Despliegue confirmado</motion.span>}\n      <motion.button className=\"tb-slide-thumb\" style={{ x }} drag={done ? false : 'x'} dragConstraints={track} dragElastic={0.04} dragMomentum={false}\n        aria-label=\"Desliza para desplegar. Con teclado: Enter\" onDragStart={() => play('lift')}\n        onDragEnd={() => finish(x.get() >= (max() * threshold) / 100)} onKeyDown={(e) => e.key === 'Enter' && !done && finish(true)} whileTap={{ scale: 0.95 }}>\n        {done ? <Check size={18} /> : <ChevronsRight size={18} />}\n      </motion.button>\n    </div>\n  )\n}\n"
+    }
+  ]
+}
