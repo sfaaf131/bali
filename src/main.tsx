@@ -7,6 +7,7 @@ import './styles.css'
 import './blocks/blocks.css'
 import './studio.css'
 import './site.css'
+import './bench.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

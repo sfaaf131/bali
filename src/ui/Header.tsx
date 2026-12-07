@@ -47,7 +47,7 @@ export default function Header() {
             <button className="tool" aria-label={theme === 'claro' ? 'Tema oscuro' : 'Tema claro'} onClick={() => { toggleTheme(); play('tick') }}>
               {theme === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <Link to="/precios" className="btn btn-solid btn-sm">Obtener Pro</Link>
+            <Link to="/bloques" className="btn btn-solid btn-sm">Ver bloques</Link>
           </div>
         </div>
       </header>

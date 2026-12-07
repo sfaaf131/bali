@@ -6,7 +6,7 @@ import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { sourceOf } from '../blocks/sources'
 import { play } from '../lib/sound'
 import Code from '../ui/Code'
-import { Command, CopyButton, FeelPicker, Reveal } from '../ui/bits'
+import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
 import { FEELS, useFeel } from '../lib/feel'
 
@@ -50,28 +50,11 @@ export default function BlockPage() {
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
 
   return (
-    <section className="wrap page block-page">
-      <div className="crumbs">
-        <Link to="/bloques"><ArrowLeft size={14} /> Bloques</Link>
-        <Link to={`/bloques?cat=${block.category}`}>{block.category}</Link>
-        <span>N.º {String(i + 1).padStart(2, '0')} de {blocks.length}</span>
-        <span className="crumbs-nav"><Link to={`/b/${prev.slug}`} aria-label="Anterior"><ArrowLeft size={15} /></Link><Link to={`/b/${next.slug}`} aria-label="Siguiente"><ArrowRight size={15} /></Link></span>
-      </div>
-      <div className="block-head">
-        <div>
-          <motion.h1 key={block.slug} className="h1" initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.45 }}>{block.name}</motion.h1>
-          <p className="lead left">{block.desc}</p>
-        </div>
-        <div className="meta">
-          <span className="tag" data-tier={block.tier}>{block.tier === 'gratis' ? 'Gratis · MIT' : 'Pro'}</span>
-          <span className="tag">React 19</span><span className="tag">motion</span>
-          <span className="tag">{source.trim().split('\n').length} líneas</span>
-        </div>
-      </div>
-
+    <section className="block-page">
       <div className="bench" data-tab={tab}>
         <div className="bench-main">
           <div className="bench-bar">
+            <Link to="/bloques" className="round" aria-label="Volver a los bloques"><ArrowLeft size={16} /></Link>
             <div className="seg">
               {tabs.map(([t, label]) => (
                 <button key={t} className="seg-item" aria-pressed={tab === t} onClick={() => { setTab(t); play('tick') }}>
@@ -79,22 +62,9 @@ export default function BlockPage() {
                 </button>
               ))}
             </div>
-            <div className="bench-actions">
-              {tab === 'vista' && (
-                <>
-                  <div className="seg bench-sizes" role="radiogroup" aria-label="Ancho de la vista previa">
-                    {sizes.map(([z, , Icon, label]) => (
-                      <button key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z); play('tick') }}>
-                        {size === z && <motion.span layoutId="bench-size" className="seg-pill" />}<span><Icon size={14} /></span>
-                      </button>
-                    ))}
-                  </div>
-                  {theme === 'claro' && <button className="tool" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
-                  <button className="tool" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
-                </>
-              )}
-              <CopyButton text={prompt(block)} label="Copiar prompt" className="btn btn-solid btn-sm" />
-            </div>
+            <span className="bench-count">{String(i + 1).padStart(2, '0')} / {blocks.length}</span>
+            <Link to={`/b/${prev.slug}`} className="round" aria-label={`Anterior: ${prev.name}`}><ArrowLeft size={16} /></Link>
+            <Link to={`/b/${next.slug}`} className="round" aria-label={`Siguiente: ${next.name}`}><ArrowRight size={16} /></Link>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
@@ -108,47 +78,60 @@ export default function BlockPage() {
               <motion.div key={tab} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <div className="bench-file">
                   <span>{tab === 'codigo' ? `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
-                  <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Esto es exactamente lo que copia el botón "Copiar prompt".'}</small>
+                  <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
                   <CopyButton text={tab === 'codigo' ? source : prompt(block)} label="Copiar" className="btn btn-sm bench-copy" />
                 </div>
-                <Code max={560} lines>{tab === 'codigo' ? source : prompt(block)}</Code>
+                <Code max={520} lines>{tab === 'codigo' ? source : prompt(block)}</Code>
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
-        <aside className="inspector">
-          <h3>Ajustes en vivo {changed && <button className="tb-link" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer</button>}</h3>
-          {block.controls.map((c) => (
-            <label key={c.key} className="knob">
-              <span>{c.label}<output>{props[c.key] ?? c.value}{c.unit ? ` ${c.unit}` : ''}</output></span>
-              <input type="range" min={c.min} max={c.max} step={c.step} value={props[c.key] ?? c.value}
-                style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}
-                onChange={(e) => setProps((p) => ({ ...p, [c.key]: Number(e.target.value) }))} />
-            </label>
-          ))}
-          <div className="knob">
-            <span>Resorte global</span><FeelPicker id="inspector" />
-            <dl className="spring"><div><dt>rigidez</dt><dd>{FEELS[feel].stiffness}</dd></div><div><dt>amortig.</dt><dd>{FEELS[feel].damping}</dd></div><div><dt>masa</dt><dd>{FEELS[feel].mass}</dd></div></dl>
-          </div>
-          {block.sounds.length > 0 && (
-            <div className="knob">
-              <span>Sonidos del bloque</span>
-              <div className="sound-chips">
-                {block.sounds.map((s) => <button key={s} className="sound-chip" onClick={() => play(s)}><Volume2 size={12} /> {s}</button>)}
+          {tab === 'vista' && (
+            <div className="bench-tools">
+              <div className="seg bench-sizes" role="radiogroup" aria-label="Ancho de la vista previa">
+                {sizes.map(([z, , Icon, label]) => (
+                  <button key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z); play('tick') }}>
+                    {size === z && <motion.span layoutId="bench-size" className="seg-pill" />}<span><Icon size={14} /></span>
+                  </button>
+                ))}
               </div>
+              {theme === 'claro' && <button className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
+              <button className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
             </div>
           )}
-          <code className="inspector-usage">{usage}</code>
+        </div>
+        <aside className="inspector">
+          <h3>{block.name}<span className="tag" data-tier={block.tier}>{block.tier === 'gratis' ? 'Gratis' : 'Pro'}</span></h3>
+          {block.controls.map((c) => (
+            <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>
+              <span>{c.label}</span><output>{props[c.key] ?? c.value}{c.unit ? ` ${c.unit}` : ''}</output>
+              <input type="range" min={c.min} max={c.max} step={c.step} value={props[c.key] ?? c.value} onChange={(e) => setProps((p) => ({ ...p, [c.key]: Number(e.target.value) }))} />
+            </label>
+          ))}
+          <div className="knob-row knob-static"><span>Resorte</span><FeelPicker id="inspector" /></div>
+          <dl className="spring"><div><dt>rigidez</dt><dd>{FEELS[feel].stiffness}</dd></div><div><dt>amortig.</dt><dd>{FEELS[feel].damping}</dd></div><div><dt>masa</dt><dd>{FEELS[feel].mass}</dd></div></dl>
+          {block.sounds.length > 0 && (
+            <div className="knob-row knob-static">
+              <span>Sonidos</span>
+              <div className="sound-chips">{block.sounds.map((s) => <button key={s} className="sound-chip" onClick={() => play(s)}><Volume2 size={12} /> {s}</button>)}</div>
+            </div>
+          )}
+          {changed && <button className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
+          <CopyButton text={prompt(block)} label="Copiar prompt" className="btn btn-solid full inspector-cta" />
         </aside>
       </div>
 
-      <div className="facts-grid">
-        {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, '']] as const).map(([t, d, Icon, tone], n) => (
-          <Reveal key={t} delay={n * 0.05}><article className="fact" data-tone={tone}><span><Icon size={16} /></span><h2>{t}</h2><p>{d}</p></article></Reveal>
-        ))}
-        <Reveal className="fact-wide"><article className="fact" data-tone="agent"><span><Bot size={16} /></span><h2>Notas para el agente</h2><p>{block.ai}</p></article></Reveal>
+      <div className="panel">
+        <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
+        <p className="panel-desc">{block.desc}</p>
+        <div className="meta"><Link to={`/bloques?cat=${block.category}`} className="tag">{block.category}</Link><span className="tag">React 19</span><span className="tag">motion</span><span className="tag">{source.trim().split('\n').length} líneas</span></div>
+        <div className="facts-grid">
+          {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, ''], ['Notas para el agente', block.ai, Bot, 'agent']] as const).map(([t, d, Icon, tone]) => (
+            <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>
+          ))}
+        </div>
       </div>
 
+      <div className="panel">
       <div className="sheet">
         <div className="sheet-col">
           <h2 className="h3">Instalación</h2>
@@ -171,17 +154,14 @@ export default function BlockPage() {
         </>
       )}
 
+      </div>
+
       {related.length > 0 && (
         <>
-          <h2 className="h3 related-title">Más en {block.category}</h2>
-          <div className="related" data-wide={!!block.wide}>{related.map((b) => <BlockCard key={b.slug} block={b} />)}</div>
+          <h2 className="related-title">Más en {block.category}</h2>
+          <div className="masonry" data-wide={!!block.wide}>{related.map((b, n) => <div key={b.slug}><BlockCard block={b} index={n + 2} /></div>)}</div>
         </>
       )}
-
-      <div className="pager">
-        <Link to={`/b/${prev.slug}`}><span>Anterior</span>{prev.name}</Link>
-        <Link to={`/b/${next.slug}`}><span>Siguiente</span>{next.name}</Link>
-      </div>
     </section>
   )
 }
