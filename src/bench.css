@@ -147,3 +147,9 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 }
 @media (max-width: 560px) { .bench-bar .seg-item { padding: 0 9px; font-size: 12px; } .bench-sizes { display: none; } .hero-agents span { display: none; } .hero-agents li { padding: 0 8px; } .cell { padding: 18px; } .banner { padding-top: 50px; } }
 .footer-grid a.wordmark { display: inline-block; font: 600 34px var(--display); letter-spacing: -0.035em; padding: 0; color: var(--ink); }
+@media (max-width: 720px) {
+  .hero-dots[data-side='l'] { display: none; } .hero-dots[data-side='r'] { top: 10px; right: -90px; }
+  .toolbar-end { flex-wrap: wrap; width: 100%; } .toolbar-end .field { flex: 1; min-width: 0; }
+  .bench-bar { gap: 4px; padding: 6px; } .bench-bar .round { width: 32px; height: 32px; } .bench-bar .seg-item { padding: 0 7px; font-size: 11.5px; height: 28px; }
+  .bench-bar > a.round:nth-last-child(2) { display: none; }
+}
