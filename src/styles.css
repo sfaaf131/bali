@@ -292,7 +292,7 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
 .skins[data-labels='true'] button[aria-checked='true'] { color: var(--ink); border-color: var(--line-strong); }
 .masonry[data-wide='true'] { columns: 2 460px; }
 .card[data-wide='true'] .card-stage { padding: 14px; background: var(--bg); }
-@media (max-width: 1200px) { .header .skins { display: none; } }
+@media (max-width: 1240px) { .header .skins { display: none; } }
 .page-wait { min-height: 100vh; }
 
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font: 500 14px var(--sans); transform: translateY(-200%); }

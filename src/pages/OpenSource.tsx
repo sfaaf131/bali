@@ -46,6 +46,24 @@ export default function OpenSource() {
             <p className="muted">El servidor MCP de solo lectura, Tacto DNA y Tacto Vision ya están incluidos; solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro.</p>
           </div>
         </div>
+        <div className="sheet open-sheet">
+          <div className="sheet-col">
+            <h2 className="h3" id="hoy-futuro">Open source hoy</h2>
+            <ul className="muted">
+              <li>Los 121 bloques con licencia MIT, para siempre y sin coste.</li>
+              <li>Tacto Create, Tacto Lab, Tacto DNA, Tacto Vision y Tacto Upgrade, que funcionan en tu equipo o en tu navegador.</li>
+              <li>El servidor MCP de solo lectura y el registro compatible con shadcn.</li>
+            </ul>
+          </div>
+          <div className="sheet-col">
+            <h2 className="h3">Futuro Tacto Cloud (opcional)</h2>
+            <ul className="muted">
+              <li>Inferencia gestionada y sincronización de proyectos para quien no quiera operar su propia infraestructura.</li>
+              <li>Nada de esto depende de una cuenta: lo anterior seguirá funcionando sin ella.</li>
+              <li>Los pagos no están activos y no hay ningún botón de compra: Stripe está diferido hasta una aprobación expresa.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   )

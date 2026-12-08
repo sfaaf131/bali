@@ -57,7 +57,7 @@ test('Tacto Vision fails the flawed page and passes the repaired one', { timeout
     assert.ok(bad.dimensions[dimension], `falta ${dimension}: ${JSON.stringify(bad.dimensions)}`)
   }
   const codes = bad.viewports.flatMap((v) => v.findings.map((f) => f.code))
-  for (const code of ['HORIZONTAL_OVERFLOW', 'AXE_color-contrast', 'AXE_image-alt', 'DRIFT_BG', 'HEADING_SKIP', 'BROKEN_IMAGE', 'TAP_TARGET_SMALL']) assert.ok(codes.includes(code), `falta ${code}`)
+  for (const code of ['HORIZONTAL_OVERFLOW', 'AXE_color-contrast', 'AXE_image-alt', 'DRIFT_BG', 'HEADING_SKIP', 'BROKEN_IMAGE', 'TAP_TARGET_WCAG_AA']) assert.ok(codes.includes(code), `falta ${code}`)
   const drift = bad.viewports[0].findings.find((f) => f.code === 'DRIFT_BG')
   assert.equal(drift.measured, '#ffffff')
   assert.equal(drift.expected, '#f4f2ec')

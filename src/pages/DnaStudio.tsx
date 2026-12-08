@@ -1,4 +1,5 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Download, RotateCcw } from 'lucide-react'
 import { bySlug, defaults } from '../blocks'
@@ -45,6 +46,7 @@ function download(name: string, text: string) {
 
 export default function DnaStudio() {
   const feel = useFeel()
+  const navigate = useNavigate()
   const [skin, setSkin] = useState<DnaSkin>('tacto')
   const [edit, setEdit] = useState<Edit>(() => fresh('tacto'))
   const [mode, setMode] = useState<Mode>(DNA_PRESETS.tacto.defaultMode)
@@ -82,6 +84,11 @@ export default function DnaStudio() {
     agents: toAgentContext(dna, { origin: window.location.origin, recipeId, blocks: recipeBlocks.map((b) => ({ slug: b.slug, name: b.name, use: b.use, avoid: b.avoid, a11y: b.a11y, ai: b.ai })) }),
   }), [dna, recipeId, recipeBlocks])
 
+  useEffect(() => {
+    if (window.location.hash !== '#mcp') return
+    const id = requestAnimationFrame(() => document.getElementById('mcp')?.scrollIntoView({ behavior: 'smooth' }))
+    return () => cancelAnimationFrame(id)
+  }, [])
   const choose = (next: DnaSkin) => { setSkin(next); setEdit(fresh(next)); setMode(DNA_PRESETS[next].defaultMode); setApplied(''); play('tick') }
   const set = (patch: Partial<Edit>) => setEdit((e) => ({ ...e, ...patch }))
   const setColor = (key: keyof DnaColors, value: string) => setEdit((e) => ({ ...e, [mode === 'oscuro' ? 'dark' : 'light']: { ...e[mode === 'oscuro' ? 'dark' : 'light'], [key]: value } }))
@@ -214,6 +221,7 @@ export default function DnaStudio() {
                 <span className="dna-badge">{recipeLabels[recipe.id] ?? recipe.name}</span>
                 <span className="dna-badge">{mode === 'claro' ? 'Claro' : 'Oscuro'}</span>
                 <button type="button" className="dna-btn" onClick={apply}>Aplicar a Tacto</button>
+                <button type="button" className="dna-btn" onClick={() => navigate(`/create?skin=${dna.skin}&mode=${mode}`)}>Compilar en Create →</button>
               </div>
               <div className="dna-sample">
                 <h2>Interfaces que se sienten al tacto</h2>

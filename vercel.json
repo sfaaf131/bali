@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|r/|assets/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|og\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|r/|assets/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|theme-init\\.js).*)",
       "destination": "/index.html"
     }
   ],
@@ -110,6 +110,15 @@
     },
     {
       "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/theme-init.js",
       "headers": [
         {
           "key": "Cache-Control",

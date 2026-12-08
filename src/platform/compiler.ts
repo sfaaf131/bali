@@ -93,9 +93,10 @@ const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (
   },
 }
 
+const CONNECTORS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'con', 'para', 'en', 'por', 'a'])
 const nameFromPrompt = (prompt: string) => {
   const words = prompt.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).slice(0, 3)
-  return words.length ? words.map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : 'Proyecto Tacto'
+  return words.length ? words.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : CONNECTORS.has(fold(w)) ? w.toLowerCase() : w)).join(' ') : 'Proyecto Tacto'
 }
 
 export function compileIntentToSpec(input: { prompt: string; name?: string; archetype?: AppArchetype; skin?: DnaSkin; mode?: 'claro' | 'oscuro'; density?: 'compacta' | 'equilibrada' | 'amplia'; createdAt?: string }): TactoSpec {

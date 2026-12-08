@@ -13,6 +13,7 @@ import * as upgradeRuntime from './upgrade-runtime.mjs'
 import * as aiRuntime from './ai-engine-runtime.mjs'
 import * as billingRuntime from './billing-runtime.mjs'
 import { applySpecPatch, compileIntentToSpec, compileSpecToFiles, createDirectionVariants, inferArchetype, validateSpec } from '../src/platform/compiler.ts'
+import { DEFERRED_BILLING_PROVIDER, entitlementsForPlan } from '../src/platform/billing-provider.ts'
 import { PLAN_HYPOTHESES, createCreditLedger, simulateUnitEconomics } from '../src/platform/billing.ts'
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
@@ -533,4 +534,40 @@ test('generated runtimes match their TypeScript sources', () => {
   assert.deepEqual(billingRuntime.PLAN_HYPOTHESES, PLAN_HYPOTHESES)
   assert.match(read('scripts/compiler-runtime.mjs'), /from '\.\/dna-runtime\.mjs'/)
   assert.match(read('scripts/billing-runtime.mjs'), /from '\.\/ai-engine-runtime\.mjs'/)
+})
+
+test('billing provider boundary keeps payments deferred', async () => {
+  const pro = entitlementsForPlan('pro')
+  assert.equal(pro.monthlyCredits, PLAN_HYPOTHESES.pro.monthlyCredits)
+  assert.equal(pro.dailyCreditCap, PLAN_HYPOTHESES.pro.dailyCreditCap)
+  assert.equal(pro.maxRequestBudgetUsd, PLAN_HYPOTHESES.pro.maxRequestBudgetUsd)
+  assert.ok(pro.openSourceFeatures.includes('121 bloques MIT'))
+  assert.deepEqual(entitlementsForPlan('community').cloudFeatures, [])
+  assert.ok(entitlementsForPlan('studio').cloudFeatures.length > pro.cloudFeatures.length)
+  assert.ok(entitlementsForPlan('creator').openSourceFeatures.every((f) => entitlementsForPlan('studio').openSourceFeatures.includes(f)))
+  assert.throws(() => entitlementsForPlan('nada'), /desconocido/)
+  for (const result of [await DEFERRED_BILLING_PROVIDER.createCheckoutSession({ email: 'a@b.c', planId: 'pro' }), await DEFERRED_BILLING_PROVIDER.createPortalSession('cus_1'), await DEFERRED_BILLING_PROVIDER.handleWebhook('{}', 'firma')]) {
+    assert.equal(result.ok, false)
+    assert.equal(result.status, 'deferred')
+    assert.match(result.message, /diferidos hasta aprobación explícita del propietario/)
+  }
+})
+
+test('Spanish auto-naming keeps connectors lowercase', () => {
+  const name = (prompt) => compileIntentToSpec({ prompt, createdAt: stamp }).name
+  assert.equal(name('Consola de agente de código'), 'Consola de agente')
+  assert.equal(name('Panel del equipo'), 'Panel del equipo')
+  assert.equal(name('de la tienda'), 'De la tienda')
+  assert.equal(name('Tienda para zapatos'), 'Tienda para zapatos')
+  assert.equal(name(''), 'Proyecto Tacto')
+})
+
+test('commercial and theme files exist without secrets', () => {
+  for (const file of ['.env.example', 'docs/STRIPE_CHECKLIST.md', 'public/theme-init.js']) assert.ok(existsSync(file), file)
+  const env = read('.env.example')
+  for (const key of ['TACTO_URL', 'TACTO_ORIGIN', 'TACTO_ALLOWED_ORIGINS', 'TACTO_AI_API_KEY', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET']) assert.match(env, new RegExp(`^${key}=$|^${key}=https`, 'm'), key)
+  assert.ok(!/sk_(live|test)_|whsec_/.test(env))
+  assert.match(read('docs/STRIPE_CHECKLIST.md'), /HMAC/)
+  assert.match(read('index.html'), /<script src="\/theme-init\.js"><\/script>/)
+  assert.ok(!/<script>[^<]/.test(read('index.html')), 'sin JavaScript en línea')
 })

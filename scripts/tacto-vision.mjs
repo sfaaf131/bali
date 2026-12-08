@@ -77,7 +77,11 @@ function inspectPage({ tokens, mobile, width }) {
   return {
     scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), innerWidth: iw, clipped, headings, dark,
     bodySize: parseFloat(getComputedStyle(document.body).fontSize), colors, radius: radiusRaw ? parseFloat(radiusRaw) : null,
-    small: mobile ? interactive.filter((el) => !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')).map((el) => ({ selector: sel(el), w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height) })).filter((t) => t.w < 32 || t.h < 32) : [],
+    small: mobile ? interactive.filter((el) => !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')).map((el) => {
+      const target = el.tagName === 'INPUT' && el.type === 'range' ? el.closest('label') ?? el : el
+      const r = target.getBoundingClientRect()
+      return { selector: sel(el), w: Math.round(r.width), h: Math.round(r.height) }
+    }).filter((t) => t.w < 32 || t.h < 32) : [],
     brokenImages: [...document.images].filter((img) => img.loading !== 'lazy' && (!img.complete || img.naturalWidth === 0)).map((img) => img.getAttribute('src') ?? '(sin src)'),
     vitals: window.__vision ?? { lcp: 0, cls: 0, longTasks: [] },
   }
@@ -98,7 +102,10 @@ function findingsFor(vp, data, extras, dna, axeViolations) {
   if (h1 && h1.size < 24) add('typography-hierarchy', 'warning', 'H1_TOO_SMALL', `El h1 mide ${h1.size} px.`, 'Sube el h1 a 24 px o más.', { selector: h1.selector, measured: h1.size, expected: '>= 24' })
 
   for (const v of axeViolations) add('accessibility-wcag', v.impact === 'critical' || v.impact === 'serious' ? 'error' : 'warning', `AXE_${v.id}`, `${v.help} (${v.nodes.length} elemento${v.nodes.length === 1 ? '' : 's'}).`, v.nodes[0]?.failureSummary?.replace(/\s+/g, ' ').trim() ?? v.description, { selector: v.nodes[0]?.target?.join(' ') })
-  for (const t of data.small) add('accessibility-wcag', 'warning', 'TAP_TARGET_SMALL', `${t.selector} mide ${t.w}x${t.h} px en móvil; el mínimo cómodo es 32 px por lado.`, 'Dale al elemento al menos 32 px de ancho y de alto (idealmente 40 px o más).', { selector: t.selector, measured: `${t.w}x${t.h}`, expected: '>= 32x32' })
+  for (const t of data.small) {
+    const floor = t.w < 24 || t.h < 24
+    add('accessibility-wcag', floor ? 'error' : 'warning', floor ? 'TAP_TARGET_WCAG_AA' : 'TAP_TARGET_COMFORT', `${t.selector} mide ${t.w}x${t.h} px en móvil; ${floor ? 'por debajo del mínimo de 24 px de WCAG 2.2 AA (2.5.8)' : 'el tamaño cómodo es 32 px por lado'}.`, floor ? 'Dale al elemento al menos 24 px de ancho y de alto (idealmente 40 px o más).' : 'Dale al elemento al menos 32 px de ancho y de alto (idealmente 40 px o más).', { selector: t.selector, measured: `${t.w}x${t.h}`, expected: floor ? '>= 24x24' : '>= 32x32' })
+  }
 
   if (dna) {
     const expected = data.dark ? dna.dark : dna.light

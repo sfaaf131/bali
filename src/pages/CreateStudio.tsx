@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { motion } from 'motion/react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowDown, ArrowUp, Copy, Download, Eye, EyeOff, Plus, Redo2, Trash2, Undo2, Upload, X } from 'lucide-react'
 import { blocks, bySlug } from '../blocks'
 import { FEELS, FeelOverride } from '../lib/feel'
+import { useLabSlugs } from '../lib/lab'
 import { loadProjects, newProjectId, parseImportedSpec, saveProjects, useSpecHistory, type Project } from '../lib/projects'
 import { play } from '../lib/sound'
 import { applySpecPatch, compileIntentToSpec, compileSpecToFiles, createDirectionVariants, validateSpec } from '../platform/compiler.ts'
@@ -51,7 +53,19 @@ const stageVars = (spec: TactoSpec) => {
 }
 
 export default function CreateStudio() {
-  const [initial] = useState(() => { const list = loadProjects(); return { list, id: list[0].id } })
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const [, labActions] = useLabSlugs()
+  const [initial] = useState(() => {
+    const list = loadProjects()
+    const skin = params.get('skin') as DnaSkin | null
+    const mode = params.get('mode')
+    const validSkin = skin && skins.includes(skin) ? skin : undefined
+    const validMode = mode === 'claro' || mode === 'oscuro' ? mode : undefined
+    if (validSkin || validMode) list[0] = { ...list[0], spec: applySpecPatch(list[0].spec, { op: 'set-dna', skin: validSkin, defaultMode: validMode }) }
+    return { list, id: list[0].id }
+  })
+  useEffect(() => { if (params.has('skin') || params.has('mode')) setParams({}, { replace: true }) }, [params, setParams])
   const [projects, setProjects] = useState<Project[]>(initial.list)
   const [activeId, setActiveId] = useState(initial.id)
   const hist = useSpecHistory(initial.list[0].spec)
@@ -156,6 +170,7 @@ export default function CreateStudio() {
               </button>
             ))}
           </div>
+          <button type="button" className="btn btn-sm" onClick={() => { labActions.set(installSlugs); navigate('/lab') }}>Abrir bloques en Lab</button>
           <CopyButton text={files['AGENTS.md']} label="Copiar para agente" className="btn btn-sm btn-solid" />
         </div>
       </div>

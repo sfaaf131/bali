@@ -87,6 +87,9 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   const config = JSON.parse(read('vercel.json'))
   const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
   assert.doesNotMatch('/api/mcp', rewrite)
+  assert.doesNotMatch('/theme-init.js', rewrite)
+  assert.ok(read('public/theme-init.js').includes('tacto-theme'))
+  assert.ok(config.headers.some((h) => h.source === '/theme-init.js'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
   for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'r/registry.json']) {
