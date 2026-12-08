@@ -1553,11 +1553,11 @@ export default function HoldButton({ duration = 1200, label = 'Mantén para borr
       onPointerLeave={release}
       onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press() }}
       onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') release() }}
-      aria-label={label}
+      aria-label={done ? doneLabel : label}
     >
       {face}
       <motion.span className="tb-hold-fill" style={{ clipPath: clip }} aria-hidden>
-        {face}
+        <span className="tb-hold-face tb-hold-fill-face" data-label={done ? doneLabel : label}>{done ? <Check size={16} /> : <Trash2 size={16} />}</span>
       </motion.span>
     </motion.button>
   )

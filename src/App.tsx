@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
+import { blocks } from './blocks'
 import Footer from './ui/Footer'
 import Home from './pages/Home'
 import { useFeel } from './lib/feel'
@@ -11,6 +12,15 @@ const Docs = lazy(() => import('./pages/Docs'))
 const OpenSource = lazy(() => import('./pages/OpenSource'))
 const Changelog = lazy(() => import('./pages/Changelog'))
 
+const pageTitles: [RegExp, string][] = [
+  [/^\/$/, 'Tacto — bloques React open source para agentes de código'],
+  [/^\/bloques/, 'Bloques — Tacto'],
+  [/^\/sonidos/, 'Sonidos — Tacto'],
+  [/^\/docs/, 'Documentación — Tacto'],
+  [/^\/open-source/, 'Open source — Tacto'],
+  [/^\/novedades/, 'Novedades — Tacto'],
+]
+
 export default function App() {
   const { pathname, hash } = useLocation()
   const { theme } = useFeel()
@@ -19,6 +29,12 @@ export default function App() {
     if (hash) document.querySelector(hash)?.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])
+  useEffect(() => {
+    const block = pathname.startsWith('/b/') ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
+    const title = block ? `${block.name} — Tacto` : pageTitles.find(([re]) => re.test(pathname))?.[1] ?? 'Página no encontrada — Tacto'
+    document.title = title
+  }, [pathname])
+
   return (
     <>
       <Header />

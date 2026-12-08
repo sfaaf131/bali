@@ -17,6 +17,7 @@
 /* botón de mantener */
 .tb-hold { position: relative; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--sunken); font-weight: 600; font-size: 14.5px; overflow: hidden; user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .tb-hold-face { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tb-hold-fill-face::after { content: attr(data-label); }
 .tb-hold-fill { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bad); color: #fff; }
 .tb-hold[data-done='true'] .tb-hold-fill { background: var(--ok); }
 

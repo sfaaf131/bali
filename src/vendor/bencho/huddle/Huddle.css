@@ -4,7 +4,7 @@
   --hdl-ink: var(--bencho-fill-on, var(--bencho-ink, #17181a));
   --hdl-slab: var(--bencho-fill-slab, var(--bencho-card, #fff));
   --hdl-soft: color-mix(in srgb, var(--bencho-fill-on, #17181a) 72%, var(--bencho-fill-slab, #fff));
-  --hdl-mute: color-mix(in srgb, var(--bencho-fill-on, #17181a) 52%, var(--bencho-fill-slab, #fff));
+  --hdl-mute: color-mix(in srgb, var(--bencho-fill-on, #17181a) 68%, var(--bencho-fill-slab, #fff));
   --hdl-faint: color-mix(in srgb, var(--bencho-fill-on, #17181a) 32%, var(--bencho-fill-slab, #fff));
   --hdl-w6: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, var(--bencho-fill-slab, #fff));
   --hdl-w12: color-mix(in srgb, var(--bencho-fill-on, #17181a) 12%, var(--bencho-fill-slab, #fff));

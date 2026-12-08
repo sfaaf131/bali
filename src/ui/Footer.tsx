@@ -32,15 +32,15 @@ export default function Footer() {
           <p>Bloques React interactivos y microinteracciones, vivos y listos para ajustar.</p>
         </div>
         <div>
-          <h4>Bloques</h4>
+          <h2>Bloques</h2>
           {blocks.slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
         </div>
         <div>
-          <h4>Producto</h4>
+          <h2>Producto</h2>
           <Link to="/bloques">Bloques</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
-          <h4>Recursos</h4>
+          <h2>Recursos</h2>
           <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href={site.repo} target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>

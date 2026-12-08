@@ -9,11 +9,15 @@ const deployment = (process.env.VERCEL_ENV === 'production' && process.env.VERCE
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
 
+const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
+const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
+const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort()
+
 const coreFiles = ['src/lib/feel.tsx', 'src/lib/sound.ts', 'src/lib/canvas.ts', 'src/blocks/blocks.css'].map((path) => file(path))
 write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: núcleo',
   description: 'Resorte global, sonidos sintetizados y estilos base de los bloques.',
-  dependencies: ['motion', 'lucide-react'],
+  dependencies: dependenciesOf(coreFiles.map(({ content }) => content)),
   files: coreFiles,
 })
 const catalog = read('src/blocks/index.ts')
@@ -35,15 +39,15 @@ for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const meta = (k) => index.slice(m.index).match(new RegExp(`${k}: '((?:[^'\\\\]|\\\\.)*)'`))?.[1].replace(/\\'/g, "'") ?? ''
   const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
   const own = file(`src/blocks/${f}`)
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: ['motion', 'lucide-react'], files: [own, ...coreFiles] })
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
   if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, code: own.content })
 }
 const license = file(`${vendor}/LICENSE`)
 for (const [, slug, component, exportName, title, category, description] of vendorRows) {
   const path = `${vendor}/${slug}/${component}.tsx`
   const code = read(path)
-  const imports = [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
-  const dependencies = [...new Set(imports.filter((name) => !name.startsWith('.') && name !== 'react'))].sort()
+  const imports = importNames(code)
+  const dependencies = dependenciesOf([code])
   const styles = imports.filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => {
     const target = posix.join(posix.dirname(path), name)
     return file(target)

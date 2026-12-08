@@ -16,12 +16,22 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
   const [at, setAt] = useState(0)
   const go = useNavigate()
   const input = useRef<HTMLInputElement>(null)
+  const dialog = useRef<HTMLDivElement>(null)
+  const returnFocus = useRef<HTMLElement | null>(null)
   const items = useMemo(() => {
     const all = [...blocks.map((b) => ({ to: `/b/${b.slug}`, name: b.name, hint: b.category })), ...pages]
     const s = q.trim().toLowerCase()
     return s ? all.filter((i) => `${i.name} ${i.hint}`.toLowerCase().includes(s)) : all
   }, [q])
-  useEffect(() => { if (open) { setQ(''); setAt(0); play('pop'); setTimeout(() => input.current?.focus(), 30) } }, [open])
+  useEffect(() => {
+    if (open) {
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      setQ(''); setAt(0); play('pop'); setTimeout(() => input.current?.focus(), 30)
+    } else {
+      returnFocus.current?.focus()
+      returnFocus.current = null
+    }
+  }, [open])
   useEffect(() => setAt(0), [q])
   const pick = (to: string) => { go(to); onClose() }
 
@@ -30,11 +40,19 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
       {open && (
         <motion.div className="palette-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <motion.div
-            className="palette" role="dialog" aria-label="Buscar"
+            className="palette" role="dialog" aria-modal="true" aria-label="Buscar" ref={dialog}
             initial={{ opacity: 0, y: -16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.97 }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => {
               if (e.key === 'Escape') onClose()
+              if (e.key === 'Tab') {
+                const focusable = [...(dialog.current?.querySelectorAll<HTMLElement>('input, button') ?? [])].filter((el) => !el.hasAttribute('disabled'))
+                const first = focusable[0], last = focusable[focusable.length - 1]
+                if (first && last) {
+                  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+                  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+                }
+              }
               if (e.key === 'ArrowDown') { e.preventDefault(); setAt((a) => Math.min(items.length - 1, a + 1)); play('tick') }
               if (e.key === 'ArrowUp') { e.preventDefault(); setAt((a) => Math.max(0, a - 1)); play('tick') }
               if (e.key === 'Enter' && items[at]) pick(items[at].to)
@@ -42,7 +60,7 @@ export default function Palette({ open, onClose }: { open: boolean; onClose: () 
           >
             <div className="palette-input">
               <Search size={16} />
-              <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca un bloque o una página…" />
+              <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca un bloque o una página…" aria-label="Buscar bloques y páginas" />
               <kbd>Esc</kbd>
             </div>
             <ul>

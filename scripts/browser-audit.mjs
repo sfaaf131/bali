@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { chromium } from 'playwright'
+import { AxeBuilder } from '@axe-core/playwright'
 
 const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:5173'
 const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto-mission/browser-audit'
@@ -61,11 +62,12 @@ for (const viewport of viewports) {
         transferSize,
         encodedSize,
         headings: [...document.querySelectorAll('h1,h2,h3')].slice(0, 20).map((h) => ({ level: h.tagName, text: h.textContent?.trim().slice(0, 120) })),
-        buttonsWithoutNames: [...document.querySelectorAll('button')].filter((b) => !b.textContent?.trim() && !b.getAttribute('aria-label') && !b.getAttribute('title')).length,
+        buttonsWithoutNames: [...document.querySelectorAll('button')].filter((b) => !b.textContent?.trim() && !b.getAttribute('aria-label') && !b.getAttribute('aria-labelledby') && !b.getAttribute('title') && !b.closest('label')?.textContent?.trim()).length,
         imagesWithoutAlt: [...document.querySelectorAll('img')].filter((img) => !img.hasAttribute('alt')).length,
-        linksWithoutNames: [...document.querySelectorAll('a')].filter((a) => !a.textContent?.trim() && !a.getAttribute('aria-label') && !a.getAttribute('title')).length,
+        linksWithoutNames: [...document.querySelectorAll('a')].filter((a) => !a.textContent?.trim() && !a.getAttribute('aria-label') && !a.getAttribute('aria-labelledby') && !a.getAttribute('title')).length,
       }
     }).catch((error) => ({ evaluationError: String(error) }))
+    const axe = navigationError ? null : await new AxeBuilder({ page }).analyze().catch((error) => ({ error: String(error) }))
     const screenshot = path.join(outDir, `${viewport.name}-${slug(route)}.png`)
     await page.screenshot({ path: screenshot, fullPage: true }).catch(() => {})
     report.routes.push({
@@ -74,6 +76,8 @@ for (const viewport of viewports) {
       elapsedMs: Date.now() - started,
       navigationError,
       metrics,
+      axeViolations: axe && !axe.error ? axe.violations.map(({ id, impact, help, nodes }) => ({ id, impact, help, nodes: nodes.length })) : [],
+      axeError: axe?.error,
       consoleMessages,
       pageErrors,
       failedRequests,

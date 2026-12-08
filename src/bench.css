@@ -1,6 +1,6 @@
 /* Línea visual 0.4: blanco, gris neutro, tarjetas sin borde y radios amplios. */
 :root {
-  --bg: #ffffff; --surface: #ffffff; --sunken: #f1f1f2; --ink: #17181a; --muted: #73757a; --line: #ececee; --line-strong: #d9dadd;
+  --bg: #ffffff; --surface: #ffffff; --sunken: #f1f1f2; --ink: #17181a; --muted: #60636a; --line: #ececee; --line-strong: #d9dadd;
   --card: #f1f1f2;
   --shadow: 0 1px 2px rgb(23 24 26 / 0.06), 0 10px 28px -14px rgb(23 24 26 / 0.18);
 }
@@ -84,7 +84,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .footer-grid { grid-template-columns: 1.9fr repeat(3, 1fr); width: auto; }
 .wordmark { font: 600 34px var(--display); letter-spacing: -0.035em; } .wordmark span { color: var(--muted); }
 .footer p { font-size: 14.5px; max-width: 30ch; margin-top: 8px; }
-.footer h4 { font: 500 14.5px var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
+.footer h2 { font: 500 14.5px var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
 .footer-grid a:not(.wordmark) { color: var(--muted); font-size: 14.5px; padding: 3px 0; } .footer-grid a:not(.wordmark):hover { color: var(--ink); transform: none; }
 .pulse { display: block; width: calc(100% + 28px); margin: 30px -14px 0; height: clamp(120px, 17vw, 250px); fill: var(--line-strong); mask-image: linear-gradient(#000 40%, transparent); }
 .footer-end { width: auto; border: 0; margin-top: 12px; padding: 0; font: 13.5px var(--sans); }
