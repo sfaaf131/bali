@@ -9,6 +9,10 @@ Guía para agentes de código que usan o modifican Tacto 2.0: 121 bloques React 
 - `/r/<slug>.json`: paquete autocontenido de un bloque, con sus archivos y dependencias.
 - `/llms.txt`: índice legible. `/llms-full.txt`: ficha completa de cada bloque con su código.
 
+- `/r/dna.json` (W3C DTCG 2025.10), `/r/dna-presets.json` y `/r/recipes.json`: identidad de diseño y recetas de disposición.
+- Servidor MCP de solo lectura: `node scripts/mcp-server.mjs` (stdio) o `POST /api/mcp` (HTTP). Herramientas: `search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`.
+- `/dna` es el estudio de identidad de diseño; `npm run vision -- --url <url>` audita una página con navegador real y devuelve un veredicto determinista.
+
 ## Instalación
 
 ```bash

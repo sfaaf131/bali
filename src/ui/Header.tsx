@@ -9,7 +9,7 @@ import { site } from '../lib/site'
 import Palette from './Palette'
 import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
+const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/dna', 'DNA'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
 function Logo() {
   return (

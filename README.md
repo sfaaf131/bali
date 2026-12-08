@@ -7,6 +7,9 @@ Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de mov
 - **5 pieles** (Tacto, Cobalto, Bosque, Chicle, Lima), tema claro y oscuro.
 - **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
 - **Tacto Lab** en `/lab`: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.
+- **Tacto DNA** en `/dna`: identidad de diseño portable en W3C DTCG 2025.10 con validador de contraste y resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
+- **Tacto Connect**: servidor MCP de solo lectura por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
+- **Tacto Vision**: `npm run vision -- --url <url>` audita una página con un navegador real y un veredicto determinista.
 - **Hecho para agentes**: `/llms.txt`, `/llms-full.txt`, el manifiesto estructurado `/r/catalog.json`, un registro compatible con shadcn en `/r/*.json` y la guía [`AGENTS.md`](AGENTS.md).
 - **Tipografías autoalojadas**: el sitio no hace peticiones a terceros.
 - Licencia MIT.
@@ -74,7 +77,7 @@ El resto del código, los textos, el nombre y los sonidos se escribieron para es
 
 Las tipografías (Plus Jakarta Sans, Geist, Geist Mono e Inter) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
 
-El servidor MCP y la skill instalable están en desarrollo. No hacen falta para usar el registro ni `llms.txt` hoy.
+El servidor MCP, Tacto DNA y Tacto Vision ya están incluidos (ver `docs/ARCHITECTURE.md`). Solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro ni `llms.txt`.
 
 ## Contribuir y seguridad
 

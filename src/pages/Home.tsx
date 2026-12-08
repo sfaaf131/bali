@@ -14,7 +14,7 @@ const vendored = blocks.length - own
 
 const faqs = [
   ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos (${own} propios y ${vendored} de Bencho bajo licencia MIT), sonidos sintetizados y un motor de resortes. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
-  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar para agente" con el código, las dependencias y las reglas de uso. El sitio publica llms.txt, llms-full.txt, un manifiesto estructurado en /r/catalog.json y un registro compatible con shadcn. El servidor MCP y la skill siguen en desarrollo y no hacen falta hoy.'],
+  ['¿Cómo lo usa mi agente de código?', 'Hoy hay un servidor MCP de solo lectura (scripts/mcp-server.mjs por stdio y /api/mcp por HTTP), la identidad de diseño Tacto DNA en W3C DTCG 2025.10 (/dna y /r/dna.json), el manifiesto /r/catalog.json, llms.txt y la guía AGENTS.md. Cada bloque trae además un botón "Copiar para agente" con el código, las dependencias y las reglas de uso. Solo la skill instalable para editores sigue en desarrollo.'],
   ['¿Qué es Tacto Lab?', 'Un banco de pruebas donde combinas bloques reales, ajustas el resorte y el tema en vivo, y exportas JSX, tokens CSS o contexto para tu agente.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react. Los sonidos no necesitan archivos: se generan con Web Audio en el navegador.'],
   ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques importados de Bencho conservan su atribución MIT.'],
@@ -84,11 +84,12 @@ export default function Home() {
           </article>
           <article className="spec-panel">
             <h3>Nativo para agentes</h3>
-            <p>Manifiesto estructurado /r/catalog.json, registro compatible con shadcn e índices /llms.txt con dependencias inferidas y reglas de accesibilidad.</p>
+            <p>Servidor MCP de solo lectura (<code>/api/mcp</code> y stdio), identidad de diseño en W3C DTCG 2025.10, manifiesto estructurado e índices con dependencias inferidas. <code>npm run vision</code> audita una URL de forma determinista.</p>
             <ul className="spec-links">
+              <li><Link to="/dna">Tacto DNA &amp; MCP</Link></li>
+              <li><a href="/r/dna.json">/r/dna.json</a></li>
               <li><a href="/r/catalog.json">/r/catalog.json</a></li>
               <li><a href="/llms.txt">/llms.txt</a></li>
-              <li><a href="/llms-full.txt">/llms-full.txt</a></li>
               <li><Link to="/docs#agentes">/docs#agentes</Link></li>
             </ul>
           </article>

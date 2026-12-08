@@ -44,11 +44,11 @@ export default function Footer() {
         </div>
         <div>
           <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/lab">Tacto Lab</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/lab">Tacto Lab</Link><Link to="/dna">Tacto DNA</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h2>Recursos</h2>
-          <Link to="/docs">Documentación</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <Link to="/docs">Documentación</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href="/r/dna.json">dna.json</a><Link to="/dna#mcp">MCP (/api/mcp)</Link><a href={`${site.repo}/blob/main/docs/ARCHITECTURE.md`} target="_blank" rel="noopener noreferrer">Arquitectura</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <Pulse />

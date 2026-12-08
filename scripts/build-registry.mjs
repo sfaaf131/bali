@@ -112,7 +112,9 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Identidad de diseño en W3C DTCG 2025.10](${base}/r/dna.json)
 - [Recetas de disposición](${base}/r/recipes.json)
 - [Aviso MIT de Bencho](${base}/licencias.txt)
-- MCP y skill: en desarrollo.
+- Servidor MCP de solo lectura: \`node scripts/mcp-server.mjs\` (stdio) o \`POST ${base}/api/mcp\` (Streamable HTTP).
+- Auditor visual determinista: \`npm run vision -- --url <url>\`.
+- Skill instalable para editores: en desarrollo.
 `)
 writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
@@ -131,7 +133,7 @@ ${i.meta ? `- Origen: [Bencho](https://bencho.dev) · [MIT](${base}/licencias.tx
 ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
-const routes = ['/', '/bloques', '/lab', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
+const routes = ['/', '/bloques', '/lab', '/dna', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
 

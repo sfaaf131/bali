@@ -82,6 +82,17 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// Sustituye el resorte para una parte del árbol sin tocar el ajuste global (por ejemplo, vistas previas).
+export function FeelOverride({ config, children }: { config: SpringConfig; children: ReactNode }) {
+  const parent = useFeel()
+  const value = useMemo<Ctx>(() => ({ ...parent, spring: { type: 'spring', ...config }, springConfig: config }), [parent, config])
+  return (
+    <FeelContext.Provider value={value}>
+      <MotionConfig reducedMotion="user" transition={value.spring}>{children}</MotionConfig>
+    </FeelContext.Provider>
+  )
+}
+
 export function useFeel() {
   const c = useContext(FeelContext)
   if (!c) throw new Error('useFeel necesita <FeelProvider>')

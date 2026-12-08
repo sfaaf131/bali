@@ -6,7 +6,7 @@ import { blocks } from '../blocks'
 import { play } from '../lib/sound'
 
 const pages = [
-  { to: '/bloques', name: 'Todos los bloques', hint: 'Página' }, { to: '/lab', name: 'Tacto Lab (Playground)', hint: 'Página' }, { to: '/sonidos', name: 'Sonidos', hint: 'Página' },
+  { to: '/bloques', name: 'Todos los bloques', hint: 'Página' }, { to: '/lab', name: 'Tacto Lab (Playground)', hint: 'Página' }, { to: '/dna', name: 'Tacto DNA y MCP', hint: 'Página' }, { to: '/sonidos', name: 'Sonidos', hint: 'Página' },
   { to: '/docs', name: 'Documentación', hint: 'Página' }, { to: '/open-source', name: 'Open source', hint: 'Página' },
   { to: '/novedades', name: 'Novedades', hint: 'Página' },
 ]

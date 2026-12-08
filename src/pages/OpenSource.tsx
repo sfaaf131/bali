@@ -11,7 +11,7 @@ const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
   [FlaskConical, 'Tacto Lab', `Compón los ${blocks.length} bloques (${own} propios y ${blocks.length - own} de Bencho, MIT) en /lab, ajusta la física y el tema en vivo y exporta el resultado.`],
   [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
-  [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt y el manifiesto estructurado en /r/catalog.json.'],
+  [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt, el manifiesto en /r/catalog.json, la identidad de diseño en /r/dna.json y hay un servidor MCP de solo lectura en /api/mcp.'],
   [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
 ] as const
 
@@ -43,7 +43,7 @@ export default function OpenSource() {
           <div className="sheet-col">
             <h2 className="h3">Contribuir</h2>
             <p className="muted">El código vive en <a href={site.repo} target="_blank" rel="noopener noreferrer">{site.repoName}</a>. Antes de proponer un bloque nuevo, revisa las reglas de movimiento, accesibilidad y uso para agentes en la documentación.</p>
-            <p className="muted">Servidor MCP y skill instalable están en desarrollo; no son necesarios para usar el registro actual.</p>
+            <p className="muted">El servidor MCP de solo lectura, Tacto DNA y Tacto Vision ya están incluidos; solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro.</p>
           </div>
         </div>
       </div>

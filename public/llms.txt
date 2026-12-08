@@ -160,4 +160,6 @@
 - [Identidad de diseño en W3C DTCG 2025.10](/r/dna.json)
 - [Recetas de disposición](/r/recipes.json)
 - [Aviso MIT de Bencho](/licencias.txt)
-- MCP y skill: en desarrollo.
+- Servidor MCP de solo lectura: `node scripts/mcp-server.mjs` (stdio) o `POST /api/mcp` (Streamable HTTP).
+- Auditor visual determinista: `npm run vision -- --url <url>`.
+- Skill instalable para editores: en desarrollo.
