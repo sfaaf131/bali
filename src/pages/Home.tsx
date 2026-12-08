@@ -34,16 +34,16 @@ export default function Home() {
         <div className="hero-copy">
           <span className="hero-badge"><span className="eyebrow-dot" aria-hidden="true" /> OPEN SOURCE · MIT · {blocks.length} BLOQUES · 0 KB AUDIO</span>
           <motion.h1 className="hero-title" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>Interfaces que se sienten al tacto.</motion.h1>
-          <p className="hero-sub">Laboratorio interactivo de componentes React con física de resortes real, audio sintetizado con Web Audio y entrega lista para agentes de código.</p>
+          <p className="hero-sub">La capa de inteligencia de diseño open source para software hecho con IA: componentes con física real, una identidad de diseño portable y un compilador que va de la intención al código.</p>
           <div className="hero-actions">
             <Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar {blocks.length} bloques</Link>
-            <Link to="/lab" className="btn">Abrir Lab</Link>
+            <Link to="/create" className="btn">Abrir Create</Link>
             <a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">GitHub</a>
           </div>
           <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/tactile-dial.json`}</Command></div>
           <p className="hero-endpoints">
             <span>{agents.join(' · ')}</span>
-            <span><a href="/llms.txt">/llms.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a></span>
+            <span><a href="/llms.txt">/llms.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a> · <Link to="/open-source">Open source (MIT)</Link></span>
           </p>
         </div>
         <HeroInstrument />
@@ -69,24 +69,30 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap-wide section" aria-labelledby="lab-agentes">
+      <section className="wrap-wide section" aria-labelledby="plataforma">
         <header className="section-head">
           <div>
-            <span className="section-index">02 / LABORATORIO Y AGENTES</span>
-            <h2 id="lab-agentes">Un banco de pruebas y un manifiesto para máquinas</h2>
+            <span className="section-index">02 / PLATAFORMA DE DISEÑO</span>
+            <h2 id="plataforma">De la intención al código, con la misma identidad</h2>
           </div>
         </header>
-        <div className="panel-pair">
+        <div className="platform-grid">
+          <article className="spec-panel">
+            <h3>Tacto Create</h3>
+            <p>Compilador de diseño: describes una aplicación y obtiene tres direcciones, una <code>TactoSpec</code> editable con deshacer y rehacer, y cinco archivos reales. Todo en tu navegador, a $0.</p>
+            <p className="spec-flow">Intención → TactoSpec → Código</p>
+            <Link to="/create" className="btn btn-solid btn-sm">Abrir Tacto Create</Link>
+          </article>
           <article className="spec-panel">
             <h3>Tacto Lab</h3>
             <p>Combina bloques reales, ajusta la física de resortes y el tema en vivo, y exporta JSX, tokens CSS o contexto completo para tu agente.</p>
             <Link to="/lab" className="btn btn-solid btn-sm">Abrir Tacto Lab</Link>
           </article>
           <article className="spec-panel">
-            <h3>Nativo para agentes</h3>
-            <p>Servidor MCP de solo lectura (<code>/api/mcp</code> y stdio), identidad de diseño en W3C DTCG 2025.10, manifiesto estructurado e índices con dependencias inferidas. <code>npm run vision</code> audita una URL de forma determinista.</p>
+            <h3>Tacto DNA y MCP</h3>
+            <p>Identidad de diseño en W3C DTCG 2025.10 y un servidor MCP de solo lectura con nueve herramientas (<code>/api/mcp</code> y stdio). <code>npm run vision</code> y <code>npm run upgrade-audit</code> auditan tu código.</p>
             <ul className="spec-links">
-              <li><Link to="/dna">Tacto DNA &amp; MCP</Link></li>
+              <li><Link to="/dna">/dna</Link></li>
               <li><a href="/r/dna.json">/r/dna.json</a></li>
               <li><a href="/r/catalog.json">/r/catalog.json</a></li>
               <li><a href="/llms.txt">/llms.txt</a></li>

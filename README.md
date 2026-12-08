@@ -8,7 +8,10 @@ Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de mov
 - **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
 - **Tacto Lab** en `/lab`: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.
 - **Tacto DNA** en `/dna`: identidad de diseño portable en W3C DTCG 2025.10 con validador de contraste y resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
-- **Tacto Connect**: servidor MCP de solo lectura por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
+- **Tacto Create** en `/create`: compilador de diseño (intención → `TactoSpec v1` → cinco archivos reales) con tres direcciones, edición con deshacer y rehacer y proyectos locales, todo en el navegador y a coste $0.
+- **Tacto Connect**: servidor MCP de solo lectura con nueve herramientas (incluye `compile_design_spec`, `validate_design_spec` y `audit_existing_css`) por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
+- **Tacto Upgrade**: `npm run upgrade-audit -- --dir <carpeta>` analiza CSS y TSX de forma estática y de solo lectura.
+- **`/api/engine`**: compilación determinista y estimación de costes; la generación con LLM sigue inactiva sin `TACTO_AI_API_KEY` en el servidor. `src/platform/billing.ts` modela la economía por unidad; no hay ningún procesador de pagos activo.
 - **Tacto Vision**: `npm run vision -- --url <url>` audita una página con un navegador real y un veredicto determinista.
 - **Hecho para agentes**: `/llms.txt`, `/llms-full.txt`, el manifiesto estructurado `/r/catalog.json`, un registro compatible con shadcn en `/r/*.json` y la guía [`AGENTS.md`](AGENTS.md).
 - **Tipografías autoalojadas**: el sitio no hace peticiones a terceros.

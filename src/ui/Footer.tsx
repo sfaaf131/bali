@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/lab">Tacto Lab</Link><Link to="/dna">Tacto DNA</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/create">Tacto Create</Link><Link to="/lab">Tacto Lab</Link><Link to="/dna">Tacto DNA</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h2>Recursos</h2>

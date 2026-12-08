@@ -9,7 +9,8 @@ import { site } from '../lib/site'
 import Palette from './Palette'
 import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/dna', 'DNA'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
+const nav = [['/bloques', 'Bloques'], ['/create', 'Create'], ['/lab', 'Lab'], ['/dna', 'DNA'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs']]
+const mobileNav = [...nav, ['/open-source', 'Open source']]
 
 function Logo() {
   return (
@@ -76,7 +77,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
           >
-            {nav.map(link)}
+            {mobileNav.map(link)}
           </motion.nav>
         )}
       </AnimatePresence>

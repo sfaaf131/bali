@@ -16,7 +16,8 @@
     "mcp": "node scripts/mcp-server.mjs",
     "vision": "node scripts/tacto-vision.mjs",
     "test:vision": "node --test scripts/vision.test.mjs",
-    "upgrade-audit": "node scripts/tacto-upgrade.mjs"
+    "upgrade-audit": "node scripts/tacto-upgrade.mjs",
+    "benchmark:consistency": "node scripts/cross-model-benchmark.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

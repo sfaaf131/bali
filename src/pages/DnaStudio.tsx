@@ -21,6 +21,9 @@ const tools = [
   ['get_layout_recipe', 'Recetas de disposición con rejilla, reglas y antipatrones.'],
   ['inspect_design_consistency', 'Contraste WCAG, resorte y geometría de una identidad.'],
   ['export_design_context', 'Resumen en Markdown para un agente con los bloques elegidos.'],
+  ['compile_design_spec', 'Compila una intención en una TactoSpec v1 validada, con archivos opcionales.'],
+  ['validate_design_spec', 'Valida una TactoSpec: estructura, bloques reales, contraste y resorte.'],
+  ['audit_existing_css', 'Auditoría estática de CSS y TSX existentes con Tacto Upgrade.'],
 ]
 type Mode = 'claro' | 'oscuro'
 type Tab = (typeof tabs)[number][0]

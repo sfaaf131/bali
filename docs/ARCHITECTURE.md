@@ -10,8 +10,12 @@ Este documento separa lo que existe y se puede comprobar hoy de lo que está pre
 | Registro | Paquetes compatibles con shadcn y manifiesto `/r/catalog.json` | `public/r/`, `scripts/build-registry.mjs` | `npm run registry` y `npm test` |
 | Tacto Lab | Banco de composición con física y tema en vivo y exportación | `src/pages/Lab.tsx` | `/lab` |
 | Tacto DNA | Identidad de diseño en W3C DTCG 2025.10, cinco pieles, recetas de disposición, validador de contraste y resorte | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` (contraste WCAG y física calculados, sin puntuaciones inventadas) |
-| Tacto Connect | Servidor MCP de solo lectura por stdio y por HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` ejecuta una sesión real |
+| Tacto Connect | Servidor MCP de solo lectura con nueve herramientas por stdio y por HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` ejecuta una sesión real |
 | Tacto Vision | Auditor determinista de calidad visual en un navegador real | `scripts/tacto-vision.mjs` | `npm run test:vision`: una página con defectos falla y la reparada pasa |
+| Tacto Create | Compilador de diseño: intención → `TactoSpec v1` → cinco archivos, con tres direcciones, validación y proyectos locales | `src/platform/compiler.ts`, `src/pages/CreateStudio.tsx`, `src/lib/projects.ts` | `/create` y `scripts/unit.test.mjs` |
+| Tacto Upgrade | Análisis estático y de solo lectura de CSS y TSX | `src/platform/upgrade.ts`, `scripts/tacto-upgrade.mjs` | `npm run upgrade-audit` y `scripts/unit.test.mjs` |
+| API del motor | Compilación determinista y estimación de costes; `generate` responde 503 sin clave | `api/engine.mjs` | `scripts/mcp.test.mjs` |
+| Economía por unidad | Libro de créditos idempotente y simulador de márgenes; solo modelado, sin procesador de pagos | `src/platform/billing.ts` | `scripts/unit.test.mjs` |
 | Guía para agentes | Reglas de uso y contribución | `AGENTS.md`, `/llms.txt`, `/llms-full.txt` | Pruebas del registro |
 
 Tacto Vision mide seis dimensiones sin juicio subjetivo: desbordamiento de diseño, jerarquía tipográfica, accesibilidad (axe y objetivos táctiles), consistencia con la identidad (tokens calculados frente al archivo DTCG), medios y privacidad (imágenes rotas, errores, peticiones externas) y rendimiento (LCP, CLS y tareas largas). El veredicto es `fail` si hay errores, `warn` si solo hay avisos y `pass` si no hay nada. No hay puntuación numérica.
@@ -20,7 +24,7 @@ Tacto Vision mide seis dimensiones sin juicio subjetivo: desbordamiento de dise�
 
 - **`src/platform/ai-engine.ts`**: selector de modelos, estimador de coste y bucle de reparación acotado. Es código puro, sin claves ni respuestas simuladas. No llama a ningún proveedor: para usarlo hay que aportar un adaptador `repair`. Sin adaptador, el bucle se detiene con `status: 'unconfigured'` y no inventa código.
 - **Uso con claves propias (BYOK)**: quien quiera generación asistida conecta su proveedor y paga directamente. Tacto no guarda claves ni código ajeno.
-- **Hoja de ruta, sin construir**: Tacto Create (generación alojada), bucle multimodal de reparación gestionado y proyectos de usuario alojados. Nada de esto está implementado ni se promete con fecha.
+- **Hoja de ruta, sin construir**: generación alojada con LLM para Tacto Create, bucle multimodal de reparación gestionado y proyectos de usuario alojados. Nada de esto está implementado ni se promete con fecha.
 
 ## 3. Economía por unidad
 
