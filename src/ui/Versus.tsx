@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Check, Heart, Trash2 } from 'lucide-react'
-import SpringSwitch from '../blocks/SpringSwitch'
-import ProgressButton from '../blocks/ProgressButton'
-import Checklist from '../blocks/Checklist'
-import HoldButton from '../blocks/HoldButton'
+const SpringSwitch = lazy(() => import('../blocks/SpringSwitch'))
+const ProgressButton = lazy(() => import('../blocks/ProgressButton'))
+const Checklist = lazy(() => import('../blocks/Checklist'))
+const HoldButton = lazy(() => import('../blocks/HoldButton'))
 
 // La columna "sin" es lo que suele entregar un agente sin guía: funciona, pero no responde al tacto.
 function Plain() {
@@ -42,12 +42,14 @@ export default function Versus() {
       </article>
       <article className="vs-col" data-side="con">
         <header><span><Heart size={12} fill="currentColor" /> Con Tacto</span><p>Cede al pulsar, confirma al soltar y suena. Los mismos cuatro controles.</p></header>
-        <div className="vs-grid">
-          <div><SpringSwitch /></div>
-          <div><ProgressButton /></div>
-          <div><Checklist /></div>
-          <div><HoldButton /></div>
-        </div>
+        <Suspense fallback={null}>
+          <div className="vs-grid">
+            <div><SpringSwitch /></div>
+            <div><ProgressButton /></div>
+            <div><Checklist /></div>
+            <div><HoldButton /></div>
+          </div>
+        </Suspense>
       </article>
     </div>
   )

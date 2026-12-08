@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
@@ -6,10 +6,8 @@ import { blocks, bySlug, featured, type Block } from '../blocks'
 import { soundNames, play } from '../lib/sound'
 import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
-import { FeelPicker, Reveal, SkinPicker } from '../ui/bits'
+import { Command, FeelPicker, Reveal, SkinPicker } from '../ui/bits'
 import { SKINS } from '../lib/feel'
-import KpiCard from '../blocks/KpiCard'
-import Rating from '../blocks/Rating'
 import { AgentTerminal, SoundPads, SpringCurve } from '../ui/widgets'
 import Studio from '../ui/Studio'
 import Versus from '../ui/Versus'
@@ -23,6 +21,8 @@ const faqs = [
   ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
 ]
 
+const KpiCard = lazy(() => import('../blocks/KpiCard'))
+const Rating = lazy(() => import('../blocks/Rating'))
 const agents = [[Terminal, 'Claude Code'], [MousePointer2, 'Cursor'], [Code2, 'Codex'], [Bot, 'Devin']] as const
 
 export default function Home() {
@@ -41,6 +41,7 @@ export default function Home() {
         </motion.ul>
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
           <div className="hero-actions"><Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link><a href={site.repo} target="_blank" rel="noreferrer" className="btn">GitHub</a></div>
+          <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command></div>
         </motion.div>
         <p className="hero-note">{blocks.length} bloques MIT · {soundNames.length} sonidos · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
       </section>
@@ -77,7 +78,7 @@ export default function Home() {
         </Reveal>
         <Reveal className="cell" delay={0.05}>
           <header><h3>Cinco pieles</h3><p>Color, radios y tipografía cambian con unas pocas variables. Elige una y mira toda la página.</p></header>
-          <div className="cell-body cell-skins"><SkinPicker labels id="home" /><div><KpiCard /><Rating /></div></div>
+          <div className="cell-body cell-skins"><SkinPicker labels id="home" /><Suspense fallback={null}><div><KpiCard /><Rating /></div></Suspense></div>
         </Reveal>
         <Reveal className="cell cell-wide">
           <header><h3>Vivo al tacto</h3><p>Los mismos cuatro controles, sin y con Tacto. Pruébalos.</p></header>
