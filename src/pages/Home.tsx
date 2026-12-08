@@ -1,59 +1,107 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
-import { blocks, bySlug, featured, type Block } from '../blocks'
-import { soundNames, play } from '../lib/sound'
+import { ChevronDown } from 'lucide-react'
+import { blocks, bySlug, type Block } from '../blocks'
+import { play } from '../lib/sound'
 import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
+import HeroInstrument from '../ui/HeroInstrument'
 import { Command } from '../ui/bits'
-import { SKINS } from '../lib/feel'
+
+const own = blocks.filter((b) => !b.origin).length
+const vendored = blocks.length - own
 
 const faqs = [
-  ['¿Qué es Tacto?', 'Una colección open source de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.'],
-  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar prompt" con el código, las dependencias y las reglas de uso. El sitio publica además un llms.txt con el índice completo. También hay un registro compatible con shadcn. El servidor MCP y la skill están en desarrollo.'],
+  ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos (${own} propios y ${vendored} de Bencho bajo licencia MIT), sonidos sintetizados y un motor de resortes. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
+  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar prompt" con el código, las dependencias y las reglas de uso. El sitio publica llms.txt, llms-full.txt, un manifiesto estructurado en /r/catalog.json y un registro compatible con shadcn. El servidor MCP y la skill siguen en desarrollo y no hacen falta hoy.'],
+  ['¿Qué es Tacto Lab?', 'Un banco de pruebas donde combinas bloques reales, ajustas el resorte y el tema en vivo, y exportas JSX, tokens CSS o contexto para tu agente.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react. Los sonidos no necesitan archivos: se generan con Web Audio en el navegador.'],
   ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques importados de Bencho conservan su atribución MIT.'],
   ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
-  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
+  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes (Calma, Elástico y Seco) y dos controles para afinar la rigidez y la amortiguación del resorte global en vivo. Cinco pieles cambian además el color y la tipografía.'],
 ]
 
-const agents = [[Terminal, 'Claude Code'], [MousePointer2, 'Cursor'], [Code2, 'Codex'], [Bot, 'Devin']] as const
+const specimens = ['split-diff-scrubber', 'prompt-box', 'tool-approval', 'hold-button', 'elastic-slider', 'magnetic-button', 'voice-orb', 'bar-chart', 'sort-list']
+const agents = ['Claude Code', 'Cursor', 'Codex', 'Devin']
 
 export default function Home() {
   const [faq, setFaq] = useState<number | null>(null)
-  const shown = featured.map((s) => bySlug(s)).filter((b): b is Block => !!b)
+  const shown = specimens.map((s) => bySlug(s)).filter((b): b is Block => !!b)
   return (
     <>
-      <section className="hero">
-        <i className="hero-dots" data-side="l" aria-hidden /><i className="hero-dots" data-side="r" aria-hidden />
-        <motion.h1 className="display" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Bloques de interfaz vivos <br />para agentes de código</motion.h1>
-        <motion.p className="lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
-          Una librería <b>open source</b> de <b>componentes React interactivos</b> y <b>microinteracciones</b> que tu agente puede instalar, listos para cualquier proyecto.
-        </motion.p>
-        <motion.ul className="hero-agents" aria-label="Funciona con" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}>
-          {agents.map(([Icon, name]) => <li key={name} title={name}><Icon size={15} /><span>{name}</span></li>)}
-        </motion.ul>
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
-          <div className="hero-actions"><Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link><a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a></div>
-          <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command></div>
-        </motion.div>
-        <p className="hero-note">{blocks.length} bloques MIT · {soundNames.length} sonidos · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
-      </section>
-
-      <section className="bleed">
-        <div className="masonry">
-          {shown.map((b, i) => <div key={b.slug}><BlockCard block={b} index={i} /></div>)}
+      <section className="hero-split wrap-wide">
+        <div className="hero-copy">
+          <span className="hero-badge"><span className="eyebrow-dot" aria-hidden="true" /> OPEN SOURCE · MIT · {blocks.length} BLOQUES · 0 KB AUDIO</span>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>Interfaces que se sienten al tacto.</motion.h1>
+          <p className="hero-sub">Laboratorio interactivo de componentes React con física de resortes real, audio sintetizado con Web Audio y entrega lista para agentes de código.</p>
+          <div className="hero-actions">
+            <Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar {blocks.length} bloques</Link>
+            <Link to="/lab" className="btn">Abrir Lab</Link>
+            <a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">GitHub</a>
+          </div>
+          <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/tactile-dial.json`}</Command></div>
+          <p className="hero-endpoints">
+            <span>{agents.join(' · ')}</span>
+            <span><a href="/llms.txt">/llms.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a></span>
+          </p>
         </div>
-        <div className="more"><Link to="/bloques" className="btn" onClick={() => play('tick')}>Todos los bloques</Link></div>
+        <HeroInstrument />
       </section>
 
-      <section className="faq">
-        <h2>Preguntas</h2>
+      <section className="wrap-wide section" aria-labelledby="originales">
+        <header className="section-head">
+          <div>
+            <span className="section-index">01 / ORIGINALES DE TACTO</span>
+            <h2 id="originales">Diseñados desde cero para responder al gesto</h2>
+          </div>
+          <nav className="section-jump" aria-label="Filtrar por origen">
+            <Link to="/bloques?origen=tacto">Ver los {own} propios</Link>
+            <Link to="/bloques?origen=bencho">Bencho MIT ({vendored})</Link>
+          </nav>
+        </header>
+        <div className="specimen-grid">
+          {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} compact />)}
+        </div>
+        <div className="section-cta">
+          <Link to="/bloques" className="btn btn-solid" onClick={() => play('tick')}>Explorar los {blocks.length} bloques</Link>
+          <Link to="/lab" className="btn">Abrir Tacto Lab</Link>
+        </div>
+      </section>
+
+      <section className="wrap-wide section" aria-labelledby="lab-agentes">
+        <header className="section-head">
+          <div>
+            <span className="section-index">02 / LABORATORIO Y AGENTES</span>
+            <h2 id="lab-agentes">Un banco de pruebas y un manifiesto para máquinas</h2>
+          </div>
+        </header>
+        <div className="panel-pair">
+          <article className="spec-panel">
+            <h3>Tacto Lab</h3>
+            <p>Combina bloques reales, ajusta la física de resortes y el tema en vivo, y exporta JSX, tokens CSS o contexto completo para tu agente.</p>
+            <Link to="/lab" className="btn btn-solid btn-sm">Abrir Tacto Lab</Link>
+          </article>
+          <article className="spec-panel">
+            <h3>Nativo para agentes</h3>
+            <p>Manifiesto estructurado /r/catalog.json, registro compatible con shadcn e índices /llms.txt con dependencias inferidas y reglas de accesibilidad.</p>
+            <ul className="spec-links">
+              <li><a href="/r/catalog.json">/r/catalog.json</a></li>
+              <li><a href="/llms.txt">/llms.txt</a></li>
+              <li><a href="/llms-full.txt">/llms-full.txt</a></li>
+              <li><Link to="/docs#agentes">/docs#agentes</Link></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section className="faq" aria-labelledby="preguntas">
+        <span className="section-index">03 / PREGUNTAS</span>
+        <h2 id="preguntas">Preguntas frecuentes</h2>
         {faqs.map(([q, a], i) => (
           <div key={q} className="faq-item" data-open={faq === i}>
             <button type="button" aria-expanded={faq === i} onClick={() => { setFaq(faq === i ? null : i); play('tick') }}>
-              {q}<motion.span animate={{ rotate: faq === i ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
+              {q}<motion.span animate={{ rotate: faq === i ? 180 : 0 }}><ChevronDown size={16} aria-hidden /></motion.span>
             </button>
             <AnimatePresence initial={false}>
               {faq === i && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><p>{a}</p></motion.div>}

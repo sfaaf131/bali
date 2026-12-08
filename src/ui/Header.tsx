@@ -3,18 +3,19 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { GitBranch, Menu, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { useFeel } from '../lib/feel'
+import { useLabSlugs } from '../lib/lab'
 import { play } from '../lib/sound'
 import { site } from '../lib/site'
 import Palette from './Palette'
 import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source'], ['/novedades', 'Novedades']]
+const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
 function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="Tacto, inicio">
+    <Link to="/" className="logo" title="Tacto, inicio">
       <motion.span className="logo-mark" whileHover={{ rotate: 90 }} whileTap={{ scale: 0.85 }}><i /></motion.span>
-      tacto
+      tacto<span className="logo-ver" aria-hidden="true">2.0</span>
     </Link>
   )
 }
@@ -27,6 +28,10 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const navOpen = openedAtPath === pathname
+  const [labSlugs] = useLabSlugs()
+  const link = ([to, label]: string[]) => (
+    <NavLink key={to} to={to}>{label}{to === '/lab' && labSlugs.length > 0 && <b className="nav-count" aria-label={`${labSlugs.length} bloques en el Lab`}>{labSlugs.length}</b>}</NavLink>
+  )
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o) } }
     const scroll = () => setScrolled(window.scrollY > 12)
@@ -45,7 +50,7 @@ export default function Header() {
         <div className="header-in">
           <Logo />
           <nav className="nav" aria-label="Principal">
-            {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            {nav.map(link)}
           </nav>
           <button type="button" className="search" aria-label="Buscar bloques Ctrl K" onClick={() => setOpen(true)}>
             <Search size={14} /> <span>Buscar bloques</span> <kbd>Ctrl K</kbd>
@@ -71,7 +76,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
           >
-            {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            {nav.map(link)}
           </motion.nav>
         )}
       </AnimatePresence>

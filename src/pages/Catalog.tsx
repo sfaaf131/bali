@@ -12,22 +12,23 @@ export default function Catalog() {
   const [params, setParams] = useSearchParams()
   const cat = (categories.find((c) => c === params.get('cat')) ?? 'Todos') as Category | 'Todos'
   const q = params.get('q') ?? ''
+  const origin = params.get('origen') === 'tacto' || params.get('origen') === 'bencho' ? params.get('origen') : null
   const update = (next: { cat?: Category | 'Todos'; q?: string }) => {
     const c = next.cat ?? cat, query = next.q ?? q
     const out: Record<string, string> = {}
     if (c !== 'Todos') out.cat = c
     if (query) out.q = query
+    if (origin) out.origen = origin
     setParams(out, { replace: true, preventScrollReset: true })
   }
   const setCat = (c: Category | 'Todos') => update({ cat: c })
   const setQ = (v: string) => update({ q: v })
-  const filtered = cat !== 'Todos' || q.trim() !== ''
+  const filtered = cat !== 'Todos' || q.trim() !== '' || origin !== null
   const needle = fold(q.trim())
-  const shown = blocks.filter((b) => (cat === 'Todos' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
+  const shown = blocks.filter((b) => (cat === 'Todos' || b.category === cat) && (origin === null || (origin === 'bencho') === !!b.origin) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
   return (
     <>
       <section className="hero hero-sm">
-        <i className="hero-dots" data-side="r" aria-hidden />
         <h1 className="display">Bloques interactivos</h1>
         <p className="lead"><b>{blocks.length} componentes React open source</b>, vivos y ajustables. Abre cualquiera para afinarlo y <b>copiar su código</b>.</p>
       </section>
@@ -45,7 +46,7 @@ export default function Catalog() {
             <label className="field"><Search size={14} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrar…" aria-label="Filtrar bloques" />{q && <button type="button" className="field-clear" aria-label="Limpiar búsqueda" onClick={() => setQ('')}><X size={13} /></button>}</label>
           </div>
         </div>
-        {filtered && <p className="catalog-status" aria-live="polite">Mostrando {shown.length} de {blocks.length} bloques</p>}
+        {filtered && <p className="catalog-status" aria-live="polite">Mostrando {shown.length} de {blocks.length} bloques{origin && <> · origen {origin === 'tacto' ? 'Tacto' : 'Bencho (MIT)'} <button type="button" className="tb-link" onClick={() => setParams({ ...(cat !== 'Todos' ? { cat } : {}), ...(q ? { q } : {}) }, { replace: true, preventScrollReset: true })}>Quitar</button></>}</p>}
         <div className="masonry" data-wide={shown.length > 0 && shown.every((b) => b.wide)}>
           <AnimatePresence initial={false} mode="popLayout">
             {shown.map((b, i) => (

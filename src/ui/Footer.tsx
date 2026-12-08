@@ -28,29 +28,31 @@ function Pulse() {
   )
 }
 
+const flagship = [['dial', 'tactile-dial', 'Dial con muescas'], ['pill', 'morph-pill', 'Píldora de estado'], ['radial', 'radial-menu', 'Menú radial'], ['deck', 'inertia-deck', 'Mazo con inercia'], ['diff', 'split-diff-scrubber', 'Revisión de diff'], ['prompt', 'prompt-box', 'Caja de prompt']] as const
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <Link to="/" className="wordmark">tacto<span>.ui</span></Link>
-          <p>Bloques React interactivos y microinteracciones, vivos y listos para ajustar.</p>
+          <Link to="/" className="wordmark">tacto<span>2.0</span></Link>
+          <p>Laboratorio de componentes React con física de resortes real, sonidos sintetizados y entrega lista para agentes.</p>
         </div>
         <div>
-          <h2>Bloques</h2>
-          {blocks.slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
+          <h2>Insignia</h2>
+          {flagship.map(([key, slug, name]) => <Link key={key} to={`/b/${slug}`}>{name}</Link>)}
         </div>
         <div>
           <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/lab">Tacto Lab</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h2>Recursos</h2>
-          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <Link to="/docs">Documentación</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <Pulse />
-      <div className="footer-end"><span>© 2026 Tacto</span><span>Código abierto bajo licencia MIT.</span></div>
+      <div className="footer-end"><span>© 2026 Tacto · {blocks.length} bloques</span><span>Código abierto bajo licencia MIT.</span></div>
     </footer>
   )
 }
