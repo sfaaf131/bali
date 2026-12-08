@@ -1,16 +1,13 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
+import { Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
 import { blocks, bySlug, featured, type Block } from '../blocks'
 import { soundNames, play } from '../lib/sound'
 import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
-import { Command, FeelPicker, Reveal, SkinPicker } from '../ui/bits'
+import { Command } from '../ui/bits'
 import { SKINS } from '../lib/feel'
-import { AgentTerminal, SoundPads, SpringCurve } from '../ui/widgets'
-import Studio from '../ui/Studio'
-import Versus from '../ui/Versus'
 
 const faqs = [
   ['¿Qué es Tacto?', 'Una colección open source de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.'],
@@ -21,8 +18,6 @@ const faqs = [
   ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
 ]
 
-const KpiCard = lazy(() => import('../blocks/KpiCard'))
-const Rating = lazy(() => import('../blocks/Rating'))
 const agents = [[Terminal, 'Claude Code'], [MousePointer2, 'Cursor'], [Code2, 'Codex'], [Bot, 'Devin']] as const
 
 export default function Home() {
@@ -51,39 +46,6 @@ export default function Home() {
           {shown.map((b, i) => <div key={b.slug}><BlockCard block={b} index={i} /></div>)}
         </div>
         <div className="more"><Link to="/bloques" className="btn" onClick={() => play('tick')}>Todos los bloques</Link></div>
-      </section>
-
-      <section className="bleed">
-        <div className="banner dark-scope">
-          <Reveal>
-            <h2>Tacto <span>en vivo</span></h2>
-            <p>Una sesión de agente completa, armada solo con bloques de la librería. Pasa el cursor y toma el control.</p>
-          </Reveal>
-          <Reveal className="banner-studio"><Studio /></Reveal>
-        </div>
-      </section>
-
-      <section className="bleed bento">
-        <Reveal className="cell">
-          <header><h3>Movimiento como sistema</h3><p>Un solo resorte gobierna todos los bloques. Cámbialo y mira la curva real.</p></header>
-          <div className="cell-body"><SpringCurve /><FeelPicker id="bento" /></div>
-        </Reveal>
-        <Reveal className="cell" delay={0.05}>
-          <header><h3>Sonidos de Tacto <Link to="/sonidos" aria-label="Ver todos los sonidos"><ArrowRight size={14} /></Link></h3><p>{soundNames.length} sonidos sintetizados, sin archivos. Pulsa uno para oírlo.</p></header>
-          <div className="cell-body"><SoundPads names={['tick', 'pop', 'on', 'success', 'send', 'error']} /></div>
-        </Reveal>
-        <Reveal className="cell">
-          <header><h3>Hecho para agentes</h3><p>Cada bloque declara cuándo usarlo, cuándo no y qué no debe tocar el agente.</p></header>
-          <div className="cell-body"><AgentTerminal /></div>
-        </Reveal>
-        <Reveal className="cell" delay={0.05}>
-          <header><h3>Cinco pieles</h3><p>Color, radios y tipografía cambian con unas pocas variables. Elige una y mira toda la página.</p></header>
-          <div className="cell-body cell-skins"><SkinPicker labels id="home" /><Suspense fallback={null}><div><KpiCard /><Rating /></div></Suspense></div>
-        </Reveal>
-        <Reveal className="cell cell-wide">
-          <header><h3>Vivo al tacto</h3><p>Los mismos cuatro controles, sin y con Tacto. Pruébalos.</p></header>
-          <Versus />
-        </Reveal>
       </section>
 
       <section className="faq">

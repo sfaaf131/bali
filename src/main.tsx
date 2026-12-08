@@ -12,7 +12,6 @@ import { FeelProvider } from './lib/feel'
 import App from './App'
 import './styles.css'
 import './blocks/blocks.css'
-import './studio.css'
 import './site.css'
 import './bench.css'
 

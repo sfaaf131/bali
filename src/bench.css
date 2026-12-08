@@ -74,7 +74,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .vs-col header { min-height: 0; padding: 16px 20px; } .vs-col header p { font-size: 13.5px; }
 
 /* preguntas */
-.faq { width: min(640px, 100% - 40px); margin: 110px auto 0; }
+.faq { width: min(640px, 100% - 40px); margin: 72px auto 0; }
 .faq h2 { font: 500 26px var(--display); letter-spacing: -0.02em; text-align: center; margin-bottom: 26px; }
 .faq-item button { padding: 17px 0; font: 450 15px var(--sans); letter-spacing: 0; }
 .faq-item p { font-size: 14.5px; padding-bottom: 18px; }
