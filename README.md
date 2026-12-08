@@ -53,14 +53,19 @@ Requiere Node 24 (recomendado) o 22.18+; `npm test` ejecuta archivos TypeScript 
 npm install
 npm run dev            # http://localhost:5173
 npm run registry       # regenera public/r, llms*.txt, robots.txt y sitemap.xml
-npm test               # pruebas del registro y unitarias
+npm test               # pruebas del registro, unitarias y del servidor MCP
+npm run test:vision    # prueba de Tacto Vision en Chromium (página con defectos frente a la reparada)
 npm run lint
 npm run build
 npm run audit:blocks   # revisa en un navegador las 121 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
 npm run audit:browser  # auditoría de rutas con capturas y axe-core
+npm run mcp            # servidor MCP de solo lectura por stdio
+npm run vision -- --url <url>              # auditoría visual determinista de una URL
+npm run upgrade-audit -- --dir <carpeta>   # análisis estático de CSS y TSX
+npm run benchmark:consistency              # banco de pruebas controlado de consistencia de diseño
 ```
 
-`TACTO_URL` define el origen de los enlaces absolutos al regenerar los índices fuera de Vercel.
+`TACTO_URL` define el origen de los enlaces absolutos al regenerar los índices fuera de Vercel. Las variables opcionales están en [`.env.example`](.env.example).
 
 ## Estructura
 
@@ -81,6 +86,14 @@ El resto del código, los textos, el nombre y los sonidos se escribieron para es
 Las tipografías (Plus Jakarta Sans, Geist, Geist Mono e Inter) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
 
 El servidor MCP, Tacto DNA y Tacto Vision ya están incluidos (ver `docs/ARCHITECTURE.md`). Solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro ni `llms.txt`.
+
+## Documentación
+
+- [`CHANGELOG.md`](CHANGELOG.md): qué cambió en cada versión.
+- [`ROADMAP.md`](ROADMAP.md): qué existe hoy y qué está en desarrollo.
+- [`AGENTS.md`](AGENTS.md): reglas para agentes de código.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arquitectura, economía por unidad y seguridad.
+- [`docs/STRIPE_CHECKLIST.md`](docs/STRIPE_CHECKLIST.md): lista para una futura activación de Stripe, que hoy está diferida.
 
 ## Contribuir y seguridad
 

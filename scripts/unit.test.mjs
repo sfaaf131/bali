@@ -121,7 +121,7 @@ test('CI workflow runs the release gates', () => {
 })
 
 test('open-source maintainer files are present', () => {
-  for (const file of ['README.md', 'AGENTS.md', 'LICENSE', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.yml', '.github/ISSUE_TEMPLATE/block_request.yml', '.github/ISSUE_TEMPLATE/config.yml']) {
+  for (const file of ['README.md', 'AGENTS.md', 'CHANGELOG.md', 'ROADMAP.md', 'LICENSE', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.yml', '.github/ISSUE_TEMPLATE/block_request.yml', '.github/ISSUE_TEMPLATE/config.yml']) {
     assert.ok(read(file).trim().length > 0, file)
   }
 })

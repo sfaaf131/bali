@@ -15,6 +15,8 @@ const entries = [
     'Tacto Create en /create: compilador de diseño de intención a TactoSpec v1 y cinco archivos reales, con tres direcciones, edición con deshacer y rehacer, proyectos locales y todo a $0.000.',
     'Tacto Upgrade (npm run upgrade-audit), api/engine.mjs con compilación determinista y estimación de costes, y billing.ts con la economía por unidad modelada (sin procesador de pagos activo).',
     'Tacto Vision: auditor determinista de calidad visual con navegador real (npm run vision).',
+    'Tema y piel aplicados antes del primer pintado con un script externo (public/theme-init.js), sin JavaScript en línea y compatible con la CSP estricta.',
+    'Límites comerciales honestos: la economía por unidad y la frontera del proveedor de pagos están modeladas, pero Stripe y los pagos en vivo siguen diferidos (docs/STRIPE_CHECKLIST.md).',
   ] },
   { v: '1.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Lanzamiento open source MIT', items: ['Distribución open source bajo licencia MIT para los 116 bloques.', 'Tipografías autoalojadas, sin peticiones a terceros.', 'Encabezados CSP y de seguridad, y metadatos sociales Open Graph.', 'Navegación móvil, foco dentro de los modales y contraste WCAG AA.', 'Inferencia exacta de dependencias en el registro y resaltado de código sin dangerouslySetInnerHTML.'] },
   { v: '0.4.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 84 a 116 bloques y nueva línea visual', items: ['Importación de 43 bloques MIT de Bencho, retirando los equivalentes propios.', 'Línea visual clara con ficha tipo banco de trabajo.', 'Carga bajo demanda del código y de los demos.'] },
