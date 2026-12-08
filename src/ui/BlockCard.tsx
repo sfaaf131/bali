@@ -28,7 +28,7 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   const ref = useRef<HTMLElement>(null)
   // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
-  const seen = useInView(ref, { margin: '500px' })
+  const seen = useInView(ref, { margin: '160px' })
   const [measured, setMeasured] = useState(0)
   useEffect(() => {
     if (!seen || !ref.current) return

@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { after, before, test } from 'node:test'
 import { DNA_PRESETS, toAgentContext, toCssTokens, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import * as runtime from './dna-runtime.mjs'
+import { hasForbiddenKeys } from '../api/_guard.mjs'
 import engine from '../api/engine.mjs'
 import handler, { createRateLimiter } from '../api/mcp.mjs'
 
@@ -215,7 +216,7 @@ test('http endpoint supports pre-parsed req.body like Vercel serverless runtime'
   const headers = {}
   let body = ''
   const res = { statusCode: 0, setHeader(k, v) { headers[k.toLowerCase()] = v }, end(s) { body = s } }
-  const req = { method: 'POST', headers: { 'x-forwarded-for': '198.51.100.9' }, body: { jsonrpc: '2.0', id: 7, method: 'ping' }, on() {} }
+  const req = { method: 'POST', headers: { 'x-forwarded-for': '198.51.100.9', 'content-type': 'application/json' }, body: { jsonrpc: '2.0', id: 7, method: 'ping' }, on() {} }
   await handler(req, res)
   assert.equal(res.statusCode, 200)
   assert.deepEqual(JSON.parse(body), { jsonrpc: '2.0', id: 7, result: {} })
@@ -353,7 +354,7 @@ test('engine and mcp endpoints accept a pre-parsed body like Vercel provides', a
   const run = async (fn, body) => {
     const out = { headers: {} }
     const res = { setHeader: (k, v) => { out.headers[k.toLowerCase()] = v }, end: (text) => { out.text = text } }
-    await fn({ method: 'POST', headers: { 'x-forwarded-for': '192.0.2.251' }, body, socket: {} }, res)
+    await fn({ method: 'POST', headers: { 'x-forwarded-for': '192.0.2.251', 'content-type': 'application/json' }, body, socket: {} }, res)
     return { status: res.statusCode, ...out }
   }
   const viaEngine = await run(engine, { action: 'compile-spec', prompt: 'Una tienda' })
@@ -363,4 +364,29 @@ test('engine and mcp endpoints accept a pre-parsed body like Vercel provides', a
   assert.equal(viaMcp.status, 200)
   assert.deepEqual(JSON.parse(viaMcp.text).result, {})
   assert.equal((await run(engine, JSON.stringify({ action: 'capabilities' }))).status, 200)
+})
+
+test('both endpoints reject simple-request CSRF and prototype pollution', async () => {
+  const ping = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })
+  for (const [name, send] of [['mcp', (headers, raw) => post(null, headers, raw)], ['engine', (headers, raw) => ask(null, headers, raw)]]) {
+    for (const type of ['text/plain', 'application/x-www-form-urlencoded', 'text/plain;charset=UTF-8', '']) assert.equal((await send({ 'content-type': type }, ping)).status, 415, `${name} ${type}`)
+    assert.notEqual((await send({ 'content-type': 'Application/JSON; charset=utf-8' }, ping)).status, 415, name)
+    for (const body of ['{"__proto__":{"polluted":true}}', '{"params":{"constructor":{}}}', '{"a":[{"b":{"prototype":1}}]}', '{"action":"capabilities","__proto__":null}']) {
+      const res = await send({}, body)
+      assert.equal(res.status, 400, `${name} ${body}`)
+      assert.match((await res.text()), /Claves no permitidas en el cuerpo JSON\./)
+    }
+    const res = await send({}, ping)
+    assert.equal(({}).polluted, undefined)
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
+    assert.equal(res.headers.get('x-frame-options'), 'DENY')
+    assert.equal(res.headers.get('referrer-policy'), 'no-referrer')
+    assert.equal(res.headers.get('cross-origin-resource-policy'), 'cross-origin')
+    const rejected = await send({ 'content-type': 'text/plain' }, ping)
+    assert.equal(rejected.headers.get('x-content-type-options'), 'nosniff')
+  }
+  const options = await fetch(url, { method: 'OPTIONS' })
+  assert.equal(options.headers.get('x-frame-options'), 'DENY')
+  assert.equal(hasForbiddenKeys(JSON.parse('{"a":{"__proto__":{}}}')), true)
+  assert.equal(hasForbiddenKeys({ a: [1, { b: 'constructor' }] }), false)
 })

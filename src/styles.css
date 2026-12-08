@@ -312,3 +312,4 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
 .btn:disabled, .command-copy:disabled { opacity: 0.45; cursor: not-allowed; }
 .doc-table { overflow-x: auto; }
 .doc-table:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-sm); }
+.tb-link { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }

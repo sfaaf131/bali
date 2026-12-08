@@ -1,5 +1,22 @@
 // Protecciones comunes de los endpoints de Tacto: origen, método, límite de peticiones y tamaño del cuerpo.
 export const MAX_BODY = 32768
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+const SECURE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'cross-origin' }
+
+// Recorre el JSON sin recursión y detecta claves que permitirían contaminar prototipos.
+export function hasForbiddenKeys(value) {
+  const stack = [value]
+  while (stack.length) {
+    const node = stack.pop()
+    if (node === null || typeof node !== 'object') continue
+    if (Array.isArray(node)) { for (const item of node) stack.push(item); continue }
+    for (const key of Object.keys(node)) {
+      if (FORBIDDEN_KEYS.has(key)) return true
+      stack.push(node[key])
+    }
+  }
+  return false
+}
 const ALLOWED = [/^https:\/\/bali-six-ebon\.vercel\.app$/, /^https:\/\/bali-[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
 
 export function createRateLimiter({ limit = 60, windowMs = 60_000, now = () => Date.now() } = {}) {
@@ -46,8 +63,8 @@ export async function readBody(req) {
 // Devuelve { body, cors, json } si la petición puede continuar; en cualquier otro caso ya respondió y devuelve null.
 export async function guardPost(req, res, { limiter, errorBody }) {
   const origin = req.headers.origin
-  const cors = { 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, MCP-Protocol-Version', 'Access-Control-Max-Age': '600', Vary: 'Origin' }
-  const json = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
+  const cors = { ...SECURE_HEADERS, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, MCP-Protocol-Version', 'Access-Control-Max-Age': '600', Vary: 'Origin' }
+  const json = { ...SECURE_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
   const fail = (status, code, message, extra = {}) => { send(res, status, { ...json, ...cors, ...extra }, JSON.stringify(errorBody(code, message))); return null }
   if (origin !== undefined) {
     if (!originAllowed(origin)) return fail(403, -32000, 'Origen no permitido.')
@@ -55,6 +72,7 @@ export async function guardPost(req, res, { limiter, errorBody }) {
   }
   if (req.method === 'OPTIONS') { send(res, 204, { ...cors, 'Cache-Control': 'no-store' }, ''); return null }
   if (req.method !== 'POST') { send(res, 405, { ...json, ...cors, Allow: 'POST, OPTIONS' }, JSON.stringify({ error: 'Usa POST.' })); return null }
+  if (!/^application\/json/i.test(String(req.headers['content-type'] ?? ''))) return fail(415, -32000, 'Usa Content-Type: application/json.')
   const ip = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim() || req.socket?.remoteAddress || 'desconocida'
   const limit = limiter(ip)
   if (!limit.ok) return fail(429, -32000, 'Demasiadas solicitudes.', { 'Retry-After': String(limit.retryAfter) })
@@ -63,5 +81,6 @@ export async function guardPost(req, res, { limiter, errorBody }) {
   let body
   try { body = JSON.parse(raw) } catch { return fail(400, -32700, 'Error de análisis: JSON no válido.') }
   if (body === null || typeof body !== 'object' || Array.isArray(body)) return fail(400, -32600, 'Se esperaba un objeto JSON.')
+  if (hasForbiddenKeys(body)) return fail(400, -32600, 'Claves no permitidas en el cuerpo JSON.')
   return { body, cors, json }
 }

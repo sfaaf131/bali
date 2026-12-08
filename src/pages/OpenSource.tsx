@@ -1,10 +1,20 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, Bug, FlaskConical, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
 import { blocks } from '../blocks'
+import { useFeel } from '../lib/feel'
+import { useLabSlugs } from '../lib/lab'
 import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
 const own = blocks.filter((b) => !b.origin).length
+const storageKeys = ['tacto-theme', 'tacto-skin', 'tacto-feel', 'tacto-muted', 'tacto-lab-blocks']
+
+function clearTactoStorage() {
+  try {
+    for (const key of Object.keys(window.localStorage)) if (key.startsWith('tacto-')) window.localStorage.removeItem(key)
+  } catch { /* almacenamiento no disponible */ }
+}
 
 const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
@@ -15,6 +25,19 @@ const pillars = [
 ] as const
 
 export default function OpenSource() {
+  const { feel, setFeel, skin, setSkin, theme, toggleTheme, customSpring, setCustomSpring } = useFeel()
+  const [, lab] = useLabSlugs()
+  const [cleared, setCleared] = useState('')
+  const clearData = () => {
+    if (feel !== 'elastico') setFeel('elastico')
+    if (skin !== 'tacto') setSkin('tacto')
+    if (theme !== 'claro') toggleTheme()
+    if (customSpring) setCustomSpring(null)
+    lab.reset()
+    clearTactoStorage()
+    setTimeout(clearTactoStorage, 120)
+    setCleared('Datos locales borrados')
+  }
   return (
     <section className="resource-page">
       <header className="hero hero-sm resource-hero">
@@ -61,6 +84,19 @@ export default function OpenSource() {
               <li>Nada de esto depende de una cuenta: lo anterior seguirá funcionando sin ella.</li>
               <li>Los pagos no están activos y no hay ningún botón de compra: Stripe está diferido hasta una aprobación expresa.</li>
             </ul>
+          </div>
+        </div>
+        <div className="sheet open-sheet">
+          <div className="sheet-col">
+            <h2 className="h3">Datos guardados en tu navegador</h2>
+            <p className="muted">0 cookies · 0 analítica · 0 peticiones a terceros. Solo se guardan estas preferencias en <code>localStorage</code>, en tu equipo:</p>
+            <ul className="muted">{storageKeys.map((k) => <li key={k}><code>{k}</code></li>)}</ul>
+          </div>
+          <div className="sheet-col">
+            <h2 className="h3">Control de tus datos</h2>
+            <p className="muted">Borra las cinco claves y vuelve al tema, la piel, el resorte y el Lab por defecto.</p>
+            <button type="button" className="btn btn-sm" onClick={clearData}>Borrar datos locales</button>
+            <p className="muted" role="status">{cleared}</p>
           </div>
         </div>
       </div>

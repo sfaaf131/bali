@@ -568,6 +568,6 @@ test('commercial and theme files exist without secrets', () => {
   for (const key of ['TACTO_URL', 'TACTO_ORIGIN', 'TACTO_ALLOWED_ORIGINS', 'TACTO_AI_API_KEY', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET']) assert.match(env, new RegExp(`^${key}=$|^${key}=https`, 'm'), key)
   assert.ok(!/sk_(live|test)_|whsec_/.test(env))
   assert.match(read('docs/STRIPE_CHECKLIST.md'), /HMAC/)
-  assert.match(read('index.html'), /<script src="\/theme-init\.js"><\/script>/)
+  assert.match(read('index.html'), /<script src="\/theme-init\.js" integrity="sha384-[A-Za-z0-9+/=]+" crossorigin="anonymous"><\/script>/)
   assert.ok(!/<script>[^<]/.test(read('index.html')), 'sin JavaScript en línea')
 })

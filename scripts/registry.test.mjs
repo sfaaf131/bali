@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { test } from 'node:test'
@@ -102,6 +103,17 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
     assert.ok(global[key], key)
   }
   for (const source of ['/r/(.*)', '/llms.txt', '/llms-full.txt']) assert.equal(headers(source)['Access-Control-Allow-Origin'], '*', source)
+  for (const part of ["style-src-elem 'self' 'unsafe-inline'", "worker-src 'none'", "object-src 'none'", "frame-ancestors 'none'", "script-src 'self';", 'upgrade-insecure-requests']) assert.ok(global['Content-Security-Policy'].includes(part), part)
+  assert.ok(!/script-src[^;]*unsafe/.test(global['Content-Security-Policy']))
+  for (const key of ['Cross-Origin-Resource-Policy', 'X-Permitted-Cross-Domain-Policies', 'Origin-Agent-Cluster']) assert.ok(global[key], key)
+  assert.equal(global['Cross-Origin-Resource-Policy'], 'same-origin')
+  for (const source of ['/og.png', '/r/(.*)', '/llms.txt', '/llms-full.txt', '/api/(.*)']) assert.equal(headers(source)['Cross-Origin-Resource-Policy'], 'cross-origin', source)
+  assert.match(global['Permissions-Policy'], /browsing-topics=\(\)/)
+})
+
+test('index.html pins theme-init.js with Subresource Integrity', () => {
+  const hash = createHash('sha384').update(readFileSync(new URL('../public/theme-init.js', import.meta.url))).digest('base64')
+  assert.ok(read('index.html').includes(`<script src="/theme-init.js" integrity="sha384-${hash}" crossorigin="anonymous"></script>`))
 })
 
 test('MIT and font licenses ship with the site', () => {
