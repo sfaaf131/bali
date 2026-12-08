@@ -9,7 +9,7 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
-  assert.equal(slugs.length, 116)
+  assert.equal(slugs.length, 121)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']) {
     assert.ok(!slugs.includes(slug))
@@ -59,7 +59,7 @@ test('own blocks include the core and do not depend on localhost or another orig
 
 test('every registry item is valid, self-contained and free of local URLs', () => {
   const names = ['core', ...items.map(({ name }) => name)]
-  assert.equal(names.length, 117)
+  assert.equal(names.length, 122)
   for (const name of names) {
     const item = registry(name)
     assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
@@ -104,4 +104,25 @@ test('MIT and font licenses ship with the site', () => {
   for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'inter-OFL.txt', 'plus-jakarta-sans-OFL.txt']) {
     assert.ok(read(`public/licenses/${file}`).length > 0, file)
   }
+})
+
+test('catalog.json is a structured manifest of the whole registry', () => {
+  const catalog = registry('catalog')
+  assert.equal(catalog.name, 'tacto')
+  assert.equal(catalog.total, 121)
+  assert.equal(catalog.items.length, catalog.total)
+  assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
+  for (const slug of ['tactile-dial', 'morph-pill', 'radial-menu', 'inertia-deck', 'split-diff-scrubber']) {
+    const item = catalog.items.find((i) => i.slug === slug)
+    assert.ok(item, slug)
+    assert.equal(item.flagship, true)
+    assert.equal(item.origin, 'Tacto')
+    assert.ok(item.controls.length > 0 && item.sounds.length > 0 && item.use && item.avoid && item.motion && item.a11y && item.ai, slug)
+  }
+  for (const item of catalog.items) {
+    assert.equal(item.license, 'MIT')
+    assert.match(item.registryUrl, new RegExp(`/r/${item.slug}\\.json$`))
+    assert.match(item.pageUrl, new RegExp(`/b/${item.slug}$`))
+  }
+  assert.match(read('public/llms.txt'), /\/r\/catalog\.json/)
 })

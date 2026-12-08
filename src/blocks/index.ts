@@ -12,6 +12,7 @@ export type Block = {
   slug: string; file: string; name: string; desc: string; category: Category; tier: 'gratis' | 'pro'
   load: () => Promise<BlockModule>
   wide?: boolean
+  flagship?: boolean
   origin?: string; dir?: string; exportName?: string
   controls: Control[]; sounds: SoundName[]
   motion: string; a11y: string; ai: string; use: string; avoid: string
@@ -23,7 +24,7 @@ const c = (key: string, label: string, min: number, max: number, step: number, v
 
 const defs: Builtin[] = [
   {
-    slug: 'prompt-box', file: 'PromptBox', name: 'Caja de prompt', category: 'Agentes', tier: 'gratis',
+    slug: 'prompt-box', flagship: true, file: 'PromptBox', name: 'Caja de prompt', category: 'Agentes', tier: 'gratis',
     desc: 'Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.',
     controls: [c('replyMs', 'Duración de respuesta', 800, 5000, 100, 2200, 'ms')], sounds: ['send', 'pop', 'tick', 'off'],
     motion: 'El botón de enviar escala de 0.86 a 1 cuando hay texto. El icono sale hacia arriba y el de detener entra desde abajo (14 px). La barra de progreso es lineal y dura lo que dura la respuesta.',
@@ -32,7 +33,7 @@ const defs: Builtin[] = [
     use: 'Chats, paneles de agente y barras de comandos donde el usuario escribe en lenguaje natural.', avoid: 'Formularios con campos estructurados o búsquedas de una sola palabra.',
   },
   {
-    slug: 'tool-approval', file: 'ToolApproval', name: 'Aprobación de herramienta', category: 'Agentes', tier: 'gratis',
+    slug: 'tool-approval', flagship: true, file: 'ToolApproval', name: 'Aprobación de herramienta', category: 'Agentes', tier: 'gratis',
     desc: 'Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.',
     controls: [c('runMs', 'Duración de ejecución', 600, 4000, 100, 1800, 'ms')], sounds: ['on', 'success', 'error'],
     motion: 'La tarjeta cambia de alto con layout. El icono de estado rota −40° y escala de 0 a 1 al cambiar. Los botones salen 8 px hacia abajo.',
@@ -68,7 +69,7 @@ const defs: Builtin[] = [
     use: 'Tareas largas con varias etapas visibles.', avoid: 'Operaciones de menos de dos segundos.',
   },
   {
-    slug: 'voice-orb', file: 'VoiceOrb', name: 'Orbe de voz', category: 'Agentes', tier: 'gratis',
+    slug: 'voice-orb', flagship: true, file: 'VoiceOrb', name: 'Orbe de voz', category: 'Agentes', tier: 'gratis',
     desc: 'Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.',
     controls: [c('hue', 'Tono', 0, 360, 1, 18, '°'), c('size', 'Tamaño', 80, 200, 4, 132, 'px')], sounds: ['on', 'off'],
     motion: 'Tres manchas de color se desplazan en bucles de 5 a 7 s y aceleran a 1.3–1.9 s al pensar. El núcleo pulsa con una secuencia distinta por estado.',
@@ -77,7 +78,7 @@ const defs: Builtin[] = [
     use: 'Asistentes de voz y llamadas con agentes.', avoid: 'Interfaces densas donde un avatar animado distrae.',
   },
   {
-    slug: 'hold-button', file: 'HoldButton', name: 'Botón de mantener', category: 'Entradas', tier: 'gratis',
+    slug: 'hold-button', flagship: true, file: 'HoldButton', name: 'Botón de mantener', category: 'Entradas', tier: 'gratis',
     desc: 'Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.',
     controls: [c('duration', 'Duración', 400, 3000, 50, 1200, 'ms')], sounds: ['lift', 'success'],
     motion: 'El relleno avanza lineal durante la duración. Al soltar antes, retrocede con el resorte global. Al pulsar escala a 0.97.',
@@ -86,7 +87,7 @@ const defs: Builtin[] = [
     use: 'Borrar, cancelar suscripciones, desplegar a producción.', avoid: 'Acciones frecuentes o reversibles.',
   },
   {
-    slug: 'elastic-slider', file: 'ElasticSlider', name: 'Deslizador elástico', category: 'Entradas', tier: 'gratis',
+    slug: 'elastic-slider', flagship: true, file: 'ElasticSlider', name: 'Deslizador elástico', category: 'Entradas', tier: 'gratis',
     desc: 'Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.',
     controls: [c('stretch', 'Estiramiento', 0, 1.5, 0.05, 0.5)], sounds: ['tick'],
     motion: 'La pista pasa de 12 a 22 px de alto al pulsar. Fuera del límite se estira en X y se aplasta en Y; al soltar vuelve con el resorte global.',
@@ -148,6 +149,51 @@ const defs: Builtin[] = [
     ai: 'Actualiza el contador de forma optimista y revierte si la petición falla.',
     use: 'Reacciones, favoritos y votos.', avoid: 'Acciones serias como guardar o pagar.',
   },
+  {
+    slug: 'tactile-dial', file: 'TactileDial', name: 'Dial con muescas', category: 'Entradas', tier: 'gratis', flagship: true,
+    desc: 'Dial rotatorio de precisión con muescas mecánicas: se arrastra en círculo o en vertical, hace clic en cada muesca y se maneja con teclado.',
+    controls: [c('detents', 'Muescas', 8, 48, 2, 24), c('initial', 'Valor inicial', 0, 100, 5, 65, '%')], sounds: ['tick', 'on', 'off'],
+    motion: 'El indicador y el arco siguen el valor con el resorte global, así que el dial tiene inercia real. Cada muesca que cruza el valor suena con un clic corto.',
+    a11y: 'Es un slider con aria-valuenow y aria-valuetext. Flechas, Re Pág, Av Pág, Inicio y Fin cambian el valor sin ratón. Los valores rápidos son botones con aria-pressed.',
+    ai: 'Lee el valor desde el estado de `value`; no lo derives del ángulo. El número de muescas es un parámetro, no cambies el rango de 0 a 100.',
+    use: 'Ganancia, volumen, intensidad y cualquier ajuste continuo donde importa sentir cada paso.', avoid: 'Valores que el usuario debe escribir con exactitud o listas largas de opciones.',
+  },
+  {
+    slug: 'morph-pill', file: 'MorphPill', name: 'Píldora de estado', category: 'Agentes', tier: 'gratis', flagship: true,
+    desc: 'Cápsula que cambia de forma según lo que hace el agente: espera, analiza, pide permiso y muestra el resultado.',
+    controls: [c('thinkMs', 'Duración del análisis', 600, 4000, 100, 1500, 'ms')], sounds: ['on', 'success', 'error', 'tick'],
+    motion: 'El contenedor cambia de ancho, alto y radio con layout y el resorte global. El contenido nuevo entra con 4 px de subida y los cinco trazos laten mientras el agente analiza.',
+    a11y: 'Un estado de texto con role="status" anuncia cada fase. Los botones son nativos y el foco pasa al primer botón nuevo tras cada acción. Con movimiento reducido no hay latido.',
+    ai: 'Conecta cada fase al estado real de tu agente y pide permiso antes de ejecutar el comando que muestra. Los sonidos solo suenan por acciones del usuario.',
+    use: 'Estado en vivo de un agente con una aprobación en medio: despliegues, comandos, escrituras.', avoid: 'Procesos sin pasos intermedios o acciones que no necesitan permiso.',
+  },
+  {
+    slug: 'radial-menu', file: 'RadialMenu', name: 'Menú radial', category: 'Navegación', tier: 'gratis', flagship: true,
+    desc: 'Seis acciones que se abren en círculo alrededor de un botón: se eligen con clic, arrastrando y soltando, o con el teclado.',
+    controls: [c('radius', 'Radio', 56, 100, 2, 78, 'px')], sounds: ['tick', 'pop', 'on'],
+    motion: 'Las acciones salen del centro con retraso escalonado de 25 ms y el resorte global. El + gira 45° para convertirse en ×.',
+    a11y: 'El botón expone aria-haspopup y aria-expanded; el menú usa role="menu". Flechas, Inicio, Fin y Escape funcionan, y la última acción se anuncia en una región aria-live.',
+    ai: 'Sustituye `actions` por tus acciones, mantén un máximo de seis y no dependas del gesto de arrastre: el clic y el teclado deben seguir funcionando.',
+    use: 'Acciones rápidas sobre un elemento: editores, lienzos, tarjetas y herramientas táctiles.', avoid: 'Más de seis acciones o menús de navegación principal.',
+  },
+  {
+    slug: 'inertia-deck', file: 'InertiaDeck', name: 'Mazo con inercia', category: 'Efectos', tier: 'gratis', flagship: true,
+    desc: 'Mazo de tarjetas que se arrastra y se lanza: un golpe rápido manda la de arriba al fondo y soltar antes la devuelve a su sitio.',
+    controls: [c('tilt', 'Inclinación', 0, 30, 1, 14, '°')], sounds: ['whoosh', 'tick'],
+    motion: 'La rotación sale del arrastre horizontal. Las tarjetas de abajo asoman con escala y desplazamiento vertical sobre el resorte global.',
+    a11y: 'El mazo es un grupo enfocable con flechas izquierda y derecha, y hay botones para anterior, siguiente y mezclar. Solo la tarjeta de arriba es accesible; el contador se anuncia.',
+    ai: 'Cambia `cards` por tu contenido y mantén los botones: el arrastre nunca debe ser el único modo de pasar de tarjeta.',
+    use: 'Revisar elementos uno por uno: ejemplos, tarjetas de aprendizaje o propuestas.', avoid: 'Listas largas o contenido que se compara entre sí.',
+  },
+  {
+    slug: 'split-diff-scrubber', file: 'SplitDiffScrubber', name: 'Revisión de diff', category: 'Agentes', tier: 'gratis', flagship: true,
+    desc: 'Instrumento para revisar los cambios de un agente: acepta o descarta cada bloque y cambia entre cambios, antes y después.',
+    controls: [c('hunks', 'Cambios', 1, 3, 1, 3)], sounds: ['success', 'off', 'tick'],
+    motion: 'El selector de vista desliza su indicador con el resorte global. Al revisar un cambio, su cuerpo se pliega con altura animada y la barra de progreso avanza.',
+    a11y: 'Cada botón nombra el cambio al que afecta. El progreso es un progressbar, el resumen final es aria-live y el estado se comunica con texto además del color.',
+    ai: 'Sustituye `hunkData` por el diff real y aplica en tu código solo los bloques aceptados. Descartar nunca debe modificar archivos.',
+    use: 'Revisión humana de cambios propuestos por un agente antes de aplicarlos.', avoid: 'Diffs muy largos o revisiones donde no hay nada que decidir.',
+  },
 ]
 
 const order: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación', 'Datos', 'Texto', 'Fondos', 'Efectos', 'Secciones']
@@ -159,7 +205,7 @@ const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.i
 }))
 export const blocks = [...bencho, ...builtins].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
 export const categories: Category[] = order
-export const featured = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'tool-approval', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'chat-thread', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'diff-view', 'ascii-wake']
+export const featured = ['tactile-dial', 'morph-pill', 'radial-menu', 'split-diff-scrubber', 'inertia-deck', 'prompt-box', 'tool-approval', 'hold-button', 'elastic-slider', 'magnetic-button', 'voice-orb', 'bar-chart', 'context-meter', 'card-swap', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack']
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'gratis').length

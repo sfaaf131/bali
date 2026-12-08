@@ -7,9 +7,19 @@ const readStorage = (key: string) => { try { return typeof window !== 'undefined
 const writeStorage = (key: string, value: string) => { try { if (typeof window !== 'undefined') window.localStorage.setItem(key, value) } catch { /* almacenamiento no disponible */ } }
 let muted = readStorage('tacto-muted') === '1'
 let volume = 0.5
+let pitch = 1
+const listeners = new Set<(name: SoundName) => void>()
 
 export const isMuted = () => muted
 export const getVolume = () => volume
+export const getPitch = () => pitch
+export function setPitch(v: number) {
+  pitch = Number.isFinite(v) ? Math.max(0.5, Math.min(1.8, v)) : 1
+}
+export function onSoundPlay(fn: (name: SoundName) => void) {
+  listeners.add(fn)
+  return () => { listeners.delete(fn) }
+}
 export function setMuted(v: boolean) {
   muted = v
   writeStorage('tacto-muted', v ? '1' : '0')
@@ -34,12 +44,13 @@ type Tone = {
 
 function tone(a: AudioContext, { f, to, d, t = 0, g = 0.2, type = 'sine' }: Tone) {
   const peak = Math.max(0.0001, g * volume)
+  const hz = (v: number) => Math.max(40, Math.min(18000, v * pitch))
   const at = a.currentTime + t
   const osc = a.createOscillator()
   const gain = a.createGain()
   osc.type = type
-  osc.frequency.setValueAtTime(f, at)
-  if (to) osc.frequency.exponentialRampToValueAtTime(to, at + d)
+  osc.frequency.setValueAtTime(hz(f), at)
+  if (to) osc.frequency.exponentialRampToValueAtTime(hz(to), at + d)
   gain.gain.setValueAtTime(0.0001, at)
   gain.gain.exponentialRampToValueAtTime(peak, at + 0.006)
   gain.gain.exponentialRampToValueAtTime(0.0001, at + d)
@@ -58,8 +69,9 @@ function noise(a: AudioContext, d: number, from: number, to: number, g = 0.12) {
   const filter = a.createBiquadFilter()
   filter.type = 'bandpass'
   filter.Q.value = 1.2
-  filter.frequency.setValueAtTime(from, a.currentTime)
-  filter.frequency.exponentialRampToValueAtTime(to, a.currentTime + d)
+  const hz = (v: number) => Math.max(80, Math.min(18000, v * pitch))
+  filter.frequency.setValueAtTime(hz(from), a.currentTime)
+  filter.frequency.exponentialRampToValueAtTime(hz(to), a.currentTime + d)
   const gain = a.createGain()
   gain.gain.setValueAtTime(peak, a.currentTime)
   gain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d)
@@ -90,7 +102,10 @@ export function play(name: SoundName) {
   if (typeof navigator !== 'undefined' && navigator.userActivation && !navigator.userActivation.hasBeenActive) return
   try {
     const a = audio()
-    if (a) recipes[name](a)
+    if (a) {
+      recipes[name](a)
+      listeners.forEach((fn) => fn(name))
+    }
   } catch { /* sin audio disponible */ }
 }
 

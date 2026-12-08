@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
 import { isMuted, setMuted as persistMuted } from './sound'
 
@@ -9,6 +9,7 @@ export const FEELS = {
   seco: { label: 'Seco', stiffness: 820, damping: 48, mass: 1 },
 } as const
 export type FeelName = keyof typeof FEELS
+export type SpringConfig = { stiffness: number; damping: number; mass: number }
 
 // Una piel cambia acento, radios, tipografía de títulos y tinte del fondo sin tocar los bloques.
 export const SKINS = {
@@ -23,25 +24,30 @@ export type SkinName = keyof typeof SKINS
 type Ctx = {
   feel: FeelName; setFeel: (f: FeelName) => void
   spring: { type: 'spring'; stiffness: number; damping: number; mass: number }
+  springConfig: SpringConfig
+  customSpring: SpringConfig | null; setCustomSpring: (s: SpringConfig | null) => void
   theme: 'claro' | 'oscuro'; toggleTheme: () => void
   skin: SkinName; setSkin: (s: SkinName) => void
   muted: boolean; toggleMuted: () => void
 }
 const FeelContext = createContext<Ctx | null>(null)
 
+const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 const readStorage = (key: string) => { try { return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null } catch { return null } }
 const writeStorage = (key: string, value: string) => { try { if (typeof window !== 'undefined') window.localStorage.setItem(key, value) } catch { /* almacenamiento no disponible */ } }
 
 export function FeelProvider({ children }: { children: ReactNode }) {
-  const [feel, setFeel] = useState<FeelName>(() => { const f = readStorage('tacto-feel'); return f && f in FEELS ? (f as FeelName) : 'elastico' })
+  const [feel, setFeelName] = useState<FeelName>(() => { const f = readStorage('tacto-feel'); return f && f in FEELS ? (f as FeelName) : 'elastico' })
   const [theme, setTheme] = useState<'claro' | 'oscuro'>(() => readStorage('tacto-theme') === 'oscuro' ? 'oscuro' : 'claro')
   const [skin, setSkin] = useState<SkinName>(() => { const s = readStorage('tacto-skin'); return s && s in SKINS ? (s as SkinName) : 'tacto' })
   const [muted, setMuted] = useState(isMuted())
+  const [customSpring, setCustomSpring] = useState<SpringConfig | null>(null)
+  const setFeel = useCallback((f: FeelName) => { setFeelName(f); setCustomSpring(null) }, [])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (meta) meta.content = theme === 'oscuro' ? '#0b0b0c' : '#ffffff'
+    if (meta) meta.content = theme === 'oscuro' ? '#0c0c0b' : '#f4f2ec'
     writeStorage('tacto-theme', theme)
   }, [theme])
   useEffect(() => {
@@ -54,15 +60,20 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   }, [feel])
 
   const value = useMemo<Ctx>(() => {
-    const { stiffness, damping, mass } = FEELS[feel in FEELS ? feel : 'elastico']
+    const base = FEELS[feel in FEELS ? feel : 'elastico']
+    const { stiffness, damping, mass } = customSpring
+      ? { stiffness: clamp(customSpring.stiffness, 60, 1000), damping: clamp(customSpring.damping, 4, 80), mass: clamp(customSpring.mass, 0.3, 4) }
+      : base
     return {
       feel, setFeel,
       spring: { type: 'spring', stiffness, damping, mass },
+      springConfig: { stiffness, damping, mass },
+      customSpring, setCustomSpring,
       theme, toggleTheme: () => setTheme((t) => (t === 'claro' ? 'oscuro' : 'claro')),
       skin, setSkin,
       muted, toggleMuted: () => setMuted((m) => { persistMuted(!m); return !m }),
     }
-  }, [feel, theme, skin, muted])
+  }, [feel, setFeel, customSpring, theme, skin, muted])
 
   return (
     <FeelContext.Provider value={value}>

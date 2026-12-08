@@ -33,15 +33,21 @@ if (vendorSlugs.size !== readdirSync(vendor, { withFileTypes: true }).filter((e)
 }
 for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const name = f.replace('.tsx', '')
-  const m = index.match(new RegExp(`slug: '([^']+)', file: '${name}', name: '([^']+)'[^\\n]*\\n\\s*desc: '([^']+)'`))
+  const m = index.match(new RegExp(`slug: '([^']+)', (?:flagship: true, )?file: '${name}', name: '([^']+)'[^\\n]*\\n\\s*desc: '([^']+)'`))
   if (!m) continue
   const [, slug, title, description] = m
   if (vendorSlugs.has(slug)) continue
   const meta = (k) => index.slice(m.index).match(new RegExp(`${k}: '((?:[^'\\\\]|\\\\.)*)'`))?.[1].replace(/\\'/g, "'") ?? ''
+  const next = index.indexOf("slug: '", m.index + m[0].length)
+  const chunk = index.slice(m.index, next === -1 ? undefined : next)
+  const controls = [...chunk.matchAll(/\bc\('([^']*)', '((?:[^'\\]|\\.)*)', (-?[\d.]+), (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)(?:, '([^']*)')?\)/g)].map(([, key, label, min, max, step, value, unit]) => ({ key, label: label.replace(/\\'/g, "'"), min: +min, max: +max, step: +step, value: +value, ...(unit ? { unit } : {}) }))
+  const sounds = [...(chunk.match(/sounds: \[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((s) => s[1])
+  const flagship = /flagship: true/.test(m[0])
+  const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
   const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
   const own = file(`src/blocks/${f}`)
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
-  if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, code: own.content })
+  if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, flagship, controls, sounds, dependencies, code: own.content })
 }
 const license = file(`${vendor}/LICENSE`)
 for (const [, slug, component, exportName, title, category, description] of vendorRows) {
@@ -57,9 +63,20 @@ for (const [, slug, component, exportName, title, category, description] of vend
     `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
   const meta = { origin: 'Bencho', license: 'MIT' }
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode), ...styles, license], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', code, path, exportName, dependencies, meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', flagship: false, code, path, exportName, dependencies, meta })
 }
 writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
+
+writeFileSync(`${out}/catalog.json`, JSON.stringify({
+  name: 'tacto', version: '2.0.0-rc.1', homepage: publicSite, total: items.length,
+  items: items.map((i) => ({
+    slug: i.name, name: i.title, description: i.description, category: i.category,
+    origin: i.meta ? 'Bencho' : 'Tacto', license: 'MIT', flagship: i.flagship,
+    registryUrl: `${publicSite}/r/${i.name}.json`, pageUrl: `${publicSite}/b/${i.name}`, dependencies: i.dependencies,
+    ...(i.controls ? { controls: i.controls, sounds: i.sounds } : {}),
+    ...Object.fromEntries(['use', 'avoid', 'motion', 'a11y', 'ai'].filter((k) => i[k]).map((k) => [k, i[k]])),
+  })),
+}, null, 2))
 
 const head = `# Tacto
 
@@ -84,6 +101,7 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 ## Más
 - [Ficha completa de todos los bloques, con código](${base}/llms-full.txt)
 - [Índice del registro](${base}/r/registry.json)
+- [Manifiesto estructurado del catálogo](${base}/r/catalog.json)
 - [Aviso MIT de Bencho](${base}/licencias.txt)
 - MCP y skill: en desarrollo.
 `)
