@@ -46,12 +46,12 @@ const AVOID = [
 export const DNA_PRESETS                             = {
   tacto: {
     id: 'tacto', name: 'Tacto', tagline: 'Instrumento de precisión táctil',
-    personality: 'Galería luminosa — blanco puro, planos perla, líneas finas y telemetría mono',
+    personality: 'Blanco limpio — tarjetas grises sin borde, radios amplios y un solo acento vermellón',
     skin: 'tacto', defaultMode: 'claro',
-    light: { bg: '#ffffff', surface: '#ffffff', panel: '#f5f5f7', sunken: '#ededf0', ink: '#0f1012', muted: '#5c5f66', line: '#e8e8ec', lineStrong: '#d2d3da', accent: '#ff4f1f', accentText: '#c2330c', accentInk: '#0f1012', ok: '#137347', bad: '#c92a2a' },
-    dark: { bg: '#09090b', surface: '#121215', panel: '#151519', sunken: '#1d1d22', ink: '#fafafa', muted: '#9a9da6', line: '#232329', lineStrong: '#383842', accent: '#ff5c33', accentText: '#ff7d5c', accentInk: '#09090b', ok: '#34d17a', bad: '#ff6b63' },
+    light: { bg: '#ffffff', surface: '#ffffff', panel: '#f1f1f2', sunken: '#f1f1f2', ink: '#17181a', muted: '#60636a', line: '#ececee', lineStrong: '#d9dadd', accent: '#ff5b22', accentText: '#c2360c', accentInk: '#17181a', ok: '#147a4b', bad: '#d8362f' },
+    dark: { bg: '#0b0b0c', surface: '#1b1c1f', panel: '#151617', sunken: '#232427', ink: '#f4f4f5', muted: '#8e9096', line: '#25262a', lineStrong: '#3a3b40', accent: '#ff6a35', accentText: '#ff8559', accentInk: '#17160f', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Plus Jakarta Sans Variable', 'Geist Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 22, radiusSm: 12, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
+    geometry: { radius: 28, radiusSm: 10, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,

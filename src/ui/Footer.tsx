@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { blocks } from '../blocks'
 import { site } from '../lib/site'
 
 // Trama de puntos con forma de onda: el radio de cada punto sigue una señal, como un sonido dibujado.
@@ -28,31 +27,31 @@ function Pulse() {
   )
 }
 
-const flagship = [['dial', 'tactile-dial', 'Dial con muescas'], ['pill', 'morph-pill', 'Píldora de estado'], ['radial', 'radial-menu', 'Menú radial'], ['deck', 'inertia-deck', 'Mazo con inercia'], ['diff', 'split-diff-scrubber', 'Revisión de diff'], ['prompt', 'prompt-box', 'Caja de prompt']] as const
+const flagship = [['tactile-dial', 'Dial con muescas'], ['morph-pill', 'Píldora de estado'], ['radial-menu', 'Menú radial'], ['inertia-deck', 'Mazo con inercia'], ['split-diff-scrubber', 'Revisión de diff'], ['prompt-box', 'Caja de prompt']]
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <Link to="/" className="wordmark">tacto<span>2.0</span></Link>
-          <p>Laboratorio de componentes React con física de resortes real, sonidos sintetizados y entrega lista para agentes.</p>
+          <Link to="/" className="wordmark">tacto<span>.ui</span></Link>
+          <p>Bloques React interactivos y microinteracciones, vivos y listos para ajustar.</p>
         </div>
         <div>
-          <h2>Insignia</h2>
-          {flagship.map(([key, slug, name]) => <Link key={key} to={`/b/${slug}`}>{name}</Link>)}
+          <h2>Bloques</h2>
+          {flagship.map(([slug, name]) => <Link key={slug} to={`/b/${slug}`}>{name}</Link>)}
         </div>
         <div>
           <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/create">Tacto Create</Link><Link to="/lab">Tacto Lab</Link><Link to="/dna">Tacto DNA</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/lab">Lab</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h2>Recursos</h2>
-          <Link to="/docs">Documentación</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href="/r/dna.json">dna.json</a><Link to="/dna#mcp">MCP (/api/mcp)</Link><a href={`${site.repo}/blob/main/docs/ARCHITECTURE.md`} target="_blank" rel="noopener noreferrer">Arquitectura</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <Pulse />
-      <div className="footer-end"><span>© 2026 Tacto · {blocks.length} bloques</span><span>Código abierto bajo licencia MIT.</span></div>
+      <div className="footer-end"><span>© 2026 Tacto</span><span>Código abierto bajo licencia MIT.</span></div>
     </footer>
   )
 }

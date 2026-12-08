@@ -5,8 +5,8 @@ Esta hoja de ruta separa lo que existe hoy de lo que está en desarrollo o es so
 ## Disponible hoy (MIT, código abierto)
 
 - 121 bloques React (78 propios y 43 de Bencho, MIT) con registro compatible con shadcn.
-- Tacto Create (`/create`): compilador de intención a `TactoSpec v1` y cinco archivos, en el navegador y a coste $0.
-- Tacto Lab (`/lab`) y Tacto DNA (`/dna`, W3C DTCG 2025.10).
+- Compilador de diseño (`src/platform/compiler.ts`): compilador de intención a `TactoSpec v1` y cinco archivos, en el navegador y a coste $0.
+- Tacto Lab (`/lab`) y Tacto DNA (`/r/dna.json`, W3C DTCG 2025.10).
 - Tacto Connect: servidor MCP de solo lectura con nueve herramientas, por stdio y en `/api/mcp`.
 - Tacto Vision (`npm run vision`) y Tacto Upgrade (`npm run upgrade-audit`).
 - `/api/engine`: compilación determinista y estimación de costes.

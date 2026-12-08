@@ -13,10 +13,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main
 <body><main><h1>Panel con defectos</h1><h4>Subtítulo que se salta niveles</h4><p class="faint">Texto casi invisible sobre blanco</p>
 <div class="wide">Caja de 600 px</div><img src="/missing.png" width="40" height="40"><button class="tiny" type="button" aria-label="Cerrar"></button></main></body></html>`
 
-const repaired = `${head()}<style>:root{--bg:#ffffff;--surface:#ffffff;--ink:#0f1012;--muted:#5c5f66;--accent:#ff4f1f;--r:22px}
+const repaired = `${head()}<style>:root{--bg:#ffffff;--surface:#ffffff;--ink:#17181a;--muted:#60636a;--accent:#ff5b22;--r:28px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px;max-width:720px}
 h1{font-size:32px;margin:0 0 12px}h2{font-size:22px;margin:16px 0 8px}p{color:var(--muted)}img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
-.card{background:var(--surface);border:1px solid #e8e8ec;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}</style></head>
+.card{background:var(--surface);border:1px solid #ececee;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}</style></head>
 <body><main><h1>Panel reparado</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo alabastro.</p>
 <img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button></section></main></body></html>`
 

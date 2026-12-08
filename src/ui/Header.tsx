@@ -6,13 +6,13 @@ import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 import { site } from '../lib/site'
 import Palette from './Palette'
+import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/create', 'Create'], ['/lab', 'Lab'], ['/dna', 'DNA'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs']]
-const mobileNav = [...nav, ['/open-source', 'Open source']]
+const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
 function Logo() {
   return (
-    <Link to="/" className="logo" title="Tacto, inicio">
+    <Link to="/" className="logo" aria-label="Tacto, inicio">
       <motion.span className="logo-mark" whileHover={{ rotate: 90 }} whileTap={{ scale: 0.85 }}><i /></motion.span>
       tacto
     </Link>
@@ -27,9 +27,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const navOpen = openedAtPath === pathname
-  const link = ([to, label]: string[]) => (
-    <NavLink key={to} to={to}>{label}</NavLink>
-  )
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o) } }
     const scroll = () => setScrolled(window.scrollY > 12)
@@ -48,12 +45,13 @@ export default function Header() {
         <div className="header-in">
           <Logo />
           <nav className="nav" aria-label="Principal">
-            {nav.map(link)}
+            {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
           </nav>
           <button type="button" className="search" aria-label="Buscar bloques Ctrl K" onClick={() => setOpen(true)}>
             <Search size={14} /> <span>Buscar bloques</span> <kbd>Ctrl K</kbd>
           </button>
           <div className="header-tools">
+            <SkinPicker id="header" />
             <button type="button" className="tool" aria-label={muted ? 'Activar sonidos' : 'Silenciar sonidos'} onClick={() => { toggleMuted(); if (muted) setTimeout(() => play('on'), 0) }}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>
@@ -73,7 +71,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
           >
-            {mobileNav.map(link)}
+            {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
           </motion.nav>
         )}
       </AnimatePresence>

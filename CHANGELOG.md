@@ -11,9 +11,9 @@ Todos los cambios relevantes de Tacto. El formato sigue [Keep a Changelog](https
 - **Tacto Lab** (`/lab`): banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.
 - **Catálogo 2.0**: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo `/` para buscar.
 - Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.
-- **Tacto DNA** (`/dna`): identidad de diseño portable en W3C DTCG 2025.10, con validador de contraste WCAG y de resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
+- **Tacto DNA**: identidad de diseño portable en W3C DTCG 2025.10, con validador de contraste WCAG y de resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
 - **Tacto Connect**: servidor MCP de solo lectura con nueve herramientas, por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
-- **Tacto Create** (`/create`): compilador de diseño de intención a `TactoSpec v1` y cinco archivos reales, con tres direcciones, deshacer y rehacer y proyectos locales.
+- **Compilador de diseño**: compilador de diseño de intención a `TactoSpec v1` y cinco archivos reales, con tres direcciones, deshacer y rehacer y proyectos locales.
 - **Tacto Upgrade** (`npm run upgrade-audit`): análisis estático y de solo lectura de CSS y TSX.
 - **Tacto Vision** (`npm run vision`): auditor determinista de calidad visual con navegador real.
 - `api/engine.mjs`: compilación determinista y estimación de costes. La generación con modelo de lenguaje responde 503 mientras no haya `TACTO_AI_API_KEY` en el servidor.

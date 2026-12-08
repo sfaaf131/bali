@@ -473,7 +473,7 @@ test('auditCssAndMarkup finds each defect class', () => {
   assert.equal(report.summary.errors, 4)
   assert.equal(report.summary.totalFindings, report.findings.length)
   assert.ok(!report.findings.some((f) => f.snippet === '#e8481c'), 'las variables personalizadas no cuentan')
-  assert.match(report.suggestedTokensCss, /--accent: #ff4f1f/)
+  assert.match(report.suggestedTokensCss, /--accent: #ff5b22/)
   assert.ok(report.upgradeBrief.includes('MISSING_REDUCED_MOTION'))
   const clean = auditCssAndMarkup({ css: ':root { --bg: #fff } .a { color: var(--ink); border-radius: var(--r); } .x { animation: a 1s } @keyframes a { to { opacity: 1 } } @media (prefers-reduced-motion: reduce) { .x { animation: none } }', tsx: 'const A = () => <button type="button" onClick={go}><img src="a.png" alt="" /></button>; const s = useFeel()' })
   assert.deepEqual(clean.findings, [])

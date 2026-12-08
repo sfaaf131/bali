@@ -32,11 +32,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9608,
-            0.9608,
-            0.9686
+            0.9451,
+            0.9451,
+            0.949
           ],
-          "hex": "#f5f5f7"
+          "hex": "#f1f1f2"
         }
       },
       "sunken": {
@@ -44,11 +44,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9294,
-            0.9294,
-            0.9412
+            0.9451,
+            0.9451,
+            0.949
           ],
-          "hex": "#ededf0"
+          "hex": "#f1f1f2"
         }
       },
       "ink": {
@@ -56,11 +56,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0588,
-            0.0627,
-            0.0706
+            0.0902,
+            0.0941,
+            0.102
           ],
-          "hex": "#0f1012"
+          "hex": "#17181a"
         }
       },
       "muted": {
@@ -68,11 +68,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.3608,
-            0.3725,
-            0.4
+            0.3765,
+            0.3882,
+            0.4157
           ],
-          "hex": "#5c5f66"
+          "hex": "#60636a"
         }
       },
       "line": {
@@ -80,11 +80,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9098,
-            0.9098,
-            0.9255
+            0.9255,
+            0.9255,
+            0.9333
           ],
-          "hex": "#e8e8ec"
+          "hex": "#ececee"
         }
       },
       "lineStrong": {
@@ -92,11 +92,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8235,
-            0.8275,
-            0.8549
+            0.851,
+            0.8549,
+            0.8667
           ],
-          "hex": "#d2d3da"
+          "hex": "#d9dadd"
         }
       },
       "accent": {
@@ -105,10 +105,10 @@
           "colorSpace": "srgb",
           "components": [
             1,
-            0.3098,
-            0.1216
+            0.3569,
+            0.1333
           ],
-          "hex": "#ff4f1f"
+          "hex": "#ff5b22"
         }
       },
       "accentText": {
@@ -117,10 +117,10 @@
           "colorSpace": "srgb",
           "components": [
             0.7608,
-            0.2,
+            0.2118,
             0.0471
           ],
-          "hex": "#c2330c"
+          "hex": "#c2360c"
         }
       },
       "accentInk": {
@@ -128,11 +128,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0588,
-            0.0627,
-            0.0706
+            0.0902,
+            0.0941,
+            0.102
           ],
-          "hex": "#0f1012"
+          "hex": "#17181a"
         }
       },
       "ok": {
@@ -140,11 +140,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0745,
-            0.451,
-            0.2784
+            0.0784,
+            0.4784,
+            0.2941
           ],
-          "hex": "#137347"
+          "hex": "#147a4b"
         }
       },
       "bad": {
@@ -152,11 +152,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7882,
-            0.1647,
-            0.1647
+            0.8471,
+            0.2118,
+            0.1843
           ],
-          "hex": "#c92a2a"
+          "hex": "#d8362f"
         }
       }
     },
@@ -166,11 +166,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0353,
-            0.0353,
-            0.0431
+            0.0431,
+            0.0431,
+            0.0471
           ],
-          "hex": "#09090b"
+          "hex": "#0b0b0c"
         }
       },
       "surface": {
@@ -178,11 +178,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0706,
-            0.0706,
-            0.0824
+            0.1059,
+            0.1098,
+            0.1216
           ],
-          "hex": "#121215"
+          "hex": "#1b1c1f"
         }
       },
       "panel": {
@@ -191,10 +191,10 @@
           "colorSpace": "srgb",
           "components": [
             0.0824,
-            0.0824,
-            0.098
+            0.0863,
+            0.0902
           ],
-          "hex": "#151519"
+          "hex": "#151617"
         }
       },
       "sunken": {
@@ -202,11 +202,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1137,
-            0.1137,
-            0.1333
+            0.1373,
+            0.1412,
+            0.1529
           ],
-          "hex": "#1d1d22"
+          "hex": "#232427"
         }
       },
       "ink": {
@@ -214,11 +214,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.9804,
-            0.9804,
-            0.9804
+            0.9569,
+            0.9569,
+            0.9608
           ],
-          "hex": "#fafafa"
+          "hex": "#f4f4f5"
         }
       },
       "muted": {
@@ -226,11 +226,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6039,
-            0.6157,
-            0.651
+            0.5569,
+            0.5647,
+            0.5882
           ],
-          "hex": "#9a9da6"
+          "hex": "#8e9096"
         }
       },
       "line": {
@@ -238,11 +238,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1373,
-            0.1373,
-            0.1608
+            0.1451,
+            0.149,
+            0.1647
           ],
-          "hex": "#232329"
+          "hex": "#25262a"
         }
       },
       "lineStrong": {
@@ -250,11 +250,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.2196,
-            0.2196,
-            0.2588
+            0.2275,
+            0.2314,
+            0.251
           ],
-          "hex": "#383842"
+          "hex": "#3a3b40"
         }
       },
       "accent": {
@@ -263,10 +263,10 @@
           "colorSpace": "srgb",
           "components": [
             1,
-            0.3608,
-            0.2
+            0.4157,
+            0.2078
           ],
-          "hex": "#ff5c33"
+          "hex": "#ff6a35"
         }
       },
       "accentText": {
@@ -275,10 +275,10 @@
           "colorSpace": "srgb",
           "components": [
             1,
-            0.4902,
-            0.3608
+            0.5216,
+            0.349
           ],
-          "hex": "#ff7d5c"
+          "hex": "#ff8559"
         }
       },
       "accentInk": {
@@ -286,11 +286,11 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0353,
-            0.0353,
-            0.0431
+            0.0902,
+            0.0863,
+            0.0588
           ],
-          "hex": "#09090b"
+          "hex": "#17160f"
         }
       },
       "ok": {
@@ -354,14 +354,14 @@
     "radius": {
       "$type": "dimension",
       "$value": {
-        "value": 22,
+        "value": 28,
         "unit": "px"
       }
     },
     "radiusSm": {
       "$type": "dimension",
       "$value": {
-        "value": 12,
+        "value": 10,
         "unit": "px"
       }
     },
@@ -386,7 +386,7 @@
       "id": "tacto",
       "name": "Tacto",
       "tagline": "Instrumento de precisión táctil",
-      "personality": "Galería luminosa — blanco puro, planos perla, líneas finas y telemetría mono",
+      "personality": "Blanco limpio — tarjetas grises sin borde, radios amplios y un solo acento vermellón",
       "defaultMode": "claro",
       "motion": {
         "preset": "elastico",

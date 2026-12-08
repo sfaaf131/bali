@@ -7,7 +7,7 @@ import { play, quiet } from '../lib/sound'
 import { useLabSlugs } from '../lib/lab'
 import BlockPreview from './BlockPreview'
 
-const heights = [340, 430, 340, 380, 470, 360]
+const heights = [330, 430, 300, 380, 470, 350]
 
 function CardDemo({ children, shown, opened }: { children: ReactNode; shown: boolean; opened: RefObject<boolean> }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -24,11 +24,11 @@ function CardDemo({ children, shown, opened }: { children: ReactNode; shown: boo
   return <motion.div ref={ref} initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}>{children}</motion.div>
 }
 
-export default function BlockCard({ block, index = 0, compact = false }: { block: Block; index?: number; compact?: boolean }) {
+export default function BlockCard({ block, index = 0 }: { block: Block; index?: number }) {
   const ref = useRef<HTMLElement>(null)
   // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
-  const seen = useInView(ref, { margin: '260px' })
+  const seen = useInView(ref, { margin: '500px' })
   const [measured, setMeasured] = useState(0)
   useEffect(() => {
     if (!seen || !ref.current) return
@@ -42,18 +42,16 @@ export default function BlockCard({ block, index = 0, compact = false }: { block
   const [labSlugs, lab] = useLabSlugs()
   const inLab = labSlugs.includes(block.slug)
   return (
-    <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: compact ? 340 : seen ? (block.wide ? undefined : heights[index % heights.length]) : measured || (block.wide ? 320 : heights[index % heights.length]) }}>
-      <div className="card-stage">{seen ? <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview> : <span className="card-idle" aria-hidden />}</div>
-      <div className="card-foot">
+    <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : measured || (block.wide ? 320 : heights[index % heights.length]) }}>
+      <div className="card-stage">{seen && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
+      <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
-        <div className="card-acts">
-          <button
-            type="button" className="card-lab" aria-pressed={inLab}
-            aria-label={inLab ? `Quitar ${block.name} del Lab` : `Añadir ${block.name} al Lab`} title={inLab ? 'Quitar del Lab' : 'Añadir al Lab'}
-            onClick={() => { lab.toggle(block.slug); play(inLab ? 'off' : 'pop') }}
-          >{inLab ? <Check size={15} aria-hidden /> : <Plus size={15} aria-hidden />}</button>
-          <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={15} aria-hidden /></Link>
-        </div>
+        <button
+          type="button" className="card-lab" aria-pressed={inLab}
+          aria-label={inLab ? `Quitar ${block.name} del Lab` : `Añadir ${block.name} al Lab`} title={inLab ? 'Quitar del Lab' : 'Añadir al Lab'}
+          onClick={() => { lab.toggle(block.slug); play(inLab ? 'off' : 'pop') }}
+        >{inLab ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}</button>
+        <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>
       </div>
     </article>
   )

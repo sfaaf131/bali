@@ -11,8 +11,8 @@ Guía para agentes de código que usan o modifican Tacto 2.0: 121 bloques React 
 
 - `/r/dna.json` (W3C DTCG 2025.10), `/r/dna-presets.json` y `/r/recipes.json`: identidad de diseño y recetas de disposición.
 - Servidor MCP de solo lectura: `node scripts/mcp-server.mjs` (stdio) o `POST /api/mcp` (HTTP). Herramientas: `search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`.
-- Las nueve herramientas MCP incluyen además `compile_design_spec`, `validate_design_spec` y `audit_existing_css`. `/create` es el compilador de diseño (`TactoSpec v1`) y `npm run upgrade-audit -- --dir <carpeta>` audita CSS y TSX de forma estática. `POST /api/engine` ofrece compilación determinista y estimación de costes; la generación con LLM requiere `TACTO_AI_API_KEY` y no devuelve contenido simulado.
-- `/dna` es el estudio de identidad de diseño; `npm run vision -- --url <url>` audita una página con navegador real y devuelve un veredicto determinista.
+- Las nueve herramientas MCP incluyen además `compile_design_spec`, `validate_design_spec` y `audit_existing_css`. El compilador de diseño (`TactoSpec v1`) está en `src/platform/compiler.ts` y `npm run upgrade-audit -- --dir <carpeta>` audita CSS y TSX de forma estática. `POST /api/engine` ofrece compilación determinista y estimación de costes; la generación con LLM requiere `TACTO_AI_API_KEY` y no devuelve contenido simulado.
+- La identidad de diseño vive en `/r/dna.json` y `src/lib/dna.ts`; `npm run vision -- --url <url>` audita una página con navegador real y devuelve un veredicto determinista.
 
 ## Instalación
 

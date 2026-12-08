@@ -14,7 +14,7 @@ const ticks = Array.from({ length: 25 }, (_, i) => {
   const deg = -SWEEP + (i / 24) * SWEEP * 2
   const big = i % 6 === 0
   const [x1, y1] = polar(108, deg), [x2, y2] = polar(big ? 128 : 121, deg)
-  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${deg <= active ? '#0f1012' : '#d2d3da'}" stroke-width="${big ? 3.2 : 2.2}" stroke-linecap="round"/>`
+  return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${deg <= active ? '#17181a' : '#d9dadd'}" stroke-width="${big ? 3.2 : 2.2}" stroke-linecap="round"/>`
 }).join('')
 const [px1, py1] = polar(40, active), [px2, py2] = polar(64, active)
 
@@ -30,17 +30,17 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,${geist}) format('woff2');font-weight:100 900}
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${mono}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;background:#ffffff;color:#0f1012;font-family:Geist,system-ui;position:relative}
-.bay{position:absolute;right:28px;top:28px;bottom:28px;width:520px;border-radius:36px;background:#f5f5f7}
+body{width:1200px;height:630px;overflow:hidden;background:#ffffff;color:#17181a;font-family:Geist,system-ui;position:relative}
+.bay{position:absolute;right:28px;top:28px;bottom:28px;width:520px;border-radius:36px;background:#f1f1f2}
 .left{position:absolute;left:62px;top:56px;width:590px;height:518px}
 .brand{display:flex;align-items:center;gap:14px;font:650 32px Jakarta;letter-spacing:-.03em}
-.mark{position:relative;width:38px;height:38px;border-radius:12px;background:#0f1012}.mark i{position:absolute;right:8px;top:8px;width:12px;height:12px;border-radius:50%;background:#ff4f1f}
-.pill{font:500 15px Geist;padding:6px 14px;border-radius:999px;background:#f5f5f7;color:#5c5f66;margin-left:6px}
+.mark{position:relative;width:38px;height:38px;border-radius:12px;background:#17181a}.mark i{position:absolute;right:8px;top:8px;width:12px;height:12px;border-radius:50%;background:#ff5b22}
+.pill{font:500 15px Geist;padding:6px 14px;border-radius:999px;background:#f1f1f2;color:#60636a;margin-left:6px}
 h1{margin-top:74px;font:750 76px/.98 Jakarta;letter-spacing:-.045em}
-.sub{margin-top:26px;font:450 24px/1.38 Geist;color:#5c5f66;max-width:560px}
-.strip{position:absolute;left:0;bottom:0;font:500 13px Mono;letter-spacing:.03em;white-space:nowrap;color:#5c5f66}.strip b{color:#c2330c;font-weight:600}
+.sub{margin-top:26px;font:450 24px/1.38 Geist;color:#60636a;max-width:560px}
+.strip{position:absolute;left:0;bottom:0;font:500 13px Mono;letter-spacing:.03em;white-space:nowrap;color:#60636a}.strip b{color:#c2360c;font-weight:600}
 .dial{position:absolute;left:772px;top:92px;width:300px;height:300px}
-.read{position:absolute;left:772px;top:372px;width:300px;text-align:center;font:600 44px Mono;letter-spacing:-.02em}.read small{display:block;margin-top:2px;font:500 13px Mono;letter-spacing:.14em;color:#5c5f66}
+.read{position:absolute;left:772px;top:372px;width:300px;text-align:center;font:600 44px Mono;letter-spacing:-.02em}.read small{display:block;margin-top:2px;font:500 13px Mono;letter-spacing:.14em;color:#60636a}
 .curve{position:absolute;left:772px;top:468px;width:300px;height:92px}
 </style></head><body>
 <div class="bay"></div>
@@ -51,15 +51,15 @@ h1{margin-top:74px;font:750 76px/.98 Jakarta;letter-spacing:-.045em}
   <div class="strip">0 KB AUDIO · 0 PETICIONES EXTERNAS · <b>/llms.txt</b> · <b>/r/catalog.json</b></div>
 </div>
 <svg class="dial" viewBox="0 0 300 300">
-  <path d="${arc(138, -SWEEP, SWEEP)}" fill="none" stroke="#ededf0" stroke-width="7" stroke-linecap="round"/>
-  <path d="${arc(138, -SWEEP, active)}" fill="none" stroke="#ff4f1f" stroke-width="7" stroke-linecap="round"/>
+  <path d="${arc(138, -SWEEP, SWEEP)}" fill="none" stroke="#e4e4e6" stroke-width="7" stroke-linecap="round"/>
+  <path d="${arc(138, -SWEEP, active)}" fill="none" stroke="#ff5b22" stroke-width="7" stroke-linecap="round"/>
   ${ticks}
   <circle cx="150" cy="150" r="90" fill="#ffffff" style="filter:drop-shadow(0 10px 18px rgba(15,16,18,.16))"/>
-  <circle cx="150" cy="150" r="74" fill="#f5f5f7"/>
-  <line x1="${px1.toFixed(1)}" y1="${py1.toFixed(1)}" x2="${px2.toFixed(1)}" y2="${py2.toFixed(1)}" stroke="#ff4f1f" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="74" fill="#f1f1f2"/>
+  <line x1="${px1.toFixed(1)}" y1="${py1.toFixed(1)}" x2="${px2.toFixed(1)}" y2="${py2.toFixed(1)}" stroke="#ff5b22" stroke-width="7" stroke-linecap="round"/>
 </svg>
 <div class="read">65 %<small>GANANCIA</small></div>
-<svg class="curve" viewBox="0 0 300 92"><line x1="0" x2="300" y1="26" y2="26" stroke="#d2d3da" stroke-width="1.5" stroke-dasharray="3 5"/><path d="${curve}" fill="none" stroke="#ff4f1f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="curve" viewBox="0 0 300 92"><line x1="0" x2="300" y1="26" y2="26" stroke="#d9dadd" stroke-width="1.5" stroke-dasharray="3 5"/><path d="${curve}" fill="none" stroke="#ff5b22" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </body></html>`
 
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))

@@ -7,7 +7,7 @@
       root.dataset.theme = 'oscuro'
       root.classList.add('dark')
       var meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) meta.setAttribute('content', '#09090b')
+      if (meta) meta.setAttribute('content', '#0b0b0c')
     } else {
       root.dataset.theme = 'claro'
     }

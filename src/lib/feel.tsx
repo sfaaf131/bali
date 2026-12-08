@@ -47,7 +47,7 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (meta) meta.content = theme === 'oscuro' ? '#09090b' : '#ffffff'
+    if (meta) meta.content = theme === 'oscuro' ? '#0b0b0c' : '#ffffff'
     writeStorage('tacto-theme', theme)
   }, [theme])
   useEffect(() => {

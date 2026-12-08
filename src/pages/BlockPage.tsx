@@ -90,7 +90,7 @@ function BlockBench({ block }: { block: Block }) {
   const { theme, springConfig, customSpring, setCustomSpring } = useFeel()
   const [labSlugs, lab] = useLabSlugs()
   const go = useNavigate()
-  const [grid, setGrid] = useState(false)
+  const [grid, setGrid] = useState(true)
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('vista')
   const [size, setSize] = useState<(typeof sizes)[number][0]>('todo')
   const [dark, setDark] = useState(false)

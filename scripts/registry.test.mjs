@@ -77,7 +77,7 @@ test('robots.txt and sitemap.xml cover every public route', () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/)
   const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.equal(xml.split('<url>').length - 1, urls.length)
-  for (const route of ['/', '/bloques', '/create', '/lab', '/dna', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
+  for (const route of ['/', '/bloques', '/lab', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
   const blockRoutes = urls.filter((route) => route.startsWith('/b/')).map((route) => route.slice(3))
   assert.deepEqual(blockRoutes.toSorted(), items.map(({ name }) => name).toSorted())
   assert.equal(new Set(urls).size, urls.length)
@@ -147,7 +147,7 @@ test('dna.json is a W3C DTCG token file and recipes.json lists curated layouts',
     }
   }
   assert.ok(dna.fontFamily.display.$value.length > 0)
-  assert.deepEqual(dna.dimension.radius.$value, { value: 22, unit: 'px' })
+  assert.deepEqual(dna.dimension.radius.$value, { value: 28, unit: 'px' })
   assert.equal(dna.$extensions['dev.tacto'].id, 'tacto')
   const presets = registry('dna-presets')
   assert.deepEqual(Object.keys(presets), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])

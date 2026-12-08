@@ -12,7 +12,7 @@ Este documento separa lo que existe y se puede comprobar hoy de lo que está pre
 | Tacto DNA | Identidad de diseño en W3C DTCG 2025.10, cinco pieles, recetas de disposición, validador de contraste y resorte | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` (contraste WCAG y física calculados, sin puntuaciones inventadas) |
 | Tacto Connect | Servidor MCP de solo lectura con nueve herramientas por stdio y por HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` ejecuta una sesión real |
 | Tacto Vision | Auditor determinista de calidad visual en un navegador real | `scripts/tacto-vision.mjs` | `npm run test:vision`: una página con defectos falla y la reparada pasa |
-| Tacto Create | Compilador de diseño: intención → `TactoSpec v1` → cinco archivos, con tres direcciones, validación y proyectos locales | `src/platform/compiler.ts`, `src/pages/CreateStudio.tsx`, `src/lib/projects.ts` | `/create` y `scripts/unit.test.mjs` |
+| Compilador de diseño | Compilador de diseño: intención → `TactoSpec v1` → cinco archivos, con tres direcciones, validación y proyectos locales | `src/platform/compiler.ts`, `src/lib/projects.ts` | `scripts/unit.test.mjs` y `scripts/unit.test.mjs` |
 | Tacto Upgrade | Análisis estático y de solo lectura de CSS y TSX | `src/platform/upgrade.ts`, `scripts/tacto-upgrade.mjs` | `npm run upgrade-audit` y `scripts/unit.test.mjs` |
 | API del motor | Compilación determinista y estimación de costes; `generate` responde 503 sin clave | `api/engine.mjs` | `scripts/mcp.test.mjs` |
 | Economía por unidad | Libro de créditos idempotente y simulador de márgenes; solo modelado, sin procesador de pagos | `src/platform/billing.ts` | `scripts/unit.test.mjs` |
@@ -24,7 +24,7 @@ Tacto Vision mide seis dimensiones sin juicio subjetivo: desbordamiento de dise�
 
 - **`src/platform/ai-engine.ts`**: selector de modelos, estimador de coste y bucle de reparación acotado. Es código puro, sin claves ni respuestas simuladas. No llama a ningún proveedor: para usarlo hay que aportar un adaptador `repair`. Sin adaptador, el bucle se detiene con `status: 'unconfigured'` y no inventa código.
 - **Uso con claves propias (BYOK)**: quien quiera generación asistida conecta su proveedor y paga directamente. Tacto no guarda claves ni código ajeno.
-- **Hoja de ruta, sin construir**: generación alojada con LLM para Tacto Create, bucle multimodal de reparación gestionado y proyectos de usuario alojados. Nada de esto está implementado ni se promete con fecha.
+- **Hoja de ruta, sin construir**: generación alojada con LLM para el compilador de diseño, bucle multimodal de reparación gestionado y proyectos de usuario alojados. Nada de esto está implementado ni se promete con fecha.
 
 ## 3. Economía por unidad
 
