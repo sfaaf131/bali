@@ -1621,7 +1621,7 @@ function DeckCard({ card, depth, tilt, spring, reduced, onFling }: { card: (type
       style={{ x, rotate, zIndex: 10 - depth }}
       drag={top ? 'x' : false} dragSnapToOrigin dragElastic={0.7}
       dragTransition={{ bounceStiffness: spring.stiffness, bounceDamping: spring.damping }}
-      animate={{ scale: 1 - depth * 0.055, y: depth * 12, opacity: 1 - depth * 0.1 }} transition={spring}
+      animate={{ scale: 1 - depth * 0.055, y: depth * 12, opacity: 1 }} transition={spring}
       onDragEnd={(_, info) => {
         const fast = Math.abs(info.velocity.x) > 350
         if (fast || Math.abs(info.offset.x) > 75) onFling((fast ? info.velocity.x : info.offset.x) > 0 ? 1 : -1)
@@ -1629,7 +1629,7 @@ function DeckCard({ card, depth, tilt, spring, reduced, onFling }: { card: (type
       }}
     >
       <header><span>{card.id}</span><Art kind={card.art} /></header>
-      <h3>{card.title}</h3>
+      <strong className="tb-deck-title">{card.title}</strong>
       <p>{card.metric}</p>
       <motion.b className="tb-deck-hint" data-side="r" style={{ opacity: forward }} aria-hidden>Siguiente →</motion.b>
       <motion.b className="tb-deck-hint" data-side="l" style={{ opacity: back }} aria-hidden>← Volver</motion.b>
@@ -3436,11 +3436,11 @@ export default function SplitDiffScrubber({ hunks = 3 }: Props) {
               </header>
               <AnimatePresence initial={false}>
                 {current[i] === 'pending' && (
-                  <motion.pre key="body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
+                  <motion.pre key="body" tabIndex={0} aria-label={`Líneas del cambio ${i + 1}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
                     <code>
                       {h.lines.map((l, n) => (
                         <Fragment key={n}>
-                          <span className="tb-sd-line" data-k={l.k}><i aria-hidden>{l.k === ' ' ? '' : l.k}</i>{paint(l.s)}</span>{'\n'}
+                          <span className="tb-sd-line" data-k={l.k}><i aria-hidden>{l.k === ' ' ? '' : l.k}</i>{paint(l.s)}</span>
                         </Fragment>
                       ))}
                     </code>
@@ -3455,7 +3455,7 @@ export default function SplitDiffScrubber({ hunks = 3 }: Props) {
           <code>
             {flat(view).map((s, n) => (
               <Fragment key={n}>
-                <span className="tb-sd-line" data-k={s === '⋯' ? 'gap' : ' '}>{s === '⋯' ? s : paint(s)}</span>{'\n'}
+                <span className="tb-sd-line" data-k={s === '⋯' ? 'gap' : ' '}>{s === '⋯' ? s : paint(s)}</span>
               </Fragment>
             ))}
           </code>

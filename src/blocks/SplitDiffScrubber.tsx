@@ -106,7 +106,7 @@ export default function SplitDiffScrubber({ hunks = 3 }: Props) {
               </header>
               <AnimatePresence initial={false}>
                 {current[i] === 'pending' && (
-                  <motion.pre key="body" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
+                  <motion.pre key="body" tabIndex={0} aria-label={`Líneas del cambio ${i + 1}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
                     <code>
                       {h.lines.map((l, n) => (
                         <Fragment key={n}>

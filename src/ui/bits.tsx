@@ -46,12 +46,12 @@ export function Command({ children }: { children: string }) {
 }
 
 export function FeelPicker({ id = 'feel' }: { id?: string }) {
-  const { feel, setFeel } = useFeel()
+  const { feel, setFeel, customSpring } = useFeel()
   return (
     <div className="seg" role="radiogroup" aria-label="Estilo de movimiento">
       {(Object.keys(FEELS) as FeelName[]).map((f) => (
-        <button type="button" key={f} role="radio" aria-checked={feel === f} className="seg-item" onClick={() => { setFeel(f); play('tick') }}>
-          {feel === f && <motion.span layoutId={`${id}-seg`} className="seg-pill" />}
+        <button type="button" key={f} role="radio" aria-checked={!customSpring && feel === f} className="seg-item" onClick={() => { setFeel(f); play('tick') }}>
+          {!customSpring && feel === f && <motion.span layoutId={`${id}-seg`} className="seg-pill" />}
           <span>{FEELS[f].label}</span>
         </button>
       ))}

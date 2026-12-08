@@ -229,7 +229,7 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
 .facts dd { margin: 0; font-size: 14.5px; }
 .code { background: #14130f; color: #e9e5da; border-radius: var(--r-sm); padding: 16px 18px; overflow: auto; font: 400 13px/1.65 var(--mono); margin: 8px 0; tab-size: 2; }
 .bench-main .code { margin: 0; border-radius: 0; flex: 1; }
-.tk-c { color: #7d786b; font-style: italic; } .tk-s { color: #ffb38f; } .tk-k { color: #ff7a4a; } .tk-n { color: #9fd8ff; } .tk-t { color: #8fe3b4; }
+.tk-c { color: #a5a091; font-style: italic; } .tk-s { color: #ffb38f; } .tk-k { color: #ff7a4a; } .tk-n { color: #9fd8ff; } .tk-t { color: #8fe3b4; }
 .props { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
 .props th { text-align: left; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
 .props td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); }

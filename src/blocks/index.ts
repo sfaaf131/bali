@@ -203,9 +203,12 @@ const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.i
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],
 }))
-export const blocks = [...bencho, ...builtins].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
-export const categories: Category[] = order
 export const featured = ['tactile-dial', 'morph-pill', 'radial-menu', 'split-diff-scrubber', 'inertia-deck', 'prompt-box', 'tool-approval', 'hold-button', 'elastic-slider', 'magnetic-button', 'voice-orb', 'bar-chart', 'context-meter', 'card-swap', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack']
+const lead = (b: Block) => { const n = featured.indexOf(b.slug); return n < 0 ? featured.length : n }
+export const blocks = [...bencho, ...builtins].sort((a, b) =>
+  (b.flagship ? 1 : 0) - (a.flagship ? 1 : 0) || (a.flagship && b.flagship ? lead(a) - lead(b) : 0) ||
+  (a.origin ? 1 : 0) - (b.origin ? 1 : 0) || order.indexOf(a.category) - order.indexOf(b.category))
+export const categories: Category[] = order
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'gratis').length

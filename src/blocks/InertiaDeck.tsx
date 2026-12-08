@@ -45,7 +45,7 @@ function DeckCard({ card, depth, tilt, spring, reduced, onFling }: { card: (type
       }}
     >
       <header><span>{card.id}</span><Art kind={card.art} /></header>
-      <h3>{card.title}</h3>
+      <strong className="tb-deck-title">{card.title}</strong>
       <p>{card.metric}</p>
       <motion.b className="tb-deck-hint" data-side="r" style={{ opacity: forward }} aria-hidden>Siguiente →</motion.b>
       <motion.b className="tb-deck-hint" data-side="l" style={{ opacity: back }} aria-hidden>← Volver</motion.b>
