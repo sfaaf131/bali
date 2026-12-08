@@ -27,7 +27,7 @@ Los comandos de instalación que aparecen en el sitio usan el origen desde el qu
 
 Salvo el código de terceros indicado arriba, el código, los textos, el nombre, el logotipo y los sonidos de este repositorio se escribieron desde cero para este proyecto. Fuera de eso no se copió código, texto, marca ni recurso gráfico o de audio de otras librerías; solo se tomaron ideas generales de producto (catálogo de demos vivos, ficha por componente, sistema de movimiento, entrega a agentes), que no son protegibles.
 
-Dependencias de terceros: React, React Router, Motion y Lucide (MIT/ISC). Tipografías de Google Fonts bajo SIL Open Font License: Bricolage Grotesque, Geist, Geist Mono e Instrument Serif.
+Dependencias de terceros: React, React Router, Motion y Lucide (MIT/ISC). Las tipografías se autoalojan con Fontsource bajo SIL Open Font License: Plus Jakarta Sans, Geist, Geist Mono e Inter; sus licencias se copian a `public/licenses/` en la build.
 
 ## Licencia
 
