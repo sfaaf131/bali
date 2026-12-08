@@ -157,5 +157,7 @@
 - [Ficha completa de todos los bloques, con código](/llms-full.txt)
 - [Índice del registro](/r/registry.json)
 - [Manifiesto estructurado del catálogo](/r/catalog.json)
+- [Identidad de diseño en W3C DTCG 2025.10](/r/dna.json)
+- [Recetas de disposición](/r/recipes.json)
 - [Aviso MIT de Bencho](/licencias.txt)
 - MCP y skill: en desarrollo.

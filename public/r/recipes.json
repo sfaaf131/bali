@@ -1,0 +1,170 @@
+{
+  "name": "tacto-layout-recipes",
+  "version": "2.0.0",
+  "total": 5,
+  "recipes": [
+    {
+      "id": "instrument-hero",
+      "name": "Portada con instrumento",
+      "summary": "Manifiesto editorial asimétrico junto a un banco de instrumentos interactivos reales, visible sin hacer scroll.",
+      "gridSpec": "grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4vw, 64px); align-items: center",
+      "breakpoints": [
+        {
+          "query": "(max-width: 1100px)",
+          "layout": "Una columna: el texto primero y el instrumento debajo."
+        },
+        {
+          "query": "(max-width: 720px)",
+          "layout": "Titular de 34-48 px, acciones apiladas y barra de telemetría en una columna."
+        }
+      ],
+      "density": "equilibrada",
+      "recommendedBlocks": [
+        "tactile-dial",
+        "morph-pill",
+        "radial-menu",
+        "inertia-deck"
+      ],
+      "compositionRules": [
+        "El titular es una frase corta y concreta; el subtítulo explica en una línea qué se puede tocar.",
+        "El instrumento es un componente real y arrastrable, no una captura.",
+        "Debajo del banco va una barra de telemetría con los controles del resorte.",
+        "Los bordes son de 1 px y las etiquetas técnicas usan tipografía mono."
+      ],
+      "antiPatterns": [
+        "Una ilustración o captura estática en lugar del componente vivo.",
+        "Un degradado de fondo que compita con el instrumento.",
+        "Tres tarjetas de características idénticas bajo el titular."
+      ]
+    },
+    {
+      "id": "workbench-split",
+      "name": "Banco de trabajo dividido",
+      "summary": "Una bahía hundida de vista previa y un inspector fijo de precisión a la derecha.",
+      "gridSpec": "grid-template-columns: minmax(0, 1fr) 312px; gap: 0; borde exterior de 1 px",
+      "breakpoints": [
+        {
+          "query": "(max-width: 940px)",
+          "layout": "El inspector pasa debajo de la vista previa a todo el ancho."
+        }
+      ],
+      "density": "compacta",
+      "recommendedBlocks": [
+        "prompt-box",
+        "split-diff-scrubber",
+        "tool-approval"
+      ],
+      "compositionRules": [
+        "La vista previa ocupa la bahía con una cuadrícula técnica de 16 px y puede alternar claro y oscuro.",
+        "El inspector lista controles reales: cada deslizador cambia el componente de inmediato.",
+        "La acción principal (copiar para el agente) queda al pie del inspector.",
+        "Las pestañas tienen role=\"tab\" y se pueden recorrer con el teclado."
+      ],
+      "antiPatterns": [
+        "Controles decorativos que no cambian nada.",
+        "Inspector flotante que tapa la vista previa.",
+        "Esconder la acción principal en un menú."
+      ]
+    },
+    {
+      "id": "specimen-catalog",
+      "name": "Catálogo de especímenes",
+      "summary": "Barra de consola fija y rejilla de tres columnas con placas de identificación; incluye un índice técnico sin demos.",
+      "gridSpec": "grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; consola con position: sticky",
+      "breakpoints": [
+        {
+          "query": "(max-width: 1100px)",
+          "layout": "Dos columnas."
+        },
+        {
+          "query": "(max-width: 720px)",
+          "layout": "Una columna y consola estática."
+        }
+      ],
+      "density": "equilibrada",
+      "recommendedBlocks": [
+        "tactile-dial",
+        "hold-button",
+        "elastic-slider",
+        "magnetic-button"
+      ],
+      "compositionRules": [
+        "Cada tarjeta es un marco de 1 px con la demo arriba y una placa inferior con número, nombre, origen y acciones.",
+        "La consola reúne origen, vista, búsqueda con atajo \"/\" y categorías con conteos reales.",
+        "El modo índice es una tabla sin demos montadas para recorrer cientos de bloques rápido.",
+        "Las demos se montan al acercarse a la pantalla."
+      ],
+      "antiPatterns": [
+        "Montar todas las demos a la vez.",
+        "Contadores o insignias inventadas.",
+        "Tarjetas sin borde sobre un fondo gris plano."
+      ]
+    },
+    {
+      "id": "agent-console",
+      "name": "Consola de agente",
+      "summary": "Sesión compacta de un agente de código: estado vivo, entrada, aprobación de comandos y revisión de cambios por bloques.",
+      "gridSpec": "grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; paneles con borde de 1 px",
+      "breakpoints": [
+        {
+          "query": "(min-width: 1100px)",
+          "layout": "Dos columnas: la conversación a la izquierda y la revisión de cambios a la derecha."
+        }
+      ],
+      "density": "compacta",
+      "recommendedBlocks": [
+        "morph-pill",
+        "prompt-box",
+        "tool-approval",
+        "split-diff-scrubber",
+        "agent-steps"
+      ],
+      "compositionRules": [
+        "La cápsula de estado muestra siempre lo que hace el agente.",
+        "Nunca se ejecuta un comando antes de la aprobación; se muestra el comando literal.",
+        "Los cambios se revisan bloque por bloque y descartar nunca modifica archivos.",
+        "Los sonidos de éxito y error solo acompañan resultados."
+      ],
+      "antiPatterns": [
+        "Ejecutar acciones con efectos sin pedir permiso.",
+        "Ocultar el comando real detrás de un resumen.",
+        "Pedir permiso para acciones de solo lectura."
+      ]
+    },
+    {
+      "id": "telemetry-dashboard",
+      "name": "Panel de telemetría",
+      "summary": "Rejilla densa de métricas y gráficos con líneas finas, números tabulares y controles en vivo.",
+      "gridSpec": "grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; filas separadas por líneas de 1 px",
+      "breakpoints": [
+        {
+          "query": "(max-width: 940px)",
+          "layout": "Seis columnas."
+        },
+        {
+          "query": "(max-width: 560px)",
+          "layout": "Una columna."
+        }
+      ],
+      "density": "compacta",
+      "recommendedBlocks": [
+        "kpi-card",
+        "bar-chart",
+        "line-chart",
+        "donut-chart",
+        "data-table"
+      ],
+      "compositionRules": [
+        "Los números usan cifras tabulares y tipografía mono.",
+        "Cada métrica indica su unidad y su periodo.",
+        "Los gráficos tienen etiqueta textual además del color.",
+        "Un único color de acento marca lo que importa."
+      ],
+      "antiPatterns": [
+        "Tarjetas con brillo neón y degradados.",
+        "Colores como único canal para distinguir series.",
+        "Valores que cambian varias veces por segundo."
+      ]
+    }
+  ]
+}

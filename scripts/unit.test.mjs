@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { splitLines, tokenize } from '../src/lib/highlight.ts'
+import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, contrastRatio, parseDnaOverride, toAgentContext, toCssTokens, toDtcgColor, toDtcgJson, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -115,4 +116,89 @@ test('open-source maintainer files are present', () => {
 test('vite never inlines assets, so strict font-src CSP is not broken by data: URIs', () => {
   assert.match(read('vite.config.ts'), /assetsInlineLimit:\s*0\b/)
   assert.match(read('vercel.json'), /font-src 'self'[;"]/)
+})
+
+test('contrastRatio follows WCAG', () => {
+  assert.ok(Math.abs(contrastRatio('#000000', '#ffffff') - 21) < 0.01)
+  assert.equal(contrastRatio('#12a066', '#f4f2ec'), contrastRatio('#f4f2ec', '#12a066'))
+  assert.ok(Number.isNaN(contrastRatio('rojo', '#ffffff')))
+  assert.ok(Number.isNaN(contrastRatio('#fff', '#ffffff')))
+})
+
+test('every built-in DNA preset is accessible and physically stable', () => {
+  assert.deepEqual(Object.keys(DNA_PRESETS), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])
+  for (const preset of Object.values(DNA_PRESETS)) {
+    const result = validateDna(preset)
+    assert.equal(result.summary.errors, 0, `${preset.id}: ${result.issues.map((i) => i.message).join(' ')}`)
+    assert.equal(result.valid, true)
+    assert.equal(result.contrast.length, 18)
+    assert.ok(result.contrast.every((c) => c.pass), preset.id)
+  }
+})
+
+test('validateDna catches intentional defects', () => {
+  const base = DNA_PRESETS.tacto
+  const faint = validateDna({ ...base, light: { ...base.light, bg: '#ffffff', sunken: '#ffffff', muted: '#d0d0d0' } })
+  const contrast = faint.issues.find((i) => i.code === 'CONTRAST_MUTED_BG')
+  assert.equal(contrast?.severity, 'error')
+  assert.match(contrast.message, /1\.\d\d:1/)
+  assert.ok(contrast.fix.length > 0)
+  assert.equal(faint.valid, false)
+  const bouncy = validateDna({ ...base, motion: { ...base.motion, stiffness: 600, damping: 4, mass: 1 } })
+  assert.ok(bouncy.spring.zeta < 0.25)
+  assert.ok(bouncy.issues.some((i) => i.code === 'SPRING_UNDERDAMPED'))
+  const inverted = validateDna({ ...base, geometry: { ...base.geometry, radius: 6, radiusSm: 14 } })
+  assert.equal(inverted.issues.find((i) => i.code === 'GEOMETRY_RADII')?.severity, 'error')
+  assert.equal(inverted.valid, false)
+})
+
+test('analyzeSpring reports the real mechanics', () => {
+  const elastic = analyzeSpring(430, 17, 1)
+  assert.ok(Math.abs(elastic.zeta - 17 / (2 * Math.sqrt(430))) < 1e-9)
+  assert.equal(elastic.regime, 'subamortiguado')
+  assert.ok(elastic.settleMs > 0 && elastic.settleMs < 1200 && elastic.overshootPct > 0)
+  assert.equal(analyzeSpring(190, 28, 1).regime, 'crítico')
+  assert.equal(analyzeSpring(190, 40, 1).regime, 'sobreamortiguado')
+})
+
+test('parseDnaOverride clamps numbers and rejects malformed colors', () => {
+  const dna = parseDnaOverride({ base: 'cobalto', light: { accent: 'rojo', ink: '#ABCDEF' }, motion: { stiffness: 99999, damping: -5, mass: Number.NaN }, geometry: { radius: 500 }, audio: { pitch: 9 } })
+  assert.equal(dna.light.accent, DNA_PRESETS.cobalto.light.accent)
+  assert.equal(dna.light.ink, '#abcdef')
+  assert.equal(dna.motion.stiffness, 1000)
+  assert.equal(dna.motion.damping, 4)
+  assert.equal(dna.motion.mass, DNA_PRESETS.cobalto.motion.mass)
+  assert.equal(dna.motion.preset, 'personalizado')
+  assert.equal(dna.geometry.radius, 32)
+  assert.equal(dna.audio.pitch, 1.8)
+  assert.equal(parseDnaOverride(undefined).id, 'tacto')
+})
+
+test('DNA exporters produce complete output', () => {
+  const dna = DNA_PRESETS.lima
+  const json = toDtcgJson(dna)
+  assert.equal(json.$schema, 'https://www.designtokens.org/tr/2025.10/format/')
+  assert.deepEqual(json.color.dark.accent.$value, { colorSpace: 'srgb', components: toDtcgColor(dna.dark.accent).components, hex: dna.dark.accent })
+  assert.deepEqual(toDtcgColor('#FF0000'), { colorSpace: 'srgb', components: [1, 0, 0], hex: '#ff0000' })
+  assert.deepEqual(toDtcgColor('#7aa800').components, [0.4784, 0.6588, 0])
+  assert.deepEqual(json.dimension.radiusSm.$value, { value: 8, unit: 'px' })
+  assert.equal(json['$extensions']['dev.tacto'].id, 'lima')
+  const css = toCssTokens(dna)
+  assert.match(css, /:root \{[\s\S]*--accent-text: #466600;[\s\S]*\}/)
+  assert.match(css, /\[data-theme='oscuro'\] \{[\s\S]*--bg: #0b0c08;/)
+  const tailwind = toTailwindTheme(dna)
+  assert.match(tailwind, /@theme \{[\s\S]*--color-accent: #7aa800;[\s\S]*--radius-lg: 14px;/)
+  const brief = toAgentContext(dna, { origin: 'https://ejemplo.dev', recipeId: 'agent-console', blocks: [{ slug: 'morph-pill', name: 'Píldora de estado', use: 'Estado del agente', avoid: 'Procesos sin pasos' }] })
+  for (const part of ['# Identidad de diseño: Lima', '## Tokens', '## Movimiento', '## Disposición: Consola de agente', 'Píldora de estado', 'npx shadcn@latest add https://ejemplo.dev/r/morph-pill.json', '## Evita']) assert.ok(brief.includes(part), part)
+  assert.ok(!/\n## [^\n]+\n\n(?=##)/.test(brief))
+})
+
+test('layout recipes only reference real blocks', () => {
+  const real = new Set(JSON.parse(read('public/r/registry.json')).items.map(({ name }) => name))
+  assert.equal(LAYOUT_RECIPES.length, 5)
+  for (const recipe of LAYOUT_RECIPES) {
+    assert.ok(recipe.recommendedBlocks.length > 0)
+    for (const slug of recipe.recommendedBlocks) assert.ok(real.has(slug), `${recipe.id}: ${slug}`)
+  }
+  for (const preset of Object.values(DNA_PRESETS)) for (const slug of preset.recommendedBlocks) assert.ok(real.has(slug), `${preset.id}: ${slug}`)
 })

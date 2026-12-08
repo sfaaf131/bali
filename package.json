@@ -10,9 +10,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "og": "node scripts/create-og.mjs",
-    "test": "node --test scripts/registry.test.mjs scripts/unit.test.mjs",
+    "test": "node --test scripts/registry.test.mjs scripts/unit.test.mjs scripts/mcp.test.mjs",
     "audit:browser": "node scripts/browser-audit.mjs",
-    "audit:blocks": "node scripts/verify-blocks.mjs"
+    "audit:blocks": "node scripts/verify-blocks.mjs",
+    "mcp": "node scripts/mcp-server.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.0",

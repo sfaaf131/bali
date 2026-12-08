@@ -86,6 +86,9 @@ test('robots.txt and sitemap.xml cover every public route', () => {
 test('vercel.json keeps SPA rewrites and security headers aligned with public files', () => {
   const config = JSON.parse(read('vercel.json'))
   const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
+  assert.doesNotMatch('/api/mcp', rewrite)
+  assert.ok(config.functions['api/mcp.mjs'].includeFiles.includes('public/r/**'))
+  assert.ok(config.functions['api/mcp.mjs'].includeFiles.includes('scripts/mcp-core.mjs'))
   for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'r/registry.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
@@ -125,4 +128,35 @@ test('catalog.json is a structured manifest of the whole registry', () => {
     assert.match(item.pageUrl, new RegExp(`/b/${item.slug}$`))
   }
   assert.match(read('public/llms.txt'), /\/r\/catalog\.json/)
+})
+
+test('dna.json is a W3C DTCG token file and recipes.json lists curated layouts', () => {
+  const dna = registry('dna')
+  assert.equal(dna.$schema, 'https://www.designtokens.org/tr/2025.10/format/')
+  for (const mode of ['light', 'dark']) {
+    for (const key of ['bg', 'surface', 'ink', 'muted', 'accent', 'accentText', 'ok', 'bad']) {
+      assert.equal(dna.color[mode][key].$type, 'color')
+      const { colorSpace, components, hex } = dna.color[mode][key].$value
+      assert.equal(colorSpace, 'srgb')
+      assert.equal(components.length, 3)
+      assert.ok(components.every((c) => typeof c === 'number' && c >= 0 && c <= 1))
+      assert.match(hex, /^#[0-9a-f]{6}$/)
+    }
+  }
+  assert.ok(dna.fontFamily.display.$value.length > 0)
+  assert.deepEqual(dna.dimension.radius.$value, { value: 14, unit: 'px' })
+  assert.equal(dna.$extensions['dev.tacto'].id, 'tacto')
+  const presets = registry('dna-presets')
+  assert.deepEqual(Object.keys(presets), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])
+  for (const preset of Object.values(presets)) assert.match(preset.light.accent, /^#[0-9a-f]{6}$/)
+  const { recipes, total } = registry('recipes')
+  assert.equal(total, 5)
+  assert.deepEqual(recipes.map(({ id }) => id), ['instrument-hero', 'workbench-split', 'specimen-catalog', 'agent-console', 'telemetry-dashboard'])
+  const slugs = new Set(items.map(({ name }) => name))
+  for (const recipe of recipes) {
+    assert.ok(recipe.gridSpec && recipe.compositionRules.length && recipe.antiPatterns.length, recipe.id)
+    for (const slug of recipe.recommendedBlocks) assert.ok(slugs.has(slug), `${recipe.id}: ${slug}`)
+  }
+  assert.match(read('public/llms.txt'), /\/r\/dna\.json/)
+  assert.match(read('public/llms.txt'), /\/r\/recipes\.json/)
 })

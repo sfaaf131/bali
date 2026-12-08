@@ -1,6 +1,8 @@
 // Genera un registro compatible con shadcn en public/r a partir del código real de los bloques.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
+import { DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8')
@@ -78,6 +80,11 @@ writeFileSync(`${out}/catalog.json`, JSON.stringify({
   })),
 }, null, 2))
 
+writeFileSync(`${out}/dna.json`, JSON.stringify(toDtcgJson(DNA_PRESETS.tacto), null, 2))
+writeFileSync(`${out}/dna-presets.json`, JSON.stringify(DNA_PRESETS, null, 2))
+writeFileSync('scripts/dna-runtime.mjs', `// Generado por scripts/build-registry.mjs a partir de src/lib/dna.ts. No lo edites.\n${stripTypeScriptTypes(read('src/lib/dna.ts'), { mode: 'strip' })}`)
+writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: '2.0.0', total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
+
 const head = `# Tacto
 
 > Bloques React interactivos: bloques propios de Tacto y 43 bloques de Bencho bajo licencia MIT.
@@ -102,6 +109,8 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Ficha completa de todos los bloques, con código](${base}/llms-full.txt)
 - [Índice del registro](${base}/r/registry.json)
 - [Manifiesto estructurado del catálogo](${base}/r/catalog.json)
+- [Identidad de diseño en W3C DTCG 2025.10](${base}/r/dna.json)
+- [Recetas de disposición](${base}/r/recipes.json)
 - [Aviso MIT de Bencho](${base}/licencias.txt)
 - MCP y skill: en desarrollo.
 `)
