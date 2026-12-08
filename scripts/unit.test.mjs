@@ -105,3 +105,9 @@ test('CI workflow runs the release gates', () => {
   const ci = read('.github/workflows/ci.yml')
   for (const command of ['npm run registry', 'npm test', 'npm run lint', 'npm run build']) assert.ok(ci.includes(command), command)
 })
+
+test('open-source maintainer files are present', () => {
+  for (const file of ['README.md', 'LICENSE', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', '.github/PULL_REQUEST_TEMPLATE.md', '.github/ISSUE_TEMPLATE/bug_report.yml', '.github/ISSUE_TEMPLATE/block_request.yml', '.github/ISSUE_TEMPLATE/config.yml']) {
+    assert.ok(read(file).trim().length > 0, file)
+  }
+})

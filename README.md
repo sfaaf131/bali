@@ -1,36 +1,81 @@
 # Tacto
 
-Librería propia de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un solo resorte global, pensada para agentes de código.
+Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un resorte global, pensados para que un agente de código los instale y los adapte.
+
+- **116 bloques** React: 73 propios y 43 de Bencho (MIT, con crédito).
+- **10 sonidos** sintetizados con Web Audio. No hay archivos de audio.
+- **5 pieles** (Tacto, Cobalto, Bosque, Chicle, Lima), tema claro y oscuro.
+- **3 resortes globales**: Calma, Elástico y Seco.
+- **Hecho para agentes**: `/llms.txt`, `/llms-full.txt` y un registro compatible con shadcn en `/r/*.json`.
+- **Tipografías autoalojadas**: el sitio no hace peticiones a terceros.
+- Licencia MIT.
+
+## Inicio rápido
+
+Instala un bloque como código editable en tu proyecto:
+
+```bash
+npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
+```
+
+Los bloques propios comparten un núcleo (`src/lib/feel.tsx`, `src/lib/sound.ts`, `src/blocks/blocks.css`) que el instalador ya incluye. Envuelve la aplicación una sola vez e importa los estilos:
+
+```tsx
+import { FeelProvider } from '@/lib/feel'
+import '@/blocks/blocks.css'
+
+<FeelProvider>
+  <App />
+</FeelProvider>
+```
+
+Los bloques de Bencho son autocontenidos: no necesitan `FeelProvider`, y cada instalador trae sus estilos y el aviso MIT.
+
+### Con agentes de código
+
+- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código.
+- Cada página de bloque tiene un botón **Copiar prompt** con el código, las dependencias y las reglas de uso.
 
 ## Desarrollo
 
+Requiere Node 24 (recomendado) o 22.18+; `npm test` ejecuta archivos TypeScript directamente.
+
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run registry   # regenera public/r/*.json (registro compatible con shadcn)
+npm run dev            # http://localhost:5173
+npm run registry       # regenera public/r, llms*.txt, robots.txt y sitemap.xml
+npm test               # pruebas del registro y unitarias
+npm run lint
 npm run build
+npm run audit:blocks   # revisa en un navegador las 116 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
+npm run audit:browser  # auditoría de rutas con capturas y axe-core
 ```
+
+`TACTO_URL` define el origen de los enlaces absolutos al regenerar los índices fuera de Vercel.
 
 ## Estructura
 
-- `src/blocks/` — un archivo por bloque más `blocks.css` (clases `tb-`) e `index.ts` (catálogo y ficha de cada bloque).
-- `src/lib/feel.tsx` — resorte global (Calma, Elástico, Seco), tema y silencio.
-- `src/lib/sound.ts` — 10 sonidos sintetizados con Web Audio, sin archivos.
-- `src/pages/` — inicio, catálogo, ficha de bloque, sonidos, docs, open source y novedades.
-- `public/llms.txt`, `public/r/` — índice para agentes y registro.
-
-Los comandos de instalación que aparecen en el sitio usan el origen desde el que se abre la página. El registro incluye los archivos compartidos en cada instalador; no depende de un servidor local. Al regenerar los índices, define `TACTO_URL` para publicar enlaces absolutos fuera de Vercel (en Vercel se usa la URL del despliegue).
+- `src/blocks/`: un archivo por bloque propio, `blocks.css` (clases `tb-`) e `index.ts` con el catálogo.
+- `src/lib/`: resorte global y tema (`feel.tsx`), sonidos (`sound.ts`), lienzo y resaltado de código.
+- `src/pages/`, `src/ui/`: las páginas del sitio y sus piezas.
+- `src/vendor/bencho/`: bloques de Bencho y su licencia.
+- `public/r/`: registro compatible con shadcn. `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt` y `public/sitemap.xml` se generan con `npm run registry`.
+- `scripts/`: generador del registro, pruebas y auditorías.
+- `.github/workflows/ci.yml`: registro, pruebas, lint y build en cada cambio, y verificación en navegador.
 
 ## Origen del código y licencias
 
-**Código de terceros:** `src/vendor/bencho/` contiene 43 bloques gratuitos de Bencho (bencho.dev), tomados sin cambios de su registro público y publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso de licencia está en `src/vendor/bencho/LICENSE` y debe conservarse. Las fotografías originales no se incluyen: las imágenes de `public/lab`, `public/crowd` y `public/blocks` son propias. El nombre y la marca Bencho no se usan para identificar a Tacto.
+`src/vendor/bencho/` contiene 43 bloques gratuitos de [Bencho](https://bencho.dev), publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso está en `src/vendor/bencho/LICENSE` y debe conservarse. Se mantienen como en el origen salvo un ajuste mínimo de contraste WCAG AA en `huddle/Huddle.css` (`--hdl-mute`); además, `src/bench.css` sobrescribe el color de `.ctx-of` en la vitrina. Las imágenes de `public/lab`, `public/crowd` y `public/blocks` son propias de Tacto. Tacto no está afiliado a Bencho.
 
-Salvo el código de terceros indicado arriba, el código, los textos, el nombre, el logotipo y los sonidos de este repositorio se escribieron desde cero para este proyecto. Fuera de eso no se copió código, texto, marca ni recurso gráfico o de audio de otras librerías; solo se tomaron ideas generales de producto (catálogo de demos vivos, ficha por componente, sistema de movimiento, entrega a agentes), que no son protegibles.
+El resto del código, los textos, el nombre y los sonidos se escribieron para este proyecto.
 
-Dependencias de terceros: React, React Router, Motion y Lucide (MIT/ISC). Las tipografías se autoalojan con Fontsource bajo SIL Open Font License: Plus Jakarta Sans, Geist, Geist Mono e Inter; sus licencias se copian a `public/licenses/` en la build.
+Las tipografías (Plus Jakarta Sans, Geist, Geist Mono e Inter) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
 
-## Licencia
+El servidor MCP y la skill instalable están en desarrollo. No hacen falta para usar el registro ni `llms.txt` hoy.
 
-El código propio de Tacto se publica bajo licencia MIT; ver `LICENSE`. El código de Bencho incluido en `src/vendor/bencho/` también es MIT y conserva su copyright y aviso de licencia.
+## Contribuir y seguridad
 
-Pendiente antes del lanzamiento público: confirmar la titularidad y disponibilidad del nombre/dominio “Tacto”, decidir la URL definitiva del repositorio y completar la preparación de contribución/seguridad. El servidor MCP y la skill siguen en desarrollo y no son necesarios para usar el registro actual.
+- [`LICENSE`](LICENSE): MIT.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo proponer o modificar bloques.
+- [`SECURITY.md`](SECURITY.md): cómo reportar una vulnerabilidad.
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): código de conducta.

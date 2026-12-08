@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/sfaaf131/bali/security/advisories/new
+    about: Usa un aviso de seguridad privado. No abras un issue público.
+  - name: Dudas de uso
+    url: https://bali-six-ebon.vercel.app/docs
+    about: Revisa la documentación antes de abrir un issue.

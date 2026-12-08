@@ -1,0 +1,44 @@
+name: Proponer un bloque
+description: Sugiere un bloque nuevo para el catálogo.
+labels: ['bloque']
+body:
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre del bloque
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoría
+      options:
+        - Agentes
+        - Entradas
+        - Respuesta
+        - Navegación
+        - Datos
+        - Texto
+        - Fondos
+        - Efectos
+        - Secciones
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      description: Qué hace y cómo se ve.
+    validations:
+      required: true
+  - type: textarea
+    id: uso
+    attributes:
+      label: Cuándo usarlo y cuándo no
+    validations:
+      required: true
+  - type: textarea
+    id: movimiento-a11y
+    attributes:
+      label: Movimiento y accesibilidad
+      description: Cómo se mueve, qué pasa con movimiento reducido y cómo se usa con teclado.
