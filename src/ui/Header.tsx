@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { GitBranch, Menu, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react'
+import { GitBranch, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
 import { site } from '../lib/site'
 import Palette from './Palette'
 import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
+const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
 function Logo() {
   return (
@@ -20,7 +19,7 @@ function Logo() {
 }
 
 export default function Header() {
-  const { theme, toggleTheme, muted, toggleMuted } = useFeel()
+  const { theme, toggleTheme } = useFeel()
   const [open, setOpen] = useState(false)
   const [openedAtPath, setOpenedAtPath] = useState<string | null>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -52,14 +51,11 @@ export default function Header() {
           </button>
           <div className="header-tools">
             <SkinPicker id="header" />
-            <button type="button" className="tool" aria-label={muted ? 'Activar sonidos' : 'Silenciar sonidos'} onClick={() => { toggleMuted(); if (muted) setTimeout(() => play('on'), 0) }}>
-              {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-            </button>
-            <button type="button" className="tool" aria-label={theme === 'claro' ? 'Tema oscuro' : 'Tema claro'} onClick={() => { toggleTheme(); play('tick') }}>
+            <button type="button" className="tool" aria-label={theme === 'claro' ? 'Tema oscuro' : 'Tema claro'} onClick={toggleTheme}>
               {theme === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
             <a href={site.repo} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="btn btn-solid btn-sm btn-github"><GitBranch size={14} /><span>GitHub</span></a>
-            <button type="button" ref={toggleRef} className="tool nav-toggle" aria-label={navOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={navOpen} aria-controls="mobile-nav" onClick={() => { setOpenedAtPath(navOpen ? null : pathname); play('tick') }}>{navOpen ? <X size={17} /> : <Menu size={17} />}</button>
+            <button type="button" ref={toggleRef} className="tool nav-toggle" aria-label={navOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={navOpen} aria-controls="mobile-nav" onClick={() => { setOpenedAtPath(navOpen ? null : pathname) }}>{navOpen ? <X size={17} /> : <Menu size={17} />}</button>
           </div>
         </div>
       </header>

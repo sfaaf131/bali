@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, Check, Maximize2, Moon, Plus, RotateCcw, Share2, Sun, Volume2, VolumeX, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Maximize2, Moon, Plus, RotateCcw, Share2, Sun, X } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { useFeel, FEELS } from '../lib/feel'
 import { useLabSlugs } from '../lib/lab'
-import { play } from '../lib/sound'
 import BlockPreview from '../ui/BlockPreview'
 import Code from '../ui/Code'
 import { CopyButton, FeelPicker, SkinPicker } from '../ui/bits'
@@ -35,7 +34,7 @@ function Segmented<T extends string>({ label, id, value, options, onChange }: { 
   return (
     <div className="seg" role="radiogroup" aria-label={label}>
       {options.map(([v, text]) => (
-        <button type="button" key={v} className="seg-item" role="radio" aria-checked={value === v} onClick={() => { onChange(v); play('tick') }}>
+        <button type="button" key={v} className="seg-item" role="radio" aria-checked={value === v} onClick={() => { onChange(v) }}>
           {value === v && <motion.span layoutId={`${id}-on`} className="seg-pill" />}<span>{text}</span>
         </button>
       ))}
@@ -60,7 +59,7 @@ function jsxFor(active: Block[], cols: number, wide: Record<string, boolean>, sp
 export default function Lab() {
   const [params] = useSearchParams()
   const [slugs, lab] = useLabSlugs()
-  const { theme, toggleTheme, skin, feel, muted, toggleMuted, springConfig, customSpring, setCustomSpring } = useFeel()
+  const { theme, toggleTheme, skin, feel, springConfig, customSpring, setCustomSpring } = useFeel()
   const [cols, setCols] = useState<'1' | '2' | '3'>(() => (['1', '2', '3'].includes(params.get('cols') ?? '') ? (params.get('cols') as '1' | '2' | '3') : '2'))
   const [surface, setSurface] = useState<Surface>(() => (['grid', 'light', 'dark'].includes(params.get('surface') ?? '') ? (params.get('surface') as Surface) : 'light'))
   const [width, setWidth] = useState<Width>('full')
@@ -124,7 +123,7 @@ export default function Lab() {
       `   - Qué es: ${b.desc}`,
       ...([['Cuándo usarlo', b.use], ['Cuándo no', b.avoid], ['Accesibilidad', b.a11y], ['Notas para el agente', b.ai]] as const).filter(([, v]) => v).map(([k, v]) => `   - ${k}: ${v}`),
     ]), '',
-    'Reglas: usa useFeel().spring para el movimiento, un sonido por interacción con play(nombre), variables CSS en lugar de colores fijos y respeta prefers-reduced-motion.',
+    'Reglas: usa useFeel().spring para el movimiento, variables CSS en lugar de colores fijos y respeta prefers-reduced-motion.',
   ].join('\n')
   const exportText = { install, jsx: jsxFor(active, columns, wide, springConfig, !!customSpring), tokens: tokenCss, agent }[tab]
   const exportName = { install: 'Terminal', jsx: 'TactoComposition.tsx', tokens: 'tacto-tokens.css', agent: 'contexto-agente.md' }[tab]
@@ -136,18 +135,16 @@ export default function Lab() {
     if (j < 0 || j >= next.length) return
     ;[next[i], next[j]] = [next[j], next[i]]
     lab.set(next)
-    play('tick')
   }
   const toggle = (b: Block) => {
     if (!slugs.includes(b.slug) && slugs.length >= MAX) return
     lab.toggle(b.slug)
-    play(slugs.includes(b.slug) ? 'off' : 'pop')
   }
-  const loadKit = (list: string[]) => { lab.set(list); setRuns({}); play('on') }
+  const loadKit = (list: string[]) => { lab.set(list); setRuns({}) }
   const closePicker = () => { setPicking(false); pickerButton.current?.focus() }
   const share = async () => {
     const url = `${origin()}/lab?blocks=${slugs.join(',')}&cols=${cols}&surface=${surface}${customSpring ? `&k=${Math.round(springConfig.stiffness)}&c=${Math.round(springConfig.damping)}&m=${springConfig.mass.toFixed(1)}` : ''}`
-    try { await navigator.clipboard.writeText(url); setCopied(true); play('pop') } catch { setCopied(false) }
+    try { await navigator.clipboard.writeText(url); setCopied(true) } catch { setCopied(false) }
     clearTimeout(copyTimer.current)
     copyTimer.current = setTimeout(() => setCopied(false), 1800)
   }
@@ -156,25 +153,22 @@ export default function Lab() {
 
   return (
     <div className="lab wrap-wide">
-      <header className="lab-head">
-        <div>
-          <span className="section-index">TACTO LAB · BANCO DE COMPOSICIÓN</span>
-          <h1>Combina, afina y exporta</h1>
-          <p>Coloca bloques reales, ajusta la física y el tema en vivo, y lleva la composición a tu proyecto o a tu agente.</p>
-        </div>
+      <header className="hero hero-sm lab-hero">
+        <h1 className="display">Tacto Lab</h1>
+        <p className="lead">Combina <b>bloques reales</b>, ajusta el resorte y el tema en vivo, y lleva la composición a tu proyecto o a tu agente.</p>
         <div className="lab-kits" role="group" aria-label="Kits rápidos">
           {kits.map(([name, list]) => <button key={name} type="button" className="btn btn-sm" onClick={() => loadKit(list)}>{name}</button>)}
         </div>
       </header>
 
       <div className="lab-toolbar" role="toolbar" aria-label="Herramientas del lienzo">
-        <button ref={pickerButton} type="button" className="btn btn-sm btn-solid" aria-expanded={picking} aria-controls="lab-picker" onClick={() => { setPicking(!picking); play('tick') }}><Plus size={14} aria-hidden /> Añadir bloque</button>
+        <button ref={pickerButton} type="button" className="btn btn-sm btn-solid" aria-expanded={picking} aria-controls="lab-picker" onClick={() => { setPicking(!picking) }}><Plus size={14} aria-hidden /> Añadir bloque</button>
         <Segmented label="Columnas" id="lab-cols" value={cols} options={columnsOptions} onChange={setCols} />
         <Segmented label="Superficie" id="lab-surface" value={surface} options={surfaces} onChange={setSurface} />
         <Segmented label="Ancho del lienzo" id="lab-width" value={width} options={widths} onChange={setWidth} />
         <div className="lab-toolbar-end">
           <button type="button" className="btn btn-sm" onClick={share}><Share2 size={14} aria-hidden /> {copied ? 'Enlace copiado' : 'Compartir URL'}</button>
-          <button type="button" className="btn btn-sm" onClick={() => { exportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); play('tick') }}>Exportar</button>
+          <button type="button" className="btn btn-sm" onClick={() => { exportRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>Exportar</button>
         </div>
       </div>
 
@@ -211,7 +205,7 @@ export default function Lab() {
               <div className="lab-empty">
                 <p>El lienzo está vacío.</p>
                 <div>
-                  <button type="button" className="btn btn-sm btn-solid" onClick={() => { setPicking(true); play('tick') }}>Añadir bloque</button>
+                  <button type="button" className="btn btn-sm btn-solid" onClick={() => { setPicking(true) }}>Añadir bloque</button>
                   <button type="button" className="btn btn-sm" onClick={() => loadKit(kits[1][1])}>Cargar Kit Táctil</button>
                 </div>
               </div>
@@ -222,11 +216,11 @@ export default function Lab() {
                   <span className="card-index">{String(i + 1).padStart(2, '0')}</span>
                   <Link to={`/b/${b.slug}`} className="lab-slot-name">{b.name}</Link>
                   <div className="lab-slot-tools">
-                    <button type="button" aria-label={`Repetir ${b.name}`} onClick={() => { setRuns((r) => ({ ...r, [b.slug]: (r[b.slug] ?? 0) + 1 })); play('tick') }}><RotateCcw size={13} aria-hidden /></button>
-                    {columns > 1 && <button type="button" aria-pressed={!!wide[b.slug]} aria-label={`Ocupar dos columnas: ${b.name}`} onClick={() => { setWide((w) => ({ ...w, [b.slug]: !w[b.slug] })); play('tick') }}><Maximize2 size={13} aria-hidden /></button>}
+                    <button type="button" aria-label={`Repetir ${b.name}`} onClick={() => { setRuns((r) => ({ ...r, [b.slug]: (r[b.slug] ?? 0) + 1 })) }}><RotateCcw size={13} aria-hidden /></button>
+                    {columns > 1 && <button type="button" aria-pressed={!!wide[b.slug]} aria-label={`Ocupar dos columnas: ${b.name}`} onClick={() => { setWide((w) => ({ ...w, [b.slug]: !w[b.slug] })) }}><Maximize2 size={13} aria-hidden /></button>}
                     <button type="button" aria-label={`Mover ${b.name} a la izquierda`} disabled={i === 0} onClick={() => move(i, -1)}><ArrowLeft size={13} aria-hidden /></button>
                     <button type="button" aria-label={`Mover ${b.name} a la derecha`} disabled={i === active.length - 1} onClick={() => move(i, 1)}><ArrowRight size={13} aria-hidden /></button>
-                    <button type="button" aria-label={`Quitar ${b.name}`} onClick={() => { lab.remove(b.slug); play('off') }}><X size={13} aria-hidden /></button>
+                    <button type="button" aria-label={`Quitar ${b.name}`} onClick={() => { lab.remove(b.slug) }}><X size={13} aria-hidden /></button>
                   </div>
                 </header>
                 <div className="lab-slot-stage">
@@ -251,13 +245,12 @@ export default function Lab() {
               )
             })}
             <SpringCurve />
-            {customSpring && <button type="button" className="tb-link" onClick={() => { setCustomSpring(null); play('off') }}>Restablecer resorte</button>}
+            {customSpring && <button type="button" className="tb-link" onClick={() => { setCustomSpring(null) }}>Restablecer resorte</button>}
           </section>
           <section>
             <h2>Tema y piel</h2>
             <div className="lab-theme">
-              <button type="button" className="btn btn-sm" onClick={() => { toggleTheme(); play('tick') }}>{theme === 'claro' ? <Moon size={14} aria-hidden /> : <Sun size={14} aria-hidden />} {theme === 'claro' ? 'Tema oscuro' : 'Tema claro'}</button>
-              <button type="button" className="btn btn-sm" aria-pressed={muted} onClick={toggleMuted}>{muted ? <VolumeX size={14} aria-hidden /> : <Volume2 size={14} aria-hidden />} {muted ? 'Activar sonidos' : 'Silenciar'}</button>
+              <button type="button" className="btn btn-sm" onClick={() => { toggleTheme() }}>{theme === 'claro' ? <Moon size={14} aria-hidden /> : <Sun size={14} aria-hidden />} {theme === 'claro' ? 'Tema oscuro' : 'Tema claro'}</button>
             </div>
             <SkinPicker labels id="lab" />
           </section>
@@ -275,7 +268,7 @@ export default function Lab() {
           <h2 id="lab-export-title">Exportar composición</h2>
           <div className="seg" role="tablist" aria-label="Formato de exportación">
             {exportTabs.map(([t, label]) => (
-              <button type="button" key={t} role="tab" id={`lab-tab-${t}`} aria-selected={tab === t} aria-controls="lab-export-panel" className="seg-item" onClick={() => { setTab(t); play('tick') }}>
+              <button type="button" key={t} role="tab" id={`lab-tab-${t}`} aria-selected={tab === t} aria-controls="lab-export-panel" className="seg-item" onClick={() => { setTab(t) }}>
                 {tab === t && <motion.span layoutId="lab-export-on" className="seg-pill" />}<span>{label}</span>
               </button>
             ))}

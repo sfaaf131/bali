@@ -4,7 +4,7 @@ import Code from '../ui/Code'
 import { Command, FeelPicker } from '../ui/bits'
 import { SpringCurve } from '../ui/widgets'
 
-const toc = [['inicio', 'Primeros pasos'], ['tema', 'Tema y colores'], ['movimiento', 'Sistema de movimiento'], ['sonidos', 'Sonidos'], ['agentes', 'Uso con agentes'], ['licencia', 'Licencia']]
+const toc = [['inicio', 'Primeros pasos'], ['tema', 'Tema y colores'], ['movimiento', 'Sistema de movimiento'], ['agentes', 'Uso con agentes'], ['licencia', 'Licencia']]
 
 export default function Docs() {
   return (
@@ -12,7 +12,7 @@ export default function Docs() {
       <header className="hero hero-sm resource-hero">
         <span className="tag"><BookOpen size={14} /> Documentación</span>
         <h1 className="display">Todo en una página</h1>
-        <p className="lead">Instala tu primer bloque y adapta el tema, el movimiento y los sonidos a tu proyecto.</p>
+        <p className="lead">Instala tu primer bloque y adapta el tema y el movimiento a tu proyecto.</p>
       </header>
       <div className="wrap docs">
         <nav className="toc" aria-label="En esta página">
@@ -48,11 +48,6 @@ export default function Docs() {
             <li><b>Salir es más rápido que entrar.</b> Las salidas duran alrededor de 180 ms.</li>
             <li><b>Movimiento reducido.</b> Si el sistema lo pide, se quitan desplazamientos y escalas y quedan solo los cambios de opacidad.</li>
           </ul>
-
-          <h2 id="sonidos" className="h3">Sonidos</h2>
-          <p>Los sonidos se sintetizan con Web Audio la primera vez que el usuario interactúa. No hay archivos.</p>
-          <Code>{`import { play, setMuted, setPitch } from '@/lib/sound'\n\nplay('success')   // tick, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador\nsetPitch(1.2)     // tono global, de 0.5 a 1.8`}</Code>
-          <p>En <a href="/sonidos">/sonidos</a> puedes tocar los diez sonidos con las teclas <kbd>1</kbd> a <kbd>0</kbd>, cambiar el tono y ver la señal en un osciloscopio.</p>
 
           <h2 id="agentes" className="h3">Uso con agentes</h2>
           <p>Cada ficha tiene un botón <b>Copiar para agente</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>

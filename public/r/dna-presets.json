@@ -405,7 +405,7 @@
       "bad": "#ff6b63"
     },
     "typography": {
-      "display": "'Geist Mono Variable', ui-monospace, monospace",
+      "display": "'Plus Jakarta Sans Variable', 'Geist Variable', system-ui, sans-serif",
       "sans": "'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif",
       "mono": "'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace",
       "scaleRatio": 1.25,

@@ -100,14 +100,6 @@ await scenario('corrupted storage', async (page) => {
   check('corrupted storage', attrs.feel === 'elastico' && attrs.theme === 'claro' && attrs.skin === 'tacto', JSON.stringify(attrs))
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
-await scenario('sounds volume 0', async (page) => {
-  await page.goto(`${base}/sonidos`)
-  await page.waitForSelector('.key-pad')
-  await page.locator('.sound-tools input[type=range]').fill('0')
-  check('sounds volume 0', (await page.locator('.sound-tools output').textContent()) === '0%', 'volume output is not 0%')
-  for (const pad of await page.locator('.key-pad').all()) await pad.click()
-})
-
 for (const theme of ['claro', 'oscuro']) {
   for (const route of ['/', '/bloques', '/b/prompt-box', '/b/context-meter', '/docs', '/open-source']) {
     await scenario(`axe ${theme} ${route}`, async (page) => {

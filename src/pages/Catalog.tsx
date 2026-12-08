@@ -4,7 +4,6 @@ import { Search, X } from 'lucide-react'
 import { blocks, categories, type Block, type Category } from '../blocks'
 import { play } from '../lib/sound'
 import BlockCard from '../ui/BlockCard'
-import { FeelPicker } from '../ui/bits'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
@@ -47,7 +46,6 @@ export default function Catalog() {
             ))}
           </div>
           <div className="toolbar-end">
-            <FeelPicker id="catalog" />
             <div className="seg" role="group" aria-label="Filtrar por origen">
               {origins.map(([o, label]) => (
                 <button type="button" key={label} className="seg-item" aria-pressed={origin === o} onClick={() => { update({ origen: o }); play('tick') }}>

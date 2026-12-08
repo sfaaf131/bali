@@ -7,7 +7,6 @@ import Home from './pages/Home'
 import { useFeel } from './lib/feel'
 const Catalog = lazy(() => import('./pages/Catalog'))
 const BlockPage = lazy(() => import('./pages/BlockPage'))
-const Sounds = lazy(() => import('./pages/Sounds'))
 const Docs = lazy(() => import('./pages/Docs'))
 const OpenSource = lazy(() => import('./pages/OpenSource'))
 const Changelog = lazy(() => import('./pages/Changelog'))
@@ -35,7 +34,6 @@ const pageTitles: [RegExp, string][] = [
   [/^\/$/, 'Tacto — bloques React open source para agentes de código'],
   [/^\/bloques/, 'Bloques — Tacto'],
   [/^\/lab/, 'Tacto Lab — Tacto'],
-  [/^\/sonidos/, 'Sonidos — Tacto'],
   [/^\/docs/, 'Documentación — Tacto'],
   [/^\/open-source/, 'Open source — Tacto'],
   [/^\/novedades/, 'Novedades — Tacto'],
@@ -70,7 +68,7 @@ export default function App() {
               <Route path="/bloques" element={<Catalog />} />
               <Route path="/b/:slug" element={<BlockPage />} />
               <Route path="/lab" element={<Lab />} />
-              <Route path="/sonidos" element={<Sounds />} />
+              <Route path="/sonidos" element={<Navigate to="/bloques" replace />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/open-source" element={<OpenSource />} />
               <Route path="/precios" element={<Navigate to="/open-source" replace />} />

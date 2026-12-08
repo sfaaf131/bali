@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BookOpen, Bug, FlaskConical, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
 import { blocks } from '../blocks'
-import { soundNames } from '../lib/sound'
 import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
@@ -21,7 +20,7 @@ export default function OpenSource() {
       <header className="hero hero-sm resource-hero">
         <span className="tag"><Scale size={14} /> Open source</span>
         <h1 className="display">Gratis, abierto y tuyo.</h1>
-        <p className="lead">Tacto se publica como una librería de código abierto: <b>{blocks.length} bloques React</b>, {soundNames.length} sonidos sintetizados y un sistema de movimiento bajo licencia MIT.</p>
+        <p className="lead">Tacto se publica como una librería de código abierto: <b>{blocks.length} bloques React</b>, y un sistema de movimiento bajo licencia MIT.</p>
         <div className="open-actions">
           <a className="btn btn-solid" href={site.repo} target="_blank" rel="noopener noreferrer"><GitBranch size={15} /> Ver en GitHub</a>
           <Link className="btn" to="/bloques">Explorar bloques</Link>

@@ -105,7 +105,7 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
     skin: 'lima', defaultMode: 'oscuro',
     light: { bg: '#f3f4ec', surface: '#fbfcf6', panel: '#e5e8d8', sunken: '#dee2cf', ink: '#11130b', muted: '#565a45', line: '#d3d6c1', lineStrong: '#adb293', accent: '#7aa800', accentText: '#466600', accentInk: '#11130b', ok: '#0f6a40', bad: '#b3241e' },
     dark: { bg: '#0b0c08', surface: '#12140d', panel: '#171a10', sunken: '#1f2316', ink: '#f1f4e6', muted: '#9aa088', line: '#262a1b', lineStrong: '#3f4630', accent: '#c2f03a', accentText: '#cdf560', accentInk: '#10130a', ok: '#34d17a', bad: '#ff6b63' },
-    typography: { display: "'Geist Mono Variable', ui-monospace, monospace", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
+    typography: { display: "'Plus Jakarta Sans Variable', 'Geist Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'seco', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },

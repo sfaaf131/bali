@@ -5,7 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 
 const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:5173'
 const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto-mission/browser-audit'
-const routes = ['/', '/bloques', '/lab', '/b/context-meter', '/b/prompt-box', '/sonidos', '/docs', '/open-source', '/novedades', '/ruta-inexistente']
+const routes = ['/', '/bloques', '/lab', '/b/context-meter', '/b/prompt-box', '/docs', '/open-source', '/novedades', '/ruta-inexistente']
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },

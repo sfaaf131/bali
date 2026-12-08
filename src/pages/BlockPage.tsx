@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, Check, CircleCheck, FlaskConical, Grid3x3, Monitor, Moon, Plus, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
+import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, Check, CircleCheck, FlaskConical, Monitor, Moon, Plus, RotateCcw, Smartphone, Sun, Tablet, Waves } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
-import { play } from '../lib/sound'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
@@ -90,7 +89,6 @@ function BlockBench({ block }: { block: Block }) {
   const { theme, springConfig, customSpring, setCustomSpring } = useFeel()
   const [labSlugs, lab] = useLabSlugs()
   const go = useNavigate()
-  const [grid, setGrid] = useState(true)
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('vista')
   const [size, setSize] = useState<(typeof sizes)[number][0]>('todo')
   const [dark, setDark] = useState(false)
@@ -123,7 +121,7 @@ function BlockBench({ block }: { block: Block }) {
             <Link to="/bloques" className="round" aria-label="Volver a los bloques"><ArrowLeft size={16} /></Link>
             <div className="seg" role="tablist" aria-label="Vista del bloque">
               {tabs.map(([t, label]) => (
-                <button type="button" key={t} role="tab" aria-selected={tab === t} className="seg-item" onClick={() => { setTab(t); play('tick') }}>
+                <button type="button" key={t} role="tab" aria-selected={tab === t} className="seg-item" onClick={() => { setTab(t) }}>
                   {tab === t && <motion.span layoutId="bench-seg" className="seg-pill" />}<span>{label}</span>
                 </button>
               ))}
@@ -131,13 +129,13 @@ function BlockBench({ block }: { block: Block }) {
             <span className="bench-count">{String(i + 1).padStart(2, '0')} / {blocks.length}</span>
             <Link to={`/b/${prev.slug}`} className="round" aria-label={`Anterior: ${prev.name}`}><ArrowLeft size={16} /></Link>
             <Link to={`/b/${next.slug}`} className="round" aria-label={`Siguiente: ${next.name}`}><ArrowRight size={16} /></Link>
-            <button type="button" className="bench-lab" aria-pressed={inLab} onClick={() => { lab.toggle(block.slug); play(inLab ? 'off' : 'pop') }}>
+            <button type="button" className="bench-lab" aria-pressed={inLab} onClick={() => { lab.toggle(block.slug) }}>
               {inLab ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}{inLab ? 'En Lab' : 'Lab'}
             </button>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
-              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} data-grid={grid} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
                   <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
                 </motion.div>
@@ -159,14 +157,13 @@ function BlockBench({ block }: { block: Block }) {
             <div className="bench-tools">
               <div className="seg bench-sizes" role="radiogroup" aria-label="Ancho de la vista previa">
                 {sizes.map(([z, , Icon, label]) => (
-                  <button type="button" key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z); play('tick') }}>
+                  <button type="button" key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z) }}>
                     {size === z && <motion.span layoutId="bench-size" className="seg-pill" />}<span><Icon size={14} /></span>
                   </button>
                 ))}
               </div>
-              <button type="button" className="round" aria-pressed={grid} aria-label="Mostrar cuadrícula técnica" title="Cuadrícula técnica" onClick={() => { setGrid(!grid); play('tick') }}><Grid3x3 size={15} aria-hidden /></button>
-              {theme === 'claro' && <button type="button" className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
-              <button type="button" className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
+              {theme === 'claro' && <button type="button" className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark) }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
+              <button type="button" className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1) }}><RotateCcw size={15} /></button>
             </div>
           )}
         </div>
@@ -190,17 +187,11 @@ function BlockBench({ block }: { block: Block }) {
             )
           })}
           <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
-          {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null); play('off') }}>Restablecer resorte</button>}
-          {block.sounds.length > 0 && (
-            <div className="knob-row knob-static">
-              <span>Sonidos</span>
-              <div className="sound-chips">{block.sounds.map((s) => <button type="button" key={s} className="sound-chip" onClick={() => play(s)}><Volume2 size={12} /> {s}</button>)}</div>
-            </div>
-          )}
-          {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
+          {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null) }}>Restablecer resorte</button>}
+          {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1) }}>Restablecer ajustes</button>}
           <div className="inspector-actions">
             <CopyButton text={agentText} label="Copiar para agente" className="btn btn-solid full inspector-cta" disabled={!ready} />
-            <button type="button" className="btn full" onClick={() => { lab.add(block.slug); play('pop'); go('/lab') }}><FlaskConical size={15} aria-hidden /> Abrir en Lab</button>
+            <button type="button" className="btn full" onClick={() => { lab.add(block.slug); go('/lab') }}><FlaskConical size={15} aria-hidden /> Abrir en Lab</button>
           </div>
         </aside>
       </div>
