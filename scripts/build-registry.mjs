@@ -82,7 +82,16 @@ writeFileSync(`${out}/catalog.json`, JSON.stringify({
 
 writeFileSync(`${out}/dna.json`, JSON.stringify(toDtcgJson(DNA_PRESETS.tacto), null, 2))
 writeFileSync(`${out}/dna-presets.json`, JSON.stringify(DNA_PRESETS, null, 2))
-writeFileSync('scripts/dna-runtime.mjs', `// Generado por scripts/build-registry.mjs a partir de src/lib/dna.ts. No lo edites.\n${stripTypeScriptTypes(read('src/lib/dna.ts'), { mode: 'strip' })}`)
+const runtime = (source, target, rewrites = []) => {
+  let code = stripTypeScriptTypes(read(source), { mode: 'strip' })
+  for (const [from, to] of rewrites) code = code.replaceAll(from, to)
+  writeFileSync(target, `// Generado por scripts/build-registry.mjs a partir de ${source}. No lo edites.\n${code}`)
+}
+runtime('src/lib/dna.ts', 'scripts/dna-runtime.mjs')
+runtime('src/platform/ai-engine.ts', 'scripts/ai-engine-runtime.mjs')
+runtime('src/platform/billing.ts', 'scripts/billing-runtime.mjs', [["'./ai-engine.ts'", "'./ai-engine-runtime.mjs'"]])
+runtime('src/platform/compiler.ts', 'scripts/compiler-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
+runtime('src/platform/upgrade.ts', 'scripts/upgrade-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: '2.0.0', total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
 
 const head = `# Tacto

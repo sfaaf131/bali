@@ -1,6 +1,8 @@
 // Núcleo de Tacto Connect: servidor MCP de solo lectura (JSON-RPC 2.0) sin dependencias externas.
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { compileIntentToSpec, compileSpecToFiles, validateSpec } from './compiler-runtime.mjs'
+import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
 
 export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0-rc.1' }
@@ -115,8 +117,25 @@ export const TOOLS = [
     recipeId: { type: 'string', pattern: '^[a-z0-9-]+$', maxLength: 60 },
     origin: { type: 'string', maxLength: 200 },
   }, ['slugs']),
+  tool('compile_design_spec', 'Compilar especificación de diseño', 'Convierte una intención en una especificación TactoSpec v1 con bloques reales, la valida y, si se pide, genera los archivos.', {
+    prompt: { type: 'string', maxLength: 600 },
+    name: { type: 'string', maxLength: 80 },
+    archetype: { type: 'string', enum: ['dashboard', 'agent-console', 'landing', 'storefront'] },
+    skin: { type: 'string', enum: SKINS },
+    mode: { type: 'string', enum: ['claro', 'oscuro'] },
+    includeFiles: { type: 'boolean', default: false },
+  }, ['prompt']),
+  tool('validate_design_spec', 'Validar especificación de diseño', 'Valida una TactoSpec v1: estructura, bloques reales del catálogo, contraste y resorte.', {
+    spec: { type: 'object' },
+  }, ['spec']),
+  tool('audit_existing_css', 'Auditar CSS y TSX existentes', 'Analiza de forma estática CSS y TSX: colores a mano, radios, degradados, movimiento reducido, accesibilidad y resortes.', {
+    css: { type: 'string', maxLength: 20000 },
+    tsx: { type: 'string', maxLength: 20000 },
+    skin: { type: 'string', enum: SKINS },
+  }),
 ]
 
+const catalogSlugs = () => new Set(catalog().items.map((i) => i.slug))
 const findItem = (slug) => {
   if (!SLUG.test(slug)) bad('«slug» solo admite letras minúsculas, números y guiones.')
   const item = catalog().items.find((i) => i.slug === slug)
@@ -210,6 +229,30 @@ const handlers = {
     const base = origin(args, ctx.origin)
     return text(toAgentContext(preset(skin), { origin: base, recipeId, blocks: items.map((i) => ({ slug: i.slug, name: i.name, use: i.use, avoid: i.avoid, a11y: i.a11y, ai: i.ai })) }))
   },
+}
+
+handlers.compile_design_spec = (args, ctx) => {
+  const prompt = str(args, 'prompt', { required: true, max: 600 })
+  const name = str(args, 'name', { max: 80 })
+  const archetype = str(args, 'archetype', { values: ['dashboard', 'agent-console', 'landing', 'storefront'] })
+  const skin = str(args, 'skin', { values: SKINS })
+  const mode = str(args, 'mode', { values: ['claro', 'oscuro'] })
+  const includeFiles = bool(args, 'includeFiles', false)
+  const spec = compileIntentToSpec({ prompt, name, archetype, skin, mode })
+  const validation = validateSpec(spec, catalogSlugs())
+  return json({ spec, validation, ...(includeFiles ? { files: compileSpecToFiles(spec, { origin: ctx.origin }) } : {}) })
+}
+handlers.validate_design_spec = (args) => {
+  if (!isObject(args.spec)) bad('«spec» debe ser un objeto TactoSpec.')
+  if (JSON.stringify(args.spec).length > 60000) bad('«spec» supera los 60 000 caracteres.')
+  try { return json(validateSpec(args.spec, catalogSlugs())) } catch { bad('La especificación no tiene la estructura esperada de TactoSpec v1.') }
+}
+handlers.audit_existing_css = (args) => {
+  const css = str(args, 'css', { max: 20000 }) ?? ''
+  const tsx = str(args, 'tsx', { max: 20000 }) ?? ''
+  const skin = str(args, 'skin', { values: SKINS }) ?? 'tacto'
+  if (!css.trim() && !tsx.trim()) bad('Indica «css», «tsx» o ambos.')
+  return json(auditCssAndMarkup({ css, tsx, skin }))
 }
 
 const text = (value) => ({ content: [{ type: 'text', text: value }] })

@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { after, before, test } from 'node:test'
 import { DNA_PRESETS, toAgentContext, toCssTokens, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import * as runtime from './dna-runtime.mjs'
+import engine from '../api/engine.mjs'
 import handler, { createRateLimiter } from '../api/mcp.mjs'
 
 const root = new URL('..', import.meta.url).pathname
@@ -34,6 +35,11 @@ function startStdio() {
   }
 }
 
+const FLAWED = {
+  css: '.hero { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ff00aa; animation: spin 1s infinite; } @keyframes spin { to { transform: rotate(1turn) } }',
+  tsx: 'export const A = () => <div onClick={() => go()}>Ir</div>; export const B = () => <p dangerouslySetInnerHTML={{ __html: x }} />',
+}
+
 const call = async (s, name, args) => {
   const res = await s.send('tools/call', { name, arguments: args })
   return res.result
@@ -53,7 +59,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal(s.lines.length, before + 1, "la notificación no produce salida")
 
   const tools = (await s.send('tools/list')).result.tools
-  assert.deepEqual(tools.map((t) => t.name), ['search_components', 'get_component', 'get_design_system', 'get_layout_recipe', 'inspect_design_consistency', 'export_design_context'])
+  assert.deepEqual(tools.map((t) => t.name), ['search_components', 'get_component', 'get_design_system', 'get_layout_recipe', 'inspect_design_consistency', 'export_design_context', 'compile_design_spec', 'validate_design_spec', 'audit_existing_css'])
   for (const t of tools) {
     assert.deepEqual(t.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
     assert.equal(t.inputSchema.type, 'object')
@@ -101,6 +107,26 @@ test('stdio server runs a real MCP session', async () => {
   const brief = body(await call(s, 'export_design_context', { slugs: ['tactile-dial', 'morph-pill'], recipeId: 'agent-console', origin: 'https://ejemplo.dev' }))
   assert.match(brief, /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/tactile-dial\.json https:\/\/ejemplo\.dev\/r\/morph-pill\.json/)
   assert.ok(brief.includes('## Tokens') && brief.includes('Píldora de estado'))
+  const compiled = JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'Un dashboard de métricas para una fintech', name: 'Fintech', includeFiles: true })))
+  assert.equal(compiled.spec.archetype, 'dashboard')
+  assert.equal(compiled.validation.valid, true)
+  assert.deepEqual(Object.keys(compiled.files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
+  assert.equal(JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'x' }))).files, undefined)
+  assert.equal((await call(s, 'compile_design_spec', {})).isError, true)
+  assert.equal((await call(s, 'compile_design_spec', { prompt: 'x', archetype: 'blog' })).isError, true)
+  assert.equal((await call(s, 'compile_design_spec', { prompt: 'x'.repeat(601) })).isError, true)
+  const broken = structuredClone(compiled.spec)
+  broken.pages[0].sections[0].blocks = ['bloque-que-no-existe']
+  const verdict = JSON.parse(body(await call(s, 'validate_design_spec', { spec: broken })))
+  assert.equal(verdict.valid, false)
+  assert.ok(verdict.issues.some((i) => i.code === 'UNKNOWN_BLOCK'))
+  assert.equal(JSON.parse(body(await call(s, 'validate_design_spec', { spec: compiled.spec }))).valid, true)
+  assert.equal((await call(s, 'validate_design_spec', { spec: { hola: 1 } })).isError, true)
+  assert.equal((await call(s, 'validate_design_spec', { spec: 'texto' })).isError, true)
+  const audit = JSON.parse(body(await call(s, 'audit_existing_css', FLAWED)))
+  for (const code of ['PURPLE_GRADIENT_SLOP', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK', 'MISSING_REDUCED_MOTION']) assert.ok(audit.findings.some((f) => f.code === code), code)
+  assert.equal((await call(s, 'audit_existing_css', {})).isError, true)
+  assert.equal((await call(s, 'audit_existing_css', { css: 'x'.repeat(20001) })).isError, true)
   assert.equal((await call(s, 'export_design_context', { slugs: [] })).isError, true)
   assert.equal((await call(s, 'export_design_context', { slugs: ['tactile-dial', '../x'] })).isError, true)
   assert.equal((await s.send('tools/call', { name: 'borrar_todo', arguments: {} })).error.code, -32602)
@@ -224,4 +250,117 @@ test('createRateLimiter uses a sliding window', () => {
   assert.equal(limit('b').ok, true)
   now = 1001
   assert.equal(limit('a').ok, true)
+})
+
+const rpc = async (payload) => (await (await post(payload)).json())
+
+test('http endpoint serves the new compiler and audit tools', async () => {
+  const tools = (await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' })).result.tools
+  assert.equal(tools.length, 9)
+  const compiled = JSON.parse((await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'compile_design_spec', arguments: { prompt: 'Tienda de zapatos con pago', includeFiles: true } } })).result.content[0].text)
+  assert.equal(compiled.spec.archetype, 'storefront')
+  assert.equal(compiled.validation.valid, true)
+  assert.ok(compiled.files['src/App.tsx'].includes('<h1>'))
+  const bad = structuredClone(compiled.spec)
+  bad.pages[0].sections[0].blocks = ['no-existe']
+  const verdict = JSON.parse((await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'validate_design_spec', arguments: { spec: bad } } })).result.content[0].text)
+  assert.ok(verdict.issues.some((i) => i.code === 'UNKNOWN_BLOCK'))
+  const audit = JSON.parse((await rpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'audit_existing_css', arguments: FLAWED } })).result.content[0].text)
+  assert.ok(['PURPLE_GRADIENT_SLOP', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK', 'MISSING_REDUCED_MOTION'].every((c) => audit.findings.some((f) => f.code === c)))
+})
+
+let engineServer
+let engineUrl
+before(async () => {
+  engineServer = createServer(engine)
+  await new Promise((resolve) => engineServer.listen(0, '127.0.0.1', resolve))
+  engineUrl = `http://127.0.0.1:${engineServer.address().port}/api/engine`
+})
+after(() => new Promise((resolve) => engineServer.close(resolve)))
+
+const ask = (payload, headers = {}, raw) => fetch(engineUrl, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': `192.0.2.${++ipCounter}`, ...headers }, body: raw ?? JSON.stringify(payload) })
+
+test('engine endpoint exposes capabilities without secrets', async () => {
+  const saved = process.env.TACTO_AI_API_KEY
+  delete process.env.TACTO_AI_API_KEY
+  try {
+    const res = await ask({ action: 'capabilities' })
+    assert.equal(res.status, 200)
+    assert.equal(res.headers.get('cache-control'), 'no-store')
+    const body = await res.json()
+    assert.equal(body.providerConfigured, false)
+    assert.equal(body.models.length, 5)
+    assert.deepEqual(Object.keys(body.plans), ['community', 'creator', 'pro', 'studio'])
+    assert.deepEqual(body.deterministicEndpoints, ['compile-spec', 'route-and-estimate', '/api/mcp'])
+    process.env.TACTO_AI_API_KEY = 'clave-secreta-de-prueba'
+    const configured = await (await ask({ action: 'capabilities' })).text()
+    assert.ok(configured.includes('"providerConfigured":true'))
+    assert.ok(!configured.includes('clave-secreta-de-prueba'))
+    assert.equal((await ask({ action: 'generate', prompt: 'x' })).status, 501)
+  } finally {
+    if (saved === undefined) delete process.env.TACTO_AI_API_KEY
+    else process.env.TACTO_AI_API_KEY = saved
+  }
+})
+
+test('engine endpoint routes, estimates, compiles and refuses to fake generation', async () => {
+  const saved = process.env.TACTO_AI_API_KEY
+  delete process.env.TACTO_AI_API_KEY
+  try {
+    const routed = await (await ask({ action: 'route-and-estimate', task: { kind: 'component-customize' } })).json()
+    assert.equal(routed.model.id, 'gemini-2.5-flash-lite')
+    assert.ok(routed.estimatedCostUsd > 0 && routed.estimatedCostUsd < 0.01)
+    assert.ok(routed.economics.worstCase.grossProfitUsd < routed.economics.expected.grossProfitUsd)
+    const local = await (await ask({ action: 'route-and-estimate', task: { kind: 'deterministic-check' } })).json()
+    assert.deepEqual([local.model, local.estimatedCostUsd], [null, 0])
+    assert.equal((await ask({ action: 'route-and-estimate', task: { kind: 'magia' } })).status, 400)
+    assert.equal((await ask({ action: 'route-and-estimate', task: { kind: 'layout-draft' }, usage: { outputTokens: -1 } })).status, 400)
+    const compiled = await (await ask({ action: 'compile-spec', prompt: 'Un agente de IA para revisar código', skin: 'lima' })).json()
+    assert.equal(compiled.costUsd, 0)
+    assert.equal(compiled.spec.archetype, 'agent-console')
+    assert.equal(compiled.spec.dna.skin, 'lima')
+    assert.equal(compiled.validation.valid, true)
+    assert.equal((await ask({ action: 'compile-spec' })).status, 400)
+    assert.equal((await ask({ action: 'compile-spec', prompt: 'x', archetype: 'blog' })).status, 400)
+    const generate = await ask({ action: 'generate', prompt: 'x' })
+    assert.equal(generate.status, 503)
+    const refusal = await generate.json()
+    assert.equal(refusal.status, 'unconfigured')
+    assert.match(refusal.message, /TACTO_AI_API_KEY/)
+    assert.equal((await ask({ action: 'borrar' })).status, 400)
+  } finally {
+    if (saved !== undefined) process.env.TACTO_AI_API_KEY = saved
+  }
+})
+
+test('engine endpoint applies the same transport guards', async () => {
+  assert.equal((await fetch(engineUrl)).status, 405)
+  assert.equal((await fetch(engineUrl, { method: 'OPTIONS' })).status, 204)
+  assert.equal((await ask({ action: 'capabilities' }, { origin: 'https://evil.example' })).status, 403)
+  assert.equal((await ask({ action: 'capabilities' }, { origin: 'https://bali-six-ebon.vercel.app' })).status, 200)
+  assert.equal((await ask({ action: 'capabilities' }, { origin: 'http://localhost:5173' })).status, 200)
+  assert.equal((await ask(null, {}, '{roto')).status, 400)
+  assert.equal((await ask(null, {}, '[]')).status, 400)
+  assert.equal((await ask(null, {}, JSON.stringify({ action: 'capabilities', pad: 'x'.repeat(40000) }))).status, 413)
+  const headers = { 'content-type': 'application/json', 'x-forwarded-for': '192.0.2.250' }
+  let last
+  for (let i = 0; i < 61; i++) last = await fetch(engineUrl, { method: 'POST', headers, body: JSON.stringify({ action: 'capabilities' }) })
+  assert.equal(last.status, 429)
+  assert.ok(Number(last.headers.get('retry-after')) >= 1)
+})
+
+test('engine and mcp endpoints accept a pre-parsed body like Vercel provides', async () => {
+  const run = async (fn, body) => {
+    const out = { headers: {} }
+    const res = { setHeader: (k, v) => { out.headers[k.toLowerCase()] = v }, end: (text) => { out.text = text } }
+    await fn({ method: 'POST', headers: { 'x-forwarded-for': '192.0.2.251' }, body, socket: {} }, res)
+    return { status: res.statusCode, ...out }
+  }
+  const viaEngine = await run(engine, { action: 'compile-spec', prompt: 'Una tienda' })
+  assert.equal(viaEngine.status, 200)
+  assert.equal(JSON.parse(viaEngine.text).spec.archetype, 'storefront')
+  const viaMcp = await run(handler, { jsonrpc: '2.0', id: 9, method: 'ping' })
+  assert.equal(viaMcp.status, 200)
+  assert.deepEqual(JSON.parse(viaMcp.text).result, {})
+  assert.equal((await run(engine, JSON.stringify({ action: 'capabilities' }))).status, 200)
 })

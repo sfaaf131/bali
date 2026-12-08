@@ -87,8 +87,8 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   const config = JSON.parse(read('vercel.json'))
   const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
   assert.doesNotMatch('/api/mcp', rewrite)
-  assert.ok(config.functions['api/mcp.mjs'].includeFiles.includes('public/r/**'))
-  assert.ok(config.functions['api/mcp.mjs'].includeFiles.includes('scripts/mcp-core.mjs'))
+  assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
+  assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
   for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'r/registry.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }

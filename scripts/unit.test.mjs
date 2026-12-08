@@ -3,6 +3,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { splitLines, tokenize } from '../src/lib/highlight.ts'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, contrastRatio, parseDnaOverride, toAgentContext, toCssTokens, toDtcgColor, toDtcgJson, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { auditCssAndMarkup } from '../src/platform/upgrade.ts'
+import { auditProjectDir } from './tacto-upgrade.mjs'
+import * as compilerRuntime from './compiler-runtime.mjs'
+import * as upgradeRuntime from './upgrade-runtime.mjs'
+import * as aiRuntime from './ai-engine-runtime.mjs'
+import * as billingRuntime from './billing-runtime.mjs'
 import { applySpecPatch, compileIntentToSpec, compileSpecToFiles, createDirectionVariants, inferArchetype, validateSpec } from '../src/platform/compiler.ts'
 import { PLAN_HYPOTHESES, createCreditLedger, simulateUnitEconomics } from '../src/platform/billing.ts'
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
@@ -432,4 +441,96 @@ test('unit economics never hide the worst case', () => {
   assert.throws(() => simulateUnitEconomics({ planId: 'nada', ...base }), /desconocido/)
   assert.throws(() => simulateUnitEconomics({ planId: 'pro', ...base, avgGenerationsPerMonth: -1 }), /no negativo/)
   assert.equal(simulateUnitEconomics({ planId: 'pro', ...base, frontierEscalationRate: 5 }).expected.frontierRate, 1)
+})
+
+const FLAWED_CSS = `.a { color: #ff0000; background: rgb(10, 20, 30); border-radius: 6px; }
+.b { border-radius: 10px; } .c { border-radius: 14px; } .d { border-radius: 30px; }
+.hero { background: linear-gradient(135deg, #7c3aed, #4f46e5); animation: spin 1s infinite; }
+.g1 { backdrop-filter: blur(8px); } .g2 { backdrop-filter: blur(8px); } .g3 { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+:root { --accent: #e8481c; }
+@keyframes spin { to { transform: rotate(1turn) } }`
+const FLAWED_TSX = `export const A = () => (<div>
+  <img src="/a.png" />
+  <div onClick={() => { go(1) }}>Ir</div>
+  <span onClick={go} role="button">ok</span>
+  <p dangerouslySetInnerHTML={{ __html: html }} />
+  <b style={{ color: '#ff0000' }}>x</b>
+  <motion.i transition={{ type: 'spring', stiffness: 300 }} />
+</div>)`
+
+test('auditCssAndMarkup finds each defect class', () => {
+  const report = auditCssAndMarkup({ css: FLAWED_CSS, tsx: FLAWED_TSX })
+  const codes = report.findings.map((f) => f.code)
+  for (const code of ['HARDCODED_COLOR', 'INCONSISTENT_RADII', 'OVERSIZED_RADIUS', 'PURPLE_GRADIENT_SLOP', 'GLASSMORPHISM_OVERUSE', 'MISSING_REDUCED_MOTION', 'MISSING_IMG_ALT', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK', 'INLINE_HARDCODED_COLOR', 'UNUNIFIED_SPRING']) assert.ok(codes.includes(code), code)
+  const severities = Object.fromEntries(report.findings.map((f) => [f.code, f.severity]))
+  for (const code of ['MISSING_REDUCED_MOTION', 'MISSING_IMG_ALT', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK']) assert.equal(severities[code], 'error', code)
+  for (const code of ['HARDCODED_COLOR', 'INCONSISTENT_RADII', 'OVERSIZED_RADIUS', 'PURPLE_GRADIENT_SLOP', 'GLASSMORPHISM_OVERUSE', 'INLINE_HARDCODED_COLOR', 'UNUNIFIED_SPRING']) assert.equal(severities[code], 'warning', code)
+  assert.equal(codes.filter((c) => c === 'NON_SEMANTIC_CLICK').length, 1)
+  assert.equal(codes.filter((c) => c === 'MISSING_IMG_ALT').length, 1)
+  assert.equal(report.summary.hardcodedColorsCount, 4)
+  assert.equal(report.summary.distinctRadiiCount, 4)
+  assert.equal(report.summary.errors, 4)
+  assert.equal(report.summary.totalFindings, report.findings.length)
+  assert.ok(!report.findings.some((f) => f.snippet === '#e8481c'), 'las variables personalizadas no cuentan')
+  assert.match(report.suggestedTokensCss, /--accent: #e8481c/)
+  assert.ok(report.upgradeBrief.includes('MISSING_REDUCED_MOTION'))
+  const clean = auditCssAndMarkup({ css: ':root { --bg: #fff } .a { color: var(--ink); border-radius: var(--r); } .x { animation: a 1s } @keyframes a { to { opacity: 1 } } @media (prefers-reduced-motion: reduce) { .x { animation: none } }', tsx: 'const A = () => <button type="button" onClick={go}><img src="a.png" alt="" /></button>; const s = useFeel()' })
+  assert.deepEqual(clean.findings, [])
+  assert.equal(auditCssAndMarkup({ skin: 'cobalto' }).skin, 'cobalto')
+  assert.equal(auditCssAndMarkup({ skin: 'nada' }).skin, 'tacto')
+  assert.deepEqual(auditCssAndMarkup().findings, [])
+  assert.equal(auditCssAndMarkup({ tsx: 'const t = useFeel(); const s = { stiffness: 200 }' }).findings.length, 0)
+})
+
+test('auditProjectDir reads a project without executing it', () => {
+  const root = mkdtempSync(join(tmpdir(), 'tacto-upgrade-'))
+  try {
+    mkdirSync(join(root, 'src'), { recursive: true })
+    mkdirSync(join(root, 'node_modules/pkg'), { recursive: true })
+    mkdirSync(join(root, 'dist'), { recursive: true })
+    writeFileSync(join(root, 'package.json'), JSON.stringify({ dependencies: { react: '19', 'framer-motion': '12' }, devDependencies: { vite: '7', tailwindcss: '4' } }))
+    writeFileSync(join(root, 'src/App.tsx'), FLAWED_TSX)
+    writeFileSync(join(root, 'src/styles.css'), FLAWED_CSS)
+    writeFileSync(join(root, 'src/respects.css'), '@media (prefers-reduced-motion: reduce) { * { animation: none } }')
+    writeFileSync(join(root, 'src/boom.tsx'), "throw new Error('no se debe ejecutar'); process.exit(9)")
+    writeFileSync(join(root, 'node_modules/pkg/bad.css'), '.x { color: #123456 }')
+    writeFileSync(join(root, 'dist/out.css'), '.x { color: #654321 }')
+    writeFileSync(join(root, 'src/huge.css'), `.x { color: #111 }${' '.repeat(210 * 1024)}`)
+    symlinkSync('/etc', join(root, 'src/enlace'))
+    const report = auditProjectDir({ dir: root })
+    assert.deepEqual(report.frameworks, ['react', 'vite', 'tailwindcss', 'framer-motion'])
+    assert.equal(report.filesScanned, 4)
+    assert.equal(report.skipped.tooLarge, 1)
+    assert.ok(report.findings.every((f) => !f.path?.includes('node_modules') && !f.path?.includes('dist')))
+    const codes = report.findings.map((f) => f.code)
+    for (const code of ['MISSING_IMG_ALT', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK', 'PURPLE_GRADIENT_SLOP', 'INCONSISTENT_RADII', 'GLASSMORPHISM_OVERUSE']) assert.ok(codes.includes(code), code)
+    assert.ok(!codes.includes('MISSING_REDUCED_MOTION'), 'otra hoja del proyecto sí lo respeta')
+    assert.ok(report.findings.find((f) => f.code === 'MISSING_IMG_ALT').path.endsWith('App.tsx'))
+    assert.equal(report.summary.errors, report.findings.filter((f) => f.severity === 'error').length)
+    assert.match(report.upgradeBrief, /Tacto Upgrade/)
+    assert.throws(() => auditProjectDir({ dir: root, skin: 'neon' }), /desconocida/)
+    assert.throws(() => auditProjectDir({ dir: join(root, 'no-existe') }))
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('generated runtimes match their TypeScript sources', () => {
+  const stamp2 = '2026-12-09T00:00:00.000Z'
+  for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
+    const input = { prompt: `intención ${archetype}`, archetype, createdAt: stamp2 }
+    const spec = compileIntentToSpec(input)
+    assert.deepEqual(compilerRuntime.compileIntentToSpec(input), spec)
+    assert.deepEqual(compilerRuntime.validateSpec(spec, catalogSlugs()), validateSpec(spec, catalogSlugs()))
+    assert.deepEqual(compilerRuntime.compileSpecToFiles(spec), compileSpecToFiles(spec))
+  }
+  assert.equal(compilerRuntime.inferArchetype('una tienda'), inferArchetype('una tienda'))
+  assert.deepEqual(upgradeRuntime.auditCssAndMarkup({ css: FLAWED_CSS, tsx: FLAWED_TSX }), auditCssAndMarkup({ css: FLAWED_CSS, tsx: FLAWED_TSX }))
+  assert.deepEqual(aiRuntime.selectModel({ kind: 'visual-critique' }), selectModel({ kind: 'visual-critique' }))
+  assert.equal(aiRuntime.estimateCostUsd('gemini-4-neon', REFERENCE_USAGE), estimateCostUsd('gemini-4-neon', REFERENCE_USAGE))
+  const economics = { planId: 'pro', avgGenerationsPerMonth: 200, avgRepairsPerGen: 1, frontierEscalationRate: 0.2, modelId: 'deepseek-v4-flash', frontierModelId: 'gemini-4-neon', fixedInfraPerUserUsd: 1 }
+  assert.deepEqual(billingRuntime.simulateUnitEconomics(economics), simulateUnitEconomics(economics))
+  assert.deepEqual(billingRuntime.PLAN_HYPOTHESES, PLAN_HYPOTHESES)
+  assert.match(read('scripts/compiler-runtime.mjs'), /from '\.\/dna-runtime\.mjs'/)
+  assert.match(read('scripts/billing-runtime.mjs'), /from '\.\/ai-engine-runtime\.mjs'/)
 })

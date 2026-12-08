@@ -119,8 +119,8 @@
     }
   ],
   "functions": {
-    "api/mcp.mjs": {
-      "includeFiles": "{public/r/**,public/llms.txt,scripts/mcp-core.mjs,scripts/dna-runtime.mjs}"
+    "api/*.mjs": {
+      "includeFiles": "{public/r/**,public/llms.txt,scripts/mcp-core.mjs,scripts/*-runtime.mjs}"
     }
   }
 }
