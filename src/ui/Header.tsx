@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Moon, Search, Sun, Volume2, VolumeX } from 'lucide-react'
+import { GitBranch, Moon, Search, Sun, Volume2, VolumeX } from 'lucide-react'
 import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
+import { site } from '../lib/site'
 import Palette from './Palette'
 import { SkinPicker } from './bits'
 
-const nav = [['/bloques', 'Bloques'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/precios', 'Precios'], ['/novedades', 'Novedades']]
+const nav = [['/bloques', 'Bloques'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/open-source', 'Open source'], ['/novedades', 'Novedades']]
 
 function Logo() {
   return (
@@ -47,7 +48,7 @@ export default function Header() {
             <button className="tool" aria-label={theme === 'claro' ? 'Tema oscuro' : 'Tema claro'} onClick={() => { toggleTheme(); play('tick') }}>
               {theme === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <Link to="/bloques" className="btn btn-solid btn-sm">Ver bloques</Link>
+            <a href={site.repo} target="_blank" rel="noreferrer" className="btn btn-solid btn-sm btn-github"><GitBranch size={14} /><span>GitHub</span></a>
           </div>
         </div>
       </header>

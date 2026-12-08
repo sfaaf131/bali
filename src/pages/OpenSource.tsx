@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom'
+import { BookOpen, Bug, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
+import { blocks } from '../blocks'
+import { soundNames } from '../lib/sound'
+import { site } from '../lib/site'
+import { Command } from '../ui/bits'
+
+const pillars = [
+  [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
+  [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
+  [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice completo está disponible en llms.txt.'],
+  [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
+] as const
+
+export default function OpenSource() {
+  return (
+    <section className="resource-page">
+      <header className="hero hero-sm resource-hero">
+        <span className="tag"><Scale size={14} /> Open source</span>
+        <h1 className="display">Gratis, abierto y tuyo.</h1>
+        <p className="lead">Tacto se publica como una librería de código abierto: <b>{blocks.length} bloques React</b>, {soundNames.length} sonidos sintetizados y un sistema de movimiento bajo licencia MIT.</p>
+        <div className="open-actions">
+          <a className="btn btn-solid" href={site.repo} target="_blank" rel="noreferrer"><GitBranch size={15} /> Ver en GitHub</a>
+          <Link className="btn" to="/bloques">Explorar bloques</Link>
+          <Link className="btn btn-quiet" to="/docs"><BookOpen size={15} /> Documentación</Link>
+        </div>
+      </header>
+      <div className="wrap narrow open-page">
+        <div className="open-grid">
+          {pillars.map(([Icon, title, text]) => (
+            <article key={title} className="open-card"><Icon size={18} /><h2>{title}</h2><p>{text}</p></article>
+          ))}
+        </div>
+        <div className="sheet open-sheet">
+          <div className="sheet-col">
+            <h2 className="h3">Instalar un bloque</h2>
+            <Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command>
+            <p className="muted">El código queda en tu repositorio. No dependes de Tacto como servicio ni de una suscripción para mantenerlo funcionando.</p>
+          </div>
+          <div className="sheet-col">
+            <h2 className="h3">Contribuir</h2>
+            <p className="muted">El repositorio público es <a href={site.repo} target="_blank" rel="noreferrer">{site.repoName}</a>. Antes de proponer un bloque nuevo, revisa las reglas de movimiento, accesibilidad y uso para agentes en la documentación.</p>
+            <p className="muted">Servidor MCP y skill instalable están en desarrollo; no son necesarios para usar el registro actual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

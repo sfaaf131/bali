@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { blocks } from '../blocks'
+import { site } from '../lib/site'
 
 // Trama de puntos con forma de onda: el radio de cada punto sigue una señal, como un sonido dibujado.
 function Pulse() {
@@ -31,20 +32,20 @@ export default function Footer() {
           <p>Bloques React interactivos y microinteracciones, vivos y listos para ajustar.</p>
         </div>
         <div>
-          <h4>Bloques gratis</h4>
-          {blocks.filter((b) => b.tier === 'gratis').slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
+          <h4>Bloques</h4>
+          {blocks.slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
         </div>
         <div>
           <h4>Producto</h4>
-          <Link to="/bloques">Bloques</Link><Link to="/sonidos">Sonidos</Link><Link to="/precios">Precios</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/sonidos">Sonidos</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h4>Recursos</h4>
-          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a>
+          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href={site.repo} target="_blank" rel="noreferrer">GitHub</a>
         </div>
       </div>
       <Pulse />
-      <div className="footer-end"><span>© 2026 Tacto</span><span>Código propio. Bloques gratis bajo licencia MIT.</span></div>
+      <div className="footer-end"><span>© 2026 Tacto</span><span>Código abierto bajo licencia MIT.</span></div>
     </footer>
   )
 }

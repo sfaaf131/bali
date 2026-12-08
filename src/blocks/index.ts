@@ -50,7 +50,7 @@ const defs: Builtin[] = [
     use: 'Encabezados de chat y paneles laterales de agentes con conversaciones largas.', avoid: 'Productos donde el usuario no puede hacer nada con ese dato.',
   },
   {
-    slug: 'stream-text', file: 'StreamText', name: 'Texto en streaming', category: 'Agentes', tier: 'pro',
+    slug: 'stream-text', file: 'StreamText', name: 'Texto en streaming', category: 'Agentes', tier: 'gratis',
     desc: 'Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.',
     controls: [c('wordsPerSecond', 'Velocidad', 4, 40, 1, 14, 'pal/s'), c('thinkMs', 'Tiempo pensando', 400, 4000, 100, 1600, 'ms')], sounds: ['tick', 'pop'],
     motion: 'Cada palabra entra con opacidad 0→1, 4 px de subida y 6 px de desenfoque en 350 ms. El brillo de "Pensando" recorre el texto cada 1.6 s.',
@@ -59,7 +59,7 @@ const defs: Builtin[] = [
     use: 'Respuestas de modelos y resúmenes generados.', avoid: 'Texto estático o contenido que el usuario necesita leer de inmediato.',
   },
   {
-    slug: 'agent-steps', file: 'AgentSteps', name: 'Pasos del agente', category: 'Agentes', tier: 'pro',
+    slug: 'agent-steps', file: 'AgentSteps', name: 'Pasos del agente', category: 'Agentes', tier: 'gratis',
     desc: 'Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.',
     controls: [c('stepMs', 'Tiempo por paso', 300, 3000, 100, 1100, 'ms')], sounds: ['tick', 'success'],
     motion: 'El check se dibuja con pathLength en 300 ms. La barra de avance usa el resorte global. Los pasos pendientes bajan a 45% de opacidad.',
@@ -68,7 +68,7 @@ const defs: Builtin[] = [
     use: 'Tareas largas con varias etapas visibles.', avoid: 'Operaciones de menos de dos segundos.',
   },
   {
-    slug: 'voice-orb', file: 'VoiceOrb', name: 'Orbe de voz', category: 'Agentes', tier: 'pro',
+    slug: 'voice-orb', file: 'VoiceOrb', name: 'Orbe de voz', category: 'Agentes', tier: 'gratis',
     desc: 'Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.',
     controls: [c('hue', 'Tono', 0, 360, 1, 18, '°'), c('size', 'Tamaño', 80, 200, 4, 132, 'px')], sounds: ['on', 'off'],
     motion: 'Tres manchas de color se desplazan en bucles de 5 a 7 s y aceleran a 1.3–1.9 s al pensar. El núcleo pulsa con una secuencia distinta por estado.',
@@ -113,7 +113,7 @@ const defs: Builtin[] = [
     use: 'Vistas hermanas de un mismo objeto.', avoid: 'Navegación principal del sitio.',
   },
   {
-    slug: 'sort-list', file: 'SortList', name: 'Lista reordenable', category: 'Navegación', tier: 'pro',
+    slug: 'sort-list', file: 'SortList', name: 'Lista reordenable', category: 'Navegación', tier: 'gratis',
     desc: 'Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.',
     controls: [c('lift', 'Elevación', 1, 1.12, 0.01, 1.04, '×')], sounds: ['lift', 'drop', 'tick'],
     motion: 'La fila arrastrada escala y gana sombra. Las vecinas se reacomodan con layout y el resorte global.',
@@ -122,7 +122,7 @@ const defs: Builtin[] = [
     use: 'Prioridades, colas de tareas y pasos de un plan.', avoid: 'Listas de más de 30 elementos sin virtualizar.',
   },
   {
-    slug: 'toast-stack', file: 'ToastStack', name: 'Avisos apilados', category: 'Respuesta', tier: 'pro',
+    slug: 'toast-stack', file: 'ToastStack', name: 'Avisos apilados', category: 'Respuesta', tier: 'gratis',
     desc: 'Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor.',
     controls: [c('max', 'Visibles', 1, 5, 1, 3), c('gap', 'Separación', 4, 24, 1, 10, 'px')], sounds: ['pop', 'whoosh'],
     motion: 'Apilados, cada aviso baja 8 px, escala −5% y pierde 22% de opacidad. Al desplegar se separan con el resorte global. Salen 60 px a la derecha en 180 ms.',
@@ -140,7 +140,7 @@ const defs: Builtin[] = [
     use: 'Métricas, precios y saldos que cambian en vivo.', avoid: 'Valores que cambian varias veces por segundo.',
   },
   {
-    slug: 'burst-like', file: 'BurstLike', name: 'Me gusta con chispas', category: 'Respuesta', tier: 'pro',
+    slug: 'burst-like', file: 'BurstLike', name: 'Me gusta con chispas', category: 'Respuesta', tier: 'gratis',
     desc: 'Botón de reacción que lanza partículas al activarse y hace rodar el contador.',
     controls: [c('particles', 'Partículas', 4, 24, 1, 10), c('spread', 'Alcance', 16, 90, 2, 44, 'px')], sounds: ['pop', 'tick'],
     motion: 'Las partículas salen en círculo y se desvanecen en 600 ms. El icono entra desde escala 0.4. El número rueda hacia arriba al sumar y hacia abajo al restar.',

@@ -31,7 +31,7 @@ export const more2: Builtin[] = [
     use: 'Listas y tarjetas que cargan en menos de unos segundos.', avoid: 'Cargas largas: usa una barra de progreso.',
   },
   {
-    slug: 'confetti', file: 'Confetti', name: 'Confeti', category: 'Respuesta', tier: 'pro',
+    slug: 'confetti', file: 'Confetti', name: 'Confeti', category: 'Respuesta', tier: 'gratis',
     desc: 'Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.',
     controls: [c('pieces', 'Piezas', 20, 200, 10, 70), c('power', 'Fuerza', 4, 16, 1, 9)], sounds: ['success'],
     motion: 'Cada pieza sale en abanico hacia arriba, cae con gravedad 0.32 y se desvanece. El bucle se detiene solo.',
@@ -58,7 +58,7 @@ export const more2: Builtin[] = [
     use: 'Botones de solo icono.', avoid: 'Información imprescindible o pantallas táctiles.',
   },
   {
-    slug: 'empty-state', file: 'EmptyState', name: 'Estado vacío', category: 'Respuesta', tier: 'pro',
+    slug: 'empty-state', file: 'EmptyState', name: 'Estado vacío', category: 'Respuesta', tier: 'gratis',
     desc: 'Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.',
     controls: [c('float', 'Flotación', 0, 14, 1, 6, 'px'), c('seconds', 'Ciclo', 1.5, 6, 0.1, 3.2, 's')], sounds: ['pop', 'off'],
     motion: 'Tres hojas flotan desfasadas. Al crear, el vacío se encoge y la lista sube 10 px.',
@@ -103,7 +103,7 @@ export const more2: Builtin[] = [
     use: 'Respuestas con uno o varios archivos.', avoid: 'Diffs: usa la revisión de cambios.',
   },
   {
-    slug: 'model-picker', file: 'ModelPicker', name: 'Selector de modelo', category: 'Agentes', tier: 'pro',
+    slug: 'model-picker', file: 'ModelPicker', name: 'Selector de modelo', category: 'Agentes', tier: 'gratis',
     desc: 'Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.',
     controls: [c('rise', 'Desplazamiento', 0, 24, 1, 8, 'px')], sounds: ['tick', 'pop'],
     motion: 'La lista crece desde arriba. El resaltado se mueve entre opciones con un resorte firme.',
@@ -121,7 +121,7 @@ export const more2: Builtin[] = [
     use: 'Debajo de cada respuesta del asistente.', avoid: 'Contenido que no generó el modelo.',
   },
   {
-    slug: 'response-pager', file: 'ResponsePager', name: 'Versiones de respuesta', category: 'Agentes', tier: 'pro',
+    slug: 'response-pager', file: 'ResponsePager', name: 'Versiones de respuesta', category: 'Agentes', tier: 'gratis',
     desc: 'Navegación entre respuestas regeneradas, con contador y puntos.',
     controls: [c('travel', 'Recorrido', 0, 60, 2, 24, 'px')], sounds: ['tick'],
     motion: 'El texto entra desde el lado hacia el que avanzas y la burbuja ajusta su alto con layout.',
@@ -139,7 +139,7 @@ export const more2: Builtin[] = [
     use: 'Confirmar acciones irreversibles.', avoid: 'Avisos informativos: usa un aviso en línea.',
   },
   {
-    slug: 'drawer', file: 'Drawer', name: 'Hoja inferior', category: 'Navegación', tier: 'pro',
+    slug: 'drawer', file: 'Drawer', name: 'Hoja inferior', category: 'Navegación', tier: 'gratis',
     desc: 'Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.',
     controls: [c('closeAt', 'Distancia para cerrar', 20, 160, 5, 70, 'px')], sounds: ['on', 'off'],
     motion: 'Sube con el resorte global. Al soltar, se cierra si pasó el umbral o si la velocidad supera 500 px/s.',
@@ -166,7 +166,7 @@ export const more2: Builtin[] = [
     use: 'Tablas y resultados con muchas páginas.', avoid: 'Feeds con scroll infinito.',
   },
   {
-    slug: 'sidebar', file: 'Sidebar', name: 'Barra lateral plegable', category: 'Navegación', tier: 'pro',
+    slug: 'sidebar', file: 'Sidebar', name: 'Barra lateral plegable', category: 'Navegación', tier: 'gratis',
     desc: 'Barra lateral que se contrae a iconos, con indicador activo y contadores.',
     controls: [c('wide', 'Ancho abierto', 150, 240, 5, 190, 'px'), c('narrow', 'Ancho cerrado', 44, 72, 2, 52, 'px')], sounds: ['on', 'off', 'tick'],
     motion: 'El ancho anima con el resorte global. Las etiquetas entran 6 px y salen al instante para no cortarse.',
@@ -175,7 +175,7 @@ export const more2: Builtin[] = [
     use: 'Aplicaciones con varias secciones.', avoid: 'Sitios de una sola página.',
   },
   {
-    slug: 'range-slider', file: 'RangeSlider', name: 'Rango doble', category: 'Entradas', tier: 'pro',
+    slug: 'range-slider', file: 'RangeSlider', name: 'Rango doble', category: 'Entradas', tier: 'gratis',
     desc: 'Deslizador con dos extremos que no se cruzan, para elegir un intervalo.',
     controls: [c('max', 'Máximo', 20, 200, 10, 100), c('gap', 'Separación mínima', 0, 40, 1, 10)], sounds: ['lift', 'tick', 'drop'],
     motion: 'El extremo activo crece a 1.25. Se mueve el más cercano al punto pulsado.',
@@ -184,7 +184,7 @@ export const more2: Builtin[] = [
     use: 'Filtros de precio, fechas o presupuesto.', avoid: 'Un solo valor: usa el deslizador elástico.',
   },
   {
-    slug: 'date-picker', file: 'DatePicker', name: 'Calendario', category: 'Entradas', tier: 'pro',
+    slug: 'date-picker', file: 'DatePicker', name: 'Calendario', category: 'Entradas', tier: 'gratis',
     desc: 'Calendario mensual con meses que entran de lado y selección que viaja entre días.',
     controls: [c('travel', 'Recorrido', 0, 60, 2, 22, 'px')], sounds: ['tick', 'pop'],
     motion: 'El mes entra desde el lado hacia el que avanzas. El círculo de selección se desliza con layoutId.',
@@ -220,7 +220,7 @@ export const more2: Builtin[] = [
     use: 'Partes de un total.', avoid: 'Comparar valores cercanos: usa barras.',
   },
   {
-    slug: 'rank-bars', file: 'RankBars', name: 'Ranking en vivo', category: 'Datos', tier: 'pro',
+    slug: 'rank-bars', file: 'RankBars', name: 'Ranking en vivo', category: 'Datos', tier: 'gratis',
     desc: 'Barras horizontales que cambian de valor y se reordenan solas.',
     controls: [c('everyMs', 'Actualización', 800, 6000, 100, 2200, 'ms'), c('rows', 'Filas', 3, 6, 1, 5)], sounds: [],
     motion: 'Las filas cambian de posición con layout y el resorte global; el ancho de cada barra anima a su nuevo valor.',
@@ -247,7 +247,7 @@ export const more2: Builtin[] = [
     use: 'Página de inicio de un producto.', avoid: 'Páginas internas de la aplicación.',
   },
   {
-    slug: 'section-features', file: 'SectionFeatures', name: 'Funciones en mosaico', category: 'Secciones', tier: 'pro', wide: true,
+    slug: 'section-features', file: 'SectionFeatures', name: 'Funciones en mosaico', category: 'Secciones', tier: 'gratis', wide: true,
     desc: 'Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.',
     controls: [c('lift', 'Elevación al pasar', 0, 12, 1, 4, 'px')], sounds: [],
     motion: 'La rama se dibuja en 1.2 s; las barras crecen desde la base con 50 ms de desfase. Las tarjetas suben al pasar el cursor.',
@@ -256,7 +256,7 @@ export const more2: Builtin[] = [
     use: 'Explicar tres ventajas del producto.', avoid: 'Listas largas de funciones.',
   },
   {
-    slug: 'section-testimonials', file: 'SectionTestimonials', name: 'Testimonios', category: 'Secciones', tier: 'pro', wide: true,
+    slug: 'section-testimonials', file: 'SectionTestimonials', name: 'Testimonios', category: 'Secciones', tier: 'gratis', wide: true,
     desc: 'Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.',
     controls: [c('everyMs', 'Tiempo por cita', 1500, 9000, 100, 4200, 'ms')], sounds: ['tick'],
     motion: 'La cita cambia con fundido, 14 px y desenfoque. La barra del activo se llena lineal.',

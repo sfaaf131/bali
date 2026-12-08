@@ -31,7 +31,7 @@ export const more: Builtin[] = [
     use: 'Titulares de marketing con varias audiencias.', avoid: 'Texto que el usuario necesita leer con calma.',
   },
   {
-    slug: 'split-reveal', file: 'SplitReveal', name: 'Entrada por letras', category: 'Texto', tier: 'pro',
+    slug: 'split-reveal', file: 'SplitReveal', name: 'Entrada por letras', category: 'Texto', tier: 'gratis',
     desc: 'Titular donde cada letra sube con un resorte y un retraso escalonado.',
     controls: [c('stagger', 'Escalonado', 5, 90, 1, 28, 'ms'), c('rise', 'Recorrido', 8, 80, 2, 34, 'px')], sounds: ['whoosh'],
     motion: 'Cada letra sube con rotación de 8° a 0° y resorte 320/20. El retraso crece por letra; las palabras no se parten al final de línea.',
@@ -49,7 +49,7 @@ export const more: Builtin[] = [
     use: 'Fondos de portada y estados vacíos.', avoid: 'Detrás de texto pequeño o tablas densas.',
   },
   {
-    slug: 'flow-lines', file: 'FlowLines', name: 'Líneas de flujo', category: 'Fondos', tier: 'pro',
+    slug: 'flow-lines', file: 'FlowLines', name: 'Líneas de flujo', category: 'Fondos', tier: 'gratis',
     desc: 'Ondas horizontales en canvas que se curvan hacia el cursor.',
     controls: [c('lines', 'Líneas', 4, 30, 1, 14), c('amplitude', 'Amplitud', 2, 40, 1, 18, 'px')], sounds: [],
     motion: 'Cada línea es una senoide con fase propia. El cursor la atrae con una campana gaussiana de unos 95 px de ancho.',
@@ -67,7 +67,7 @@ export const more: Builtin[] = [
     use: 'Tarjetas de precio, portadas y fondos de modal.', avoid: 'Superficies donde el contraste del texto ya es justo.',
   },
   {
-    slug: 'grid-beams', file: 'GridBeams', name: 'Rejilla con haces', category: 'Fondos', tier: 'pro',
+    slug: 'grid-beams', file: 'GridBeams', name: 'Rejilla con haces', category: 'Fondos', tier: 'gratis',
     desc: 'Cuadrícula fina por la que viajan haces de luz horizontales y verticales.',
     controls: [c('beams', 'Haces', 1, 14, 1, 6), c('seconds', 'Duración base', 1, 8, 0.2, 3.2, 's')], sounds: [],
     motion: 'Cada haz recorre un carril de la rejilla en bucle lineal con un retraso negativo para que no arranquen juntos.',
@@ -85,7 +85,7 @@ export const more: Builtin[] = [
     use: 'Rejillas de características y bentos.', avoid: 'Tarjetas con una sola acción principal ya destacada.',
   },
   {
-    slug: 'magnetic-button', file: 'MagneticButton', name: 'Botón magnético', category: 'Efectos', tier: 'pro',
+    slug: 'magnetic-button', file: 'MagneticButton', name: 'Botón magnético', category: 'Efectos', tier: 'gratis',
     desc: 'Botón que se deja atraer por el cursor cuando está cerca.',
     controls: [c('strength', 'Fuerza', 5, 90, 1, 40, '%'), c('reach', 'Alcance', 40, 220, 5, 110, 'px')], sounds: ['pop'],
     motion: 'El botón se desplaza una fracción de la distancia al cursor y el contenido la mitad, lo que da profundidad. Vuelve con el resorte global.',
@@ -121,7 +121,7 @@ export const more: Builtin[] = [
     use: 'Tendencias en el tiempo.', avoid: 'Comparar muchas series a la vez.',
   },
   {
-    slug: 'gauge', file: 'Gauge', name: 'Indicador de aguja', category: 'Datos', tier: 'pro',
+    slug: 'gauge', file: 'Gauge', name: 'Indicador de aguja', category: 'Datos', tier: 'gratis',
     desc: 'Medio círculo con arco, marcas y aguja que oscila hasta el valor.',
     controls: [c('value', 'Valor', 0, 100, 1, 68), c('ticks', 'Marcas', 5, 41, 2, 21)], sounds: [],
     motion: 'Arco, aguja y número leen el mismo valor animado. Con el ajuste Elástico la aguja rebasa y vuelve.',
@@ -139,7 +139,7 @@ export const more: Builtin[] = [
     use: 'Tableros y resúmenes.', avoid: 'Tablas de muchas métricas: usa celdas simples.',
   },
   {
-    slug: 'data-table', file: 'DataTable', name: 'Tabla ordenable', category: 'Datos', tier: 'pro',
+    slug: 'data-table', file: 'DataTable', name: 'Tabla ordenable', category: 'Datos', tier: 'gratis',
     desc: 'Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.',
     controls: [c('rows', 'Filas', 2, 6, 1, 5)], sounds: ['tick'],
     motion: 'Las filas usan layout: cada una viaja a su nuevo sitio con el resorte global. La flecha rota 180°.',
@@ -148,7 +148,7 @@ export const more: Builtin[] = [
     use: 'Tablas cortas de comparación.', avoid: 'Datos paginados o virtualizados.',
   },
   {
-    slug: 'heatmap', file: 'Heatmap', name: 'Mapa de actividad', category: 'Datos', tier: 'pro',
+    slug: 'heatmap', file: 'Heatmap', name: 'Mapa de actividad', category: 'Datos', tier: 'gratis',
     desc: 'Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.',
     controls: [c('weeks', 'Semanas', 6, 26, 1, 16), c('stagger', 'Escalonado', 0, 40, 1, 12, 'ms')], sounds: [],
     motion: 'Cada celda escala de 0 a 1 con un retraso proporcional a semana más día, lo que crea una onda diagonal.',
@@ -184,7 +184,7 @@ export const more: Builtin[] = [
     use: 'Mostrar comandos que ejecutó el agente.', avoid: 'Registros largos: usa un visor con búsqueda.',
   },
   {
-    slug: 'sources', file: 'Sources', name: 'Fuentes citadas', category: 'Agentes', tier: 'pro',
+    slug: 'sources', file: 'Sources', name: 'Fuentes citadas', category: 'Agentes', tier: 'gratis',
     desc: 'Píldora con las fuentes apiladas que se abre en una lista numerada.',
     controls: [c('overlap', 'Solape', 0, 16, 1, 9, 'px')], sounds: ['on', 'off'],
     motion: 'Los avatares se separan al abrir. La lista crece en altura y sus filas entran con 40 ms de escalonado.',
@@ -211,7 +211,7 @@ export const more: Builtin[] = [
     use: 'Etiquetas, destinatarios y filtros.', avoid: 'Listas cerradas de opciones: usa una selección múltiple.',
   },
   {
-    slug: 'dropzone', file: 'Dropzone', name: 'Zona de carga', category: 'Entradas', tier: 'pro',
+    slug: 'dropzone', file: 'Dropzone', name: 'Zona de carga', category: 'Entradas', tier: 'gratis',
     desc: 'Área para soltar archivos con respuesta al arrastre y progreso por archivo.',
     controls: [c('uploadMs', 'Duración de subida', 400, 5000, 100, 1400, 'ms')], sounds: ['drop', 'success'],
     motion: 'La zona escala a 1.03 con un archivo encima. Cada fila aparece creciendo en altura y su barra avanza de forma lineal.',
@@ -220,7 +220,7 @@ export const more: Builtin[] = [
     use: 'Adjuntos de chat y carga de documentos.', avoid: 'Un único archivo obligatorio dentro de un formulario.',
   },
   {
-    slug: 'knob', file: 'Knob', name: 'Perilla', category: 'Entradas', tier: 'pro',
+    slug: 'knob', file: 'Knob', name: 'Perilla', category: 'Entradas', tier: 'gratis',
     desc: 'Dial que se gira arrastrando en vertical, con marcas que se encienden.',
     controls: [c('steps', 'Pasos', 5, 40, 1, 20), c('sweep', 'Recorrido', 120, 320, 10, 270, '°')], sounds: ['tick'],
     motion: 'La perilla rota con el resorte global. Cada paso suena una vez.',
@@ -247,7 +247,7 @@ export const more: Builtin[] = [
     use: 'Preguntas frecuentes y ajustes agrupados.', avoid: 'Contenido que el usuario debe comparar.',
   },
   {
-    slug: 'stepper', file: 'Stepper', name: 'Asistente por pasos', category: 'Navegación', tier: 'pro',
+    slug: 'stepper', file: 'Stepper', name: 'Asistente por pasos', category: 'Navegación', tier: 'gratis',
     desc: 'Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.',
     controls: [c('travel', 'Recorrido', 0, 80, 2, 28, 'px')], sounds: ['tick', 'success'],
     motion: 'El riel se llena con scaleX. El contenido entra desde la derecha al avanzar y desde la izquierda al volver.',
@@ -256,7 +256,7 @@ export const more: Builtin[] = [
     use: 'Configuración inicial y flujos de alta.', avoid: 'Formularios de un solo paso.',
   },
   {
-    slug: 'activity-pill', file: 'ActivityPill', name: 'Píldora de actividad', category: 'Navegación', tier: 'pro',
+    slug: 'activity-pill', file: 'ActivityPill', name: 'Píldora de actividad', category: 'Navegación', tier: 'gratis',
     desc: 'Píldora que se transforma entre reposo, trabajo en curso y terminado.',
     controls: [c('workMs', 'Duración del trabajo', 800, 8000, 100, 2600, 'ms')], sounds: ['send', 'success', 'off'],
     motion: 'El contenedor cambia de tamaño con layout y el contenido cruza con 4 px de desenfoque en 200 ms.',

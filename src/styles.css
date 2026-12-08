@@ -100,6 +100,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .tool:hover { background: var(--sunken); color: var(--ink); }
 .tool:active { transform: scale(0.88); }
 .header-tools .btn { margin-left: 6px; }
+.btn-github { gap: 7px; }
+.btn-github svg { flex: none; }
 
 /* buscador */
 .palette-veil { position: fixed; inset: 0; z-index: 60; background: rgb(16 15 12 / 0.5); display: grid; place-items: start center; padding-top: 14vh; }
@@ -116,6 +118,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 /* hero */
 .hero { text-align: center; padding: 70px 0 64px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .hero-note { font: 400 13px var(--mono); color: var(--muted); }
+.hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
 .command { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; max-width: 100%; }
 .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .command-prompt { color: var(--accent); font-family: var(--mono); }
@@ -277,6 +280,8 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
   .search { min-width: 0; width: 34px; padding: 0; justify-content: center; flex: none; }
   .search svg { flex: none; }
   .header-in { gap: 8px; padding-left: 12px; }
+  .btn-github span { display: none; }
+  .btn-github { width: 34px; padding: 0; justify-content: center; margin-left: 0; }
   .display br { display: none; }
   .stage { min-height: 340px; }
   .bench, .sheet, .docs, .plans, .bento { grid-template-columns: 1fr; }

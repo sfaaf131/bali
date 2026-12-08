@@ -15,138 +15,138 @@
 
 ## Bloques
 ### Navegación
-- [Acordeón](/b/accordion) (gratis): Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.
-- [Píldora de actividad](/b/activity-pill) (pro): Píldora que se transforma entre reposo, trabajo en curso y terminado.
-- [Diálogo de confirmación](/b/dialog) (gratis): Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.
-- [Hoja inferior](/b/drawer) (pro): Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
-- [Menú de acciones](/b/dropdown-menu) (gratis): Menú contextual con atajos, entrada escalonada y acción destructiva separada.
-- [Paginación](/b/pagination) (gratis): Paginación compacta con indicador que se desliza y puntos suspensivos.
-- [Barra lateral plegable](/b/sidebar) (pro): Barra lateral que se contrae a iconos, con indicador activo y contadores.
-- [Pestañas deslizantes](/b/slide-tabs) (gratis): Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.
-- [Lista reordenable](/b/sort-list) (pro): Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.
-- [Asistente por pasos](/b/stepper) (pro): Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.
-- [Barra con lupa](/b/dock) (gratis · Bencho, MIT): Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.
-- [Búsqueda desplegable](/b/seek) (gratis · Bencho, MIT): Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.
-- [Menú de crear](/b/liq-create) (gratis · Bencho, MIT): Pulsa la píldora y se extiende en el menú de creación.
-- [Reproduciendo ahora](/b/sound) (gratis · Bencho, MIT): Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.
-- [Carrusel](/b/carousel) (gratis · Bencho, MIT): Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.
+- [Acordeón](/b/accordion) (MIT): Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.
+- [Píldora de actividad](/b/activity-pill) (MIT): Píldora que se transforma entre reposo, trabajo en curso y terminado.
+- [Diálogo de confirmación](/b/dialog) (MIT): Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.
+- [Hoja inferior](/b/drawer) (MIT): Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
+- [Menú de acciones](/b/dropdown-menu) (MIT): Menú contextual con atajos, entrada escalonada y acción destructiva separada.
+- [Paginación](/b/pagination) (MIT): Paginación compacta con indicador que se desliza y puntos suspensivos.
+- [Barra lateral plegable](/b/sidebar) (MIT): Barra lateral que se contrae a iconos, con indicador activo y contadores.
+- [Pestañas deslizantes](/b/slide-tabs) (MIT): Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.
+- [Lista reordenable](/b/sort-list) (MIT): Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.
+- [Asistente por pasos](/b/stepper) (MIT): Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.
+- [Barra con lupa](/b/dock) (Bencho, MIT): Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.
+- [Búsqueda desplegable](/b/seek) (Bencho, MIT): Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.
+- [Menú de crear](/b/liq-create) (Bencho, MIT): Pulsa la píldora y se extiende en el menú de creación.
+- [Reproduciendo ahora](/b/sound) (Bencho, MIT): Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.
+- [Carrusel](/b/carousel) (Bencho, MIT): Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.
 
 ### Agentes
-- [Pasos del agente](/b/agent-steps) (pro): Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.
-- [Hilo de chat](/b/chat-thread) (gratis): Conversación completa: escribe, envía y la respuesta llega palabra por palabra.
-- [Bloque de código](/b/code-block) (gratis): Código con pestañas por archivo, líneas destacadas y botón de copiar.
-- [Revisión de cambios](/b/diff-view) (gratis): Cambios del agente por archivo, con aceptar o rechazar cada bloque.
-- [Acciones de respuesta](/b/feedback-bar) (gratis): Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
-- [Árbol de archivos](/b/file-tree) (gratis): Árbol plegable que marca los archivos que el agente modificó o creó.
-- [Selector de modelo](/b/model-picker) (pro): Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.
-- [Caja de prompt](/b/prompt-box) (gratis): Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.
-- [Razonamiento plegable](/b/reasoning) (gratis): Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al terminar.
-- [Versiones de respuesta](/b/response-pager) (pro): Navegación entre respuestas regeneradas, con contador y puntos.
-- [Fuentes citadas](/b/sources) (pro): Píldora con las fuentes apiladas que se abre en una lista numerada.
-- [Texto en streaming](/b/stream-text) (pro): Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.
-- [Sugerencias de prompt](/b/suggestions) (gratis): Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
-- [Terminal en vivo](/b/terminal) (gratis): Ventana de terminal que escribe el comando y va soltando la salida línea a línea.
-- [Aprobación de herramienta](/b/tool-approval) (gratis): Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.
-- [Orbe de voz](/b/voice-orb) (pro): Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.
-- [Medidor de contexto](/b/context-meter) (gratis · Bencho, MIT): La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.
-- [Generar imagen](/b/generate) (gratis · Bencho, MIT): Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.
-- [Nota de voz](/b/voice-note) (gratis · Bencho, MIT): Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.
-- [Reproductor de pasos](/b/step-player) (gratis · Bencho, MIT): Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.
-- [Nodo de acción](/b/action-node) (gratis · Bencho, MIT): Tarjeta de un paso de automatización con sus controles plegados en la esquina.
+- [Pasos del agente](/b/agent-steps) (MIT): Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.
+- [Hilo de chat](/b/chat-thread) (MIT): Conversación completa: escribe, envía y la respuesta llega palabra por palabra.
+- [Bloque de código](/b/code-block) (MIT): Código con pestañas por archivo, líneas destacadas y botón de copiar.
+- [Revisión de cambios](/b/diff-view) (MIT): Cambios del agente por archivo, con aceptar o rechazar cada bloque.
+- [Acciones de respuesta](/b/feedback-bar) (MIT): Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
+- [Árbol de archivos](/b/file-tree) (MIT): Árbol plegable que marca los archivos que el agente modificó o creó.
+- [Selector de modelo](/b/model-picker) (MIT): Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.
+- [Caja de prompt](/b/prompt-box) (MIT): Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.
+- [Razonamiento plegable](/b/reasoning) (MIT): Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al terminar.
+- [Versiones de respuesta](/b/response-pager) (MIT): Navegación entre respuestas regeneradas, con contador y puntos.
+- [Fuentes citadas](/b/sources) (MIT): Píldora con las fuentes apiladas que se abre en una lista numerada.
+- [Texto en streaming](/b/stream-text) (MIT): Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.
+- [Sugerencias de prompt](/b/suggestions) (MIT): Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
+- [Terminal en vivo](/b/terminal) (MIT): Ventana de terminal que escribe el comando y va soltando la salida línea a línea.
+- [Aprobación de herramienta](/b/tool-approval) (MIT): Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.
+- [Orbe de voz](/b/voice-orb) (MIT): Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.
+- [Medidor de contexto](/b/context-meter) (Bencho, MIT): La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.
+- [Generar imagen](/b/generate) (Bencho, MIT): Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.
+- [Nota de voz](/b/voice-note) (Bencho, MIT): Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.
+- [Reproductor de pasos](/b/step-player) (Bencho, MIT): Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.
+- [Nodo de acción](/b/action-node) (Bencho, MIT): Tarjeta de un paso de automatización con sus controles plegados en la esquina.
 
 ### Respuesta
-- [Aviso en línea](/b/alert-banner) (gratis): Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
-- [Confeti](/b/confetti) (pro): Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.
-- [Campo para copiar](/b/copy-field) (gratis): Comando con botón de copiar que confirma con un check y una etiqueta flotante.
-- [Contador rodante](/b/count-ticker) (gratis): Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
-- [Estado vacío](/b/empty-state) (pro): Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.
-- [Botón con progreso](/b/progress-button) (gratis): Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.
-- [Esqueleto de carga](/b/skeleton) (gratis): Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño.
-- [Tooltip](/b/tooltip) (gratis): Tooltip con espera inicial que desaparece al pasar de un botón a otro.
-- [Burbuja escribiendo](/b/typing-dots) (gratis): Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.
-- [Me gusta](/b/like) (gratis · Bencho, MIT): Pulsa el corazón y estalla mientras el contador sube un dígito.
-- [Reacciones](/b/emoji-reactions) (gratis · Bencho, MIT): El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.
-- [Pila de avisos](/b/toast-stack) (gratis · Bencho, MIT): Tres avisos apilados en el borde; al apuntarlos se separan en una lista.
-- [Tirar para actualizar](/b/pull) (gratis · Bencho, MIT): Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.
-- [Sala de voz](/b/huddle) (gratis · Bencho, MIT): Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.
+- [Aviso en línea](/b/alert-banner) (MIT): Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
+- [Confeti](/b/confetti) (MIT): Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.
+- [Campo para copiar](/b/copy-field) (MIT): Comando con botón de copiar que confirma con un check y una etiqueta flotante.
+- [Contador rodante](/b/count-ticker) (MIT): Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
+- [Estado vacío](/b/empty-state) (MIT): Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.
+- [Botón con progreso](/b/progress-button) (MIT): Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.
+- [Esqueleto de carga](/b/skeleton) (MIT): Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño.
+- [Tooltip](/b/tooltip) (MIT): Tooltip con espera inicial que desaparece al pasar de un botón a otro.
+- [Burbuja escribiendo](/b/typing-dots) (MIT): Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.
+- [Me gusta](/b/like) (Bencho, MIT): Pulsa el corazón y estalla mientras el contador sube un dígito.
+- [Reacciones](/b/emoji-reactions) (Bencho, MIT): El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.
+- [Pila de avisos](/b/toast-stack) (Bencho, MIT): Tres avisos apilados en el borde; al apuntarlos se separan en una lista.
+- [Tirar para actualizar](/b/pull) (Bencho, MIT): Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.
+- [Sala de voz](/b/huddle) (Bencho, MIT): Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.
 
 ### Fondos
-- [Aurora](/b/aurora) (gratis): Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
-- [Campo de puntos](/b/dot-field) (gratis): Rejilla de puntos en canvas que respira y se aparta del cursor.
-- [Líneas de flujo](/b/flow-lines) (pro): Ondas horizontales en canvas que se curvan hacia el cursor.
-- [Rejilla con haces](/b/grid-beams) (pro): Cuadrícula fina por la que viajan haces de luz horizontales y verticales.
-- [Mapa de calor](/b/heat-word) (gratis · Bencho, MIT): Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
-- [Partículas](/b/particles) (gratis · Bencho, MIT): Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
-- [Estela ASCII](/b/ascii-wake) (gratis · Bencho, MIT): Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
+- [Aurora](/b/aurora) (MIT): Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
+- [Campo de puntos](/b/dot-field) (MIT): Rejilla de puntos en canvas que respira y se aparta del cursor.
+- [Líneas de flujo](/b/flow-lines) (MIT): Ondas horizontales en canvas que se curvan hacia el cursor.
+- [Rejilla con haces](/b/grid-beams) (MIT): Cuadrícula fina por la que viajan haces de luz horizontales y verticales.
+- [Mapa de calor](/b/heat-word) (Bencho, MIT): Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
+- [Partículas](/b/particles) (Bencho, MIT): Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
+- [Estela ASCII](/b/ascii-wake) (Bencho, MIT): Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
 
 ### Datos
-- [Barras animadas](/b/bar-chart) (gratis): Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
-- [Tabla ordenable](/b/data-table) (pro): Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
-- [Gráfico de anillo](/b/donut-chart) (gratis): Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.
-- [Indicador de aguja](/b/gauge) (pro): Medio círculo con arco, marcas y aguja que oscila hasta el valor.
-- [Mapa de actividad](/b/heatmap) (pro): Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.
-- [Tarjeta de métrica](/b/kpi-card) (gratis): Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.
-- [Línea con cursor](/b/line-chart) (gratis): Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.
-- [Ranking en vivo](/b/rank-bars) (pro): Barras horizontales que cambian de valor y se reordenan solas.
-- [Línea de tiempo](/b/timeline) (gratis): Eventos que aparecen en orden mientras la línea que los une se dibuja.
-- [Barras apiladas](/b/stacked-bars) (gratis · Bencho, MIT): Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.
-- [Intercambio de activos](/b/asset-swap) (gratis · Bencho, MIT): Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.
-- [Torre de tareas](/b/todo-tower) (gratis · Bencho, MIT): Una lista de tareas apilada como ladrillos; quita una y el resto cae.
-- [Paleta](/b/palette) (gratis · Bencho, MIT): Un conjunto de colores que combinan; pulsa para una paleta nueva.
+- [Barras animadas](/b/bar-chart) (MIT): Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
+- [Tabla ordenable](/b/data-table) (MIT): Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
+- [Gráfico de anillo](/b/donut-chart) (MIT): Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.
+- [Indicador de aguja](/b/gauge) (MIT): Medio círculo con arco, marcas y aguja que oscila hasta el valor.
+- [Mapa de actividad](/b/heatmap) (MIT): Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.
+- [Tarjeta de métrica](/b/kpi-card) (MIT): Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.
+- [Línea con cursor](/b/line-chart) (MIT): Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.
+- [Ranking en vivo](/b/rank-bars) (MIT): Barras horizontales que cambian de valor y se reordenan solas.
+- [Línea de tiempo](/b/timeline) (MIT): Eventos que aparecen en orden mientras la línea que los une se dibuja.
+- [Barras apiladas](/b/stacked-bars) (Bencho, MIT): Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.
+- [Intercambio de activos](/b/asset-swap) (Bencho, MIT): Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.
+- [Torre de tareas](/b/todo-tower) (Bencho, MIT): Una lista de tareas apilada como ladrillos; quita una y el resto cae.
+- [Paleta](/b/palette) (Bencho, MIT): Un conjunto de colores que combinan; pulsa para una paleta nueva.
 
 ### Entradas
-- [Buscador con lista](/b/combobox) (gratis): Campo que filtra una lista mientras escribes, con teclado y estado sin resultados.
-- [Calendario](/b/date-picker) (pro): Calendario mensual con meses que entran de lado y selección que viaja entre días.
-- [Zona de carga](/b/dropzone) (pro): Área para soltar archivos con respuesta al arrastre y progreso por archivo.
-- [Deslizador elástico](/b/elastic-slider) (gratis): Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.
-- [Botón de mantener](/b/hold-button) (gratis): Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.
-- [Perilla](/b/knob) (pro): Dial que se gira arrastrando en vertical, con marcas que se encienden.
-- [Contraseña con medidor](/b/password-field) (gratis): Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse.
-- [Rango doble](/b/range-slider) (pro): Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
-- [Calificación](/b/rating) (gratis): Estrellas que se llenan escalonadas y describen la nota con una palabra.
-- [Interruptor con resorte](/b/spring-switch) (gratis): Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.
-- [Campo de etiquetas](/b/tags-input) (gratis): Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
-- [Código de un solo uso](/b/one-time-code) (gratis · Bencho, MIT): Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.
-- [Campo con etiqueta](/b/label-input) (gratis · Bencho, MIT): Un campo cuya etiqueta sube al borde superior cuando recibe el foco.
-- [Deslizar para confirmar](/b/slide-confirm) (gratis · Bencho, MIT): Empuja el tirador; pasada la marca, termina el recorrido por sí solo.
-- [Interruptor líquido](/b/liq-toggle) (gratis · Bencho, MIT): Un interruptor cuya gota se estira mientras cruza la pista.
-- [Deslizador con estela](/b/wake-slider) (gratis · Bencho, MIT): Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.
-- [Contador rodante](/b/rolling-counter) (gratis · Bencho, MIT): Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.
-- [Regla de tiempo](/b/time-scrubber) (gratis · Bencho, MIT): Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.
-- [Selector magnético](/b/magnet-select) (gratis · Bencho, MIT): Pulsa una opción y crece mientras empuja a las demás.
-- [Asignar personas](/b/picker) (gratis · Bencho, MIT): Asigna personas desde una lista y sus caras se apilan en la píldora.
-- [Lista de tareas](/b/checklist) (gratis · Bencho, MIT): Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.
-- [Firma](/b/signature) (gratis · Bencho, MIT): Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.
-- [Proporción](/b/aspect) (gratis · Bencho, MIT): Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
+- [Buscador con lista](/b/combobox) (MIT): Campo que filtra una lista mientras escribes, con teclado y estado sin resultados.
+- [Calendario](/b/date-picker) (MIT): Calendario mensual con meses que entran de lado y selección que viaja entre días.
+- [Zona de carga](/b/dropzone) (MIT): Área para soltar archivos con respuesta al arrastre y progreso por archivo.
+- [Deslizador elástico](/b/elastic-slider) (MIT): Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.
+- [Botón de mantener](/b/hold-button) (MIT): Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.
+- [Perilla](/b/knob) (MIT): Dial que se gira arrastrando en vertical, con marcas que se encienden.
+- [Contraseña con medidor](/b/password-field) (MIT): Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse.
+- [Rango doble](/b/range-slider) (MIT): Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
+- [Calificación](/b/rating) (MIT): Estrellas que se llenan escalonadas y describen la nota con una palabra.
+- [Interruptor con resorte](/b/spring-switch) (MIT): Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.
+- [Campo de etiquetas](/b/tags-input) (MIT): Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
+- [Código de un solo uso](/b/one-time-code) (Bencho, MIT): Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.
+- [Campo con etiqueta](/b/label-input) (Bencho, MIT): Un campo cuya etiqueta sube al borde superior cuando recibe el foco.
+- [Deslizar para confirmar](/b/slide-confirm) (Bencho, MIT): Empuja el tirador; pasada la marca, termina el recorrido por sí solo.
+- [Interruptor líquido](/b/liq-toggle) (Bencho, MIT): Un interruptor cuya gota se estira mientras cruza la pista.
+- [Deslizador con estela](/b/wake-slider) (Bencho, MIT): Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.
+- [Contador rodante](/b/rolling-counter) (Bencho, MIT): Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.
+- [Regla de tiempo](/b/time-scrubber) (Bencho, MIT): Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.
+- [Selector magnético](/b/magnet-select) (Bencho, MIT): Pulsa una opción y crece mientras empuja a las demás.
+- [Asignar personas](/b/picker) (Bencho, MIT): Asigna personas desde una lista y sus caras se apilan en la píldora.
+- [Lista de tareas](/b/checklist) (Bencho, MIT): Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.
+- [Firma](/b/signature) (Bencho, MIT): Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.
+- [Proporción](/b/aspect) (Bencho, MIT): Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
 
 ### Efectos
-- [Botón magnético](/b/magnetic-button) (pro): Botón que se deja atraer por el cursor cuando está cerca.
-- [Cinta continua](/b/marquee) (gratis): Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
-- [Tarjetas con foco](/b/spotlight-cards) (gratis): Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.
-- [Cambio de tarjetas](/b/card-swap) (gratis · Bencho, MIT): Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.
-- [Comparar imágenes](/b/image-compare) (gratis · Bencho, MIT): Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.
-- [Acordeón de imágenes](/b/image-accordion) (gratis · Bencho, MIT): Apunta a una imagen y se abre mientras sus vecinas ceden espacio.
-- [Tarjeta inclinable](/b/tilt) (gratis · Bencho, MIT): Una tarjeta que se hunde bajo el cursor en vez de levantarse.
-- [Burbuja de vidrio](/b/glass-bubble) (gratis · Bencho, MIT): Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.
-- [Ojos que siguen](/b/eye-tracker) (gratis · Bencho, MIT): Dos ojos sobre un cubo suave que siguen el cursor por el bloque.
-- [Bola arrastrable](/b/drag-ball) (gratis · Bencho, MIT): Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.
-- [Honda](/b/slingshot) (gratis · Bencho, MIT): Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.
-- [Billete plegable](/b/folding-bill) (gratis · Bencho, MIT): Un billete que puedes agarrar, arrastrar y doblar.
+- [Botón magnético](/b/magnetic-button) (MIT): Botón que se deja atraer por el cursor cuando está cerca.
+- [Cinta continua](/b/marquee) (MIT): Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
+- [Tarjetas con foco](/b/spotlight-cards) (MIT): Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.
+- [Cambio de tarjetas](/b/card-swap) (Bencho, MIT): Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.
+- [Comparar imágenes](/b/image-compare) (Bencho, MIT): Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.
+- [Acordeón de imágenes](/b/image-accordion) (Bencho, MIT): Apunta a una imagen y se abre mientras sus vecinas ceden espacio.
+- [Tarjeta inclinable](/b/tilt) (Bencho, MIT): Una tarjeta que se hunde bajo el cursor en vez de levantarse.
+- [Burbuja de vidrio](/b/glass-bubble) (Bencho, MIT): Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.
+- [Ojos que siguen](/b/eye-tracker) (Bencho, MIT): Dos ojos sobre un cubo suave que siguen el cursor por el bloque.
+- [Bola arrastrable](/b/drag-ball) (Bencho, MIT): Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.
+- [Honda](/b/slingshot) (Bencho, MIT): Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.
+- [Billete plegable](/b/folding-bill) (Bencho, MIT): Un billete que puedes agarrar, arrastrar y doblar.
 
 ### Texto
-- [Texto descifrado](/b/scramble-text) (gratis): Línea que se revela carácter a carácter pasando por glifos aleatorios.
-- [Estado pensando](/b/shimmer-text) (gratis): Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
-- [Entrada por letras](/b/split-reveal) (pro): Titular donde cada letra sube con un resorte y un retraso escalonado.
-- [Palabra rotativa](/b/word-rotate) (gratis): Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
+- [Texto descifrado](/b/scramble-text) (MIT): Línea que se revela carácter a carácter pasando por glifos aleatorios.
+- [Estado pensando](/b/shimmer-text) (MIT): Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
+- [Entrada por letras](/b/split-reveal) (MIT): Titular donde cada letra sube con un resorte y un retraso escalonado.
+- [Palabra rotativa](/b/word-rotate) (MIT): Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
 
 ### Secciones
-- [Llamado final](/b/section-cta) (gratis): Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.
-- [Funciones en mosaico](/b/section-features) (pro): Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.
-- [Pie de página](/b/section-footer) (gratis): Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
-- [Portada](/b/section-hero) (gratis): Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.
-- [Franja de logos](/b/section-logos) (gratis): Fila de marcas que aparecen escalonadas al entrar en pantalla.
-- [Franja de cifras](/b/section-stats) (gratis): Cuatro cifras que cuentan desde cero al entrar en pantalla.
-- [Testimonios](/b/section-testimonials) (pro): Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.
+- [Llamado final](/b/section-cta) (MIT): Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.
+- [Funciones en mosaico](/b/section-features) (MIT): Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.
+- [Pie de página](/b/section-footer) (MIT): Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
+- [Portada](/b/section-hero) (MIT): Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.
+- [Franja de logos](/b/section-logos) (MIT): Fila de marcas que aparecen escalonadas al entrar en pantalla.
+- [Franja de cifras](/b/section-stats) (MIT): Cuatro cifras que cuentan desde cero al entrar en pantalla.
+- [Testimonios](/b/section-testimonials) (MIT): Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.
 
 ## Más
 - [Ficha completa de todos los bloques, con código](/llms-full.txt)

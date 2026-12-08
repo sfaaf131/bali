@@ -1,7 +1,7 @@
 {
-  "name": "bali",
+  "name": "tacto-ui",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "type": "module",
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
@@ -32,5 +32,22 @@
     "playwright": "^1.65.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
-  }
+  },
+  "description": "Open-source React interaction blocks, synthesized UI sounds, and an agent-readable motion system.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sfaaf131/bali.git"
+  },
+  "homepage": "https://bali-six-ebon.vercel.app",
+  "keywords": [
+    "react",
+    "components",
+    "microinteractions",
+    "ui",
+    "agents",
+    "shadcn-registry",
+    "motion",
+    "open-source"
+  ]
 }

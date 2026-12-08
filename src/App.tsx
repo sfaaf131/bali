@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
 import Footer from './ui/Footer'
 import Home from './pages/Home'
@@ -8,7 +8,7 @@ const Catalog = lazy(() => import('./pages/Catalog'))
 const BlockPage = lazy(() => import('./pages/BlockPage'))
 const Sounds = lazy(() => import('./pages/Sounds'))
 const Docs = lazy(() => import('./pages/Docs'))
-const Pricing = lazy(() => import('./pages/Pricing'))
+const OpenSource = lazy(() => import('./pages/OpenSource'))
 const Changelog = lazy(() => import('./pages/Changelog'))
 
 export default function App() {
@@ -30,7 +30,8 @@ export default function App() {
           <Route path="/b/:slug" element={<BlockPage />} />
           <Route path="/sonidos" element={<Sounds />} />
           <Route path="/docs" element={<Docs />} />
-          <Route path="/precios" element={<Pricing />} />
+          <Route path="/open-source" element={<OpenSource />} />
+          <Route path="/precios" element={<Navigate to="/open-source" replace />} />
           <Route path="/novedades" element={<Changelog />} />
           <Route path="*" element={<section className="wrap page"><h1 className="h1">No encontramos esa página</h1></section>} />
         </Routes>

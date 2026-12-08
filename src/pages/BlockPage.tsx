@@ -130,7 +130,7 @@ export default function BlockPage() {
           )}
         </div>
         <aside className="inspector">
-          <h3>{block.name}<span className="tag" data-tier={block.tier}>{block.tier === 'gratis' ? 'Gratis' : 'Pro'}</span></h3>
+          <h3>{block.name}<span className="tag" data-tier="gratis">MIT</span></h3>
           {block.dir && <p className="inspector-note">Bloque de {block.origin}, sin cambios. Sus opciones se pasan como propiedades; están en el código.</p>}
           {!block.dir && block.controls.map((c) => (
             <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>

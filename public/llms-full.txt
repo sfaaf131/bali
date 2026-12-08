@@ -14,7 +14,7 @@
 - Lee "cuándo no usarlo" antes de elegir un bloque.
 
 ## Acordeón (accordion)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.
 - Cuándo usarlo: Preguntas frecuentes y ajustes agrupados.
 - Cuándo no: Contenido que el usuario debe comparar.
@@ -59,7 +59,7 @@ export default function Accordion({ rise = 8 }: Props) {
 ```
 
 ## Píldora de actividad (activity-pill)
-Categoría: Navegación · Plan: pro
+Categoría: Navegación · Licencia: MIT
 Píldora que se transforma entre reposo, trabajo en curso y terminado.
 - Cuándo usarlo: Estado global del agente en la barra superior.
 - Cuándo no: Notificaciones que requieren una decisión.
@@ -110,7 +110,7 @@ export default function ActivityPill({ workMs = 2600 }: Props) {
 ```
 
 ## Pasos del agente (agent-steps)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.
 - Cuándo usarlo: Tareas largas con varias etapas visibles.
 - Cuándo no: Operaciones de menos de dos segundos.
@@ -174,7 +174,7 @@ export default function AgentSteps({ stepMs = 1100 }: Props) {
 ```
 
 ## Aviso en línea (alert-banner)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
 - Cuándo usarlo: Estados de la página: guardado, sin conexión, versión nueva.
 - Cuándo no: Mensajes que requieren decisión: usa un diálogo.
@@ -226,7 +226,7 @@ export default function AlertBanner({ rise = 12 }: Props) {
 ```
 
 ## Aurora (aurora)
-Categoría: Fondos · Plan: gratis
+Categoría: Fondos · Licencia: MIT
 Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
 - Cuándo usarlo: Tarjetas de precio, portadas y fondos de modal.
 - Cuándo no: Superficies donde el contraste del texto ya es justo.
@@ -250,7 +250,7 @@ export default function Aurora({ seconds = 14, blur = 46 }: Props) {
 ```
 
 ## Barras animadas (bar-chart)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
 - Cuándo usarlo: Series cortas: días, semanas, categorías.
 - Cuándo no: Más de 12 valores.
@@ -295,7 +295,7 @@ export default function BarChart({ bars = 7, round = 8 }: Props) {
 ```
 
 ## Hilo de chat (chat-thread)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Conversación completa: escribe, envía y la respuesta llega palabra por palabra.
 - Cuándo usarlo: Asistentes y paneles de agente.
 - Cuándo no: Comentarios o foros con hilos anidados.
@@ -364,7 +364,7 @@ export default function ChatThread({ thinkMs = 900, wordMs = 45 }: Props) {
 ```
 
 ## Bloque de código (code-block)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Código con pestañas por archivo, líneas destacadas y botón de copiar.
 - Cuándo usarlo: Respuestas con uno o varios archivos.
 - Cuándo no: Diffs: usa la revisión de cambios.
@@ -422,7 +422,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
 ```
 
 ## Buscador con lista (combobox)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Campo que filtra una lista mientras escribes, con teclado y estado sin resultados.
 - Cuándo usarlo: Elegir entre muchas opciones conocidas.
 - Cuándo no: Menos de cinco opciones: usa un selector simple.
@@ -479,7 +479,7 @@ export default function Combobox({ rows = 4 }: Props) {
 ```
 
 ## Confeti (confetti)
-Categoría: Respuesta · Plan: pro
+Categoría: Respuesta · Licencia: MIT
 Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.
 - Cuándo usarlo: Hitos reales: primera tarea, pago completado.
 - Cuándo no: Acciones frecuentes o estados de error.
@@ -540,7 +540,7 @@ export default function Confetti({ pieces = 70, power = 9 }: Props) {
 ```
 
 ## Campo para copiar (copy-field)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Comando con botón de copiar que confirma con un check y una etiqueta flotante.
 - Cuándo usarlo: Comandos de instalación, claves y enlaces.
 - Cuándo no: Texto largo que el usuario necesita leer completo.
@@ -584,7 +584,7 @@ export default function CopyField({ holdMs = 1600 }: Props) {
 ```
 
 ## Contador rodante (count-ticker)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
 - Cuándo usarlo: Métricas, precios y saldos que cambian en vivo.
 - Cuándo no: Valores que cambian varias veces por segundo.
@@ -632,7 +632,7 @@ export default function CountTicker({ start = 48215, step = 1379 }: Props) {
 ```
 
 ## Tabla ordenable (data-table)
-Categoría: Datos · Plan: pro
+Categoría: Datos · Licencia: MIT
 Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
 - Cuándo usarlo: Tablas cortas de comparación.
 - Cuándo no: Datos paginados o virtualizados.
@@ -688,7 +688,7 @@ export default function DataTable({ rows = 5 }: Props) {
 ```
 
 ## Calendario (date-picker)
-Categoría: Entradas · Plan: pro
+Categoría: Entradas · Licencia: MIT
 Calendario mensual con meses que entran de lado y selección que viaja entre días.
 - Cuándo usarlo: Elegir una fecha cercana.
 - Cuándo no: Fechas lejanas como nacimiento: usa campos de texto.
@@ -745,7 +745,7 @@ export default function DatePicker({ travel = 22 }: Props) {
 ```
 
 ## Diálogo de confirmación (dialog)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.
 - Cuándo usarlo: Confirmar acciones irreversibles.
 - Cuándo no: Avisos informativos: usa un aviso en línea.
@@ -806,7 +806,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
 ```
 
 ## Revisión de cambios (diff-view)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Cambios del agente por archivo, con aceptar o rechazar cada bloque.
 - Cuándo usarlo: Revisar ediciones del agente antes de aplicarlas.
 - Cuándo no: Diffs de cientos de líneas: enlaza a la vista completa.
@@ -854,7 +854,7 @@ export default function DiffView({ collapseMs = 260 }: Props) {
 ```
 
 ## Gráfico de anillo (donut-chart)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.
 - Cuándo usarlo: Partes de un total.
 - Cuándo no: Comparar valores cercanos: usa barras.
@@ -908,7 +908,7 @@ export default function DonutChart({ thickness = 14, gap = 3 }: Props) {
 ```
 
 ## Campo de puntos (dot-field)
-Categoría: Fondos · Plan: gratis
+Categoría: Fondos · Licencia: MIT
 Rejilla de puntos en canvas que respira y se aparta del cursor.
 - Cuándo usarlo: Fondos de portada y estados vacíos.
 - Cuándo no: Detrás de texto pequeño o tablas densas.
@@ -944,7 +944,7 @@ export default function DotField({ gap = 18, reach = 90 }: Props) {
 ```
 
 ## Hoja inferior (drawer)
-Categoría: Navegación · Plan: pro
+Categoría: Navegación · Licencia: MIT
 Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
 - Cuándo usarlo: Acciones contextuales en móvil.
 - Cuándo no: Formularios largos en escritorio.
@@ -994,7 +994,7 @@ export default function Drawer({ closeAt = 70 }: Props) {
 ```
 
 ## Menú de acciones (dropdown-menu)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Menú contextual con atajos, entrada escalonada y acción destructiva separada.
 - Cuándo usarlo: Acciones secundarias de una fila o tarjeta.
 - Cuándo no: Navegación principal.
@@ -1059,7 +1059,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
 ```
 
 ## Zona de carga (dropzone)
-Categoría: Entradas · Plan: pro
+Categoría: Entradas · Licencia: MIT
 Área para soltar archivos con respuesta al arrastre y progreso por archivo.
 - Cuándo usarlo: Adjuntos de chat y carga de documentos.
 - Cuándo no: Un único archivo obligatorio dentro de un formulario.
@@ -1116,7 +1116,7 @@ export default function Dropzone({ uploadMs = 1400 }: Props) {
 ```
 
 ## Deslizador elástico (elastic-slider)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.
 - Cuándo usarlo: Volumen, brillo, intensidad: valores continuos sin precisión exacta.
 - Cuándo no: Valores que deben ser exactos; usa un campo numérico.
@@ -1188,7 +1188,7 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
 ```
 
 ## Estado vacío (empty-state)
-Categoría: Respuesta · Plan: pro
+Categoría: Respuesta · Licencia: MIT
 Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.
 - Cuándo usarlo: Listas sin datos todavía.
 - Cuándo no: Errores de carga: explica el fallo.
@@ -1244,7 +1244,7 @@ export default function EmptyState({ float = 6, seconds = 3.2 }: Props) {
 ```
 
 ## Acciones de respuesta (feedback-bar)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
 - Cuándo usarlo: Debajo de cada respuesta del asistente.
 - Cuándo no: Contenido que no generó el modelo.
@@ -1295,7 +1295,7 @@ export default function FeedbackBar({ lift = 5 }: Props) {
 ```
 
 ## Árbol de archivos (file-tree)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Árbol plegable que marca los archivos que el agente modificó o creó.
 - Cuándo usarlo: Paneles laterales de agentes de código.
 - Cuándo no: Árboles de miles de nodos sin virtualizar.
@@ -1349,7 +1349,7 @@ export default function FileTree({ indent = 14 }: Props) {
 ```
 
 ## Líneas de flujo (flow-lines)
-Categoría: Fondos · Plan: pro
+Categoría: Fondos · Licencia: MIT
 Ondas horizontales en canvas que se curvan hacia el cursor.
 - Cuándo usarlo: Encabezados de sección y tarjetas destacadas.
 - Cuándo no: Pantallas con mucha información encima.
@@ -1385,7 +1385,7 @@ export default function FlowLines({ lines = 14, amplitude = 18 }: Props) {
 ```
 
 ## Indicador de aguja (gauge)
-Categoría: Datos · Plan: pro
+Categoría: Datos · Licencia: MIT
 Medio círculo con arco, marcas y aguja que oscila hasta el valor.
 - Cuándo usarlo: Puntajes, cuotas y salud de un servicio.
 - Cuándo no: Valores sin máximo conocido.
@@ -1427,7 +1427,7 @@ export default function Gauge({ value = 68, ticks = 21 }: Props) {
 ```
 
 ## Rejilla con haces (grid-beams)
-Categoría: Fondos · Plan: pro
+Categoría: Fondos · Licencia: MIT
 Cuadrícula fina por la que viajan haces de luz horizontales y verticales.
 - Cuándo usarlo: Secciones técnicas, fondos de terminal y portadas de documentación.
 - Cuándo no: Fondos de formularios.
@@ -1455,7 +1455,7 @@ export default function GridBeams({ beams = 6, seconds = 3.2 }: Props) {
 ```
 
 ## Mapa de actividad (heatmap)
-Categoría: Datos · Plan: pro
+Categoría: Datos · Licencia: MIT
 Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.
 - Cuándo usarlo: Historial de uso o contribuciones.
 - Cuándo no: Valores que necesitan lectura exacta.
@@ -1492,7 +1492,7 @@ export default function Heatmap({ weeks = 16, stagger = 12 }: Props) {
 ```
 
 ## Botón de mantener (hold-button)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.
 - Cuándo usarlo: Borrar, cancelar suscripciones, desplegar a producción.
 - Cuándo no: Acciones frecuentes o reversibles.
@@ -1565,7 +1565,7 @@ export default function HoldButton({ duration = 1200, label = 'Mantén para borr
 ```
 
 ## Perilla (knob)
-Categoría: Entradas · Plan: pro
+Categoría: Entradas · Licencia: MIT
 Dial que se gira arrastrando en vertical, con marcas que se encienden.
 - Cuándo usarlo: Parámetros continuos como temperatura o volumen.
 - Cuándo no: Valores que hay que escribir con precisión.
@@ -1604,7 +1604,7 @@ export default function Knob({ steps = 20, sweep = 270 }: Props) {
 ```
 
 ## Tarjeta de métrica (kpi-card)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.
 - Cuándo usarlo: Tableros y resúmenes.
 - Cuándo no: Tablas de muchas métricas: usa celdas simples.
@@ -1656,7 +1656,7 @@ export default function KpiCard({ value = 12840, delta = 12 }: Props) {
 ```
 
 ## Línea con cursor (line-chart)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.
 - Cuándo usarlo: Tendencias en el tiempo.
 - Cuándo no: Comparar muchas series a la vez.
@@ -1701,7 +1701,7 @@ export default function LineChart({ points = 12, smooth = 35 }: Props) {
 ```
 
 ## Botón magnético (magnetic-button)
-Categoría: Efectos · Plan: pro
+Categoría: Efectos · Licencia: MIT
 Botón que se deja atraer por el cursor cuando está cerca.
 - Cuándo usarlo: Llamadas a la acción de portada.
 - Cuándo no: Barras de herramientas o botones agrupados.
@@ -1741,7 +1741,7 @@ export default function MagneticButton({ strength = 40, reach = 110 }: Props) {
 ```
 
 ## Cinta continua (marquee)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
 - Cuándo usarlo: Listas de capacidades, clientes o integraciones.
 - Cuándo no: Contenido que el usuario debe leer completo.
@@ -1776,7 +1776,7 @@ export default function Marquee({ seconds = 22, gap = 10 }: Props) {
 ```
 
 ## Selector de modelo (model-picker)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.
 - Cuándo usarlo: Elegir modelo, modo o entorno.
 - Cuándo no: Listas largas: usa el buscador con lista.
@@ -1844,7 +1844,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
 ```
 
 ## Paginación (pagination)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Paginación compacta con indicador que se desliza y puntos suspensivos.
 - Cuándo usarlo: Tablas y resultados con muchas páginas.
 - Cuándo no: Feeds con scroll infinito.
@@ -1887,7 +1887,7 @@ export default function Pagination({ pages = 9 }: Props) {
 ```
 
 ## Contraseña con medidor (password-field)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse.
 - Cuándo usarlo: Registro y cambio de contraseña.
 - Cuándo no: Inicio de sesión: ahí no muestres reglas.
@@ -1942,7 +1942,7 @@ export default function PasswordField({ min = 10 }: Props) {
 ```
 
 ## Botón con progreso (progress-button)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.
 - Cuándo usarlo: Acciones que tardan entre uno y diez segundos.
 - Cuándo no: Acciones instantáneas o procesos de minutos.
@@ -1991,7 +1991,7 @@ export default function ProgressButton({ workMs = 1800, restMs = 1600 }: Props) 
 ```
 
 ## Caja de prompt (prompt-box)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.
 - Cuándo usarlo: Chats, paneles de agente y barras de comandos donde el usuario escribe en lenguaje natural.
 - Cuándo no: Formularios con campos estructurados o búsquedas de una sola palabra.
@@ -2088,7 +2088,7 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo 
 ```
 
 ## Rango doble (range-slider)
-Categoría: Entradas · Plan: pro
+Categoría: Entradas · Licencia: MIT
 Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
 - Cuándo usarlo: Filtros de precio, fechas o presupuesto.
 - Cuándo no: Un solo valor: usa el deslizador elástico.
@@ -2140,7 +2140,7 @@ export default function RangeSlider({ max = 100, gap = 10 }: Props) {
 ```
 
 ## Ranking en vivo (rank-bars)
-Categoría: Datos · Plan: pro
+Categoría: Datos · Licencia: MIT
 Barras horizontales que cambian de valor y se reordenan solas.
 - Cuándo usarlo: Clasificaciones que cambian en tiempo real.
 - Cuándo no: Datos estáticos.
@@ -2186,7 +2186,7 @@ export default function RankBars({ everyMs = 2200, rows = 5 }: Props) {
 ```
 
 ## Calificación (rating)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Estrellas que se llenan escalonadas y describen la nota con una palabra.
 - Cuándo usarlo: Valorar respuestas del agente.
 - Cuándo no: Decisiones binarias: usa pulgar arriba o abajo.
@@ -2228,7 +2228,7 @@ export default function Rating({ stars = 5, stagger = 45 }: Props) {
 ```
 
 ## Razonamiento plegable (reasoning)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al terminar.
 - Cuándo usarlo: Modelos que exponen su razonamiento.
 - Cuándo no: Respuestas inmediatas sin pasos intermedios.
@@ -2281,7 +2281,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
 ```
 
 ## Versiones de respuesta (response-pager)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Navegación entre respuestas regeneradas, con contador y puntos.
 - Cuándo usarlo: Respuestas regeneradas o ramas de conversación.
 - Cuándo no: Paginación de listas.
@@ -2327,7 +2327,7 @@ export default function ResponsePager({ travel = 24 }: Props) {
 ```
 
 ## Texto descifrado (scramble-text)
-Categoría: Texto · Plan: gratis
+Categoría: Texto · Licencia: MIT
 Línea que se revela carácter a carácter pasando por glifos aleatorios.
 - Cuándo usarlo: Estados de sistema, títulos técnicos y cifras que cambian.
 - Cuándo no: Texto de lectura larga o mensajes de error.
@@ -2367,7 +2367,7 @@ export default function ScrambleText({ speed = 34, trail = 7 }: Props) {
 ```
 
 ## Llamado final (section-cta)
-Categoría: Secciones · Plan: gratis
+Categoría: Secciones · Licencia: MIT
 Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.
 - Cuándo usarlo: Final de una página de inicio.
 - Cuándo no: En medio de un flujo de compra.
@@ -2417,7 +2417,7 @@ export default function SectionCta({ seconds = 9 }: Props) {
 ```
 
 ## Funciones en mosaico (section-features)
-Categoría: Secciones · Plan: pro
+Categoría: Secciones · Licencia: MIT
 Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.
 - Cuándo usarlo: Explicar tres ventajas del producto.
 - Cuándo no: Listas largas de funciones.
@@ -2462,7 +2462,7 @@ export default function SectionFeatures({ lift = 4 }: Props) {
 ```
 
 ## Pie de página (section-footer)
-Categoría: Secciones · Plan: gratis
+Categoría: Secciones · Licencia: MIT
 Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
 - Cuándo usarlo: Cierre de cualquier sitio.
 - Cuándo no: Aplicaciones sin navegación pública.
@@ -2511,7 +2511,7 @@ export default function SectionFooter({ shift = 4 }: Props) {
 ```
 
 ## Portada (section-hero)
-Categoría: Secciones · Plan: gratis
+Categoría: Secciones · Licencia: MIT
 Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.
 - Cuándo usarlo: Página de inicio de un producto.
 - Cuándo no: Páginas internas de la aplicación.
@@ -2549,7 +2549,7 @@ export default function SectionHero({ stagger = 70, rise = 22 }: Props) {
 ```
 
 ## Franja de logos (section-logos)
-Categoría: Secciones · Plan: gratis
+Categoría: Secciones · Licencia: MIT
 Fila de marcas que aparecen escalonadas al entrar en pantalla.
 - Cuándo usarlo: Prueba social breve.
 - Cuándo no: Si aún no tienes clientes que mostrar.
@@ -2582,7 +2582,7 @@ export default function SectionLogos({ stagger = 60 }: Props) {
 ```
 
 ## Franja de cifras (section-stats)
-Categoría: Secciones · Plan: gratis
+Categoría: Secciones · Licencia: MIT
 Cuatro cifras que cuentan desde cero al entrar en pantalla.
 - Cuándo usarlo: Resumen de resultados.
 - Cuándo no: Cifras que cambian en vivo: usa el contador rodante.
@@ -2630,7 +2630,7 @@ export default function SectionStats({ seconds = 1.6 }: Props) {
 ```
 
 ## Testimonios (section-testimonials)
-Categoría: Secciones · Plan: pro
+Categoría: Secciones · Licencia: MIT
 Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.
 - Cuándo usarlo: Prueba social en la página de inicio.
 - Cuándo no: Reseñas largas.
@@ -2682,7 +2682,7 @@ export default function SectionTestimonials({ everyMs = 4200 }: Props) {
 ```
 
 ## Estado pensando (shimmer-text)
-Categoría: Texto · Plan: gratis
+Categoría: Texto · Licencia: MIT
 Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
 - Cuándo usarlo: Mientras el agente razona o llama herramientas.
 - Cuándo no: Cargas con duración conocida: usa una barra de progreso.
@@ -2717,7 +2717,7 @@ export default function ShimmerText({ seconds = 1.6, holdMs = 2200 }: Props) {
 ```
 
 ## Barra lateral plegable (sidebar)
-Categoría: Navegación · Plan: pro
+Categoría: Navegación · Licencia: MIT
 Barra lateral que se contrae a iconos, con indicador activo y contadores.
 - Cuándo usarlo: Aplicaciones con varias secciones.
 - Cuándo no: Sitios de una sola página.
@@ -2760,7 +2760,7 @@ export default function Sidebar({ wide = 190, narrow = 52 }: Props) {
 ```
 
 ## Esqueleto de carga (skeleton)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño.
 - Cuándo usarlo: Listas y tarjetas que cargan en menos de unos segundos.
 - Cuándo no: Cargas largas: usa una barra de progreso.
@@ -2806,7 +2806,7 @@ export default function Skeleton({ loadMs = 1800, seconds = 1.3 }: Props) {
 ```
 
 ## Pestañas deslizantes (slide-tabs)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.
 - Cuándo usarlo: Vistas hermanas de un mismo objeto.
 - Cuándo no: Navegación principal del sitio.
@@ -2865,7 +2865,7 @@ export default function SlideTabs({ travel = 18 }: Props) {
 ```
 
 ## Lista reordenable (sort-list)
-Categoría: Navegación · Plan: pro
+Categoría: Navegación · Licencia: MIT
 Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.
 - Cuándo usarlo: Prioridades, colas de tareas y pasos de un plan.
 - Cuándo no: Listas de más de 30 elementos sin virtualizar.
@@ -2912,7 +2912,7 @@ export default function SortList({ lift = 1.04 }: Props) {
 ```
 
 ## Fuentes citadas (sources)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Píldora con las fuentes apiladas que se abre en una lista numerada.
 - Cuándo usarlo: Respuestas con búsqueda web o documentos.
 - Cuándo no: Respuestas sin fuentes verificables.
@@ -2960,7 +2960,7 @@ export default function Sources({ overlap = 9 }: Props) {
 ```
 
 ## Entrada por letras (split-reveal)
-Categoría: Texto · Plan: pro
+Categoría: Texto · Licencia: MIT
 Titular donde cada letra sube con un resorte y un retraso escalonado.
 - Cuándo usarlo: Titulares de portada y pantallas de bienvenida.
 - Cuándo no: Listas, tablas o cualquier texto repetido.
@@ -3000,7 +3000,7 @@ export default function SplitReveal({ stagger = 28, rise = 34 }: Props) {
 ```
 
 ## Tarjetas con foco (spotlight-cards)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.
 - Cuándo usarlo: Rejillas de características y bentos.
 - Cuándo no: Tarjetas con una sola acción principal ya destacada.
@@ -3038,7 +3038,7 @@ export default function SpotlightCards({ size = 180 }: Props) {
 ```
 
 ## Interruptor con resorte (spring-switch)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.
 - Cuándo usarlo: Ajustes que aplican al instante.
 - Cuándo no: Opciones que requieren guardar; usa una casilla.
@@ -3086,7 +3086,7 @@ export default function SpringSwitch({ squash = 8 }: Props) {
 ```
 
 ## Asistente por pasos (stepper)
-Categoría: Navegación · Plan: pro
+Categoría: Navegación · Licencia: MIT
 Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.
 - Cuándo usarlo: Configuración inicial y flujos de alta.
 - Cuándo no: Formularios de un solo paso.
@@ -3141,7 +3141,7 @@ export default function Stepper({ travel = 28 }: Props) {
 ```
 
 ## Texto en streaming (stream-text)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.
 - Cuándo usarlo: Respuestas de modelos y resúmenes generados.
 - Cuándo no: Texto estático o contenido que el usuario necesita leer de inmediato.
@@ -3212,7 +3212,7 @@ export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Prop
 ```
 
 ## Sugerencias de prompt (suggestions)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
 - Cuándo usarlo: Estado vacío de un chat.
 - Cuándo no: Conversaciones ya avanzadas.
@@ -3256,7 +3256,7 @@ export default function Suggestions({ stagger = 60 }: Props) {
 ```
 
 ## Campo de etiquetas (tags-input)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
 - Cuándo usarlo: Etiquetas, destinatarios y filtros.
 - Cuándo no: Listas cerradas de opciones: usa una selección múltiple.
@@ -3302,7 +3302,7 @@ export default function TagsInput({ max = 6 }: Props) {
 ```
 
 ## Terminal en vivo (terminal)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Ventana de terminal que escribe el comando y va soltando la salida línea a línea.
 - Cuándo usarlo: Mostrar comandos que ejecutó el agente.
 - Cuándo no: Registros largos: usa un visor con búsqueda.
@@ -3355,7 +3355,7 @@ export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
 ```
 
 ## Línea de tiempo (timeline)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Eventos que aparecen en orden mientras la línea que los une se dibuja.
 - Cuándo usarlo: Historial de una tarea o despliegue.
 - Cuándo no: Más de ocho eventos sin agrupar.
@@ -3398,7 +3398,7 @@ export default function Timeline({ stagger = 220 }: Props) {
 ```
 
 ## Aprobación de herramienta (tool-approval)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.
 - Cuándo usarlo: Acciones del agente con efectos reales: terminal, escritura de archivos, pagos, envíos.
 - Cuándo no: Acciones de solo lectura; pedir permiso para todo cansa al usuario.
@@ -3456,7 +3456,7 @@ export default function ToolApproval({ runMs = 1800, command = 'npm run migrate 
 ```
 
 ## Tooltip (tooltip)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Tooltip con espera inicial que desaparece al pasar de un botón a otro.
 - Cuándo usarlo: Botones de solo icono.
 - Cuándo no: Información imprescindible o pantallas táctiles.
@@ -3505,7 +3505,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
 ```
 
 ## Burbuja escribiendo (typing-dots)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.
 - Cuándo usarlo: Chats mientras se espera la primera respuesta.
 - Cuándo no: Esperas de más de unos segundos sin otro indicador.
@@ -3547,7 +3547,7 @@ export default function TypingDots({ bounce = 5, typeMs = 1700 }: Props) {
 ```
 
 ## Orbe de voz (voice-orb)
-Categoría: Agentes · Plan: pro
+Categoría: Agentes · Licencia: MIT
 Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.
 - Cuándo usarlo: Asistentes de voz y llamadas con agentes.
 - Cuándo no: Interfaces densas donde un avatar animado distrae.
@@ -3597,7 +3597,7 @@ export default function VoiceOrb({ hue = 18, size = 132 }: Props) {
 ```
 
 ## Palabra rotativa (word-rotate)
-Categoría: Texto · Plan: gratis
+Categoría: Texto · Licencia: MIT
 Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
 - Cuándo usarlo: Titulares de marketing con varias audiencias.
 - Cuándo no: Texto que el usuario necesita leer con calma.
@@ -3630,7 +3630,7 @@ export default function WordRotate({ holdMs = 1800, rise = 26 }: Props) {
 ```
 
 ## Medidor de contexto (context-meter)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [context-meter.json](/r/context-meter.json)
@@ -3911,7 +3911,7 @@ export function ContextMeter({
 ```
 
 ## Generar imagen (generate)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [generate.json](/r/generate.json)
@@ -4191,7 +4191,7 @@ export function Generate({
 ```
 
 ## Nota de voz (voice-note)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [voice-note.json](/r/voice-note.json)
@@ -4617,7 +4617,7 @@ export function VoiceNote({
 ```
 
 ## Reproductor de pasos (step-player)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [step-player.json](/r/step-player.json)
@@ -5162,7 +5162,7 @@ export function StepPlayer({
 ```
 
 ## Nodo de acción (action-node)
-Categoría: Agentes · Plan: gratis
+Categoría: Agentes · Licencia: MIT
 Tarjeta de un paso de automatización con sus controles plegados en la esquina.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [action-node.json](/r/action-node.json)
@@ -5978,7 +5978,7 @@ export function ActionNode({
 ```
 
 ## Código de un solo uso (one-time-code)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [one-time-code.json](/r/one-time-code.json)
@@ -6424,7 +6424,7 @@ export function Otp({
 ```
 
 ## Campo con etiqueta (label-input)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Un campo cuya etiqueta sube al borde superior cuando recibe el foco.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [label-input.json](/r/label-input.json)
@@ -6621,7 +6621,7 @@ export function LabelInput({
 ```
 
 ## Deslizar para confirmar (slide-confirm)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Empuja el tirador; pasada la marca, termina el recorrido por sí solo.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [slide-confirm.json](/r/slide-confirm.json)
@@ -7110,7 +7110,7 @@ export function SlideConfirm({
 ```
 
 ## Interruptor líquido (liq-toggle)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Un interruptor cuya gota se estira mientras cruza la pista.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [liq-toggle.json](/r/liq-toggle.json)
@@ -7466,7 +7466,7 @@ export function Toggle({
 ```
 
 ## Deslizador con estela (wake-slider)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [wake-slider.json](/r/wake-slider.json)
@@ -7655,7 +7655,7 @@ export function WakeSlider({
 ```
 
 ## Contador rodante (rolling-counter)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [rolling-counter.json](/r/rolling-counter.json)
@@ -8025,7 +8025,7 @@ export function Counter({
 ```
 
 ## Regla de tiempo (time-scrubber)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [time-scrubber.json](/r/time-scrubber.json)
@@ -8352,7 +8352,7 @@ export function Scrub({
 ```
 
 ## Selector magnético (magnet-select)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Pulsa una opción y crece mientras empuja a las demás.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [magnet-select.json](/r/magnet-select.json)
@@ -8940,7 +8940,7 @@ export function MagneticSelect({
 ```
 
 ## Asignar personas (picker)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Asigna personas desde una lista y sus caras se apilan en la píldora.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [picker.json](/r/picker.json)
@@ -9387,7 +9387,7 @@ export function Picker({
 ```
 
 ## Lista de tareas (checklist)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [checklist.json](/r/checklist.json)
@@ -10201,7 +10201,7 @@ function Row({
 ```
 
 ## Firma (signature)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [signature.json](/r/signature.json)
@@ -10519,7 +10519,7 @@ export function Signature({
 ```
 
 ## Proporción (aspect)
-Categoría: Entradas · Plan: gratis
+Categoría: Entradas · Licencia: MIT
 Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [aspect.json](/r/aspect.json)
@@ -10736,7 +10736,7 @@ export function Aspect({
 ```
 
 ## Me gusta (like)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Pulsa el corazón y estalla mientras el contador sube un dígito.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [like.json](/r/like.json)
@@ -10925,7 +10925,7 @@ export function Like({
 ```
 
 ## Reacciones (emoji-reactions)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [emoji-reactions.json](/r/emoji-reactions.json)
@@ -11401,7 +11401,7 @@ export function Reactions({
 ```
 
 ## Pila de avisos (toast-stack)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Tres avisos apilados en el borde; al apuntarlos se separan en una lista.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [toast-stack.json](/r/toast-stack.json)
@@ -11590,7 +11590,7 @@ export function ToastStack({
 ```
 
 ## Tirar para actualizar (pull)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [pull.json](/r/pull.json)
@@ -12659,7 +12659,7 @@ export function Balance({
 ```
 
 ## Sala de voz (huddle)
-Categoría: Respuesta · Plan: gratis
+Categoría: Respuesta · Licencia: MIT
 Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [huddle.json](/r/huddle.json)
@@ -12806,7 +12806,7 @@ export function Huddle() {
 ```
 
 ## Barra con lupa (dock)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [dock.json](/r/dock.json)
@@ -13070,7 +13070,7 @@ function DockTip({ bar, at }: { bar: React.RefObject<HTMLElement | null>; at: nu
 ```
 
 ## Búsqueda desplegable (seek)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [seek.json](/r/seek.json)
@@ -13596,7 +13596,7 @@ export function Seek({
 ```
 
 ## Menú de crear (liq-create)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Pulsa la píldora y se extiende en el menú de creación.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [liq-create.json](/r/liq-create.json)
@@ -13913,7 +13913,7 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
 ```
 
 ## Reproduciendo ahora (sound)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [sound.json](/r/sound.json)
@@ -14750,7 +14750,7 @@ export function Sound({
 ```
 
 ## Carrusel (carousel)
-Categoría: Navegación · Plan: gratis
+Categoría: Navegación · Licencia: MIT
 Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [carousel.json](/r/carousel.json)
@@ -15509,7 +15509,7 @@ function Card({
 ```
 
 ## Barras apiladas (stacked-bars)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [stacked-bars.json](/r/stacked-bars.json)
@@ -15837,7 +15837,7 @@ export function StackedBars({
 ```
 
 ## Intercambio de activos (asset-swap)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [asset-swap.json](/r/asset-swap.json)
@@ -16224,7 +16224,7 @@ export function Swap({
 ```
 
 ## Torre de tareas (todo-tower)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Una lista de tareas apilada como ladrillos; quita una y el resto cae.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [todo-tower.json](/r/todo-tower.json)
@@ -17487,7 +17487,7 @@ export function Tower({
 ```
 
 ## Paleta (palette)
-Categoría: Datos · Plan: gratis
+Categoría: Datos · Licencia: MIT
 Un conjunto de colores que combinan; pulsa para una paleta nueva.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [palette.json](/r/palette.json)
@@ -18115,7 +18115,7 @@ export function Palette({
 ```
 
 ## Mapa de calor (heat-word)
-Categoría: Fondos · Plan: gratis
+Categoría: Fondos · Licencia: MIT
 Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [heat-word.json](/r/heat-word.json)
@@ -18577,7 +18577,7 @@ export function HeatWord({
 ```
 
 ## Partículas (particles)
-Categoría: Fondos · Plan: gratis
+Categoría: Fondos · Licencia: MIT
 Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [particles.json](/r/particles.json)
@@ -18881,7 +18881,7 @@ export function Particles({
 ```
 
 ## Estela ASCII (ascii-wake)
-Categoría: Fondos · Plan: gratis
+Categoría: Fondos · Licencia: MIT
 Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [ascii-wake.json](/r/ascii-wake.json)
@@ -19276,7 +19276,7 @@ function hash(k: number, n: number) {
 ```
 
 ## Cambio de tarjetas (card-swap)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [card-swap.json](/r/card-swap.json)
@@ -19450,7 +19450,7 @@ export function CardSwap({
 ```
 
 ## Comparar imágenes (image-compare)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [image-compare.json](/r/image-compare.json)
@@ -19653,7 +19653,7 @@ export function Compare({
 ```
 
 ## Acordeón de imágenes (image-accordion)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Apunta a una imagen y se abre mientras sus vecinas ceden espacio.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [image-accordion.json](/r/image-accordion.json)
@@ -20074,7 +20074,7 @@ export function Accordion({
 ```
 
 ## Tarjeta inclinable (tilt)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Una tarjeta que se hunde bajo el cursor en vez de levantarse.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [tilt.json](/r/tilt.json)
@@ -20422,7 +20422,7 @@ export function Tilt({
 ```
 
 ## Burbuja de vidrio (glass-bubble)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [glass-bubble.json](/r/glass-bubble.json)
@@ -20833,7 +20833,7 @@ export function LiquidGlass({
 ```
 
 ## Ojos que siguen (eye-tracker)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Dos ojos sobre un cubo suave que siguen el cursor por el bloque.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [eye-tracker.json](/r/eye-tracker.json)
@@ -21361,7 +21361,7 @@ export function Watcher({
 ```
 
 ## Bola arrastrable (drag-ball)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [drag-ball.json](/r/drag-ball.json)
@@ -21685,7 +21685,7 @@ export function Ball({
 ```
 
 ## Honda (slingshot)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [slingshot.json](/r/slingshot.json)
@@ -22081,7 +22081,7 @@ export function Slingshot({
 ```
 
 ## Billete plegable (folding-bill)
-Categoría: Efectos · Plan: gratis
+Categoría: Efectos · Licencia: MIT
 Un billete que puedes agarrar, arrastrar y doblar.
 - Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [folding-bill.json](/r/folding-bill.json)

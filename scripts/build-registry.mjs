@@ -54,7 +54,7 @@ for (const [, slug, component, exportName, title, category, description] of vend
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode), ...styles, license], meta })
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', code, path, exportName, dependencies, meta })
 }
-writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/Sfaaf132/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
+writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
 
 const head = `# Tacto
 
@@ -74,7 +74,7 @@ const head = `# Tacto
 const cats = [...new Set(items.map((i) => i.category))]
 writeFileSync('public/llms.txt', `${head}
 ## Bloques
-${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (${i.tier}${i.meta ? ' · Bencho, MIT' : ''}): ${i.description}`).join('\n')}`).join('\n\n')}
+${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (${i.meta ? 'Bencho, MIT' : 'MIT'}): ${i.description}`).join('\n')}`).join('\n\n')}
 
 ## Más
 - [Ficha completa de todos los bloques, con código](${base}/llms-full.txt)
@@ -84,7 +84,7 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 `)
 writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
-Categoría: ${i.category} · Plan: ${i.tier}
+Categoría: ${i.category} · Licencia: MIT
 ${i.description}
 ${i.meta ? `- Origen: [Bencho](https://bencho.dev) · [MIT](${base}/licencias.txt)
 - Instalador con estilos y recursos: [${i.name}.json](${base}/r/${i.name}.json)

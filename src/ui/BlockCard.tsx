@@ -42,7 +42,7 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
     <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : height.current || (block.wide ? 320 : heights[index % heights.length]) }}>
       <div className="card-stage">{seen && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
-        <Link to={`/b/${block.slug}`} className="card-name">{block.name}{block.tier === 'pro' && <small>Pro</small>}</Link>
+        <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
         <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>
       </div>
     </article>

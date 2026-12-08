@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
 import { blocks, bySlug, featured, type Block } from '../blocks'
 import { soundNames, play } from '../lib/sound'
+import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
 import { FeelPicker, Reveal, SkinPicker } from '../ui/bits'
 import { SKINS } from '../lib/feel'
@@ -14,10 +15,10 @@ import Studio from '../ui/Studio'
 import Versus from '../ui/Versus'
 
 const faqs = [
-  ['¿Qué es Tacto?', 'Una colección de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.'],
+  ['¿Qué es Tacto?', 'Una colección open source de bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.'],
   ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar prompt" con el código, las dependencias y las reglas de uso. El sitio publica además un llms.txt con el índice completo. También hay un registro compatible con shadcn. El servidor MCP y la skill están en desarrollo.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react. Los sonidos no necesitan archivos: se generan con Web Audio en el navegador.'],
-  ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Los bloques gratis son MIT. Los bloques Pro se pueden usar en proyectos propios y de clientes sin límite; lo único que no se permite es revenderlos como otra librería de componentes.'],
+  ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques importados de Bencho conservan su atribución MIT.'],
   ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
   ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
 ]
@@ -33,15 +34,15 @@ export default function Home() {
         <i className="hero-dots" data-side="l" aria-hidden /><i className="hero-dots" data-side="r" aria-hidden />
         <motion.h1 className="display" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Bloques de interfaz vivos <br />para agentes de código</motion.h1>
         <motion.p className="lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
-          Una librería de <b>componentes React interactivos</b> y <b>microinteracciones</b> que tu agente puede instalar, listos para cualquier proyecto.
+          Una librería <b>open source</b> de <b>componentes React interactivos</b> y <b>microinteracciones</b> que tu agente puede instalar, listos para cualquier proyecto.
         </motion.p>
         <motion.ul className="hero-agents" aria-label="Funciona con" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}>
           {agents.map(([Icon, name]) => <li key={name} title={name}><Icon size={15} /><span>{name}</span></li>)}
         </motion.ul>
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
-          <Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link>
+          <div className="hero-actions"><Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link><a href={site.repo} target="_blank" rel="noreferrer" className="btn">GitHub</a></div>
         </motion.div>
-        <p className="hero-note">{blocks.length} bloques · {soundNames.length} sonidos · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
+        <p className="hero-note">{blocks.length} bloques MIT · {soundNames.length} sonidos · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
       </section>
 
       <section className="bleed">

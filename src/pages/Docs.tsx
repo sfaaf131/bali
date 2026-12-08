@@ -59,7 +59,7 @@ export default function Docs() {
           <p>El servidor MCP y la skill instalable están en desarrollo; cuando salgan, el agente podrá buscar bloques por descripción sin salir del editor.</p>
 
           <h2 id="licencia" className="h3">Licencia</h2>
-          <p>Los bloques gratis son MIT. Los bloques Pro pueden usarse en cualquier cantidad de proyectos propios o de clientes. No se permite redistribuirlos como plantilla, kit o librería de componentes.</p>
+          <p>Tacto se publica bajo licencia MIT. Puedes usarlo en proyectos propios, comerciales y de clientes, copiarlo y modificarlo. Conserva los avisos de copyright cuando redistribuyas el código.</p>
           <p>Los 43 bloques de Bencho conservan su <a href="/licencias.txt">aviso de licencia MIT</a>.</p>
         </div>
       </div>

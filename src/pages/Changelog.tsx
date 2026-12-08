@@ -6,7 +6,7 @@ const entries = [
   { v: '0.2.0', date: '7 de diciembre de 2026', title: 'De 15 a 50 bloques', items: ['35 bloques nuevos y cuatro categorías más: Datos, Texto, Fondos y Efectos.', 'Gráficos de barras y de línea, indicador de aguja, tarjeta de métrica, tabla ordenable y mapa de actividad.', 'Revisión de cambios, árbol de archivos, terminal, fuentes citadas y sugerencias para interfaces de agentes.', 'Cinco pieles que cambian acento, radios, tipografía y fondo de todo el sitio.', 'Registro compatible con shadcn en /r y llms-full.txt con la ficha completa de cada bloque.', 'Catálogo agrupado por categoría; los demos se montan al acercarse a la pantalla.'] },
   { v: '0.1.0', date: '7 de diciembre de 2026', title: 'Primera versión', items: [`15 bloques en cuatro categorías: Agentes, Entradas, Respuesta y Navegación.`, 'Sistema de movimiento con tres ajustes globales: Calma, Elástico y Seco.', `${soundNames.length} sonidos de interfaz sintetizados con Web Audio.`, 'Ficha por bloque con movimiento, accesibilidad y notas para el agente.', 'Tema claro y oscuro, buscador con Ctrl K y llms.txt.'] },
 ]
-const next = ['Servidor MCP con búsqueda y entrega de bloques', 'Skill de diseño instalable', 'Secciones completas: portada, precios y pie de página', 'Variantes de cada bloque en Tailwind']
+const next = ['Servidor MCP con búsqueda y entrega de bloques', 'Skill de diseño instalable', 'Secciones completas: portada, funciones y pie de página', 'Variantes de cada bloque en Tailwind']
 
 export default function Changelog() {
   return (
