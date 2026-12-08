@@ -5,7 +5,6 @@ import { GitBranch, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { useFeel } from '../lib/feel'
 import { site } from '../lib/site'
 import Palette from './Palette'
-import { SkinPicker } from './bits'
 
 const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
@@ -50,7 +49,6 @@ export default function Header() {
             <Search size={14} /> <span>Buscar bloques</span> <kbd>Ctrl K</kbd>
           </button>
           <div className="header-tools">
-            <SkinPicker id="header" />
             <button type="button" className="tool" aria-label={theme === 'claro' ? 'Tema oscuro' : 'Tema claro'} onClick={toggleTheme}>
               {theme === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
             </button>

@@ -9,8 +9,8 @@
     "light": {
       "bg": "#ffffff",
       "surface": "#ffffff",
-      "panel": "#f1f1f2",
-      "sunken": "#f1f1f2",
+      "panel": "#f2f2f3",
+      "sunken": "#ececef",
       "ink": "#17181a",
       "muted": "#60636a",
       "line": "#ececee",
@@ -22,14 +22,14 @@
       "bad": "#d8362f"
     },
     "dark": {
-      "bg": "#0b0b0c",
-      "surface": "#1b1c1f",
-      "panel": "#151617",
-      "sunken": "#232427",
-      "ink": "#f4f4f5",
-      "muted": "#8e9096",
-      "line": "#25262a",
-      "lineStrong": "#3a3b40",
+      "bg": "#000000",
+      "surface": "#1b1b1e",
+      "panel": "#121213",
+      "sunken": "#222226",
+      "ink": "#ffffff",
+      "muted": "#98989f",
+      "line": "#1f1f23",
+      "lineStrong": "#34343b",
       "accent": "#ff6a35",
       "accentText": "#ff8559",
       "accentInk": "#17160f",
@@ -45,7 +45,7 @@
     },
     "geometry": {
       "radius": 28,
-      "radiusSm": 10,
+      "radiusSm": 12,
       "borderWidth": 1,
       "density": "equilibrada",
       "maxWidth": 1560

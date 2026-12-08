@@ -57,7 +57,7 @@ async function scenario(name, run, { viewport = { width: 1440, height: 900 }, in
   await context.close()
   console.log(`scenario: ${name}`)
 }
-const cards = (page) => page.locator('.masonry > div').count()
+const cards = (page) => page.locator('.masonry .card').count()
 
 await scenario('catalog search', async (page) => {
   await page.goto(`${base}/bloques?q=codigo`)

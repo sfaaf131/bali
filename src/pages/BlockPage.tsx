@@ -7,6 +7,7 @@ import { loadSource, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
+import Masonry from '../ui/Masonry'
 import BlockPreview from '../ui/BlockPreview'
 import { useFeel, type SpringConfig } from '../lib/feel'
 import { useLabSlugs } from '../lib/lab'
@@ -234,7 +235,7 @@ function BlockBench({ block }: { block: Block }) {
       {related.length > 0 && (
         <>
           <h2 className="related-title">Más en {block.category}</h2>
-          <div className="masonry" data-wide={!!block.wide}>{related.map((b, n) => <div key={b.slug}><BlockCard block={b} index={n + 2} /></div>)}</div>
+          <Masonry wide={!!block.wide}>{related.map((b, n) => <BlockCard key={b.slug} block={b} index={n + 2} />)}</Masonry>
         </>
       )}
     </section>

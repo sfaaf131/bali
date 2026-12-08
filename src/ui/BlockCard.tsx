@@ -7,7 +7,7 @@ import { play, quiet } from '../lib/sound'
 import { useLabSlugs } from '../lib/lab'
 import BlockPreview from './BlockPreview'
 
-const heights = [330, 430, 300, 380, 470, 350]
+const heights = [370, 440, 380, 420, 390, 450]
 
 function CardDemo({ children, shown, opened }: { children: ReactNode; shown: boolean; opened: RefObject<boolean> }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -21,14 +21,31 @@ function CardDemo({ children, shown, opened }: { children: ReactNode; shown: boo
     }, 500)
     return () => clearTimeout(t)
   }, [shown, opened])
-  return <motion.div ref={ref} initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}>{children}</motion.div>
+  // Corrige en la tarjeta dos problemas de accesibilidad del marcado importado sin tocar los archivos de Bencho.
+  useEffect(() => {
+    const root = ref.current
+    if (!root) return
+    const fix = () => {
+      root.querySelectorAll('.stb-num[aria-label]').forEach((el) => el.removeAttribute('aria-label'))
+      root.querySelectorAll<HTMLElement>('.swp-coin[aria-label]').forEach((el) => {
+        const label = el.getAttribute('aria-label') ?? ''
+        const text = (el.textContent ?? '').trim()
+        if (text && !label.includes(text)) el.setAttribute('aria-label', `${text}: ${label}`)
+      })
+    }
+    fix()
+    const observer = new MutationObserver(fix)
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] })
+    return () => observer.disconnect()
+  }, [])
+  return <motion.div ref={ref} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
 export default function BlockCard({ block, index = 0 }: { block: Block; index?: number }) {
   const ref = useRef<HTMLElement>(null)
   // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
-  const seen = useInView(ref, { margin: '160px' })
+  const seen = useInView(ref, { margin: '340px' })
   const [measured, setMeasured] = useState(0)
   useEffect(() => {
     if (!seen || !ref.current) return

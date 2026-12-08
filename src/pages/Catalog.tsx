@@ -1,9 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { Search, X } from 'lucide-react'
 import { blocks, categories, type Block, type Category } from '../blocks'
 import { play } from '../lib/sound'
 import BlockCard from '../ui/BlockCard'
+import Masonry from '../ui/Masonry'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
@@ -57,13 +58,9 @@ export default function Catalog() {
           </div>
         </div>
         {filtered && <p className="catalog-status" aria-live="polite">Mostrando {shown.length} de {blocks.length} bloques</p>}
-        <div className="masonry" data-wide={shown.length > 0 && shown.every((b) => b.wide)}>
-          <AnimatePresence initial={false} mode="popLayout">
-            {shown.map((b, i) => (
-              <motion.div key={b.slug} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}><BlockCard block={b} index={i} /></motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+        <Masonry wide={shown.length > 0 && shown.every((b) => b.wide)}>
+          {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} />)}
+        </Masonry>
         {shown.length === 0 && <div className="empty-state"><p className="center-note">Ningún bloque coincide con ese filtro.</p><button type="button" className="btn btn-sm" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}>Limpiar filtros</button></div>}
       </section>
     </>

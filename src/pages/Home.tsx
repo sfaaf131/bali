@@ -5,8 +5,8 @@ import { Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
 import { blocks, bySlug, featured, type Block } from '../blocks'
 import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
+import Masonry from '../ui/Masonry'
 import { Command } from '../ui/bits'
-import { SKINS } from '../lib/feel'
 
 const faqs = [
   ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos, y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
@@ -38,13 +38,13 @@ export default function Home() {
           <div className="hero-actions"><Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link><Link to="/lab" className="btn">Abrir Lab</Link><a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a></div>
           <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/huddle.json`}</Command></div>
         </motion.div>
-        <p className="hero-note">{blocks.length} bloques MIT · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
+        <p className="hero-note">{blocks.length} bloques MIT · tema claro y oscuro · 3 resortes globales</p>
       </section>
 
       <section className="bleed">
-        <div className="masonry">
-          {shown.map((b, i) => <div key={b.slug}><BlockCard block={b} index={i} /></div>)}
-        </div>
+        <Masonry>
+          {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} />)}
+        </Masonry>
         <div className="more"><Link to="/bloques" className="btn">Todos los bloques</Link></div>
       </section>
 

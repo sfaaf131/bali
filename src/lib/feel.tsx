@@ -39,7 +39,7 @@ const writeStorage = (key: string, value: string) => { try { if (typeof window !
 export function FeelProvider({ children }: { children: ReactNode }) {
   const [feel, setFeelName] = useState<FeelName>(() => { const f = readStorage('tacto-feel'); return f && f in FEELS ? (f as FeelName) : 'elastico' })
   const [theme, setTheme] = useState<'claro' | 'oscuro'>(() => readStorage('tacto-theme') === 'oscuro' ? 'oscuro' : 'claro')
-  const [skin, setSkin] = useState<SkinName>(() => { const s = readStorage('tacto-skin'); return s && s in SKINS ? (s as SkinName) : 'tacto' })
+  const [skin, setSkin] = useState<SkinName>('tacto')
   const [muted, setMuted] = useState(isMuted())
   const [customSpring, setCustomSpring] = useState<SpringConfig | null>(null)
   const setFeel = useCallback((f: FeelName) => { setFeelName(f); setCustomSpring(null) }, [])
@@ -47,12 +47,11 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (meta) meta.content = theme === 'oscuro' ? '#0b0b0c' : '#ffffff'
+    if (meta) meta.content = theme === 'oscuro' ? '#000000' : '#ffffff'
     writeStorage('tacto-theme', theme)
   }, [theme])
   useEffect(() => {
     document.documentElement.dataset.skin = skin
-    writeStorage('tacto-skin', skin)
   }, [skin])
   useEffect(() => {
     document.documentElement.dataset.feel = feel

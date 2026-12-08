@@ -8,7 +8,7 @@ import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
 const own = blocks.filter((b) => !b.origin).length
-const storageKeys = ['tacto-theme', 'tacto-skin', 'tacto-feel', 'tacto-muted', 'tacto-lab-blocks']
+const storageKeys = ['tacto-theme', 'tacto-feel', 'tacto-muted', 'tacto-lab-blocks']
 
 function clearTactoStorage() {
   try {
@@ -94,7 +94,7 @@ export default function OpenSource() {
           </div>
           <div className="sheet-col">
             <h2 className="h3">Control de tus datos</h2>
-            <p className="muted">Borra las cinco claves y vuelve al tema, la piel, el resorte y el Lab por defecto.</p>
+            <p className="muted">Borra estas claves y vuelve al tema, el resorte y el Lab por defecto.</p>
             <button type="button" className="btn btn-sm" onClick={clearData}>Borrar datos locales</button>
             <p className="muted" role="status">{cleared}</p>
           </div>

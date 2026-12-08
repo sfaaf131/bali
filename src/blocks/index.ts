@@ -158,7 +158,9 @@ const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.i
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],
 }))
-export const blocks = [...bencho, ...builtins].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
+const showcase = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'ascii-wake']
+const rank = (b: Block) => { const n = showcase.indexOf(b.slug); return n < 0 ? showcase.length : n }
+export const blocks = [...bencho, ...builtins].sort((a, b) => (a.origin ? 0 : 1) - (b.origin ? 0 : 1) || rank(a) - rank(b) || order.indexOf(a.category) - order.indexOf(b.category))
 export const categories: Category[] = order
 export const featured = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'tool-approval', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'chat-thread', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'diff-view', 'ascii-wake']
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)

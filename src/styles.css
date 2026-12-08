@@ -1,34 +1,29 @@
 :root {
-  --bg: #f6f4ef; --surface: #ffffff; --sunken: #ece9e1; --ink: #17160f; --muted: #625e52;
-  --line: #dedacf; --line-strong: #c4bfb1; --accent: #ff5b22; --accent-ink: #ffffff; --ok: #147a4b; --bad: #d8362f;
+  --bg: #ffffff; --surface: #ffffff; --panel: #f2f2f3; --sunken: #ececef; --card: #f2f2f3; --ink: #17181a; --muted: #60636a;
+  --line: rgba(23, 24, 26, 0.08); --line-strong: rgba(23, 24, 26, 0.16); --accent: #ff5b22; --accent-ink: #ffffff; --ok: #147a4b; --bad: #d8362f;
   --shadow: 0 1px 2px rgb(23 22 15 / 0.05), 0 8px 24px -12px rgb(23 22 15 / 0.14);
   --display: 'Plus Jakarta Sans Variable', 'Geist Variable', system-ui, sans-serif;
   --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --serif: Georgia, 'Times New Roman', serif;
-  --r: 22px; --r-sm: 12px;
+  --r: 28px; --r-sm: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 [data-theme='oscuro'] {
-  --bg: #100f0c; --surface: #1a1915; --sunken: #26241e; --ink: #f3f0e7; --muted: #9c978a;
-  --line: #2e2c25; --line-strong: #4a463b; --accent: #ff6a35; --accent-ink: #17160f; --ok: #3ccf8a; --bad: #ff6b63;
+  --bg: #000000; --surface: #1b1b1e; --panel: #121213; --sunken: #222226; --card: #121213; --ink: #ffffff; --muted: #98989f;
+  --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.17); --accent: #ff6a35; --accent-ink: #17160f; --ok: #3ccf8a; --bad: #ff6b63;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -14px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
-[data-skin='cobalto'] { --accent: #2f5bff; --accent-ink: #fff; --display: 'Geist Variable', system-ui, sans-serif; --r: 10px; --r-sm: 6px; }
-[data-skin='cobalto'][data-theme='claro'] { --bg: #f3f5f9; --sunken: #e6e9f1; --line: #d8dde8; --line-strong: #b8c0d2; --ink: #0f1422; --muted: #5f6880; }
-[data-skin='cobalto'][data-theme='oscuro'] { --accent: #6d8cff; --accent-ink: #0b0e18; --bg: #0b0e18; --surface: #141826; --sunken: #1e2334; --line: #252b3f; --line-strong: #3b4460; }
-[data-skin='bosque'] { --accent: #0e8f5b; --accent-ink: #fff; --r: 16px; --r-sm: 10px; }
-[data-skin='bosque'][data-theme='claro'] { --bg: #f2f4ec; --sunken: #e5e9da; --line: #d6dbc8; --line-strong: #b6bea2; --ink: #131a12; --muted: #5f6b58; }
-[data-skin='bosque'][data-theme='oscuro'] { --accent: #35c98a; --accent-ink: #08110c; --bg: #0b100c; --surface: #141b15; --sunken: #1d271f; --line: #243027; --line-strong: #3a4b3d; }
-[data-skin='chicle'] { --accent: #f0357f; --accent-ink: #fff; --r: 30px; --r-sm: 18px; }
-[data-skin='chicle'][data-theme='claro'] { --bg: #fbf3f6; --sunken: #f3e3ea; --line: #ecd5df; --line-strong: #d9b4c4; --ink: #1d0f16; --muted: #7a5c69; }
-[data-skin='chicle'][data-theme='oscuro'] { --accent: #ff5c9d; --accent-ink: #1a0810; --bg: #140a0f; --surface: #1f1118; --sunken: #2c1a23; --line: #38222d; --line-strong: #563546; }
-[data-skin='lima'] { --accent: #5d8f00; --accent-ink: #fff; --r: 4px; --r-sm: 2px; }
-[data-skin='lima'][data-theme='claro'] { --bg: #f4f5ef; --sunken: #e7e9dd; --line: #d5d8c6; --line-strong: #b4b89d; --ink: #12140c; --muted: #62664f; }
-[data-skin='lima'][data-theme='oscuro'] { --accent: #c2f03a; --accent-ink: #10130a; --bg: #0c0d09; --surface: #15170f; --sunken: #20231a; --line: #2a2e20; --line-strong: #434933; }
-[data-skin='cobalto'] .btn, [data-skin='lima'] .btn, [data-skin='cobalto'] .command, [data-skin='lima'] .command, [data-skin='cobalto'] .header-in, [data-skin='lima'] .header-in { border-radius: calc(var(--r) + 2px); }
+[data-skin='cobalto'] { --accent: #2f5bff; --accent-ink: #fff; }
+[data-skin='cobalto'][data-theme='oscuro'] { --accent: #6d8cff; --accent-ink: #0b0e18; }
+[data-skin='bosque'] { --accent: #0e8f5b; --accent-ink: #fff; }
+[data-skin='bosque'][data-theme='oscuro'] { --accent: #35c98a; --accent-ink: #08110c; }
+[data-skin='chicle'] { --accent: #f0357f; --accent-ink: #fff; }
+[data-skin='chicle'][data-theme='oscuro'] { --accent: #ff5c9d; --accent-ink: #1a0810; }
+[data-skin='lima'] { --accent: #5d8f00; --accent-ink: #fff; }
+[data-skin='lima'][data-theme='oscuro'] { --accent: #c2f03a; --accent-ink: #10130a; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
