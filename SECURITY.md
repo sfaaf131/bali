@@ -4,7 +4,7 @@
 
 | Versión | Soporte |
 | --- | --- |
-| `1.0.0-rc.1` y `main` | Sí |
+| `2.0.0-rc.1` y `main` | Sí |
 | Anteriores | No |
 
 ## Cómo reportar una vulnerabilidad

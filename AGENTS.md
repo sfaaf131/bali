@@ -1,0 +1,40 @@
+# AGENTS.md
+
+Guía para agentes de código que usan o modifican Tacto 2.0: 121 bloques React (78 propios y 43 de Bencho, MIT).
+
+## Descubrimiento
+
+- `/r/catalog.json`: metadatos estructurados de todos los bloques (categoría, origen, dependencias, controles, sonidos y reglas de uso).
+- `/r/registry.json`: índice del registro compatible con shadcn.
+- `/r/<slug>.json`: paquete autocontenido de un bloque, con sus archivos y dependencias.
+- `/llms.txt`: índice legible. `/llms-full.txt`: ficha completa de cada bloque con su código.
+
+## Instalación
+
+```bash
+npx shadcn@latest add <origen>/r/<slug>.json
+```
+
+- Los bloques propios de Tacto comparten un núcleo. Envuelve la aplicación una sola vez en `<FeelProvider>` (`src/lib/feel.tsx`) e importa `src/blocks/blocks.css`.
+- Los bloques de Bencho (MIT) son autocontenidos. Conserva `src/vendor/bencho/LICENSE` junto al código.
+
+## Restricciones de movimiento, sonido y estilo
+
+- Lee el resorte con `useFeel().spring`. No definas resortes propios incompatibles con el global.
+- Llama a `play(nombre)` solo como respuesta directa a una acción del usuario, nunca al montar ni en bucles.
+- Respeta `prefers-reduced-motion`.
+- Usa variables CSS (`--bg`, `--surface`, `--panel`, `--ink`, `--muted`, `--line`, `--accent`, `--ok`, `--bad`) en lugar de colores fijos, para que funcionen en claro y oscuro.
+- Mantén el prefijo `tb-` en las clases de los bloques propios.
+- Lee "cuándo usarlo" y "cuándo no" de la ficha antes de elegir un bloque.
+
+## Comandos y verificaciones
+
+```bash
+npm run registry       # regenera public/r, llms*.txt, robots.txt y sitemap.xml
+npm test
+npm run lint
+npm run build
+npm run audit:blocks   # navegador: fichas y flujos clave (requiere un servidor en TACTO_BASE_URL)
+```
+
+Tras cambiar bloques, el núcleo o los metadatos del catálogo, ejecuta `npm run registry` y revisa que los archivos generados no queden desfasados. No modifiques `src/vendor/bencho/` salvo para corregir errores o accesibilidad, y documenta el cambio.

@@ -402,6 +402,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 @media (max-width: 720px) { .pad-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #959595; }
 
+.lab-slot .tb-sd-list { max-height: 160px; overflow-y: auto; }
 /* Tacto Lab */
 .lab { padding-bottom: 24px; }
 .lab-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; padding: clamp(28px, 4vw, 48px) 0 16px; }

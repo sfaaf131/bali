@@ -2,6 +2,15 @@ import { soundNames } from '../lib/sound'
 import { History } from 'lucide-react'
 
 const entries = [
+  { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: instrumento táctil, 5 bloques insignia y Tacto Lab', items: [
+    'Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y radios de 14 px, con contraste WCAG AA en las cinco pieles.',
+    'Portada asimétrica con un instrumento interactivo: dial, píldora, menú radial y mazo, con el resorte global ajustable en vivo.',
+    '5 bloques insignia originales: Dial con muescas, Píldora de estado, Menú radial, Mazo con inercia y Revisión de diff. El catálogo suma 121 bloques: 78 propios y 43 de Bencho (MIT).',
+    'Tacto Lab en /lab: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.',
+    'Catálogo 2.0: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo / para buscar.',
+    'Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.',
+    'Manifiesto estructurado en /r/catalog.json y una guía para agentes en AGENTS.md.',
+  ] },
   { v: '1.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Lanzamiento open source MIT', items: ['Distribución open source bajo licencia MIT para los 116 bloques.', 'Tipografías autoalojadas, sin peticiones a terceros.', 'Encabezados CSP y de seguridad, y metadatos sociales Open Graph.', 'Navegación móvil, foco dentro de los modales y contraste WCAG AA.', 'Inferencia exacta de dependencias en el registro y resaltado de código sin dangerouslySetInnerHTML.'] },
   { v: '0.4.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 84 a 116 bloques y nueva línea visual', items: ['Importación de 43 bloques MIT de Bencho, retirando los equivalentes propios.', 'Línea visual clara con ficha tipo banco de trabajo.', 'Carga bajo demanda del código y de los demos.'] },
   { v: '0.3.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 50 a 84 bloques', items: ['Categoría nueva, Secciones: portada, funciones, testimonios, cifras, logos, llamado final y pie de página.', 'Respuesta pasa de 3 a 11 bloques: botón con progreso, esqueleto, aviso, tooltip, estado vacío, confeti y más.', 'Agentes suma hilo de chat, razonamiento plegable, bloque de código, selector de modelo, acciones y versiones de respuesta.', 'Navegación suma diálogo, hoja inferior, menú, paginación y barra lateral; Entradas suma rango doble, calendario, buscador, contraseña y lista.', 'Datos suma anillo, ranking en vivo y línea de tiempo.'] },

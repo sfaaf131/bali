@@ -2,11 +2,12 @@
 
 Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un resorte global, pensados para que un agente de código los instale y los adapte.
 
-- **116 bloques** React: 73 propios y 43 de Bencho (MIT, con crédito).
-- **10 sonidos** sintetizados con Web Audio. No hay archivos de audio.
+- **121 bloques** React: 78 propios y 43 de Bencho (MIT, con crédito).
+- **10 sonidos** sintetizados con Web Audio, con tono ajustable. No hay archivos de audio.
 - **5 pieles** (Tacto, Cobalto, Bosque, Chicle, Lima), tema claro y oscuro.
-- **3 resortes globales**: Calma, Elástico y Seco.
-- **Hecho para agentes**: `/llms.txt`, `/llms-full.txt` y un registro compatible con shadcn en `/r/*.json`.
+- **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
+- **Tacto Lab** en `/lab`: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.
+- **Hecho para agentes**: `/llms.txt`, `/llms-full.txt`, el manifiesto estructurado `/r/catalog.json`, un registro compatible con shadcn en `/r/*.json` y la guía [`AGENTS.md`](AGENTS.md).
 - **Tipografías autoalojadas**: el sitio no hace peticiones a terceros.
 - Licencia MIT.
 
@@ -33,7 +34,9 @@ Los bloques de Bencho son autocontenidos: no necesitan `FeelProvider`, y cada in
 
 ### Con agentes de código
 
-- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código.
+- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código; `/r/catalog.json` es el manifiesto estructurado de los 121 bloques.
+- [`AGENTS.md`](AGENTS.md) resume las reglas para agentes que usan o modifican Tacto.
+- `/lab` permite armar una composición y exportar su contexto.
 - Cada página de bloque tiene un botón **Copiar para agente** con el código, las dependencias y las reglas de uso.
 
 ## Desarrollo
@@ -47,7 +50,7 @@ npm run registry       # regenera public/r, llms*.txt, robots.txt y sitemap.xml
 npm test               # pruebas del registro y unitarias
 npm run lint
 npm run build
-npm run audit:blocks   # revisa en un navegador las 116 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
+npm run audit:blocks   # revisa en un navegador las 121 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
 npm run audit:browser  # auditoría de rutas con capturas y axe-core
 ```
 

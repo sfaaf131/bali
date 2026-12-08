@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Bug, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
+import { BookOpen, Bug, FlaskConical, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
 import { blocks } from '../blocks'
 import { soundNames } from '../lib/sound'
 import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
+const own = blocks.filter((b) => !b.origin).length
+
 const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
+  [FlaskConical, 'Tacto Lab', `Compón los ${blocks.length} bloques (${own} propios y ${blocks.length - own} de Bencho, MIT) en /lab, ajusta la física y el tema en vivo y exporta el resultado.`],
   [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
-  [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice completo está disponible en llms.txt.'],
+  [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt y el manifiesto estructurado en /r/catalog.json.'],
   [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
 ] as const
 

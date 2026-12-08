@@ -29,11 +29,11 @@ export default function Docs() {
 
           <h2 id="tema" className="h3">Tema y colores</h2>
           <p>Los bloques propios leen variables CSS. Cámbialas para adaptar los estilos a tus temas claro y oscuro.</p>
-          <Code>{`:root {\n  --bg: #ffffff;      /* fondo de página */\n  --surface: #ffffff; /* tarjetas */\n  --sunken: #f1f1f2;  /* pistas y campos */\n  --ink: #17181a;     /* texto y botones sólidos */\n  --muted: #60636a;   /* texto secundario */\n  --line: #ececee;    /* bordes */\n  --accent: #ff5b22;  /* un solo color de acento */\n  --ok: #147a4b;\n  --bad: #d8362f;\n}`}</Code>
-          <div className="swatches">{['bg', 'surface', 'sunken', 'ink', 'muted', 'line', 'accent', 'ok', 'bad'].map((s) => <span key={s}><i style={{ background: `var(--${s})` }} />--{s}</span>)}</div>
+          <Code>{`:root {\n  --bg: #f4f2ec;      /* fondo de página */\n  --surface: #fdfcfa; /* tarjetas */\n  --panel: #eae6dc;   /* paneles */\n  --sunken: #e4dfd4;  /* pistas y campos */\n  --ink: #141311;     /* texto y botones sólidos */\n  --muted: #57544c;   /* texto secundario */\n  --line: #d8d3c6;    /* bordes */\n  --accent: #e8481c;  /* un solo color de acento */\n  --ok: #116e43;\n  --bad: #c42b24;\n}`}</Code>
+          <div className="swatches">{['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'accent', 'ok', 'bad'].map((s) => <span key={s}><i style={{ background: `var(--${s})` }} />--{s}</span>)}</div>
 
           <h2 id="movimiento" className="h3">Sistema de movimiento</h2>
-          <p>Hay un solo resorte para toda la interfaz. Los bloques lo leen con <code>useFeel()</code>, así que un cambio se nota en todas partes y nada queda desparejo.</p>
+          <p>Hay un solo resorte para toda la interfaz. Los bloques lo leen con <code>useFeel()</code>, así que un cambio se nota en todas partes y nada queda desparejo. Para afinarlo, <code>useFeel().setCustomSpring({'{'} stiffness, damping, mass {'}'})</code> reemplaza el ajuste activo; elegir Calma, Elástico o Seco lo devuelve a un preajuste. Puedes probarlo en vivo en <a href="/lab">Tacto Lab</a>.</p>
           <div className="doc-demo"><FeelPicker id="docs" /><SpringCurve /></div>
           <div className="doc-table" tabIndex={0} aria-label="Ajustes de movimiento"><table className="props">
             <thead><tr><th>Ajuste</th><th>Rigidez</th><th>Amortiguación</th><th>Para qué</th></tr></thead>
@@ -51,11 +51,13 @@ export default function Docs() {
 
           <h2 id="sonidos" className="h3">Sonidos</h2>
           <p>Los sonidos se sintetizan con Web Audio la primera vez que el usuario interactúa. No hay archivos.</p>
-          <Code>{`import { play, setMuted } from '@/lib/sound'\n\nplay('success')   // tick, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador`}</Code>
+          <Code>{`import { play, setMuted, setPitch } from '@/lib/sound'\n\nplay('success')   // tick, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador\nsetPitch(1.2)     // tono global, de 0.5 a 1.8`}</Code>
+          <p>En <a href="/sonidos">/sonidos</a> puedes tocar los diez sonidos con las teclas <kbd>1</kbd> a <kbd>0</kbd>, cambiar el tono y ver la señal en un osciloscopio.</p>
 
           <h2 id="agentes" className="h3">Uso con agentes</h2>
           <p>Cada ficha tiene un botón <b>Copiar para agente</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>
           <Code>{`Lee ${window.location.origin}/llms.txt y agrega una caja de prompt\ncon aprobación de comandos usando los bloques de Tacto.`}</Code>
+          <p>Para máquinas hay además un manifiesto estructurado en <a href="/r/catalog.json">/r/catalog.json</a> con los 121 bloques, sus dependencias y sus reglas de uso, una guía en <a href="https://github.com/sfaaf131/bali/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> y un banco de composición en <a href="/lab">/lab</a> que exporta el contexto de lo que armes.</p>
           <p>El servidor MCP y la skill instalable están en desarrollo; cuando salgan, el agente podrá buscar bloques por descripción sin salir del editor.</p>
 
           <h2 id="licencia" className="h3">Licencia</h2>
