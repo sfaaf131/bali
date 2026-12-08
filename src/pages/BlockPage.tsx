@@ -3,14 +3,14 @@ import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
-import { sourceOf, styleOf } from '../blocks/sources'
+import { loadSource, type Source } from '../blocks/sources'
 import { play } from '../lib/sound'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
 import { FEELS, useFeel } from '../lib/feel'
 
-const prompt = (b: Block) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
+const prompt = (b: Block, src: Source) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
 
 Qué es: ${b.desc}
 Origen: ${b.origin}, licencia MIT. Conserva el aviso de licencia junto al código.
@@ -20,11 +20,11 @@ Guarda los archivos en src/components/${b.dir}/ junto con bencho-tokens.css en l
 Uso: import { ${b.exportName} } from '@/components/${b.dir}/${b.file}'
 
 \`\`\`tsx
-${sourceOf(b).trim()}
+${src.code.trim()}
 \`\`\`
 
 \`\`\`css
-${styleOf(b)?.trim()}
+${src.css?.trim()}
 \`\`\`` : `Agrega el bloque "${b.name}" de Tacto a este proyecto.
 
 Qué es: ${b.desc}
@@ -37,7 +37,7 @@ Copia también src/lib/feel.tsx (resorte global) y src/lib/sound.ts (sonidos), y
 Guarda el archivo como src/blocks/${b.file}.tsx sin cambiar nombres de clases (prefijo tb-).
 
 \`\`\`tsx
-${sourceOf(b).trim()}
+${src.code.trim()}
 \`\`\``
 
 const tabs = [['vista', 'Vista previa'], ['codigo', 'Código'], ['agente', 'Lo que lee el agente']] as const
@@ -52,14 +52,21 @@ export default function BlockPage() {
   const [dark, setDark] = useState(false)
   const [props, setProps] = useState<Record<string, number>>({})
   const [run, setRun] = useState(0)
+  const [src, setSrc] = useState<Source>({ code: '' })
   useEffect(() => { if (block) { setProps(defaults(block)); setTab('vista'); setRun(0) } }, [block])
+  useEffect(() => {
+    let live = true
+    setSrc({ code: '' })
+    if (block) loadSource(block).then((r) => { if (live) setSrc(r) })
+    return () => { live = false }
+  }, [block])
   if (!block) return <section className="wrap page"><h1 className="h1">Ese bloque no existe</h1><Link to="/bloques" className="btn">Volver al catálogo</Link></section>
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
   const { Component } = block
   const usage = block.dir ? `<${block.exportName} />` : `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
-  const source = sourceOf(block)
+  const source = src.code
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
@@ -94,10 +101,10 @@ export default function BlockPage() {
                 <div className="bench-file">
                   <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
-                  <CopyButton text={tab === 'codigo' ? source : prompt(block)} label="Copiar" className="btn btn-sm bench-copy" />
+                  <CopyButton text={tab === 'codigo' ? source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" />
                 </div>
-                <Code max={520} lines>{tab === 'codigo' ? source : prompt(block)}</Code>
-                {tab === 'codigo' && styleOf(block) && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={styleOf(block)!} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{styleOf(block)!}</Code></>}
+                <Code max={520} lines>{tab === 'codigo' ? source : prompt(block, src)}</Code>
+                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={src.css!} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{src.css!}</Code></>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -133,7 +140,7 @@ export default function BlockPage() {
             </div>
           )}
           {changed && <button className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
-          <CopyButton text={prompt(block)} label="Copiar prompt" className="btn btn-solid full inspector-cta" />
+          <CopyButton text={prompt(block, src)} label="Copiar prompt" className="btn btn-solid full inspector-cta" />
         </aside>
       </div>
 

@@ -2,10 +2,10 @@
   --bg: #f6f4ef; --surface: #ffffff; --sunken: #ece9e1; --ink: #17160f; --muted: #6e6b60;
   --line: #dedacf; --line-strong: #c4bfb1; --accent: #ff5b22; --accent-ink: #ffffff; --ok: #1e9e62; --bad: #d8362f;
   --shadow: 0 1px 2px rgb(23 22 15 / 0.05), 0 8px 24px -12px rgb(23 22 15 / 0.14);
-  --display: 'Bricolage Grotesque', 'Geist', system-ui, sans-serif;
+  --display: 'Plus Jakarta Sans', 'Geist', system-ui, sans-serif;
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --serif: 'Instrument Serif', Georgia, serif;
+  --serif: Georgia, 'Times New Roman', serif;
   --r: 22px; --r-sm: 12px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;

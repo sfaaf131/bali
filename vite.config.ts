@@ -6,7 +6,15 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] } },
+      // Solo lo que usan todas las páginas va en paquetes fijos; three y el resto viajan con el bloque que los pide.
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\// },
+            { name: 'motion', test: /node_modules\/(motion|framer-motion|motion-dom|motion-utils)\// },
+          ],
+        },
+      },
     },
   },
 })
