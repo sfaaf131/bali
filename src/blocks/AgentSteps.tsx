@@ -8,10 +8,13 @@ const steps = ['Leer el repositorio', 'Planear los cambios', 'Editar 4 archivos'
 
 export default function AgentSteps({ stepMs = 1100 }: Props) {
   const [run, setRun] = useState(0)
+  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => setRun((r) => r + 1)} />
+}
+
+function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => void }) {
   const [at, setAt] = useState(0)
 
   useEffect(() => {
-    setAt(0)
     const t = setInterval(() => {
       setAt((a) => {
         if (a + 1 >= steps.length) { clearInterval(t); play('success'); return steps.length }
@@ -20,14 +23,14 @@ export default function AgentSteps({ stepMs = 1100 }: Props) {
       })
     }, stepMs)
     return () => clearInterval(t)
-  }, [run, stepMs])
+  }, [stepMs])
 
   return (
     <div className="tb-steps">
       <header>
         <strong>{at >= steps.length ? 'Tarea terminada' : 'Agente trabajando'}</strong>
         <span>{Math.min(at, steps.length)}/{steps.length}</span>
-        <button className="tb-icon-btn" aria-label="Repetir" onClick={() => setRun((r) => r + 1)}><RotateCcw size={14} /></button>
+        <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
       </header>
       <div className="tb-steps-bar"><motion.span animate={{ width: `${(Math.min(at, steps.length) / steps.length) * 100}%` }} /></div>
       <ol>

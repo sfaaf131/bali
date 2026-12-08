@@ -94,3 +94,14 @@ test('control definitions have sane ranges', () => {
   }
   assert.ok(count > 50)
 })
+
+test('block sounds are valid sound names', () => {
+  const used = catalog.flatMap((src) => [...src.matchAll(/\bsounds:\s*\[([^\]]*)\]/g)].flatMap(([, list]) => [...list.matchAll(/'([\w-]+)'/g)].map(([, name]) => name)))
+  assert.ok(used.length > 0)
+  for (const name of used) assert.ok(soundNames.includes(name), name)
+})
+
+test('CI workflow runs the release gates', () => {
+  const ci = read('.github/workflows/ci.yml')
+  for (const command of ['npm run registry', 'npm test', 'npm run lint', 'npm run build']) assert.ok(ci.includes(command), command)
+})

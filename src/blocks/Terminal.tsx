@@ -12,10 +12,13 @@ const output = [
 
 export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
   const [run, setRun] = useState(0)
+  return <TerminalRun key={`${run}-${typeMs}-${lineMs}`} typeMs={typeMs} lineMs={lineMs} onReplay={() => { play('tick'); setRun((r) => r + 1) }} />
+}
+
+function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay: () => void }) {
   const [typed, setTyped] = useState(0)
   const [lines, setLines] = useState(0)
   useEffect(() => {
-    setTyped(0); setLines(0)
     let n = 0, l = 0, id2 = 0
     const id = window.setInterval(() => {
       n++; setTyped(n)
@@ -25,14 +28,14 @@ export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
       }
     }, typeMs)
     return () => { clearInterval(id); clearInterval(id2) }
-  }, [run, typeMs, lineMs])
+  }, [typeMs, lineMs])
   return (
     <div className="tb-term">
-      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label="Repetir" onClick={() => { play('tick'); setRun((r) => r + 1) }}><RotateCcw size={12} /></button></header>
+      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label="Repetir" onClick={onReplay}><RotateCcw size={12} /></button></header>
       <pre aria-live="polite">
         <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className="tb-caret" />}</span>{'\n'}
         {output.slice(0, lines).map(([tone, text], i) => (
-          <motion.span key={`${run}-${i}`} data-tone={tone} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>{text}{'\n'}</motion.span>
+          <motion.span key={i} data-tone={tone} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>{text}{'\n'}</motion.span>
         ))}
         {lines >= output.length && <span><b>›</b> <span className="tb-caret" /></span>}
       </pre>

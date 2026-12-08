@@ -129,10 +129,13 @@ const steps = ['Leer el repositorio', 'Planear los cambios', 'Editar 4 archivos'
 
 export default function AgentSteps({ stepMs = 1100 }: Props) {
   const [run, setRun] = useState(0)
+  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => setRun((r) => r + 1)} />
+}
+
+function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => void }) {
   const [at, setAt] = useState(0)
 
   useEffect(() => {
-    setAt(0)
     const t = setInterval(() => {
       setAt((a) => {
         if (a + 1 >= steps.length) { clearInterval(t); play('success'); return steps.length }
@@ -141,14 +144,14 @@ export default function AgentSteps({ stepMs = 1100 }: Props) {
       })
     }, stepMs)
     return () => clearInterval(t)
-  }, [run, stepMs])
+  }, [stepMs])
 
   return (
     <div className="tb-steps">
       <header>
         <strong>{at >= steps.length ? 'Tarea terminada' : 'Agente trabajando'}</strong>
         <span>{Math.min(at, steps.length)}/{steps.length}</span>
-        <button className="tb-icon-btn" aria-label="Repetir" onClick={() => setRun((r) => r + 1)}><RotateCcw size={14} /></button>
+        <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
       </header>
       <div className="tb-steps-bar"><motion.span animate={{ width: `${(Math.min(at, steps.length) / steps.length) * 100}%` }} /></div>
       <ol>
@@ -593,7 +596,7 @@ Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
 - Notas para el agente: Formatea con el locale del usuario antes de dividir en caracteres.
 
 ```tsx
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Minus, Plus } from 'lucide-react'
 import { play } from '../lib/sound'
@@ -612,10 +615,14 @@ function Digit({ char }: { char: string }) {
 }
 
 export default function CountTicker({ start = 48215, step = 1379 }: Props) {
-  const [value, setValue] = useState(start)
-  useEffect(() => setValue(start), [start])
+  return <CountTickerInner key={start} start={start} step={step} />
+}
+
+function CountTickerInner({ start, step }: Required<Props>) {
+  const [delta, setDelta] = useState(0)
+  const value = Math.max(0, start + delta)
   const chars = value.toLocaleString('es-CL').split('')
-  const bump = (d: number) => { play('tick'); setValue((v) => Math.max(0, v + d)) }
+  const bump = (d: number) => { play('tick'); setDelta(value + d < 0 ? -start : delta + d) }
   return (
     <div className="tb-ticker">
       <span className="tb-ticker-label">Tokens usados hoy</span>
@@ -709,7 +716,7 @@ const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
 export default function DatePicker({ travel = 22 }: Props) {
   const { spring } = useFeel()
-  const today = new Date()
+  const [today] = useState(() => new Date())
   const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
   const [picked, setPicked] = useState(today)
   const [dir, setDir] = useState(1)
@@ -768,9 +775,9 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   const [result, setResult] = useState('')
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto.current) trigger.current?.focus() }
-  const auto = useRef(false)
-  useEffect(() => { if (open && !auto.current) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open])
+  const [auto, setAuto] = useState(false)
+  const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto) trigger.current?.focus() }
+  useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
   // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.
   const trap = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') return close('Cancelado', 'off')
@@ -782,7 +789,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   }
   return (
     <div className="tb-dialog-host">
-      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { auto.current = !e.isTrusted; setOpen(true); play('on') }}>Borrar rama</button>
+      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Borrar rama</button>
       <small aria-live="polite">{result || 'Abre el diálogo'}</small>
       <AnimatePresence>
         {open && (
@@ -872,21 +879,22 @@ type Props = { thickness?: number; gap?: number }
 const parts = [{ name: 'Entrada', value: 46 }, { name: 'Salida', value: 31 }, { name: 'Caché', value: 15 }, { name: 'Herramientas', value: 8 }]
 const total = parts.reduce((s, p) => s + p.value, 0)
 const R = 42, C = 2 * Math.PI * R
+const segments = parts.reduce<{ name: string; value: number; len: number; offset: number }[]>((acc, p) => {
+  const offset = acc.length ? acc[acc.length - 1].offset + acc[acc.length - 1].len : 0
+  return [...acc, { ...p, len: (p.value / total) * C, offset }]
+}, [])
 
 export default function DonutChart({ thickness = 14, gap = 3 }: Props) {
   const { spring } = useFeel()
   const [hover, setHover] = useState<number | null>(null)
-  let start = 0
   const shown = hover === null ? { name: 'Tokens', value: total } : parts[hover]
   return (
     <div className="tb-donut">
       <div className="tb-donut-ring">
         <svg viewBox="0 0 100 100" role="img" aria-label={`Uso de tokens: ${parts.map((p) => `${p.name} ${p.value} %`).join(', ')}`}>
-          {parts.map((p, i) => {
-            const len = (p.value / total) * C, offset = start
-            start += len
+          {segments.map(({ name, len, offset }, i) => {
             return (
-              <motion.circle key={p.name} cx="50" cy="50" r={R} fill="none" data-i={i} strokeLinecap="butt" transform="rotate(-90 50 50)"
+              <motion.circle key={name} cx="50" cy="50" r={R} fill="none" data-i={i} strokeLinecap="butt" transform="rotate(-90 50 50)"
                 strokeDashoffset={-offset} initial={{ strokeDasharray: `0 ${C}`, strokeWidth: thickness }} animate={{ strokeDasharray: `${Math.max(0, len - gap)} ${C}`, strokeWidth: hover === i ? thickness + 4 : thickness, opacity: hover === null || hover === i ? 1 : 0.35 }}
                 transition={{ ...spring, strokeDasharray: { duration: 0.7, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] } }}
                 onPointerEnter={() => { setHover(i); play('tick') }} onPointerLeave={() => setHover(null)} />
@@ -2252,8 +2260,8 @@ export default function Reasoning({ stepMs = 900 }: Props) {
   const [open, setOpen] = useState(true)
   const done = n >= thoughts.length
   useEffect(() => {
-    if (done) { setOpen(false); return }
-    const t = setTimeout(() => setN((v) => v + 1), stepMs)
+    if (done) return
+    const t = setTimeout(() => { setN((v) => v + 1); if (n + 1 >= thoughts.length) setOpen(false) }, stepMs)
     return () => clearTimeout(t)
   }, [n, done, stepMs])
   return (
@@ -2345,10 +2353,12 @@ const glyphs = '▚▞▙▟▛▜01<>/=+*#'
 
 export default function ScrambleText({ speed = 34, trail = 7 }: Props) {
   const [line, setLine] = useState(0)
+  return <ScrambleLine key={`${line}-${speed}-${trail}`} target={lines[line]} speed={speed} trail={trail} onNext={() => { play('tick'); setLine((l) => (l + 1) % lines.length) }} />
+}
+
+function ScrambleLine({ target, speed, trail, onNext }: Required<Props> & { target: string; onNext: () => void }) {
   const [n, setN] = useState(0)
-  const target = lines[line]
   useEffect(() => {
-    setN(0)
     const id = setInterval(() => setN((v) => { if (v >= target.length + trail) { clearInterval(id); return v } return v + 1 }), speed)
     return () => clearInterval(id)
   }, [target, speed, trail])
@@ -2358,7 +2368,7 @@ export default function ScrambleText({ speed = 34, trail = 7 }: Props) {
     return '\u00a0'
   })
   return (
-    <button className="tb-scramble" aria-label={target} onClick={() => { play('tick'); setLine((l) => (l + 1) % lines.length) }}>
+    <button className="tb-scramble" aria-label={target} onClick={onNext}>
       <span aria-hidden>{text.map((ch, i) => <i key={i} data-done={i < n - trail}>{ch}</i>)}</span>
       <small>Pulsa para la siguiente línea</small>
     </button>
@@ -2778,12 +2788,15 @@ type Props = { loadMs?: number; seconds?: number }
 
 export default function Skeleton({ loadMs = 1800, seconds = 1.3 }: Props) {
   const [run, setRun] = useState(0)
+  return <SkeletonRun key={`${run}-${loadMs}`} loadMs={loadMs} seconds={seconds} onReload={() => setRun((r) => r + 1)} />
+}
+
+function SkeletonRun({ loadMs, seconds, onReload }: Required<Props> & { onReload: () => void }) {
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    setReady(false)
     const t = setTimeout(() => setReady(true), loadMs)
     return () => clearTimeout(t)
-  }, [run, loadMs])
+  }, [loadMs])
   return (
     <div className="tb-skel" aria-busy={!ready} style={{ ['--tb-dur' as string]: `${seconds}s` }}>
       <AnimatePresence mode="wait" initial={false}>
@@ -2791,7 +2804,7 @@ export default function Skeleton({ loadMs = 1800, seconds = 1.3 }: Props) {
           <motion.div key="on" className="tb-skel-row" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}>
             <span className="tb-skel-avatar" data-on>AR</span>
             <div><strong>Ana Rojas</strong><p>Revisé el cambio de reintentos: quedó bien, solo falta la prueba de expiración.</p></div>
-            <button className="tb-icon-btn" aria-label="Cargar de nuevo" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+            <button className="tb-icon-btn" aria-label="Cargar de nuevo" onClick={() => { onReload(); play('tick') }}><RotateCcw size={14} /></button>
           </motion.div>
         ) : (
           <motion.div key="off" className="tb-skel-row" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} aria-label="Cargando comentario">
@@ -2975,17 +2988,17 @@ import { play } from '../lib/sound'
 
 type Props = { stagger?: number; rise?: number }
 const text = 'Cada letra llega a su tiempo'
+const words = text.split(' ').map((word, w, all) => ({ word, w, start: all.slice(0, w).reduce((n, x) => n + x.length, 0) }))
 
 export default function SplitReveal({ stagger = 28, rise = 34 }: Props) {
   const [run, setRun] = useState(0)
-  let k = 0
   return (
     <button className="tb-split" aria-label={text} onClick={() => { play('whoosh'); setRun((r) => r + 1) }}>
       <span key={run} aria-hidden>
-        {text.split(' ').map((word, w) => (
+        {words.map(({ word, w, start }) => (
           <span key={w} className="tb-split-word">
-            {word.split('').map((ch) => {
-              const i = k++
+            {word.split('').map((ch, c) => {
+              const i = start + c
               return (
                 <motion.i key={i} initial={{ y: rise, opacity: 0, rotate: 8 }} animate={{ y: 0, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 320, damping: 20, delay: (i * stagger) / 1000 }}>{ch}</motion.i>
               )
@@ -3161,15 +3174,18 @@ const thoughts = ['Leí checkout/session.ts', 'Reproduje el error con una tarjet
 
 export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Props) {
   const [run, setRun] = useState(0)
+  return <StreamRun key={`${run}-${thinkMs}`} wordsPerSecond={wordsPerSecond} thinkMs={thinkMs} onReplay={() => setRun((r) => r + 1)} />
+}
+
+function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { onReplay: () => void }) {
   const [phase, setPhase] = useState<'thinking' | 'writing' | 'done'>('thinking')
   const [count, setCount] = useState(0)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    setPhase('thinking'); setCount(0); setOpen(false)
     const t = setTimeout(() => setPhase('writing'), thinkMs)
     return () => clearTimeout(t)
-  }, [run, thinkMs])
+  }, [thinkMs])
 
   useEffect(() => {
     if (phase !== 'writing') return
@@ -3199,13 +3215,13 @@ export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Prop
       </AnimatePresence>
       <p className="tb-stream-text" aria-live="polite">
         {answer.slice(0, count).map((w, i) => (
-          <motion.span key={`${run}-${i}`} initial={{ opacity: 0, filter: 'blur(6px)', y: 4 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }} transition={{ duration: 0.35 }}>
+          <motion.span key={i} initial={{ opacity: 0, filter: 'blur(6px)', y: 4 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }} transition={{ duration: 0.35 }}>
             {w}{' '}
           </motion.span>
         ))}
         {phase === 'writing' && <span className="tb-caret" />}
       </p>
-      <button className="tb-icon-btn" aria-label="Repetir" onClick={() => setRun((r) => r + 1)}><RotateCcw size={14} /></button>
+      <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
     </div>
   )
 }
@@ -3325,10 +3341,13 @@ const output = [
 
 export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
   const [run, setRun] = useState(0)
+  return <TerminalRun key={`${run}-${typeMs}-${lineMs}`} typeMs={typeMs} lineMs={lineMs} onReplay={() => { play('tick'); setRun((r) => r + 1) }} />
+}
+
+function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay: () => void }) {
   const [typed, setTyped] = useState(0)
   const [lines, setLines] = useState(0)
   useEffect(() => {
-    setTyped(0); setLines(0)
     let n = 0, l = 0, id2 = 0
     const id = window.setInterval(() => {
       n++; setTyped(n)
@@ -3338,14 +3357,14 @@ export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
       }
     }, typeMs)
     return () => { clearInterval(id); clearInterval(id2) }
-  }, [run, typeMs, lineMs])
+  }, [typeMs, lineMs])
   return (
     <div className="tb-term">
-      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label="Repetir" onClick={() => { play('tick'); setRun((r) => r + 1) }}><RotateCcw size={12} /></button></header>
+      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label="Repetir" onClick={onReplay}><RotateCcw size={12} /></button></header>
       <pre aria-live="polite">
         <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className="tb-caret" />}</span>{'\n'}
         {output.slice(0, lines).map(([tone, text], i) => (
-          <motion.span key={`${run}-${i}`} data-tone={tone} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>{text}{'\n'}</motion.span>
+          <motion.span key={i} data-tone={tone} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18 }}>{text}{'\n'}</motion.span>
         ))}
         {lines >= output.length && <span><b>›</b> <span className="tb-caret" /></span>}
       </pre>

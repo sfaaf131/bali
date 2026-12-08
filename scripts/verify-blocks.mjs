@@ -20,7 +20,7 @@ function watch(page) {
 }
 const report = (where, seen) => { for (const [k, v] of Object.entries(seen)) check(where, v.length === 0, `${k}: ${v.join(' | ')}`) }
 
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const newPage = async (context) => { const page = await context.newPage(); return [page, watch(page)] }
 
 for (let i = 0; i < slugs.length; i += 20) {
@@ -103,10 +103,8 @@ await scenario('corrupted storage', async (page) => {
 await scenario('sounds volume 0', async (page) => {
   await page.goto(`${base}/sonidos`)
   await page.waitForSelector('.pad')
-  await page.locator('input[type=range]').evaluate((el) => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '0')
-    el.dispatchEvent(new Event('input', { bubbles: true }))
-  })
+  await page.locator('input[type=range]').fill('0')
+  check('sounds volume 0', (await page.locator('.sound-tools output').textContent()) === '0%', 'volume output is not 0%')
   for (const pad of await page.locator('.pad').all()) await pad.click()
 })
 

@@ -13,8 +13,8 @@ export default function Reasoning({ stepMs = 900 }: Props) {
   const [open, setOpen] = useState(true)
   const done = n >= thoughts.length
   useEffect(() => {
-    if (done) { setOpen(false); return }
-    const t = setTimeout(() => setN((v) => v + 1), stepMs)
+    if (done) return
+    const t = setTimeout(() => { setN((v) => v + 1); if (n + 1 >= thoughts.length) setOpen(false) }, stepMs)
     return () => clearTimeout(t)
   }, [n, done, stepMs])
   return (

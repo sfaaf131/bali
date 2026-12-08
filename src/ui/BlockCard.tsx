@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
@@ -28,10 +28,10 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
   const seen = useInView(ref, { margin: '500px' })
-  const height = useRef(0)
+  const [measured, setMeasured] = useState(0)
   useEffect(() => {
     if (!seen || !ref.current) return
-    const ro = new ResizeObserver(([e]) => { height.current = (e.target as HTMLElement).offsetHeight })
+    const ro = new ResizeObserver(([e]) => { setMeasured((e.target as HTMLElement).offsetHeight) })
     ro.observe(ref.current)
     return () => ro.disconnect()
   }, [seen])
@@ -39,7 +39,7 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   const shown = useInView(ref, { once: true, amount: 0.6 })
   const opened = useRef(false)
   return (
-    <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : height.current || (block.wide ? 320 : heights[index % heights.length]) }}>
+    <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : measured || (block.wide ? 320 : heights[index % heights.length]) }}>
       <div className="card-stage">{seen && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>

@@ -10,7 +10,7 @@ const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
 export default function DatePicker({ travel = 22 }: Props) {
   const { spring } = useFeel()
-  const today = new Date()
+  const [today] = useState(() => new Date())
   const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
   const [picked, setPicked] = useState(today)
   const [dir, setDir] = useState(1)

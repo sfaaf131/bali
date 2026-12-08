@@ -9,15 +9,18 @@ const thoughts = ['Leí checkout/session.ts', 'Reproduje el error con una tarjet
 
 export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Props) {
   const [run, setRun] = useState(0)
+  return <StreamRun key={`${run}-${thinkMs}`} wordsPerSecond={wordsPerSecond} thinkMs={thinkMs} onReplay={() => setRun((r) => r + 1)} />
+}
+
+function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { onReplay: () => void }) {
   const [phase, setPhase] = useState<'thinking' | 'writing' | 'done'>('thinking')
   const [count, setCount] = useState(0)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    setPhase('thinking'); setCount(0); setOpen(false)
     const t = setTimeout(() => setPhase('writing'), thinkMs)
     return () => clearTimeout(t)
-  }, [run, thinkMs])
+  }, [thinkMs])
 
   useEffect(() => {
     if (phase !== 'writing') return
@@ -47,13 +50,13 @@ export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Prop
       </AnimatePresence>
       <p className="tb-stream-text" aria-live="polite">
         {answer.slice(0, count).map((w, i) => (
-          <motion.span key={`${run}-${i}`} initial={{ opacity: 0, filter: 'blur(6px)', y: 4 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }} transition={{ duration: 0.35 }}>
+          <motion.span key={i} initial={{ opacity: 0, filter: 'blur(6px)', y: 4 }} animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }} transition={{ duration: 0.35 }}>
             {w}{' '}
           </motion.span>
         ))}
         {phase === 'writing' && <span className="tb-caret" />}
       </p>
-      <button className="tb-icon-btn" aria-label="Repetir" onClick={() => setRun((r) => r + 1)}><RotateCcw size={14} /></button>
+      <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
     </div>
   )
 }

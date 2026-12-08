@@ -12,9 +12,9 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   const [result, setResult] = useState('')
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto.current) trigger.current?.focus() }
-  const auto = useRef(false)
-  useEffect(() => { if (open && !auto.current) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open])
+  const [auto, setAuto] = useState(false)
+  const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto) trigger.current?.focus() }
+  useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
   // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.
   const trap = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') return close('Cancelado', 'off')
@@ -26,7 +26,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   }
   return (
     <div className="tb-dialog-host">
-      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { auto.current = !e.isTrusted; setOpen(true); play('on') }}>Borrar rama</button>
+      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Borrar rama</button>
       <small aria-live="polite">{result || 'Abre el diálogo'}</small>
       <AnimatePresence>
         {open && (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Minus, Plus } from 'lucide-react'
 import { play } from '../lib/sound'
@@ -17,10 +17,14 @@ function Digit({ char }: { char: string }) {
 }
 
 export default function CountTicker({ start = 48215, step = 1379 }: Props) {
-  const [value, setValue] = useState(start)
-  useEffect(() => setValue(start), [start])
+  return <CountTickerInner key={start} start={start} step={step} />
+}
+
+function CountTickerInner({ start, step }: Required<Props>) {
+  const [delta, setDelta] = useState(0)
+  const value = Math.max(0, start + delta)
   const chars = value.toLocaleString('es-CL').split('')
-  const bump = (d: number) => { play('tick'); setValue((v) => Math.max(0, v + d)) }
+  const bump = (d: number) => { play('tick'); setDelta(value + d < 0 ? -start : delta + d) }
   return (
     <div className="tb-ticker">
       <span className="tb-ticker-label">Tokens usados hoy</span>
