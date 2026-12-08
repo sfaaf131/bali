@@ -7,6 +7,7 @@ const read = (p) => readFileSync(p, 'utf8')
 const file = (path, content = read(path)) => ({ path, type: 'registry:file', target: path, content })
 const deployment = (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
+const publicSite = base || 'https://bali-six-ebon.vercel.app'
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
 
 const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
@@ -103,4 +104,15 @@ ${i.meta ? `- Origen: [Bencho](https://bencho.dev) · [MIT](${base}/licencias.tx
 ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
+const routes = ['/', '/bloques', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
+writeFileSync('public/robots.txt', `User-agent: *
+Allow: /
+
+Sitemap: ${publicSite}/sitemap.xml
+`)
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map((route) => `  <url><loc>${publicSite}${route}</loc></url>`).join('\n')}
+</urlset>
+`)
 console.log(`registro: ${items.length} bloques + core`)

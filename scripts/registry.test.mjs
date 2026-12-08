@@ -56,3 +56,52 @@ test('own blocks include the core and do not depend on localhost or another orig
     assert.deepEqual(item.dependencies, expected, `${name} dependencies`)
   }
 })
+
+test('every registry item is valid, self-contained and free of local URLs', () => {
+  const names = ['core', ...items.map(({ name }) => name)]
+  assert.equal(names.length, 117)
+  for (const name of names) {
+    const item = registry(name)
+    assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
+    assert.ok(item.files.length > 0, `${name} files`)
+    for (const { path, content } of item.files) {
+      assert.ok(typeof content === 'string' && content.length > 0, `${name} ${path} content`)
+      assert.doesNotMatch(content, /http:\/\/(localhost|127\.0\.0\.1)/, `${name} ${path}`)
+    }
+  }
+})
+
+test('robots.txt and sitemap.xml cover every public route', () => {
+  assert.match(read('public/robots.txt'), /^Sitemap: .+\/sitemap\.xml$/m)
+  const xml = read('public/sitemap.xml')
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/)
+  const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(([, loc]) => new URL(loc).pathname)
+  assert.equal(xml.split('<url>').length - 1, urls.length)
+  for (const route of ['/', '/bloques', '/sonidos', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
+  const blockRoutes = urls.filter((route) => route.startsWith('/b/')).map((route) => route.slice(3))
+  assert.deepEqual(blockRoutes.toSorted(), items.map(({ name }) => name).toSorted())
+  assert.equal(new Set(urls).size, urls.length)
+})
+
+test('vercel.json keeps SPA rewrites and security headers aligned with public files', () => {
+  const config = JSON.parse(read('vercel.json'))
+  const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
+  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'r/registry.json']) {
+    assert.doesNotMatch(`/${path}`, rewrite, path)
+  }
+  for (const path of ['bloques', 'b/prompt-box', 'docs']) assert.match(`/${path}`, rewrite, path)
+  const headers = (source) => Object.fromEntries(config.headers.find((h) => h.source === source).headers.map(({ key, value }) => [key, value]))
+  const global = headers('/(.*)')
+  for (const key of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy']) {
+    assert.ok(global[key], key)
+  }
+  for (const source of ['/r/(.*)', '/llms.txt', '/llms-full.txt']) assert.equal(headers(source)['Access-Control-Allow-Origin'], '*', source)
+})
+
+test('MIT and font licenses ship with the site', () => {
+  assert.match(read('LICENSE'), /MIT License/)
+  assert.ok(read('public/licencias.txt').length > 0)
+  for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'inter-OFL.txt', 'plus-jakarta-sans-OFL.txt']) {
+    assert.ok(read(`public/licenses/${file}`).length > 0, file)
+  }
+})
