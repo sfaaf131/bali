@@ -40,7 +40,7 @@ export default function Home() {
           {agents.map(([Icon, name]) => <li key={name} title={name}><Icon size={15} /><span>{name}</span></li>)}
         </motion.ul>
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
-          <div className="hero-actions"><Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link><a href={site.repo} target="_blank" rel="noreferrer" className="btn">GitHub</a></div>
+          <div className="hero-actions"><Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar los bloques</Link><a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a></div>
           <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command></div>
         </motion.div>
         <p className="hero-note">{blocks.length} bloques MIT · {soundNames.length} sonidos · {Object.keys(SKINS).length} pieles · 3 resortes globales</p>
@@ -90,7 +90,7 @@ export default function Home() {
         <h2>Preguntas</h2>
         {faqs.map(([q, a], i) => (
           <div key={q} className="faq-item" data-open={faq === i}>
-            <button aria-expanded={faq === i} onClick={() => { setFaq(faq === i ? null : i); play('tick') }}>
+            <button type="button" aria-expanded={faq === i} onClick={() => { setFaq(faq === i ? null : i); play('tick') }}>
               {q}<motion.span animate={{ rotate: faq === i ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
             </button>
             <AnimatePresence initial={false}>

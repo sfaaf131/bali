@@ -3,20 +3,27 @@ export type SoundName =
   | 'tick' | 'pop' | 'on' | 'off' | 'success' | 'error' | 'send' | 'whoosh' | 'lift' | 'drop'
 
 let ctx: AudioContext | null = null
-let muted = localStorage.getItem('tacto-muted') === '1'
+const readStorage = (key: string) => { try { return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null } catch { return null } }
+const writeStorage = (key: string, value: string) => { try { if (typeof window !== 'undefined') window.localStorage.setItem(key, value) } catch { /* almacenamiento no disponible */ } }
+let muted = readStorage('tacto-muted') === '1'
 let volume = 0.5
 
 export const isMuted = () => muted
+export const getVolume = () => volume
 export function setMuted(v: boolean) {
   muted = v
-  localStorage.setItem('tacto-muted', v ? '1' : '0')
+  writeStorage('tacto-muted', v ? '1' : '0')
 }
 export function setVolume(v: number) {
-  volume = Math.max(0, Math.min(1, v))
+  volume = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 0.5
 }
 
 function audio() {
-  if (!ctx) ctx = new AudioContext()
+  if (!ctx) {
+    const Ctor = typeof window !== 'undefined' ? (window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext) : undefined
+    if (!Ctor) return null
+    ctx = new Ctor()
+  }
   if (ctx.state === 'suspended') void ctx.resume()
   return ctx
 }
@@ -26,6 +33,7 @@ type Tone = {
 }
 
 function tone(a: AudioContext, { f, to, d, t = 0, g = 0.2, type = 'sine' }: Tone) {
+  const peak = Math.max(0.0001, g * volume)
   const at = a.currentTime + t
   const osc = a.createOscillator()
   const gain = a.createGain()
@@ -33,7 +41,7 @@ function tone(a: AudioContext, { f, to, d, t = 0, g = 0.2, type = 'sine' }: Tone
   osc.frequency.setValueAtTime(f, at)
   if (to) osc.frequency.exponentialRampToValueAtTime(to, at + d)
   gain.gain.setValueAtTime(0.0001, at)
-  gain.gain.exponentialRampToValueAtTime(g * volume, at + 0.006)
+  gain.gain.exponentialRampToValueAtTime(peak, at + 0.006)
   gain.gain.exponentialRampToValueAtTime(0.0001, at + d)
   osc.connect(gain).connect(a.destination)
   osc.start(at)
@@ -41,6 +49,7 @@ function tone(a: AudioContext, { f, to, d, t = 0, g = 0.2, type = 'sine' }: Tone
 }
 
 function noise(a: AudioContext, d: number, from: number, to: number, g = 0.12) {
+  const peak = Math.max(0.0001, g * volume)
   const buf = a.createBuffer(1, Math.floor(a.sampleRate * d), a.sampleRate)
   const data = buf.getChannelData(0)
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
@@ -52,7 +61,7 @@ function noise(a: AudioContext, d: number, from: number, to: number, g = 0.12) {
   filter.frequency.setValueAtTime(from, a.currentTime)
   filter.frequency.exponentialRampToValueAtTime(to, a.currentTime + d)
   const gain = a.createGain()
-  gain.gain.setValueAtTime(g * volume, a.currentTime)
+  gain.gain.setValueAtTime(peak, a.currentTime)
   gain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + d)
   src.connect(filter).connect(gain).connect(a.destination)
   src.start()
@@ -76,10 +85,13 @@ let hushed = false
 export function quiet(fn: () => void) { hushed = true; try { fn() } finally { hushed = false } }
 
 export function play(name: SoundName) {
-  if (hushed) return
+  if (hushed || muted || volume <= 0) return
   // Sin un gesto previo el navegador bloquea el audio: los demos que arrancan solos quedan en silencio.
-  if (muted || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return
-  try { recipes[name](audio()) } catch { /* sin audio disponible */ }
+  if (typeof navigator !== 'undefined' && navigator.userActivation && !navigator.userActivation.hasBeenActive) return
+  try {
+    const a = audio()
+    if (a) recipes[name](a)
+  } catch { /* sin audio disponible */ }
 }
 
 export const soundNames = Object.keys(recipes) as SoundName[]

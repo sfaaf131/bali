@@ -20,16 +20,15 @@ export function SpringCurve() {
     }
     return { path: d, settle }
   }, [feel])
-  useEffect(() => setRun((r) => r + 1), [feel])
   return (
     <div className="curve">
       <svg viewBox="0 0 260 110" preserveAspectRatio="none" aria-hidden>
         <line x1="0" x2="260" y1="32" y2="32" className="curve-target" />
         <motion.path key={feel} d={path} className="curve-line" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: 'easeOut' }} />
       </svg>
-      <div className="curve-track" onClick={() => setRun((r) => r + 1)}>
-        <motion.span key={run} className="curve-ball" initial={reduced ? false : { left: '0%' }} animate={{ left: 'calc(100% - 22px)' }} transition={spring} />
-      </div>
+      <button type="button" className="curve-track" aria-label="Repetir animación del resorte" onClick={() => setRun((r) => r + 1)}>
+        <motion.span key={`${feel}-${run}`} className="curve-ball" initial={reduced ? false : { left: '0%' }} animate={{ left: 'calc(100% - 22px)' }} transition={spring} />
+      </button>
       <dl className="curve-data">
         <div><dt>rigidez</dt><dd>{FEELS[feel].stiffness}</dd></div>
         <div><dt>amortiguación</dt><dd>{FEELS[feel].damping}</dd></div>
@@ -47,7 +46,7 @@ export function SoundPads({ names = soundNames }: { names?: SoundName[] }) {
     <div className="pads">
       {names.map((n, i) => (
         <motion.button
-          key={n} className="pad" data-hit={hit === n} whileTap={{ scale: 0.9 }}
+          key={n} type="button" className="pad" data-hit={hit === n} whileTap={{ scale: 0.9 }}
           onClick={() => { play(n); setHit(n); setTimeout(() => setHit((h) => (h === n ? null : h)), 260) }}
         >
           <span className="pad-bars" aria-hidden>
@@ -64,24 +63,27 @@ export function SoundPads({ names = soundNames }: { names?: SoundName[] }) {
 
 const script = [
   { who: 'tú', text: 'agrega una caja de prompt con aprobación de comandos' },
-  { who: 'mcp', text: 'tacto.buscar_bloques("prompt aprobación") → 2 resultados' },
-  { who: 'mcp', text: 'tacto.obtener_bloque("prompt-box")' },
-  { who: 'mcp', text: 'tacto.obtener_bloque("tool-approval")' },
-  { who: 'ok', text: '2 bloques y 5 sonidos agregados en src/blocks' },
+  { who: 'agente', text: 'GET /llms.txt → 2 bloques compatibles' },
+  { who: 'agente', text: 'npx shadcn@latest add /r/prompt-box.json' },
+  { who: 'agente', text: 'npx shadcn@latest add /r/tool-approval.json' },
+  { who: 'ok', text: '2 bloques, núcleo y sonidos agregados en src/blocks' },
 ]
 
 export function AgentTerminal() {
-  const [n, setN] = useState(0)
+  const reduced = useReducedMotion()
+  const [step, setN] = useState(0)
+  const n = reduced ? script.length : step
   useEffect(() => {
+    if (reduced) return
     const t = setTimeout(() => setN((v) => (v >= script.length ? 0 : v + 1)), n >= script.length ? 3200 : n === 0 ? 700 : 900)
     return () => clearTimeout(t)
-  }, [n])
+  }, [n, reduced])
   return (
     <div className="term" aria-label="Demostración de un agente instalando bloques">
       <div className="term-bar"><i /><i /><i /><span>agente — proyecto</span></div>
       <div className="term-body">
         {script.slice(0, n).map((l, i) => (
-          <motion.p key={i} data-who={l.who} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
+          <motion.p key={i} data-who={l.who} initial={reduced ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
             <b>{l.who === 'tú' ? '›' : l.who === 'ok' ? '✓' : '·'}</b> {l.text}
           </motion.p>
         ))}

@@ -3,7 +3,7 @@ import { blocks } from '../blocks'
 import { site } from '../lib/site'
 
 // Trama de puntos con forma de onda: el radio de cada punto sigue una señal, como un sonido dibujado.
-function Pulse() {
+const pulseDots = (() => {
   const cols = 150, rows = 16
   const dots: [number, number, number][] = []
   for (let x = 0; x < cols; x++) {
@@ -16,6 +16,11 @@ function Pulse() {
       dots.push([x, y, 0.42 * (1 - d / (h + 0.05)) ** 0.5 * (0.35 + (0.65 * y) / rows)])
     }
   }
+  return { cols, rows, dots }
+})()
+
+function Pulse() {
+  const { cols, rows, dots } = pulseDots
   return (
     <svg className="pulse" viewBox={`0 0 ${cols} ${rows}`} preserveAspectRatio="none" aria-hidden>
       {dots.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={r} />)}
@@ -41,7 +46,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Recursos</h2>
-          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href={site.repo} target="_blank" rel="noreferrer">GitHub</a>
+          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <Pulse />

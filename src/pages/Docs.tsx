@@ -29,13 +29,13 @@ export default function Docs() {
 
           <h2 id="tema" className="h3">Tema y colores</h2>
           <p>Los bloques propios leen variables CSS. Cámbialas para adaptar los estilos a tus temas claro y oscuro.</p>
-          <Code>{`:root {\n  --bg: #f6f4ef;      /* fondo de página */\n  --surface: #ffffff; /* tarjetas */\n  --sunken: #ece9e1;  /* pistas y campos */\n  --ink: #17160f;     /* texto y botones sólidos */\n  --muted: #6e6b60;   /* texto secundario */\n  --line: #dedacf;    /* bordes */\n  --accent: #ff5b22;  /* un solo color de acento */\n  --ok: #1e9e62;\n  --bad: #d8362f;\n}`}</Code>
+          <Code>{`:root {\n  --bg: #ffffff;      /* fondo de página */\n  --surface: #ffffff; /* tarjetas */\n  --sunken: #f1f1f2;  /* pistas y campos */\n  --ink: #17181a;     /* texto y botones sólidos */\n  --muted: #60636a;   /* texto secundario */\n  --line: #ececee;    /* bordes */\n  --accent: #ff5b22;  /* un solo color de acento */\n  --ok: #147a4b;\n  --bad: #d8362f;\n}`}</Code>
           <div className="swatches">{['bg', 'surface', 'sunken', 'ink', 'muted', 'line', 'accent', 'ok', 'bad'].map((s) => <span key={s}><i style={{ background: `var(--${s})` }} />--{s}</span>)}</div>
 
           <h2 id="movimiento" className="h3">Sistema de movimiento</h2>
           <p>Hay un solo resorte para toda la interfaz. Los bloques lo leen con <code>useFeel()</code>, así que un cambio se nota en todas partes y nada queda desparejo.</p>
           <div className="doc-demo"><FeelPicker id="docs" /><SpringCurve /></div>
-          <div className="doc-table"><table className="props">
+          <div className="doc-table" tabIndex={0} aria-label="Ajustes de movimiento"><table className="props">
             <thead><tr><th>Ajuste</th><th>Rigidez</th><th>Amortiguación</th><th>Para qué</th></tr></thead>
             <tbody>
               {(Object.keys(FEELS) as FeelName[]).map((f) => <tr key={f}><td>{FEELS[f].label}</td><td>{FEELS[f].stiffness}</td><td>{FEELS[f].damping}</td><td>{f === 'calma' ? 'Herramientas de trabajo y paneles densos' : f === 'elastico' ? 'Productos de consumo; rebota una vez' : 'Interfaces rápidas, sin rebote'}</td></tr>)}
@@ -51,10 +51,10 @@ export default function Docs() {
 
           <h2 id="sonidos" className="h3">Sonidos</h2>
           <p>Los sonidos se sintetizan con Web Audio la primera vez que el usuario interactúa. No hay archivos.</p>
-          <Code>{`import { play, setMuted } from '@/lib/sound'\n\nplay('success')   // tic, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador`}</Code>
+          <Code>{`import { play, setMuted } from '@/lib/sound'\n\nplay('success')   // tick, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador`}</Code>
 
           <h2 id="agentes" className="h3">Uso con agentes</h2>
-          <p>Cada ficha tiene un botón <b>Copiar prompt</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a>.</p>
+          <p>Cada ficha tiene un botón <b>Copiar prompt</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>
           <Code>{`Lee ${window.location.origin}/llms.txt y agrega una caja de prompt\ncon aprobación de comandos usando los bloques de Tacto.`}</Code>
           <p>El servidor MCP y la skill instalable están en desarrollo; cuando salgan, el agente podrá buscar bloques por descripción sin salir del editor.</p>
 

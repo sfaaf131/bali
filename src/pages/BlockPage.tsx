@@ -15,6 +15,17 @@ import benchoLicense from '../vendor/bencho/LICENSE?raw'
 const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
 const licensed = (source: string) => `/*\n${benchoLicense.trim()}\n*/\n\n${source}`
 
+const ownDependencies = (code: string) => {
+  const found = new Set(['motion'])
+  for (const m of code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)) {
+    const spec = m[1] ?? m[2]
+    if (!spec || spec.startsWith('.') || spec === 'react') continue
+    const parts = spec.split('/')
+    found.add(spec.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0])
+  }
+  return [...found].sort()
+}
+
 const prompt = (b: Block, src: Source) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
 
 Qué es: ${b.desc}
@@ -40,8 +51,10 @@ Cuándo usarlo: ${b.use}
 Cuándo no: ${b.avoid}
 Reglas: ${b.ai}
 
-Dependencias: npm install motion lucide-react
-Copia también src/lib/feel.tsx (resorte global) y src/lib/sound.ts (sonidos), y envuelve la app en <FeelProvider>.
+Instalación (incluye el núcleo y las dependencias): ${install(b)}
+Dependencias: npm install ${ownDependencies(src.code).join(' ')}
+Si copias a mano, copia también src/lib/feel.tsx (resorte global), src/lib/sound.ts (sonidos), src/blocks/blocks.css (estilos)${src.code.includes('../lib/canvas') ? ' y src/lib/canvas.ts (lienzo)' : ''}, y envuelve la app en <FeelProvider>.
+Licencia: MIT.
 Guarda el archivo como src/blocks/${b.file}.tsx sin cambiar nombres de clases (prefijo tb-).
 
 \`\`\`tsx
@@ -54,26 +67,35 @@ const sizes = [['movil', 390, Smartphone, 'Móvil'], ['tableta', 720, Tablet, 'T
 export default function BlockPage() {
   const { slug } = useParams()
   const block = bySlug(slug)
+  if (!block) return (
+    <section className="wrap page not-found">
+      <h1 className="h1">Ese bloque no existe</h1>
+      <p className="muted">El enlace puede estar mal escrito o el bloque cambió de nombre. Explora el catálogo completo o vuelve al inicio.</p>
+      <div className="open-actions"><Link to="/bloques" className="btn btn-solid">Ver todos los bloques</Link><Link to="/" className="btn">Ir al inicio</Link></div>
+    </section>
+  )
+  return <BlockBench key={block.slug} block={block} />
+}
+
+function BlockBench({ block }: { block: Block }) {
   const { feel, theme } = useFeel()
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('vista')
   const [size, setSize] = useState<(typeof sizes)[number][0]>('todo')
   const [dark, setDark] = useState(false)
-  const [props, setProps] = useState<Record<string, number>>({})
+  const [props, setProps] = useState<Record<string, number>>(() => defaults(block))
   const [run, setRun] = useState(0)
   const [src, setSrc] = useState<Source>({ code: '' })
-  useEffect(() => { if (block) { setProps(defaults(block)); setTab('vista'); setRun(0) } }, [block])
   useEffect(() => {
     let live = true
-    setSrc({ code: '' })
-    if (block) loadSource(block).then((r) => { if (live) setSrc(r) })
+    loadSource(block).then((r) => { if (live) setSrc(r) })
     return () => { live = false }
   }, [block])
-  if (!block) return <section className="wrap page"><h1 className="h1">Ese bloque no existe</h1><Link to="/bloques" className="btn">Volver al catálogo</Link></section>
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
   const usage = block.dir ? `<${block.exportName} />` : `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
   const source = src.code
+  const ready = source.length > 0
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
@@ -84,9 +106,9 @@ export default function BlockPage() {
         <div className="bench-main">
           <div className="bench-bar">
             <Link to="/bloques" className="round" aria-label="Volver a los bloques"><ArrowLeft size={16} /></Link>
-            <div className="seg">
+            <div className="seg" role="tablist" aria-label="Vista del bloque">
               {tabs.map(([t, label]) => (
-                <button key={t} className="seg-item" aria-pressed={tab === t} onClick={() => { setTab(t); play('tick') }}>
+                <button type="button" key={t} role="tab" aria-selected={tab === t} className="seg-item" onClick={() => { setTab(t); play('tick') }}>
                   {tab === t && <motion.span layoutId="bench-seg" className="seg-pill" />}<span>{label}</span>
                 </button>
               ))}
@@ -108,10 +130,10 @@ export default function BlockPage() {
                 <div className="bench-file">
                   <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
-                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" />
+                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
                 </div>
                 <Code max={520} lines>{tab === 'codigo' ? source : prompt(block, src)}</Code>
-                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={licensed(src.css)} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{src.css}</Code></>}
+                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={licensed(src.css)} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -119,19 +141,19 @@ export default function BlockPage() {
             <div className="bench-tools">
               <div className="seg bench-sizes" role="radiogroup" aria-label="Ancho de la vista previa">
                 {sizes.map(([z, , Icon, label]) => (
-                  <button key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z); play('tick') }}>
+                  <button type="button" key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z); play('tick') }}>
                     {size === z && <motion.span layoutId="bench-size" className="seg-pill" />}<span><Icon size={14} /></span>
                   </button>
                 ))}
               </div>
-              {theme === 'claro' && <button className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
-              <button className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
+              {theme === 'claro' && <button type="button" className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
+              <button type="button" className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
             </div>
           )}
         </div>
         <aside className="inspector">
-          <h3>{block.name}<span className="tag" data-tier="gratis">MIT</span></h3>
-          {block.dir && <p className="inspector-note">Bloque de {block.origin}, sin cambios. Sus opciones se pasan como propiedades; están en el código.</p>}
+          <div className="inspector-head">{block.name}<span className="tag" data-tier="gratis">MIT</span></div>
+          {block.dir && <p className="inspector-note">Bloque de {block.origin} (MIT). Sus opciones se pasan como propiedades; están en el código.</p>}
           {!block.dir && block.controls.map((c) => (
             <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>
               <span>{c.label}</span><output>{props[c.key] ?? c.value}{c.unit ? ` ${c.unit}` : ''}</output>
@@ -143,18 +165,18 @@ export default function BlockPage() {
           {block.sounds.length > 0 && (
             <div className="knob-row knob-static">
               <span>Sonidos</span>
-              <div className="sound-chips">{block.sounds.map((s) => <button key={s} className="sound-chip" onClick={() => play(s)}><Volume2 size={12} /> {s}</button>)}</div>
+              <div className="sound-chips">{block.sounds.map((s) => <button type="button" key={s} className="sound-chip" onClick={() => play(s)}><Volume2 size={12} /> {s}</button>)}</div>
             </div>
           )}
-          {changed && <button className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
-          <CopyButton text={prompt(block, src)} label="Copiar prompt" className="btn btn-solid full inspector-cta" />
+          {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
+          <CopyButton text={prompt(block, src)} label="Copiar prompt" className="btn btn-solid full inspector-cta" disabled={!ready} />
         </aside>
       </div>
 
       <div className="panel">
         <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/bloques?cat=${block.category}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">{block.origin} · MIT</a> : <span className="tag">motion</span>}<span className="tag">{source.trim().split('\n').length} líneas</span></div>
+        <div className="meta"><Link to={`/bloques?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">{block.origin} · MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} líneas` : 'Cargando…'}</span></div>
         <div className="facts-grid">
           {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, ''], ['Notas para el agente', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>
@@ -177,10 +199,10 @@ export default function BlockPage() {
       {block.controls.length > 0 && (
         <>
           <h2 className="h3">Propiedades</h2>
-          <table className="props">
+          <div className="doc-table" tabIndex={0} aria-label="Propiedades del bloque"><table className="props">
             <thead><tr><th>Propiedad</th><th>Qué controla</th><th>Tipo</th><th>Por defecto</th><th>Rango</th></tr></thead>
             <tbody>{block.controls.map((c) => <tr key={c.key}><td><code>{c.key}</code></td><td>{c.label}</td><td>number</td><td>{c.value}{c.unit ? ` ${c.unit}` : ''}</td><td>{c.min}–{c.max}</td></tr>)}</tbody>
-          </table>
+          </table></div>
         </>
       )}
 

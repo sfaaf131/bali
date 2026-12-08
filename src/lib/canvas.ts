@@ -6,13 +6,15 @@ export type Frame = { ctx: CanvasRenderingContext2D; w: number; h: number; t: nu
 export function useCanvas(draw: (f: Frame) => void) {
   const ref = useRef<HTMLCanvasElement>(null)
   const fn = useRef(draw)
-  fn.current = draw
+  useEffect(() => { fn.current = draw })
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const ctx = el.getContext('2d')!
+    const ctx = el.getContext('2d')
+    if (!ctx) return
     const pointer = { x: -999, y: -999, in: false }
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null
+    let still = mq?.matches ?? false
     let raf = 0, visible = false, w = 0, h = 0
     const styles = getComputedStyle(el)
     const css = (n: string) => styles.getPropertyValue(n).trim()
@@ -25,6 +27,11 @@ export function useCanvas(draw: (f: Frame) => void) {
       fn.current({ ctx, w, h, t: still ? 0 : t / 1000, pointer, css })
       if (visible && !still) raf = requestAnimationFrame(tick)
     }
+    const onMotion = (e: MediaQueryListEvent) => {
+      still = e.matches
+      cancelAnimationFrame(raf)
+      if (visible) raf = requestAnimationFrame(tick)
+    }
     const ro = new ResizeObserver(() => { size(); if (still) tick(0) })
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting; cancelAnimationFrame(raf)
@@ -32,9 +39,9 @@ export function useCanvas(draw: (f: Frame) => void) {
     })
     const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.in = true }
     const leave = () => { pointer.in = false; pointer.x = pointer.y = -999 }
-    size(); ro.observe(el); io.observe(el)
+    size(); ro.observe(el); io.observe(el); mq?.addEventListener('change', onMotion)
     el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); mq?.removeEventListener('change', onMotion); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
   }, [])
   return ref
 }

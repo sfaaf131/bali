@@ -29,23 +29,28 @@ type Ctx = {
 }
 const FeelContext = createContext<Ctx | null>(null)
 
+const readStorage = (key: string) => { try { return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null } catch { return null } }
+const writeStorage = (key: string, value: string) => { try { if (typeof window !== 'undefined') window.localStorage.setItem(key, value) } catch { /* almacenamiento no disponible */ } }
+
 export function FeelProvider({ children }: { children: ReactNode }) {
-  const [feel, setFeel] = useState<FeelName>(() => (localStorage.getItem('tacto-feel') as FeelName) || 'elastico')
-  const [theme, setTheme] = useState<'claro' | 'oscuro'>(() => (localStorage.getItem('tacto-theme') as 'claro' | 'oscuro') || 'claro')
-  const [skin, setSkin] = useState<SkinName>(() => { const s = localStorage.getItem('tacto-skin') as SkinName; return s in SKINS ? s : 'tacto' })
+  const [feel, setFeel] = useState<FeelName>(() => { const f = readStorage('tacto-feel'); return f && f in FEELS ? (f as FeelName) : 'elastico' })
+  const [theme, setTheme] = useState<'claro' | 'oscuro'>(() => readStorage('tacto-theme') === 'oscuro' ? 'oscuro' : 'claro')
+  const [skin, setSkin] = useState<SkinName>(() => { const s = readStorage('tacto-skin'); return s && s in SKINS ? (s as SkinName) : 'tacto' })
   const [muted, setMuted] = useState(isMuted())
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('tacto-theme', theme)
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (meta) meta.content = theme === 'oscuro' ? '#0b0b0c' : '#ffffff'
+    writeStorage('tacto-theme', theme)
   }, [theme])
   useEffect(() => {
     document.documentElement.dataset.skin = skin
-    localStorage.setItem('tacto-skin', skin)
+    writeStorage('tacto-skin', skin)
   }, [skin])
   useEffect(() => {
     document.documentElement.dataset.feel = feel
-    localStorage.setItem('tacto-feel', feel)
+    writeStorage('tacto-feel', feel)
   }, [feel])
 
   const value = useMemo<Ctx>(() => {

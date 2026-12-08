@@ -20,7 +20,7 @@ export default function OpenSource() {
         <h1 className="display">Gratis, abierto y tuyo.</h1>
         <p className="lead">Tacto se publica como una librería de código abierto: <b>{blocks.length} bloques React</b>, {soundNames.length} sonidos sintetizados y un sistema de movimiento bajo licencia MIT.</p>
         <div className="open-actions">
-          <a className="btn btn-solid" href={site.repo} target="_blank" rel="noreferrer"><GitBranch size={15} /> Ver en GitHub</a>
+          <a className="btn btn-solid" href={site.repo} target="_blank" rel="noopener noreferrer"><GitBranch size={15} /> Ver en GitHub</a>
           <Link className="btn" to="/bloques">Explorar bloques</Link>
           <Link className="btn btn-quiet" to="/docs"><BookOpen size={15} /> Documentación</Link>
         </div>
@@ -39,7 +39,7 @@ export default function OpenSource() {
           </div>
           <div className="sheet-col">
             <h2 className="h3">Contribuir</h2>
-            <p className="muted">El repositorio público es <a href={site.repo} target="_blank" rel="noreferrer">{site.repoName}</a>. Antes de proponer un bloque nuevo, revisa las reglas de movimiento, accesibilidad y uso para agentes en la documentación.</p>
+            <p className="muted">El código vive en <a href={site.repo} target="_blank" rel="noopener noreferrer">{site.repoName}</a>. Antes de proponer un bloque nuevo, revisa las reglas de movimiento, accesibilidad y uso para agentes en la documentación.</p>
             <p className="muted">Servidor MCP y skill instalable están en desarrollo; no son necesarios para usar el registro actual.</p>
           </div>
         </div>

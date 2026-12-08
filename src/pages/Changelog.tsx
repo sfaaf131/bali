@@ -2,11 +2,13 @@ import { soundNames } from '../lib/sound'
 import { History } from 'lucide-react'
 
 const entries = [
-  { v: '0.3.0', date: '7 de diciembre de 2026', title: 'De 50 a 84 bloques', items: ['Categoría nueva, Secciones: portada, funciones, testimonios, cifras, logos, llamado final y pie de página.', 'Respuesta pasa de 3 a 11 bloques: botón con progreso, esqueleto, aviso, tooltip, estado vacío, confeti y más.', 'Agentes suma hilo de chat, razonamiento plegable, bloque de código, selector de modelo, acciones y versiones de respuesta.', 'Navegación suma diálogo, hoja inferior, menú, paginación y barra lateral; Entradas suma rango doble, calendario, buscador, contraseña y lista.', 'Datos suma anillo, ranking en vivo y línea de tiempo.'] },
-  { v: '0.2.0', date: '7 de diciembre de 2026', title: 'De 15 a 50 bloques', items: ['35 bloques nuevos y cuatro categorías más: Datos, Texto, Fondos y Efectos.', 'Gráficos de barras y de línea, indicador de aguja, tarjeta de métrica, tabla ordenable y mapa de actividad.', 'Revisión de cambios, árbol de archivos, terminal, fuentes citadas y sugerencias para interfaces de agentes.', 'Cinco pieles que cambian acento, radios, tipografía y fondo de todo el sitio.', 'Registro compatible con shadcn en /r y llms-full.txt con la ficha completa de cada bloque.', 'Catálogo agrupado por categoría; los demos se montan al acercarse a la pantalla.'] },
-  { v: '0.1.0', date: '7 de diciembre de 2026', title: 'Primera versión', items: [`15 bloques en cuatro categorías: Agentes, Entradas, Respuesta y Navegación.`, 'Sistema de movimiento con tres ajustes globales: Calma, Elástico y Seco.', `${soundNames.length} sonidos de interfaz sintetizados con Web Audio.`, 'Ficha por bloque con movimiento, accesibilidad y notas para el agente.', 'Tema claro y oscuro, buscador con Ctrl K y llms.txt.'] },
+  { v: '1.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Lanzamiento open source MIT', items: ['Distribución open source bajo licencia MIT para los 116 bloques.', 'Tipografías autoalojadas, sin peticiones a terceros.', 'Encabezados CSP y de seguridad, y metadatos sociales Open Graph.', 'Navegación móvil, foco dentro de los modales y contraste WCAG AA.', 'Inferencia exacta de dependencias en el registro y resaltado de código sin dangerouslySetInnerHTML.'] },
+  { v: '0.4.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 84 a 116 bloques y nueva línea visual', items: ['Importación de 43 bloques MIT de Bencho, retirando los equivalentes propios.', 'Línea visual clara con ficha tipo banco de trabajo.', 'Carga bajo demanda del código y de los demos.'] },
+  { v: '0.3.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 50 a 84 bloques', items: ['Categoría nueva, Secciones: portada, funciones, testimonios, cifras, logos, llamado final y pie de página.', 'Respuesta pasa de 3 a 11 bloques: botón con progreso, esqueleto, aviso, tooltip, estado vacío, confeti y más.', 'Agentes suma hilo de chat, razonamiento plegable, bloque de código, selector de modelo, acciones y versiones de respuesta.', 'Navegación suma diálogo, hoja inferior, menú, paginación y barra lateral; Entradas suma rango doble, calendario, buscador, contraseña y lista.', 'Datos suma anillo, ranking en vivo y línea de tiempo.'] },
+  { v: '0.2.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'De 15 a 50 bloques', items: ['35 bloques nuevos y cuatro categorías más: Datos, Texto, Fondos y Efectos.', 'Gráficos de barras y de línea, indicador de aguja, tarjeta de métrica, tabla ordenable y mapa de actividad.', 'Revisión de cambios, árbol de archivos, terminal, fuentes citadas y sugerencias para interfaces de agentes.', 'Cinco pieles que cambian acento, radios, tipografía y fondo de todo el sitio.', 'Registro compatible con shadcn en /r y llms-full.txt con la ficha completa de cada bloque.', 'Catálogo agrupado por categoría; los demos se montan al acercarse a la pantalla.'] },
+  { v: '0.1.0', iso: '2026-12-07', date: '7 de diciembre de 2026', title: 'Primera versión', items: [`15 bloques en cuatro categorías: Agentes, Entradas, Respuesta y Navegación.`, 'Sistema de movimiento con tres ajustes globales: Calma, Elástico y Seco.', `${soundNames.length} sonidos de interfaz sintetizados con Web Audio.`, 'Ficha por bloque con movimiento, accesibilidad y notas para el agente.', 'Tema claro y oscuro, buscador con Ctrl K y llms.txt.'] },
 ]
-const next = ['Servidor MCP con búsqueda y entrega de bloques', 'Skill de diseño instalable', 'Secciones completas: portada, funciones y pie de página', 'Variantes de cada bloque en Tailwind']
+const next = ['Servidor MCP con búsqueda y entrega de bloques', 'Skill de diseño instalable', 'Variantes de cada bloque en Tailwind']
 
 export default function Changelog() {
   return (
@@ -19,7 +21,7 @@ export default function Changelog() {
       <div className="wrap narrow release-list">
         {entries.map((e) => (
           <article key={e.v} className="log">
-            <header><span className="tag">v{e.v}</span><time dateTime="2026-12-07">{e.date}</time></header>
+            <header><span className="tag">v{e.v}</span><time dateTime={e.iso}>{e.date}</time></header>
             <h2 className="h3">{e.title}</h2>
             <ul>{e.items.map((i) => <li key={i}>{i}</li>)}</ul>
           </article>

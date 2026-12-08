@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { setVolume, soundNames } from '../lib/sound'
+import { getVolume, setVolume, soundNames } from '../lib/sound'
 import { useFeel } from '../lib/feel'
 import Code from '../ui/Code'
 import { Volume2, VolumeX } from 'lucide-react'
 import { SoundPads } from '../ui/widgets'
 
 export default function Sounds() {
-  const [vol, setVol] = useState(50)
+  const [vol, setVol] = useState(() => Math.round(getVolume() * 100))
   const { muted, toggleMuted } = useFeel()
   return (
     <section className="resource-page">
@@ -24,9 +24,10 @@ export default function Sounds() {
                 <span>Volumen</span><output>{vol}%</output>
                 <input type="range" min={0} max={100} value={vol} onChange={(e) => { setVol(+e.target.value); setVolume(+e.target.value / 100) }} />
               </label>
-              <button className="btn btn-sm" onClick={toggleMuted}>{muted ? <VolumeX size={15} /> : <Volume2 size={15} />}{muted ? 'Activar sonidos' : 'Silenciar todo'}</button>
+              <button type="button" aria-pressed={muted} className="btn btn-sm" onClick={toggleMuted}>{muted ? <VolumeX size={15} /> : <Volume2 size={15} />}{muted ? 'Activar sonidos' : 'Silenciar todo'}</button>
             </div>
           </div>
+          {muted && <div className="muted-banner" role="status"><span>Los sonidos están silenciados. Actívalos para escuchar cada tecla.</span><button type="button" className="btn btn-sm" onClick={toggleMuted}>Activar sonidos</button></div>}
           <SoundPads />
         </section>
         <div className="sheet">
