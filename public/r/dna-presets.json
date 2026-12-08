@@ -76,10 +76,10 @@
       "minTouchTargetPx": 36
     },
     "recommendedBlocks": [
-      "tactile-dial",
-      "morph-pill",
+      "context-meter",
+      "huddle",
       "prompt-box",
-      "split-diff-scrubber",
+      "diff-view",
       "tool-approval"
     ],
     "avoidPatterns": [
@@ -355,8 +355,8 @@
       "hold-button",
       "magnetic-button",
       "rating",
-      "radial-menu",
-      "inertia-deck"
+      "card-swap",
+      "asset-swap"
     ],
     "avoidPatterns": [
       "Degradados morados o neón genéricos y tarjetas con brillo.",
@@ -444,8 +444,8 @@
       "minTouchTargetPx": 36
     },
     "recommendedBlocks": [
-      "morph-pill",
-      "split-diff-scrubber",
+      "huddle",
+      "diff-view",
       "tool-approval",
       "agent-steps",
       "data-table"

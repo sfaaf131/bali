@@ -286,7 +286,6 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 @media (max-width: 720px) {
   .specimen-grid, .panel-pair { grid-template-columns: minmax(0, 1fr); }
 }
-.card .tb-sd-list { max-height: 140px; overflow-y: auto; }
 .console { position: sticky; top: 64px; z-index: 6; display: grid; gap: 10px; padding: 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow); }
 .console-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .console-end { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-left: auto; }
@@ -335,7 +334,6 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
   .pad-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #959595; }
-.lab-slot .tb-sd-list { max-height: 160px; overflow-y: auto; }
 .lab { padding-bottom: 24px; }
 .lab-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px 24px; padding: clamp(28px, 4vw, 48px) 0 16px; }
 .lab-head h1 { font: 650 clamp(30px, 4vw, 48px)/1.05 var(--display); letter-spacing: -0.035em; }
@@ -612,11 +610,6 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 .resource-page .pad, .resource-page .key-pad { background: var(--surface); box-shadow: 0 1px 3px rgba(15, 16, 18, 0.06); }
 .sound-scope { border: 0; background: var(--surface); border-radius: 20px; box-shadow: 0 1px 3px rgba(15, 16, 18, 0.06); }
 
-/* Bloques insignia a tamaño real y listas de cambios acotadas. */
-.stage-frame:is([data-slug='tactile-dial'], [data-slug='morph-pill'], [data-slug='radial-menu'], [data-slug='inertia-deck'], [data-slug='split-diff-scrubber']) > div > *,
-.card:is([data-slug='tactile-dial'], [data-slug='morph-pill'], [data-slug='radial-menu'], [data-slug='inertia-deck'], [data-slug='split-diff-scrubber']) .card-stage > div > * { zoom: 1; }
-.card .tb-sd-list { max-height: 160px; overflow-y: auto; }
-.lab-slot .tb-sd-list { max-height: 160px; overflow-y: auto; }
 
 /* Objetivos táctiles mínimos en móvil (WCAG 2.2 AA, 2.5.8). */
 @media (max-width: 720px) {

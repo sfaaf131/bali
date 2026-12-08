@@ -414,10 +414,10 @@
         "minTouchTargetPx": 36
       },
       "recommendedBlocks": [
-        "tactile-dial",
-        "morph-pill",
+        "context-meter",
+        "huddle",
         "prompt-box",
-        "split-diff-scrubber",
+        "diff-view",
         "tool-approval"
       ],
       "avoidPatterns": [

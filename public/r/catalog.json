@@ -2,7 +2,7 @@
   "name": "tacto",
   "version": "2.0.0-rc.1",
   "homepage": "https://bali-six-ebon.vercel.app",
-  "total": 121,
+  "total": 116,
   "items": [
     {
       "slug": "accordion",
@@ -194,7 +194,7 @@
       "category": "Datos",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/bar-chart.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
       "dependencies": [
@@ -801,7 +801,7 @@
       "category": "Entradas",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
       "dependencies": [
@@ -1106,7 +1106,7 @@
       "category": "Entradas",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/hold-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/hold-button",
       "dependencies": [
@@ -1133,41 +1133,6 @@
       "motion": "El relleno avanza lineal durante la duración. Al soltar antes, retrocede con el resorte global. Al pulsar escala a 0.97.",
       "a11y": "Funciona con Espacio y Enter mantenidos. Soltar antes cancela sin efecto.",
       "ai": "Llama a tu acción dentro de `onComplete`. No bajes la duración de 600 ms en acciones irreversibles."
-    },
-    {
-      "slug": "inertia-deck",
-      "name": "Mazo con inercia",
-      "description": "Mazo de tarjetas que se arrastra y se lanza: un golpe rápido manda la de arriba al fondo y soltar antes la devuelve a su sitio.",
-      "category": "Efectos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": true,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/inertia-deck.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/inertia-deck",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "controls": [
-        {
-          "key": "tilt",
-          "label": "Inclinación",
-          "min": 0,
-          "max": 30,
-          "step": 1,
-          "value": 14,
-          "unit": "°"
-        }
-      ],
-      "sounds": [
-        "whoosh",
-        "tick"
-      ],
-      "use": "Revisar elementos uno por uno: ejemplos, tarjetas de aprendizaje o propuestas.",
-      "avoid": "Listas largas o contenido que se compara entre sí.",
-      "motion": "La rotación sale del arrastre horizontal. Las tarjetas de abajo asoman con escala y desplazamiento vertical sobre el resorte global.",
-      "a11y": "El mazo es un grupo enfocable con flechas izquierda y derecha, y hay botones para anterior, siguiente y mezclar. Solo la tarjeta de arriba es accesible; el contador se anuncia.",
-      "ai": "Cambia `cards` por tu contenido y mantén los botones: el arrastre nunca debe ser el único modo de pasar de tarjeta."
     },
     {
       "slug": "knob",
@@ -1298,7 +1263,7 @@
       "category": "Efectos",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/magnetic-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/magnetic-button",
       "dependencies": [
@@ -1408,43 +1373,6 @@
       "motion": "La lista crece desde arriba. El resaltado se mueve entre opciones con un resorte firme.",
       "a11y": "role=\"listbox\" con flechas, Enter y Escape; se cierra al pulsar fuera.",
       "ai": "No pongas más de seis opciones; agrupa si hay más."
-    },
-    {
-      "slug": "morph-pill",
-      "name": "Píldora de estado",
-      "description": "Cápsula que cambia de forma según lo que hace el agente: espera, analiza, pide permiso y muestra el resultado.",
-      "category": "Agentes",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": true,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/morph-pill.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/morph-pill",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "controls": [
-        {
-          "key": "thinkMs",
-          "label": "Duración del análisis",
-          "min": 600,
-          "max": 4000,
-          "step": 100,
-          "value": 1500,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "on",
-        "success",
-        "error",
-        "tick"
-      ],
-      "use": "Estado en vivo de un agente con una aprobación en medio: despliegues, comandos, escrituras.",
-      "avoid": "Procesos sin pasos intermedios o acciones que no necesitan permiso.",
-      "motion": "El contenedor cambia de ancho, alto y radio con layout y el resorte global. El contenido nuevo entra con 4 px de subida y los cinco trazos laten mientras el agente analiza.",
-      "a11y": "Un estado de texto con role=\"status\" anuncia cada fase. Los botones son nativos y el foco pasa al primer botón nuevo tras cada acción. Con movimiento reducido no hay latido.",
-      "ai": "Conecta cada fase al estado real de tu agente y pide permiso antes de ejecutar el comando que muestra. Los sonidos solo suenan por acciones del usuario."
     },
     {
       "slug": "pagination",
@@ -1563,7 +1491,7 @@
       "category": "Agentes",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
       "dependencies": [
@@ -1592,42 +1520,6 @@
       "motion": "El botón de enviar escala de 0.86 a 1 cuando hay texto. El icono sale hacia arriba y el de detener entra desde abajo (14 px). La barra de progreso es lineal y dura lo que dura la respuesta.",
       "a11y": "Enter envía, Shift+Enter agrega línea. El botón cambia su etiqueta entre \"Enviar\" y \"Detener\". El menú de modelo expone aria-expanded.",
       "ai": "Conecta `send` a tu cliente de streaming y usa `busy` como estado de la petición. No cambies la altura máxima de 140 px sin revisar el contenedor."
-    },
-    {
-      "slug": "radial-menu",
-      "name": "Menú radial",
-      "description": "Seis acciones que se abren en círculo alrededor de un botón: se eligen con clic, arrastrando y soltando, o con el teclado.",
-      "category": "Navegación",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": true,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/radial-menu.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/radial-menu",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "controls": [
-        {
-          "key": "radius",
-          "label": "Radio",
-          "min": 56,
-          "max": 100,
-          "step": 2,
-          "value": 78,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop",
-        "on"
-      ],
-      "use": "Acciones rápidas sobre un elemento: editores, lienzos, tarjetas y herramientas táctiles.",
-      "avoid": "Más de seis acciones o menús de navegación principal.",
-      "motion": "Las acciones salen del centro con retraso escalonado de 25 ms y el resorte global. El + gira 45° para convertirse en ×.",
-      "a11y": "El botón expone aria-haspopup y aria-expanded; el menú usa role=\"menu\". Flechas, Inicio, Fin y Escape funcionan, y la última acción se anuncia en una región aria-live.",
-      "ai": "Sustituye `actions` por tus acciones, mantén un máximo de seis y no dependas del gesto de arrastre: el clic y el teclado deben seguir funcionando."
     },
     {
       "slug": "range-slider",
@@ -2341,41 +2233,6 @@
       "ai": "Numera las fuentes igual que las citas del texto."
     },
     {
-      "slug": "split-diff-scrubber",
-      "name": "Revisión de diff",
-      "description": "Instrumento para revisar los cambios de un agente: acepta o descarta cada bloque y cambia entre cambios, antes y después.",
-      "category": "Agentes",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": true,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/split-diff-scrubber.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/split-diff-scrubber",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "controls": [
-        {
-          "key": "hunks",
-          "label": "Cambios",
-          "min": 1,
-          "max": 3,
-          "step": 1,
-          "value": 3
-        }
-      ],
-      "sounds": [
-        "success",
-        "off",
-        "tick"
-      ],
-      "use": "Revisión humana de cambios propuestos por un agente antes de aplicarlos.",
-      "avoid": "Diffs muy largos o revisiones donde no hay nada que decidir.",
-      "motion": "El selector de vista desliza su indicador con el resorte global. Al revisar un cambio, su cuerpo se pliega con altura animada y la barra de progreso avanza.",
-      "a11y": "Cada botón nombra el cambio al que afecta. El progreso es un progressbar, el resumen final es aria-live y el estado se comunica con texto además del color.",
-      "ai": "Sustituye `hunkData` por el diff real y aplica en tu código solo los bloques aceptados. Descartar nunca debe modificar archivos."
-    },
-    {
       "slug": "split-reveal",
       "name": "Entrada por letras",
       "description": "Titular donde cada letra sube con un resorte y un retraso escalonado.",
@@ -2598,49 +2455,6 @@
       "ai": "Genera las sugerencias según el contexto de la conversación y muestra cinco como máximo."
     },
     {
-      "slug": "tactile-dial",
-      "name": "Dial con muescas",
-      "description": "Dial rotatorio de precisión con muescas mecánicas: se arrastra en círculo o en vertical, hace clic en cada muesca y se maneja con teclado.",
-      "category": "Entradas",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": true,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tactile-dial.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tactile-dial",
-      "dependencies": [
-        "motion"
-      ],
-      "controls": [
-        {
-          "key": "detents",
-          "label": "Muescas",
-          "min": 8,
-          "max": 48,
-          "step": 2,
-          "value": 24
-        },
-        {
-          "key": "initial",
-          "label": "Valor inicial",
-          "min": 0,
-          "max": 100,
-          "step": 5,
-          "value": 65,
-          "unit": "%"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "on",
-        "off"
-      ],
-      "use": "Ganancia, volumen, intensidad y cualquier ajuste continuo donde importa sentir cada paso.",
-      "avoid": "Valores que el usuario debe escribir con exactitud o listas largas de opciones.",
-      "motion": "El indicador y el arco siguen el valor con el resorte global, así que el dial tiene inercia real. Cada muesca que cruza el valor suena con un clic corto.",
-      "a11y": "Es un slider con aria-valuenow y aria-valuetext. Flechas, Re Pág, Av Pág, Inicio y Fin cambian el valor sin ratón. Los valores rápidos son botones con aria-pressed.",
-      "ai": "Lee el valor desde el estado de `value`; no lo derives del ángulo. El número de muescas es un parámetro, no cambies el rango de 0 a 100."
-    },
-    {
       "slug": "tags-input",
       "name": "Campo de etiquetas",
       "description": "Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.",
@@ -2760,7 +2574,7 @@
       "category": "Agentes",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
       "dependencies": [
@@ -2879,7 +2693,7 @@
       "category": "Agentes",
       "origin": "Tacto",
       "license": "MIT",
-      "flagship": true,
+      "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
       "dependencies": [

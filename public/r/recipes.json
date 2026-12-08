@@ -20,10 +20,10 @@
       ],
       "density": "equilibrada",
       "recommendedBlocks": [
-        "tactile-dial",
-        "morph-pill",
-        "radial-menu",
-        "inertia-deck"
+        "huddle",
+        "context-meter",
+        "wake-slider",
+        "card-swap"
       ],
       "compositionRules": [
         "El titular es una frase corta y concreta; el subtítulo explica en una línea qué se puede tocar.",
@@ -51,7 +51,7 @@
       "density": "compacta",
       "recommendedBlocks": [
         "prompt-box",
-        "split-diff-scrubber",
+        "diff-view",
         "tool-approval"
       ],
       "compositionRules": [
@@ -83,7 +83,7 @@
       ],
       "density": "equilibrada",
       "recommendedBlocks": [
-        "tactile-dial",
+        "context-meter",
         "hold-button",
         "elastic-slider",
         "magnetic-button"
@@ -113,10 +113,10 @@
       ],
       "density": "compacta",
       "recommendedBlocks": [
-        "morph-pill",
+        "huddle",
         "prompt-box",
         "tool-approval",
-        "split-diff-scrubber",
+        "diff-view",
         "agent-steps"
       ],
       "compositionRules": [

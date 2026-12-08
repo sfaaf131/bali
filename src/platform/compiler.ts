@@ -43,12 +43,12 @@ export function inferArchetype(prompt: string): AppArchetype {
 }
 
 const DEFAULT_BLOCKS: Record<SectionKind, string[]> = {
-  'hero-split': ['tactile-dial', 'morph-pill'],
+  'hero-split': ['context-meter', 'huddle'],
   'kpi-strip': ['kpi-card', 'bar-chart'],
   'workspace-split': ['line-chart', 'donut-chart'],
-  'diff-review': ['split-diff-scrubber', 'tool-approval'],
-  'component-grid': ['radial-menu', 'inertia-deck', 'magnetic-button'],
-  'control-deck': ['tactile-dial', 'elastic-slider'],
+  'diff-review': ['diff-view', 'tool-approval'],
+  'component-grid': ['card-swap', 'wake-slider', 'asset-swap'],
+  'control-deck': ['wake-slider', 'elastic-slider'],
   'settings-panel': ['spring-switch', 'hold-button'],
 }
 const DEFAULT_TITLES: Record<SectionKind, string> = {
@@ -63,30 +63,30 @@ const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (
     sections: [
       { kind: 'kpi-strip', title: 'Pulso del negocio', subtitle: 'Las cifras que importan, con números tabulares y una lectura por tarjeta.', columns: 2, blocks: ['kpi-card', 'bar-chart'], badge: 'En vivo' },
       { kind: 'workspace-split', title: 'Tendencias y reparto', subtitle: 'Series y composición para entender qué cambió y por qué.', columns: 2, blocks: ['line-chart', 'donut-chart'] },
-      { kind: 'control-deck', title: 'Controles de precisión', subtitle: 'Ajusta umbrales y rangos con una respuesta física inmediata.', columns: 2, blocks: ['tactile-dial', 'elastic-slider'] },
+      { kind: 'control-deck', title: 'Controles de precisión', subtitle: 'Ajusta umbrales y rangos con una respuesta física inmediata.', columns: 2, blocks: ['wake-slider', 'elastic-slider'] },
       { kind: 'settings-panel', title: 'Preferencias', subtitle: 'Opciones del panel y acciones que piden confirmación.', columns: 2, blocks: ['spring-switch', 'hold-button'] },
     ],
   },
   'agent-console': {
     recipeId: 'agent-console', skin: 'lima', headline: (n) => `${n}: consola de agente`,
     sections: [
-      { kind: 'hero-split', title: 'Sesión del agente', subtitle: 'Estado vivo y entrada de instrucciones en un mismo lugar.', columns: 2, blocks: ['morph-pill', 'prompt-box'], badge: 'Sesión' },
-      { kind: 'diff-review', title: 'Revisión y aprobación', subtitle: 'Cada comando y cada cambio se aprueban antes de aplicarse.', columns: 2, blocks: ['split-diff-scrubber', 'tool-approval'] },
+      { kind: 'hero-split', title: 'Sesión del agente', subtitle: 'Estado vivo y entrada de instrucciones en un mismo lugar.', columns: 2, blocks: ['huddle', 'prompt-box'], badge: 'Sesión' },
+      { kind: 'diff-review', title: 'Revisión y aprobación', subtitle: 'Cada comando y cada cambio se aprueban antes de aplicarse.', columns: 2, blocks: ['diff-view', 'tool-approval'] },
       { kind: 'workspace-split', title: 'Pasos y terminal', subtitle: 'El plan del agente junto a la salida real de los comandos.', columns: 2, blocks: ['agent-steps', 'terminal'] },
     ],
   },
   landing: {
     recipeId: 'instrument-hero', skin: 'tacto', headline: (n) => `${n}: interfaces que se sienten al tacto`,
     sections: [
-      { kind: 'hero-split', title: 'Pruébalo ahora', subtitle: 'Un instrumento real, arrastrable, en lugar de una captura.', columns: 2, blocks: ['tactile-dial', 'morph-pill'], badge: 'Interactivo' },
-      { kind: 'component-grid', title: 'Gestos y física', subtitle: 'Menús, mazos e imanes que responden al gesto con el mismo resorte.', columns: 3, blocks: ['radial-menu', 'inertia-deck', 'magnetic-button'] },
+      { kind: 'hero-split', title: 'Pruébalo ahora', subtitle: 'Un instrumento real, arrastrable, en lugar de una captura.', columns: 2, blocks: ['huddle', 'context-meter'], badge: 'Interactivo' },
+      { kind: 'component-grid', title: 'Gestos y física', subtitle: 'Menús, mazos e imanes que responden al gesto con el mismo resorte.', columns: 3, blocks: ['card-swap', 'wake-slider', 'asset-swap'] },
       { kind: 'control-deck', title: 'Afínalo a tu gusto', subtitle: 'Controles con peso y confirmaciones que se sienten.', columns: 2, blocks: ['elastic-slider', 'hold-button'] },
     ],
   },
   storefront: {
     recipeId: 'specimen-catalog', skin: 'tacto', headline: (n) => `${n}: tienda con tacto`,
     sections: [
-      { kind: 'hero-split', title: 'Producto destacado', subtitle: 'Explora el producto con gestos y ajusta lo que importa.', columns: 2, blocks: ['inertia-deck', 'tactile-dial'], badge: 'Nuevo' },
+      { kind: 'hero-split', title: 'Producto destacado', subtitle: 'Explora el producto con gestos y ajusta lo que importa.', columns: 2, blocks: ['card-swap', 'huddle'], badge: 'Nuevo' },
       { kind: 'component-grid', title: 'Elige a tu medida', subtitle: 'Valoraciones, rangos y confirmaciones claras.', columns: 3, blocks: ['rating', 'range-slider', 'hold-button'] },
       { kind: 'settings-panel', title: 'Pago y preferencias', subtitle: 'Opciones de envío y un pago con progreso visible.', columns: 2, blocks: ['spring-switch', 'progress-button'] },
     ],

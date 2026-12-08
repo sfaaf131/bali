@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guía para agentes de código que usan o modifican Tacto 2.0: 121 bloques React (78 propios y 43 de Bencho, MIT).
+Guía para agentes de código que usan o modifican Tacto 2.0: 116 bloques React (73 propios y 43 de Bencho, MIT).
 
 ## Descubrimiento
 

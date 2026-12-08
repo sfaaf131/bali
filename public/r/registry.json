@@ -184,12 +184,6 @@
       "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena."
     },
     {
-      "name": "inertia-deck",
-      "type": "registry:block",
-      "title": "Mazo con inercia",
-      "description": "Mazo de tarjetas que se arrastra y se lanza: un golpe rápido manda la de arriba al fondo y soltar antes la devuelve a su sitio."
-    },
-    {
       "name": "knob",
       "type": "registry:block",
       "title": "Perilla",
@@ -226,12 +220,6 @@
       "description": "Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo."
     },
     {
-      "name": "morph-pill",
-      "type": "registry:block",
-      "title": "Píldora de estado",
-      "description": "Cápsula que cambia de forma según lo que hace el agente: espera, analiza, pide permiso y muestra el resultado."
-    },
-    {
       "name": "pagination",
       "type": "registry:block",
       "title": "Paginación",
@@ -254,12 +242,6 @@
       "type": "registry:block",
       "title": "Caja de prompt",
       "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener."
-    },
-    {
-      "name": "radial-menu",
-      "type": "registry:block",
-      "title": "Menú radial",
-      "description": "Seis acciones que se abren en círculo alrededor de un botón: se eligen con clic, arrastrando y soltando, o con el teclado."
     },
     {
       "name": "range-slider",
@@ -376,12 +358,6 @@
       "description": "Píldora con las fuentes apiladas que se abre en una lista numerada."
     },
     {
-      "name": "split-diff-scrubber",
-      "type": "registry:block",
-      "title": "Revisión de diff",
-      "description": "Instrumento para revisar los cambios de un agente: acepta o descarta cada bloque y cambia entre cambios, antes y después."
-    },
-    {
       "name": "split-reveal",
       "type": "registry:block",
       "title": "Entrada por letras",
@@ -416,12 +392,6 @@
       "type": "registry:block",
       "title": "Sugerencias de prompt",
       "description": "Sugerencias que entran escalonadas; la elegida vuela a la caja de envío."
-    },
-    {
-      "name": "tactile-dial",
-      "type": "registry:block",
-      "title": "Dial con muescas",
-      "description": "Dial rotatorio de precisión con muescas mecánicas: se arrastra en círculo o en vertical, hace clic en cada muesca y se maneja con teclado."
     },
     {
       "name": "tags-input",

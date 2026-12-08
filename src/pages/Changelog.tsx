@@ -2,10 +2,9 @@ import { soundNames } from '../lib/sound'
 import { History } from 'lucide-react'
 
 const entries = [
-  { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: instrumento táctil, 5 bloques insignia y Tacto Lab', items: [
+  { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: identidad de diseño, servidor MCP y Tacto Lab', items: [
     'Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y radios de 14 px, con contraste WCAG AA en las cinco pieles.',
-    'Portada asimétrica con un instrumento interactivo: dial, píldora, menú radial y mazo, con el resorte global ajustable en vivo.',
-    '5 bloques insignia originales: Dial con muescas, Píldora de estado, Menú radial, Mazo con inercia y Revisión de diff. El catálogo suma 121 bloques: 78 propios y 43 de Bencho (MIT).',
+    'El catálogo suma 116 bloques: 73 propios y 43 de Bencho (MIT).',
     'Tacto Lab en /lab: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.',
     'Catálogo 2.0: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo / para buscar.',
     'Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.',

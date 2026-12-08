@@ -85,7 +85,7 @@ export const more: Builtin[] = [
     use: 'Rejillas de características y bentos.', avoid: 'Tarjetas con una sola acción principal ya destacada.',
   },
   {
-    slug: 'magnetic-button', flagship: true, file: 'MagneticButton', name: 'Botón magnético', category: 'Efectos', tier: 'gratis',
+    slug: 'magnetic-button', file: 'MagneticButton', name: 'Botón magnético', category: 'Efectos', tier: 'gratis',
     desc: 'Botón que se deja atraer por el cursor cuando está cerca.',
     controls: [c('strength', 'Fuerza', 5, 90, 1, 40, '%'), c('reach', 'Alcance', 40, 220, 5, 110, 'px')], sounds: ['pop'],
     motion: 'El botón se desplaza una fracción de la distancia al cursor y el contenido la mitad, lo que da profundidad. Vuelve con el resorte global.',
@@ -103,7 +103,7 @@ export const more: Builtin[] = [
     use: 'Listas de capacidades, clientes o integraciones.', avoid: 'Contenido que el usuario debe leer completo.',
   },
   {
-    slug: 'bar-chart', flagship: true, file: 'BarChart', name: 'Barras animadas', category: 'Datos', tier: 'gratis',
+    slug: 'bar-chart', file: 'BarChart', name: 'Barras animadas', category: 'Datos', tier: 'gratis',
     desc: 'Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.',
     controls: [c('bars', 'Barras', 4, 12, 1, 7), c('round', 'Redondeo', 0, 14, 1, 8, 'px')], sounds: ['tick', 'whoosh'],
     motion: 'Cada barra anima su altura con el resorte global y 30 ms de retraso respecto a la anterior.',

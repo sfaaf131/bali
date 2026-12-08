@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from 'react'
 
-export const DEFAULT_LAB = ['tactile-dial', 'morph-pill', 'prompt-box', 'split-diff-scrubber']
+export const DEFAULT_LAB = ['huddle', 'context-meter', 'stacked-bars', 'asset-swap']
 const KEY = 'tacto-lab-blocks'
 const MAX = 12
 

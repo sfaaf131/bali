@@ -66,20 +66,20 @@ test('stdio server runs a real MCP session', async () => {
     assert.equal(t.inputSchema.additionalProperties, false)
   }
 
-  const search = JSON.parse(body(await call(s, 'search_components', { query: 'dial' })))
-  assert.ok(search.results.some((r) => r.slug === 'tactile-dial'))
+  const search = JSON.parse(body(await call(s, 'search_components', { query: 'context' })))
+  assert.ok(search.results.some((r) => r.slug === 'context-meter'))
   assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Bencho', limit: 50 }))).total, 43)
   assert.equal((await call(s, 'search_components', { limit: 500 })).isError, true)
   assert.ok(JSON.parse(body(await call(s, 'search_components', { query: 'codigo' }))).results.length >= 2)
 
-  const component = JSON.parse(body(await call(s, 'get_component', { slug: 'tactile-dial' })))
-  assert.match(component.install, /^npx shadcn@latest add https?:\/\/.+\/r\/tactile-dial\.json$/)
-  assert.ok(component.files.find((f) => f.path === 'src/blocks/TactileDial.tsx').content.includes('export default function TactileDial'))
+  const component = JSON.parse(body(await call(s, 'get_component', { slug: 'prompt-box' })))
+  assert.match(component.install, /^npx shadcn@latest add https?:\/\/.+\/r\/prompt-box\.json$/)
+  assert.ok(component.files.find((f) => f.path === 'src/blocks/PromptBox.tsx').content.includes('export default function PromptBox'))
   assert.ok(component.files.some((f) => f.shared && f.content === undefined))
   assert.equal((await call(s, 'get_component', { slug: '../../package.json' })).isError, true)
   assert.equal((await call(s, 'get_component', { slug: 'no-existe' })).isError, true)
   assert.equal((await call(s, 'get_component', {})).isError, true)
-  assert.equal((await call(s, 'get_component', { slug: 'tactile-dial', extra: 1 })).isError, true)
+  assert.equal((await call(s, 'get_component', { slug: 'prompt-box', extra: 1 })).isError, true)
 
   const dtcg = JSON.parse(body(await call(s, 'get_design_system', { skin: 'tacto', format: 'dtcg' })))
   assert.equal(dtcg.$schema, 'https://www.designtokens.org/tr/2025.10/format/')
@@ -104,9 +104,9 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await call(s, 'inspect_design_consistency', { light: { muted: 'rojo' } })).isError, true)
   assert.equal((await call(s, 'inspect_design_consistency', { stiffness: -1 })).isError, true)
 
-  const brief = body(await call(s, 'export_design_context', { slugs: ['tactile-dial', 'morph-pill'], recipeId: 'agent-console', origin: 'https://ejemplo.dev' }))
-  assert.match(brief, /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/tactile-dial\.json https:\/\/ejemplo\.dev\/r\/morph-pill\.json/)
-  assert.ok(brief.includes('## Tokens') && brief.includes('Píldora de estado'))
+  const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'https://ejemplo.dev' }))
+  assert.match(brief, /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/context-meter\.json https:\/\/ejemplo\.dev\/r\/huddle\.json/)
+  assert.ok(brief.includes('## Tokens') && brief.includes('context-meter'))
   const compiled = JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'Un dashboard de métricas para una fintech', name: 'Fintech', includeFiles: true })))
   assert.equal(compiled.spec.archetype, 'dashboard')
   assert.equal(compiled.validation.valid, true)
@@ -128,14 +128,14 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await call(s, 'audit_existing_css', {})).isError, true)
   assert.equal((await call(s, 'audit_existing_css', { css: 'x'.repeat(20001) })).isError, true)
   assert.equal((await call(s, 'export_design_context', { slugs: [] })).isError, true)
-  assert.equal((await call(s, 'export_design_context', { slugs: ['tactile-dial', '../x'] })).isError, true)
+  assert.equal((await call(s, 'export_design_context', { slugs: ['context-meter', '../x'] })).isError, true)
   assert.equal((await s.send('tools/call', { name: 'borrar_todo', arguments: {} })).error.code, -32602)
 
   const list = (await s.send('resources/list')).result.resources
   assert.deepEqual(list.map((r) => r.uri), ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima'])
   const catalog = (await s.send('resources/read', { uri: 'tacto://catalog' })).result.contents[0]
   assert.equal(catalog.mimeType, 'application/json')
-  assert.equal(JSON.parse(catalog.text).total, 121)
+  assert.equal(JSON.parse(catalog.text).total, 116)
   assert.equal((await s.send('resources/read', { uri: 'tacto://llms' })).result.contents[0].mimeType, 'text/markdown')
   assert.equal(JSON.parse((await s.send('resources/read', { uri: 'tacto://dna/tacto' })).result.contents[0].text).$extensions['dev.tacto'].id, 'tacto')
   assert.equal((await s.send('resources/read', { uri: 'tacto://secreto' })).error.code, -32002)

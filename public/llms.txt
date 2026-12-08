@@ -21,7 +21,6 @@
 - [Hoja inferior](/b/drawer) (MIT): Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
 - [Menú de acciones](/b/dropdown-menu) (MIT): Menú contextual con atajos, entrada escalonada y acción destructiva separada.
 - [Paginación](/b/pagination) (MIT): Paginación compacta con indicador que se desliza y puntos suspensivos.
-- [Menú radial](/b/radial-menu) (MIT): Seis acciones que se abren en círculo alrededor de un botón: se eligen con clic, arrastrando y soltando, o con el teclado.
 - [Barra lateral plegable](/b/sidebar) (MIT): Barra lateral que se contrae a iconos, con indicador activo y contadores.
 - [Pestañas deslizantes](/b/slide-tabs) (MIT): Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.
 - [Lista reordenable](/b/sort-list) (MIT): Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.
@@ -40,12 +39,10 @@
 - [Acciones de respuesta](/b/feedback-bar) (MIT): Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
 - [Árbol de archivos](/b/file-tree) (MIT): Árbol plegable que marca los archivos que el agente modificó o creó.
 - [Selector de modelo](/b/model-picker) (MIT): Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.
-- [Píldora de estado](/b/morph-pill) (MIT): Cápsula que cambia de forma según lo que hace el agente: espera, analiza, pide permiso y muestra el resultado.
 - [Caja de prompt](/b/prompt-box) (MIT): Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.
 - [Razonamiento plegable](/b/reasoning) (MIT): Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al terminar.
 - [Versiones de respuesta](/b/response-pager) (MIT): Navegación entre respuestas regeneradas, con contador y puntos.
 - [Fuentes citadas](/b/sources) (MIT): Píldora con las fuentes apiladas que se abre en una lista numerada.
-- [Revisión de diff](/b/split-diff-scrubber) (MIT): Instrumento para revisar los cambios de un agente: acepta o descarta cada bloque y cambia entre cambios, antes y después.
 - [Texto en streaming](/b/stream-text) (MIT): Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.
 - [Sugerencias de prompt](/b/suggestions) (MIT): Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
 - [Terminal en vivo](/b/terminal) (MIT): Ventana de terminal que escribe el comando y va soltando la salida línea a línea.
@@ -108,7 +105,6 @@
 - [Rango doble](/b/range-slider) (MIT): Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
 - [Calificación](/b/rating) (MIT): Estrellas que se llenan escalonadas y describen la nota con una palabra.
 - [Interruptor con resorte](/b/spring-switch) (MIT): Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.
-- [Dial con muescas](/b/tactile-dial) (MIT): Dial rotatorio de precisión con muescas mecánicas: se arrastra en círculo o en vertical, hace clic en cada muesca y se maneja con teclado.
 - [Campo de etiquetas](/b/tags-input) (MIT): Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
 - [Código de un solo uso](/b/one-time-code) (Bencho, MIT): Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.
 - [Campo con etiqueta](/b/label-input) (Bencho, MIT): Un campo cuya etiqueta sube al borde superior cuando recibe el foco.
@@ -124,7 +120,6 @@
 - [Proporción](/b/aspect) (Bencho, MIT): Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
 
 ### Efectos
-- [Mazo con inercia](/b/inertia-deck) (MIT): Mazo de tarjetas que se arrastra y se lanza: un golpe rápido manda la de arriba al fondo y soltar antes la devuelve a su sitio.
 - [Botón magnético](/b/magnetic-button) (MIT): Botón que se deja atraer por el cursor cuando está cerca.
 - [Cinta continua](/b/marquee) (MIT): Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
 - [Tarjetas con foco](/b/spotlight-cards) (MIT): Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.

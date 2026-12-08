@@ -13,9 +13,9 @@ import { SpringCurve } from '../ui/widgets'
 
 const MAX = 12
 const kits: [string, string[]][] = [
-  ['Kit Agentes', ['morph-pill', 'prompt-box', 'tool-approval', 'split-diff-scrubber']],
-  ['Kit Táctil', ['tactile-dial', 'radial-menu', 'inertia-deck', 'elastic-slider']],
-  ['Kit Datos', ['bar-chart', 'line-chart', 'donut-chart', 'kpi-card']],
+  ['Kit Agentes', ['context-meter', 'voice-note', 'step-player', 'action-node']],
+  ['Kit Táctil', ['slide-confirm', 'liq-toggle', 'wake-slider', 'rolling-counter']],
+  ['Kit Datos', ['stacked-bars', 'asset-swap', 'todo-tower', 'palette']],
 ]
 const surfaces = [['grid', 'Cuadrícula'], ['light', 'Claro'], ['dark', 'Oscuro']] as const
 const widths = [['390', '390 px'], ['768', '768 px'], ['full', '100 %']] as const
@@ -181,7 +181,7 @@ export default function Lab() {
       {picking && (
         <div id="lab-picker" className="lab-picker" role="dialog" aria-label="Añadir bloque" onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closePicker() } }}>
           <div className="lab-picker-bar">
-            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 121 bloques…" aria-label="Buscar bloque para añadir" />
+            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 116 bloques…" aria-label="Buscar bloque para añadir" />
             <Segmented label="Origen" id="lab-origin" value={pickOrigin} options={[['todos', 'Todos'], ['tacto', 'Tacto'], ['bencho', 'Bencho']] as const} onChange={setPickOrigin} />
             <button type="button" className="tool" aria-label="Cerrar selector" onClick={closePicker}><X size={16} aria-hidden /></button>
           </div>

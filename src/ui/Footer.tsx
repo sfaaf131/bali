@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { blocks } from '../blocks'
 import { site } from '../lib/site'
 
 // Trama de puntos con forma de onda: el radio de cada punto sigue una señal, como un sonido dibujado.
@@ -27,8 +28,6 @@ function Pulse() {
   )
 }
 
-const flagship = [['tactile-dial', 'Dial con muescas'], ['morph-pill', 'Píldora de estado'], ['radial-menu', 'Menú radial'], ['inertia-deck', 'Mazo con inercia'], ['split-diff-scrubber', 'Revisión de diff'], ['prompt-box', 'Caja de prompt']]
-
 export default function Footer() {
   return (
     <footer className="footer">
@@ -39,7 +38,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Bloques</h2>
-          {flagship.map(([slug, name]) => <Link key={slug} to={`/b/${slug}`}>{name}</Link>)}
+          {blocks.slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
         </div>
         <div>
           <h2>Producto</h2>
