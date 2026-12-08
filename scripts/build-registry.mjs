@@ -1,42 +1,71 @@
 // Genera un registro compatible con shadcn en public/r a partir del código real de los bloques.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { posix } from 'node:path'
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8')
-const file = (path, target) => ({ path, type: 'registry:file', target, content: read(path) })
-const base = process.env.TACTO_URL ?? 'http://localhost:5173'
+const file = (path, content = read(path)) => ({ path, type: 'registry:file', target: path, content })
+const deployment = (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL
+const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
 
+const coreFiles = ['src/lib/feel.tsx', 'src/lib/sound.ts', 'src/lib/canvas.ts', 'src/blocks/blocks.css'].map((path) => file(path))
 write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: núcleo',
   description: 'Resorte global, sonidos sintetizados y estilos base de los bloques.',
   dependencies: ['motion', 'lucide-react'],
-  files: [file('src/lib/feel.tsx', 'src/lib/feel.tsx'), file('src/lib/sound.ts', 'src/lib/sound.ts'), file('src/lib/canvas.ts', 'src/lib/canvas.ts'), file('src/blocks/blocks.css', 'src/blocks/blocks.css')],
+  files: coreFiles,
 })
-const index = read('src/blocks/index.ts') + read('src/blocks/more.ts') + read('src/blocks/more2.ts')
+const catalog = read('src/blocks/index.ts')
+const replaced = new Set(catalog.match(/^const replaced = \[(.*)\]$/m)[1].matchAll(/'([^']+)'/g).map((m) => m[1]))
+const index = catalog + read('src/blocks/more.ts') + read('src/blocks/more2.ts')
 const items = []
+const vendor = 'src/vendor/bencho'
+const vendorRows = [...read('src/blocks/bencho.ts').matchAll(/^\s*\['([^']+)', '([^']+)', '([^']+)', '([^']+)', '([^']+)', '([^']+)'\],$/gm)]
+const vendorSlugs = new Set(vendorRows.map(([, slug]) => slug))
+if (vendorSlugs.size !== readdirSync(vendor, { withFileTypes: true }).filter((e) => e.isDirectory()).length) {
+  throw new Error('El registro no contiene todos los bloques de Bencho.')
+}
 for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const name = f.replace('.tsx', '')
   const m = index.match(new RegExp(`slug: '([^']+)', file: '${name}', name: '([^']+)'[^\\n]*\\n\\s*desc: '([^']+)'`))
   if (!m) continue
   const [, slug, title, description] = m
+  if (vendorSlugs.has(slug)) continue
   const meta = (k) => index.slice(m.index).match(new RegExp(`${k}: '((?:[^'\\\\]|\\\\.)*)'`))?.[1].replace(/\\'/g, "'") ?? ''
   const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: ['motion', 'lucide-react'], registryDependencies: [`${base}/r/core.json`], files: [file(`src/blocks/${f}`, `src/blocks/${f}`)] })
-  items.push({ name: slug, type: 'registry:block', title, description, ...info, code: read(`src/blocks/${f}`) })
+  const own = file(`src/blocks/${f}`)
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: ['motion', 'lucide-react'], files: [own, ...coreFiles] })
+  if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, code: own.content })
 }
-writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base, items: items.map(({ name, type, title, description }) => ({ name, type, title, description })) }, null, 2))
+const license = file(`${vendor}/LICENSE`)
+for (const [, slug, component, exportName, title, category, description] of vendorRows) {
+  const path = `${vendor}/${slug}/${component}.tsx`
+  const code = read(path)
+  const imports = [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
+  const dependencies = [...new Set(imports.filter((name) => !name.startsWith('.') && name !== 'react'))].sort()
+  const styles = imports.filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => {
+    const target = posix.join(posix.dirname(path), name)
+    return file(target)
+  })
+  const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) =>
+    `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
+  const meta = { origin: 'Bencho', license: 'MIT' }
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode), ...styles, license], meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', code, path, exportName, dependencies, meta })
+}
+writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/Sfaaf132/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
 
 const head = `# Tacto
 
-> Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un solo resorte global. Cada bloque es un archivo que se copia al proyecto.
+> Bloques React interactivos: bloques propios de Tacto y 43 bloques de Bencho bajo licencia MIT.
 
 ## Instalación
-- Con el registro: \`npx shadcn@latest add ${base}/r/<bloque>.json\` (instala también el núcleo).
-- A mano: \`npm install motion lucide-react\`, copiar \`src/lib/feel.tsx\`, \`src/lib/sound.ts\`, \`src/lib/canvas.ts\` y \`src/blocks/blocks.css\`; envolver la app en \`<FeelProvider>\`.
-- Los estilos usan variables CSS (\`--bg\`, \`--surface\`, \`--sunken\`, \`--ink\`, \`--muted\`, \`--line\`, \`--line-strong\`, \`--accent\`, \`--accent-ink\`, \`--ok\`, \`--bad\`) y clases con prefijo \`tb-\`.
+- Con el registro: \`npx shadcn@latest add ${base || '<origen del sitio>'}/r/<bloque>.json\`. Cada instalador incluye sus archivos compartidos.
+- Bloques propios: importa \`src/blocks/blocks.css\` y envuelve la app en \`<FeelProvider>\` de \`src/lib/feel.tsx\`. Sus estilos usan variables CSS de Tacto y clases con prefijo \`tb-\`.
+- Bloques de Bencho: el instalador incluye las dependencias, los estilos, el aviso MIT y las imágenes de ejemplo cuando corresponden. Usa las variables \`--bencho-*\` y \`class="dark"\` o \`data-theme="dark"\` para el tema oscuro.
 
-## Reglas para agentes
+## Reglas para agentes (bloques propios)
 - Usa \`useFeel().spring\` para toda transición con resorte; no escribas resortes propios.
 - Un sonido por interacción con \`play(nombre)\`. \`success\` y \`error\` solo en resultados.
 - No cambies los nombres de clases \`tb-\` ni fijes colores: usa las variables.
@@ -45,22 +74,26 @@ const head = `# Tacto
 const cats = [...new Set(items.map((i) => i.category))]
 writeFileSync('public/llms.txt', `${head}
 ## Bloques
-${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (${i.tier}): ${i.description}`).join('\n')}`).join('\n\n')}
+${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (${i.tier}${i.meta ? ' · Bencho, MIT' : ''}): ${i.description}`).join('\n')}`).join('\n\n')}
 
 ## Más
 - [Ficha completa de todos los bloques, con código](${base}/llms-full.txt)
 - [Índice del registro](${base}/r/registry.json)
+- [Aviso MIT de Bencho](${base}/licencias.txt)
 - MCP y skill: en desarrollo.
 `)
 writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
 Categoría: ${i.category} · Plan: ${i.tier}
 ${i.description}
-- Cuándo usarlo: ${i.use}
+${i.meta ? `- Origen: [Bencho](https://bencho.dev) · [MIT](${base}/licencias.txt)
+- Instalador con estilos y recursos: [${i.name}.json](${base}/r/${i.name}.json)
+- Uso: \`import { ${i.exportName} } from './${i.path.replace(/\.tsx$/, '')}'\`
+- Dependencias aparte de React: ${i.dependencies.join(', ') || 'ninguna'}` : `- Cuándo usarlo: ${i.use}
 - Cuándo no: ${i.avoid}
 - Movimiento: ${i.motion}
 - Accesibilidad: ${i.a11y}
-- Notas para el agente: ${i.ai}
+- Notas para el agente: ${i.ai}`}
 
 \`\`\`tsx
 ${i.code.trim()}

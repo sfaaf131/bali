@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "tacto",
-  "homepage": "http://localhost:5173",
+  "homepage": "https://github.com/Sfaaf132/bali",
   "items": [
     {
       "name": "accordion",
@@ -40,28 +40,10 @@
       "description": "Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos."
     },
     {
-      "name": "burst-like",
-      "type": "registry:block",
-      "title": "Me gusta con chispas",
-      "description": "Botón de reacción que lanza partículas al activarse y hace rodar el contador."
-    },
-    {
-      "name": "card-stack",
-      "type": "registry:block",
-      "title": "Pila de tarjetas",
-      "description": "Tarjetas apiladas que se descartan arrastrando y vuelven al fondo de la pila."
-    },
-    {
       "name": "chat-thread",
       "type": "registry:block",
       "title": "Hilo de chat",
       "description": "Conversación completa: escribe, envía y la respuesta llega palabra por palabra."
-    },
-    {
-      "name": "checklist",
-      "type": "registry:block",
-      "title": "Lista de verificación",
-      "description": "Casillas con check que se dibuja y texto que se tacha de izquierda a derecha."
     },
     {
       "name": "code-block",
@@ -76,22 +58,10 @@
       "description": "Campo que filtra una lista mientras escribes, con teclado y estado sin resultados."
     },
     {
-      "name": "compare-slider",
-      "type": "registry:block",
-      "title": "Comparador",
-      "description": "Dos versiones de una misma vista separadas por un tirador que se arrastra."
-    },
-    {
       "name": "confetti",
       "type": "registry:block",
       "title": "Confeti",
       "description": "Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento."
-    },
-    {
-      "name": "context-meter",
-      "type": "registry:block",
-      "title": "Medidor de contexto",
-      "description": "Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar."
     },
     {
       "name": "copy-field",
@@ -128,12 +98,6 @@
       "type": "registry:block",
       "title": "Revisión de cambios",
       "description": "Cambios del agente por archivo, con aceptar o rechazar cada bloque."
-    },
-    {
-      "name": "dock",
-      "type": "registry:block",
-      "title": "Barra con lupa",
-      "description": "Barra de accesos donde los iconos crecen según la cercanía del cursor."
     },
     {
       "name": "donut-chart",
@@ -256,18 +220,6 @@
       "description": "Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo."
     },
     {
-      "name": "number-stepper",
-      "type": "registry:block",
-      "title": "Contador de pasos",
-      "description": "Selector numérico donde el valor rueda en el sentido del cambio y se repite al mantener."
-    },
-    {
-      "name": "otp-field",
-      "type": "registry:block",
-      "title": "Campo de código",
-      "description": "Entrada de código de un solo uso con verificación, estado correcto y sacudida cuando no coincide."
-    },
-    {
       "name": "pagination",
       "type": "registry:block",
       "title": "Paginación",
@@ -388,12 +340,6 @@
       "description": "Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño."
     },
     {
-      "name": "slide-confirm",
-      "type": "registry:block",
-      "title": "Deslizar para confirmar",
-      "description": "Tirador que hay que arrastrar hasta el final para confirmar una acción."
-    },
-    {
       "name": "slide-tabs",
       "type": "registry:block",
       "title": "Pestañas deslizantes",
@@ -460,22 +406,10 @@
       "description": "Ventana de terminal que escribe el comando y va soltando la salida línea a línea."
     },
     {
-      "name": "tilt-card",
-      "type": "registry:block",
-      "title": "Tarjeta inclinable",
-      "description": "Tarjeta que rota en 3D hacia el cursor con un brillo que lo sigue."
-    },
-    {
       "name": "timeline",
       "type": "registry:block",
       "title": "Línea de tiempo",
       "description": "Eventos que aparecen en orden mientras la línea que los une se dibuja."
-    },
-    {
-      "name": "toast-stack",
-      "type": "registry:block",
-      "title": "Avisos apilados",
-      "description": "Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor."
     },
     {
       "name": "tool-approval",
@@ -506,6 +440,436 @@
       "type": "registry:block",
       "title": "Palabra rotativa",
       "description": "Frase donde una palabra gira en su propio hueco y el resto se reacomoda."
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:block",
+      "title": "Medidor de contexto",
+      "description": "La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "generate",
+      "type": "registry:block",
+      "title": "Generar imagen",
+      "description": "Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:block",
+      "title": "Nota de voz",
+      "description": "Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "step-player",
+      "type": "registry:block",
+      "title": "Reproductor de pasos",
+      "description": "Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "action-node",
+      "type": "registry:block",
+      "title": "Nodo de acción",
+      "description": "Tarjeta de un paso de automatización con sus controles plegados en la esquina.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "one-time-code",
+      "type": "registry:block",
+      "title": "Código de un solo uso",
+      "description": "Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "label-input",
+      "type": "registry:block",
+      "title": "Campo con etiqueta",
+      "description": "Un campo cuya etiqueta sube al borde superior cuando recibe el foco.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "slide-confirm",
+      "type": "registry:block",
+      "title": "Deslizar para confirmar",
+      "description": "Empuja el tirador; pasada la marca, termina el recorrido por sí solo.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "liq-toggle",
+      "type": "registry:block",
+      "title": "Interruptor líquido",
+      "description": "Un interruptor cuya gota se estira mientras cruza la pista.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "wake-slider",
+      "type": "registry:block",
+      "title": "Deslizador con estela",
+      "description": "Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "rolling-counter",
+      "type": "registry:block",
+      "title": "Contador rodante",
+      "description": "Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "time-scrubber",
+      "type": "registry:block",
+      "title": "Regla de tiempo",
+      "description": "Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "magnet-select",
+      "type": "registry:block",
+      "title": "Selector magnético",
+      "description": "Pulsa una opción y crece mientras empuja a las demás.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "picker",
+      "type": "registry:block",
+      "title": "Asignar personas",
+      "description": "Asigna personas desde una lista y sus caras se apilan en la píldora.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "checklist",
+      "type": "registry:block",
+      "title": "Lista de tareas",
+      "description": "Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "signature",
+      "type": "registry:block",
+      "title": "Firma",
+      "description": "Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "aspect",
+      "type": "registry:block",
+      "title": "Proporción",
+      "description": "Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "like",
+      "type": "registry:block",
+      "title": "Me gusta",
+      "description": "Pulsa el corazón y estalla mientras el contador sube un dígito.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "emoji-reactions",
+      "type": "registry:block",
+      "title": "Reacciones",
+      "description": "El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:block",
+      "title": "Pila de avisos",
+      "description": "Tres avisos apilados en el borde; al apuntarlos se separan en una lista.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "pull",
+      "type": "registry:block",
+      "title": "Tirar para actualizar",
+      "description": "Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "huddle",
+      "type": "registry:block",
+      "title": "Sala de voz",
+      "description": "Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "dock",
+      "type": "registry:block",
+      "title": "Barra con lupa",
+      "description": "Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "seek",
+      "type": "registry:block",
+      "title": "Búsqueda desplegable",
+      "description": "Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "liq-create",
+      "type": "registry:block",
+      "title": "Menú de crear",
+      "description": "Pulsa la píldora y se extiende en el menú de creación.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "sound",
+      "type": "registry:block",
+      "title": "Reproduciendo ahora",
+      "description": "Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "carousel",
+      "type": "registry:block",
+      "title": "Carrusel",
+      "description": "Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "stacked-bars",
+      "type": "registry:block",
+      "title": "Barras apiladas",
+      "description": "Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "asset-swap",
+      "type": "registry:block",
+      "title": "Intercambio de activos",
+      "description": "Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "todo-tower",
+      "type": "registry:block",
+      "title": "Torre de tareas",
+      "description": "Una lista de tareas apilada como ladrillos; quita una y el resto cae.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "palette",
+      "type": "registry:block",
+      "title": "Paleta",
+      "description": "Un conjunto de colores que combinan; pulsa para una paleta nueva.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "heat-word",
+      "type": "registry:block",
+      "title": "Mapa de calor",
+      "description": "Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "particles",
+      "type": "registry:block",
+      "title": "Partículas",
+      "description": "Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "ascii-wake",
+      "type": "registry:block",
+      "title": "Estela ASCII",
+      "description": "Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "card-swap",
+      "type": "registry:block",
+      "title": "Cambio de tarjetas",
+      "description": "Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:block",
+      "title": "Comparar imágenes",
+      "description": "Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "image-accordion",
+      "type": "registry:block",
+      "title": "Acordeón de imágenes",
+      "description": "Apunta a una imagen y se abre mientras sus vecinas ceden espacio.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "tilt",
+      "type": "registry:block",
+      "title": "Tarjeta inclinable",
+      "description": "Una tarjeta que se hunde bajo el cursor en vez de levantarse.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "glass-bubble",
+      "type": "registry:block",
+      "title": "Burbuja de vidrio",
+      "description": "Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "eye-tracker",
+      "type": "registry:block",
+      "title": "Ojos que siguen",
+      "description": "Dos ojos sobre un cubo suave que siguen el cursor por el bloque.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "drag-ball",
+      "type": "registry:block",
+      "title": "Bola arrastrable",
+      "description": "Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "slingshot",
+      "type": "registry:block",
+      "title": "Honda",
+      "description": "Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
+    },
+    {
+      "name": "folding-bill",
+      "type": "registry:block",
+      "title": "Billete plegable",
+      "description": "Un billete que puedes agarrar, arrastrar y doblar.",
+      "meta": {
+        "origin": "Bencho",
+        "license": "MIT"
+      }
     }
   ]
 }

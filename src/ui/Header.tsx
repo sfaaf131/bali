@@ -9,7 +9,7 @@ import { SkinPicker } from './bits'
 
 const nav = [['/bloques', 'Bloques'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs'], ['/precios', 'Precios'], ['/novedades', 'Novedades']]
 
-export function Logo() {
+function Logo() {
   return (
     <Link to="/" className="logo" aria-label="Tacto, inicio">
       <motion.span className="logo-mark" whileHover={{ rotate: 90 }} whileTap={{ scale: 0.85 }}><i /></motion.span>

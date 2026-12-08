@@ -1,16 +1,16 @@
-import { motion } from 'motion/react'
+import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { blocks, freeCount } from '../blocks'
-import { play, soundNames } from '../lib/sound'
+import { soundNames } from '../lib/sound'
 import { Eyebrow, Reveal } from '../ui/bits'
 
 const plans = [
-  { name: 'Libre', price: '$0', per: 'para siempre', blurb: 'Para probar el sistema en un proyecto real.', cta: 'Empezar gratis', items: [`${freeCount} bloques con código MIT`, 'Sistema de movimiento completo', `${soundNames.length} sonidos sintetizados`, 'llms.txt y prompts por bloque'] },
-  { name: 'Pro', price: '$89', per: 'pago único', blurb: 'Para quien construye productos con agentes.', cta: 'Obtener Pro', featured: true, items: [`Los ${blocks.length} bloques y los que vengan`, 'Servidor MCP con búsqueda de bloques (pronto)', 'Skill de diseño para tu agente (pronto)', 'Uso en proyectos de clientes sin límite', 'Actualizaciones de por vida'] },
-  { name: 'Equipo', price: '$299', per: 'pago único · 10 puestos', blurb: 'Para estudios y equipos de producto.', cta: 'Hablar con nosotros', items: ['Todo lo de Pro', '10 puestos con una sola licencia', 'Registro privado para tus propios bloques', 'Soporte prioritario'] },
+  { name: 'Libre', price: '$0', per: 'para siempre', blurb: 'Para probar el sistema en un proyecto real.', available: true, items: [`${freeCount} bloques con código MIT`, 'Sistema de movimiento completo', `${soundNames.length} sonidos sintetizados`, 'llms.txt y prompts por bloque'] },
+  { name: 'Pro', price: '$89', per: 'pago único', blurb: 'Para quien construye productos con agentes.', featured: true, items: [`Los ${blocks.length} bloques y los que vengan`, 'Servidor MCP con búsqueda de bloques (pronto)', 'Skill de diseño para tu agente (pronto)', 'Uso en proyectos de clientes sin límite', 'Actualizaciones de por vida'] },
+  { name: 'Equipo', price: '$299', per: 'pago único · 10 puestos', blurb: 'Para estudios y equipos de producto.', items: ['Todo lo de Pro', '10 puestos con una sola licencia', 'Registro privado para tus propios bloques', 'Soporte prioritario'] },
 ]
 
-export function Plans() {
+function Plans() {
   return (
     <div className="plans">
       {plans.map((p, i) => (
@@ -18,7 +18,7 @@ export function Plans() {
           <h3>{p.name}{p.featured && <span className="tag" data-tier="pro">Recomendado</span>}</h3>
           <p className="plan-price">{p.price}<span>{p.per}</span></p>
           <p className="muted">{p.blurb}</p>
-          <motion.button className={`btn ${p.featured ? 'btn-accent' : 'btn-solid'} full`} whileTap={{ scale: 0.97 }} onClick={() => play('pop')}>{p.cta}</motion.button>
+          {p.available ? <Link className="btn btn-solid full" to="/bloques">Explorar bloques</Link> : <p className="muted">Todavía no disponible</p>}
           <ul>{p.items.map((it) => <li key={it}><Check size={15} />{it}</li>)}</ul>
         </Reveal>
       ))}
@@ -33,7 +33,7 @@ export default function Pricing() {
       <h1 className="h1">Paga una vez. El código es <em>tuyo</em>.</h1>
       <p className="lead left">Sin suscripción. Copias el código a tu repositorio y no dependes de nosotros para que siga funcionando.</p>
       <Plans />
-      <p className="center-note">Devolución completa durante 14 días. Precios en dólares, sin impuestos.</p>
+      <p className="center-note">Los planes de pago todavía no están a la venta. Precios en dólares, sin impuestos.</p>
     </section>
   )
 }

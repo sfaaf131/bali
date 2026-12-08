@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { FEELS, useFeel } from '../lib/feel'
 import { play, soundNames, type SoundName } from '../lib/sound'
 
 // Simula el resorte activo para dibujar su curva real.
 export function SpringCurve() {
   const { feel, spring } = useFeel()
+  const reduced = useReducedMotion()
   const [run, setRun] = useState(0)
   const { path, settle } = useMemo(() => {
     const { stiffness, damping, mass } = FEELS[feel]
@@ -24,10 +25,10 @@ export function SpringCurve() {
     <div className="curve">
       <svg viewBox="0 0 260 110" preserveAspectRatio="none" aria-hidden>
         <line x1="0" x2="260" y1="32" y2="32" className="curve-target" />
-        <motion.path key={feel} d={path} className="curve-line" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: 'easeOut' }} />
+        <motion.path key={feel} d={path} className="curve-line" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: 'easeOut' }} />
       </svg>
       <div className="curve-track" onClick={() => setRun((r) => r + 1)}>
-        <motion.span key={run} className="curve-ball" initial={{ left: '0%' }} animate={{ left: 'calc(100% - 22px)' }} transition={spring} />
+        <motion.span key={run} className="curve-ball" initial={reduced ? false : { left: '0%' }} animate={{ left: 'calc(100% - 22px)' }} transition={spring} />
       </div>
       <dl className="curve-data">
         <div><dt>rigidez</dt><dd>{FEELS[feel].stiffness}</dd></div>

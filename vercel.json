@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run registry && npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!r/|assets/|llms.txt).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!r/|assets/|lab/|blocks/|crowd/|llms\\.txt|llms-full\\.txt|licencias\\.txt).*)", "destination": "/index.html" }]
 }

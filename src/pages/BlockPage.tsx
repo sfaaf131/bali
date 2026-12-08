@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
@@ -8,16 +8,24 @@ import { play } from '../lib/sound'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
+import BlockPreview from '../ui/BlockPreview'
 import { FEELS, useFeel } from '../lib/feel'
+import benchoLicense from '../vendor/bencho/LICENSE?raw'
+
+const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
+const licensed = (source: string) => `/*\n${benchoLicense.trim()}\n*/\n\n${source}`
 
 const prompt = (b: Block, src: Source) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
 
 Qué es: ${b.desc}
 Origen: ${b.origin}, licencia MIT. Conserva el aviso de licencia junto al código.
 
-Dependencias: npm install framer-motion lucide-react (y las que importe el archivo).
-Guarda los archivos en src/components/${b.dir}/ junto con bencho-tokens.css en la carpeta superior.
-Uso: import { ${b.exportName} } from '@/components/${b.dir}/${b.file}'
+Instalación (incluye las dependencias y los recursos): ${install(b)}
+Si copias a mano, guarda el .tsx y el .css en src/vendor/bencho/${b.dir}/ junto con bencho-tokens.css en la carpeta superior. Conserva este aviso en src/vendor/bencho/LICENSE:
+
+${benchoLicense.trim()}
+
+Uso: import { ${b.exportName} } from '@/vendor/bencho/${b.dir}/${b.file}'
 
 \`\`\`tsx
 ${src.code.trim()}
@@ -64,7 +72,6 @@ export default function BlockPage() {
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
-  const { Component } = block
   const usage = block.dir ? `<${block.exportName} />` : `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
   const source = src.code
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
@@ -90,9 +97,9 @@ export default function BlockPage() {
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
-              <motion.div key="vista" className={`stage${dark ? ' dark-scope' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
-                <motion.div className="stage-frame" data-slug={block.slug} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
-                  <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><Suspense fallback={null}><Component {...props} /></Suspense></motion.div>
+              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+                <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
+                  <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
                 </motion.div>
                 {width > 0 && <span className="stage-size">{width} px</span>}
               </motion.div>
@@ -101,10 +108,10 @@ export default function BlockPage() {
                 <div className="bench-file">
                   <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
-                  <CopyButton text={tab === 'codigo' ? source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" />
+                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" />
                 </div>
                 <Code max={520} lines>{tab === 'codigo' ? source : prompt(block, src)}</Code>
-                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={src.css!} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{src.css!}</Code></>}
+                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={licensed(src.css)} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{src.css}</Code></>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -159,13 +166,12 @@ export default function BlockPage() {
       <div className="sheet">
         <div className="sheet-col">
           <h2 className="h3">Instalación</h2>
-          {block.dir ? <><Command>npm install framer-motion lucide-react</Command><p className="muted">Copia el .tsx y el .css de la pestaña Código, más <code>bencho-tokens.css</code>. Código de {block.origin} bajo licencia MIT.</p></> : <><Command>{`npx shadcn@latest add @tacto/${block.slug}`}</Command>
-          <p className="muted">O copia el archivo y sus dependencias:</p>
-          <Command>npm install motion lucide-react</Command></>}
+          <Command>{install(block)}</Command>
+          <p className="muted">{block.dir ? 'Incluye las dependencias, los estilos y el aviso MIT de Bencho.' : 'Incluye los archivos del núcleo. Importa blocks.css y envuelve la app en FeelProvider.'}</p>
         </div>
         <div className="sheet-col">
           <h2 className="h3">Uso</h2>
-          <Code>{block.dir ? `import { ${block.exportName} } from '@/components/${block.dir}/${block.file}'\n\n${usage}` : `import ${block.file} from '@/blocks/${block.file}'\n\n${usage}`}</Code>
+          <Code>{block.dir ? `import { ${block.exportName} } from '@/vendor/bencho/${block.dir}/${block.file}'\n\n${usage}` : `import ${block.file} from '@/blocks/${block.file}'\n\n${usage}`}</Code>
         </div>
       </div>
       {block.controls.length > 0 && (

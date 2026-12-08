@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
 import Footer from './ui/Footer'
 import Home from './pages/Home'
+import { useFeel } from './lib/feel'
 const Catalog = lazy(() => import('./pages/Catalog'))
 const BlockPage = lazy(() => import('./pages/BlockPage'))
 const Sounds = lazy(() => import('./pages/Sounds'))
@@ -12,6 +13,8 @@ const Changelog = lazy(() => import('./pages/Changelog'))
 
 export default function App() {
   const { pathname, hash } = useLocation()
+  const { theme } = useFeel()
+  useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'oscuro') }, [theme])
   useEffect(() => {
     if (hash) document.querySelector(hash)?.scrollIntoView()
     else window.scrollTo(0, 0)

@@ -1,12 +1,10 @@
-import { lazy, type ComponentType } from 'react'
-import type { Def } from '.'
+import type { Block, BlockModule } from '.'
 
 // Bloques de Bencho (bencho.dev) publicados bajo licencia MIT. El código vive sin cambios en src/vendor/bencho.
 // Ver src/vendor/bencho/LICENSE.
-const mods = import.meta.glob('../vendor/bencho/*/*.tsx') as Record<string, () => Promise<Record<string, ComponentType>>>
-const load = (dir: string, file: string, name: string) => lazy(() => mods[`../vendor/bencho/${dir}/${file}.tsx`]().then((m) => ({ default: m[name] })))
+const mods = import.meta.glob<BlockModule>('../vendor/bencho/*/*.tsx')
 
-const rows: [slug: string, file: string, name: string, title: string, category: Def['category'], desc: string][] = [
+const rows: [slug: string, file: string, name: string, title: string, category: Block['category'], desc: string][] = [
   ['context-meter', 'ContextMeter', 'ContextMeter', 'Medidor de contexto', 'Agentes', 'La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.'],
   ['generate', 'Generate', 'Generate', 'Generar imagen', 'Agentes', 'Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.'],
   ['voice-note', 'VoiceNote', 'VoiceNote', 'Nota de voz', 'Agentes', 'Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.'],
@@ -52,8 +50,8 @@ const rows: [slug: string, file: string, name: string, title: string, category: 
   ['folding-bill', 'FoldingBill', 'FoldingBill', 'Billete plegable', 'Efectos', 'Un billete que puedes agarrar, arrastrar y doblar.'],
 ]
 
-export const bencho: Def[] = rows.map(([slug, file, name, title, category, desc]) => ({
+export const bencho: Block[] = rows.map(([slug, file, name, title, category, desc]) => ({
   slug, file, name: title, category, desc, tier: 'gratis', origin: 'Bencho', dir: slug, exportName: name,
-  Component: load(slug, file, name) as ComponentType<never>,
+  load: mods[`../vendor/bencho/${slug}/${file}.tsx`],
   controls: [], sounds: [], motion: '', a11y: '', ai: '', use: '', avoid: '',
 }))

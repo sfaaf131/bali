@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const rule = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\b(import|from|export|default|function|return|const|let|if|else|type|as|new|await|async|try|catch|typeof|null|true|false|undefined)\b|\b(\d+(?:\.\d+)?)\b|(<\/?[A-Za-z][\w.]*)/g
 
-export function highlight(src: string) {
+function highlight(src: string) {
   let out = '', last = 0
   for (const m of src.matchAll(rule)) {
     out += esc(src.slice(last, m.index))

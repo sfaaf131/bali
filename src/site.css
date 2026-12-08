@@ -29,32 +29,6 @@ main { overflow-x: clip; }
 @media (max-width: 940px) { .vs { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } .vs-grid > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; min-height: 150px; } .vs-grid > div:last-child { border-bottom: 0 !important; } }
 
-/* explorador de categorías */
-.explore { display: grid; grid-template-columns: 290px minmax(0, 1fr); border: 1px solid var(--line-strong); border-radius: calc(var(--r) + 6px); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
-.explore-list { display: grid; align-content: start; gap: 2px; padding: 12px; border-right: 1px solid var(--line); }
-.explore-item { position: relative; display: grid; grid-template-columns: 30px 1fr auto; align-items: baseline; gap: 6px; padding: 13px 14px; border-radius: var(--r-sm); text-align: left; color: var(--muted); transition: color 0.2s; }
-.explore-item > :not(.explore-on) { position: relative; }
-.explore-item:hover, .explore-item[aria-selected='true'] { color: var(--ink); }
-.explore-item strong { font: 600 19px var(--display); letter-spacing: -0.025em; }
-.explore-n, .explore-item small { font: 11px var(--mono); } .explore-item[aria-selected='true'] .explore-n { color: var(--accent); }
-.explore-on { position: absolute; inset: 0; border-radius: inherit; background: var(--sunken); overflow: hidden; }
-.explore-on i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent); transform-origin: 0 50%; }
-.explore-stage { display: flex; flex-direction: column; min-width: 0; }
-.explore-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 22px; border-bottom: 1px solid var(--line); }
-.explore-head p { font-size: 15px; color: var(--muted); } .explore-head a { flex: none; display: inline-flex; align-items: center; gap: 5px; }
-.explore-demo { flex: 1; min-height: 440px; display: grid; place-items: center; padding: 40px 24px; overflow: hidden; background: radial-gradient(var(--line-strong) 1px, transparent 1px) 0 0 / 20px 20px, var(--bg); }
-.explore-demo > div { width: 100%; display: grid; place-items: center; }
-.explore-picks { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-.explore-picks button { position: relative; flex: none; height: 32px; padding: 0 13px; border-radius: 99px; font-size: 13px; color: var(--muted); }
-.explore-picks button b { position: relative; font-weight: 500; } .explore-picks button[aria-pressed='true'] { color: var(--bg); }
-.explore-picks button > span { position: absolute; inset: 0; border-radius: inherit; background: var(--ink); }
-.explore-open { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 0 10px; font-size: 13px; font-weight: 500; }
-@media (max-width: 940px) {
-  .explore { grid-template-columns: minmax(0, 1fr); } .explore-list { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
-  .explore-item { flex: none; display: flex; padding: 9px 13px; } .explore-item strong { font-size: 15px; } .explore-n, .explore-item small, .explore-head a { display: none; } .explore-demo { min-height: 360px; padding: 28px 14px; }
-}
-
-
 /* código */
 .stage-frame[data-sized='true'] { outline: 1px dashed var(--line-strong); outline-offset: 14px; border-radius: 4px; }
 .stage-size { position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50% 0; font: 11px var(--mono); color: var(--muted); padding: 3px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
@@ -70,8 +44,8 @@ main { overflow-x: clip; }
 
 @media (min-width: 720px) {
 /* bloques pequeños: más presencia en tarjeta y ficha */
-.card:is([data-slug='typing-dots'], [data-slug='burst-like'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='number-stepper'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) .card-stage > div > * { zoom: 1.2; }
+.card:is([data-slug='typing-dots'], [data-slug='burst-like'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) .card-stage > div > * { zoom: 1.2; }
 .stage-frame > div > * { zoom: 1.12; }
 .stage-frame:is([data-slug^='section-'], [data-slug='confetti'], [data-slug='dialog'], [data-slug='drawer']) > div > * { zoom: 1; }
-.stage-frame:is([data-slug='typing-dots'], [data-slug='burst-like'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='number-stepper'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) > div > * { zoom: 1.4; }
+.stage-frame:is([data-slug='typing-dots'], [data-slug='burst-like'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) > div > * { zoom: 1.4; }
 }

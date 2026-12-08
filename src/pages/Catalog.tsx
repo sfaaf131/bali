@@ -42,7 +42,7 @@ export default function Catalog() {
           </div>
         </div>
         <div className="masonry" data-wide={shown.length > 0 && shown.every((b) => b.wide)}>
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false} mode="popLayout">
             {shown.map((b, i) => (
               <motion.div key={b.slug} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}><BlockCard block={b} index={i} /></motion.div>
             ))}

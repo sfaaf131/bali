@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useInView, useSpring, useTransform } from 'motion/react'
 import { ArrowUp, Check, ChevronRight, CircleDashed, Copy, FileCode2, FlaskConical, Folder, GitPullRequestArrow, Loader, MousePointer2, Pause, Play, ShieldCheck, Sparkles, TerminalSquare, ThumbsUp } from 'lucide-react'
 import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
@@ -37,7 +37,7 @@ function Count({ value }: { value: number }) {
 
 export default function Studio() {
   const { spring } = useFeel()
-  const still = useRef(typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches).current
+  const [still] = useState(() => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [step, setStep] = useState(still ? 4 : 0)
   const [typed, setTyped] = useState(still ? PROMPT.length : 0)
   const [approved, setApproved] = useState(still)
@@ -46,7 +46,9 @@ export default function Studio() {
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const approve = useRef<HTMLButtonElement>(null)
-  const paused = held || hover
+  const inView = useInView(root)
+  const paused = held || hover || !inView
+  const spinning = inView && !still
 
   const go = (n: number, manual = false) => {
     setStep(n); setTyped(n === 0 ? 0 : PROMPT.length); setApproved(n > 2)
@@ -76,7 +78,7 @@ export default function Studio() {
 
   const ctx = CONTEXT[step]
   return (
-    <div className="st dark-scope" ref={root} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} aria-label="Demostración en vivo: una sesión de agente hecha con bloques de Tacto">
+    <div className="st dark-scope" ref={root} data-in-view={inView} onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} aria-label="Demostración en vivo: una sesión de agente hecha con bloques de Tacto">
       <div className="st-bar">
         <span className="st-dots" aria-hidden><i /><i /><i /></span>
         <span className="st-title">sesión en vivo <b>hecha solo con bloques de Tacto</b></span>
@@ -91,7 +93,7 @@ export default function Studio() {
               <li key={s.name} data-on={!!s.live}>
                 {s.live && <motion.i layoutId="st-session" className="st-side-on" />}
                 <span className="st-ico">
-                  {s.live ? (step === 4 ? <Check size={13} /> : <motion.span animate={still ? {} : { rotate: 360 }} transition={{ repeat: Infinity, duration: 1.1, ease: 'linear' }}><Loader size={13} /></motion.span>) : s.done ? <Check size={13} /> : s.queued ? <CircleDashed size={13} /> : <Sparkles size={13} />}
+                  {s.live ? (step === 4 ? <Check size={13} /> : <motion.span animate={{ rotate: spinning ? 360 : 0 }} transition={spinning ? { repeat: Infinity, duration: 1.1, ease: 'linear' } : { duration: 0 }}><Loader size={13} /></motion.span>) : s.done ? <Check size={13} /> : s.queued ? <CircleDashed size={13} /> : <Sparkles size={13} />}
                 </span>
                 <span className="st-side-name">{s.name}</span>
                 {s.pct && <span className="st-side-bar"><i style={{ width: `${s.pct}%` }} /></span>}

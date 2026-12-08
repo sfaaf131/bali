@@ -1,5 +1,5 @@
 import { soundNames } from '../lib/sound'
-import { Eyebrow } from '../ui/bits'
+import { History } from 'lucide-react'
 
 const entries = [
   { v: '0.3.0', date: '7 de diciembre de 2026', title: 'De 50 a 84 bloques', items: ['Categoría nueva, Secciones: portada, funciones, testimonios, cifras, logos, llamado final y pie de página.', 'Respuesta pasa de 3 a 11 bloques: botón con progreso, esqueleto, aviso, tooltip, estado vacío, confeti y más.', 'Agentes suma hilo de chat, razonamiento plegable, bloque de código, selector de modelo, acciones y versiones de respuesta.', 'Navegación suma diálogo, hoja inferior, menú, paginación y barra lateral; Entradas suma rango doble, calendario, buscador, contraseña y lista.', 'Datos suma anillo, ranking en vivo y línea de tiempo.'] },
@@ -10,21 +10,26 @@ const next = ['Servidor MCP con búsqueda y entrega de bloques', 'Skill de dise�
 
 export default function Changelog() {
   return (
-    <section className="wrap page narrow">
-      <Eyebrow>Novedades</Eyebrow>
-      <h1 className="h1">Lo que cambió y lo que <em>viene</em></h1>
-      {entries.map((e) => (
-        <article key={e.v} className="log">
-          <header><span className="tag" data-tier="pro">v{e.v}</span><time>{e.date}</time></header>
-          <h2 className="h3">{e.title}</h2>
-          <ul>{e.items.map((i) => <li key={i}>{i}</li>)}</ul>
+    <section className="resource-page">
+      <header className="hero hero-sm resource-hero">
+        <span className="tag"><History size={14} /> Novedades</span>
+        <h1 className="display">Lo que cambió y lo que viene</h1>
+        <p className="lead">Nuevos bloques, mejoras de la librería y lo que está en desarrollo.</p>
+      </header>
+      <div className="wrap narrow release-list">
+        {entries.map((e) => (
+          <article key={e.v} className="log">
+            <header><span className="tag">v{e.v}</span><time dateTime="2026-12-07">{e.date}</time></header>
+            <h2 className="h3">{e.title}</h2>
+            <ul>{e.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          </article>
+        ))}
+        <article className="log">
+          <header><span className="tag" data-tier="soon">En desarrollo</span></header>
+          <h2 className="h3">Próximamente</h2>
+          <ul>{next.map((i) => <li key={i}>{i}</li>)}</ul>
         </article>
-      ))}
-      <article className="log">
-        <header><span className="tag" data-tier="soon">En desarrollo</span></header>
-        <h2 className="h3">Próximamente</h2>
-        <ul>{next.map((i) => <li key={i}>{i}</li>)}</ul>
-      </article>
+      </div>
     </section>
   )
 }

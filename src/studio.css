@@ -114,4 +114,6 @@
   .st-main { padding: 0 12px 12px; } .st-rail li span { font-size: 10.5px; } .st-rail { gap: 8px; padding: 10px; } .st-rail ol { gap: 5px; }
   .st-model, .st-tool-ask button:first-child { display: none; } .st { border-radius: 20px; } .st-bar .seg-item { padding: 0 9px; }
 }
+.st[data-in-view='false'] .st-title::before,
+.st[data-in-view='false'] :is(.st-caret, .st-think-head[data-busy='true']) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .st-title::before, .st-caret, .st-think-head[data-busy='true'] { animation: none; } }

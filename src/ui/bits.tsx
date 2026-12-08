@@ -1,25 +1,35 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, Copy } from 'lucide-react'
+import { Check, CircleAlert, Copy } from 'lucide-react'
 import { FEELS, SKINS, useFeel, type FeelName, type SkinName } from '../lib/feel'
 import { play } from '../lib/sound'
 
 export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true }: { text: string; label?: string; className?: string; icon?: boolean }) {
-  const [done, setDone] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(reset.current), [])
+  const message = status === 'copied' ? 'Copiado' : status === 'failed' ? 'No se pudo copiar' : label || 'Copiar comando'
   const copy = async () => {
-    try { await navigator.clipboard.writeText(text) } catch { /* portapapeles no disponible */ }
-    play('pop'); setDone(true); setTimeout(() => setDone(false), 1400)
+    clearTimeout(reset.current)
+    try {
+      await navigator.clipboard.writeText(text)
+      setStatus('copied')
+      play('pop')
+    } catch {
+      setStatus('failed')
+    }
+    reset.current = setTimeout(() => setStatus('idle'), 1800)
   }
   return (
-    <motion.button className={className} whileTap={{ scale: 0.96 }} onClick={copy} aria-live="polite">
+    <motion.button type="button" className={className} whileTap={{ scale: 0.96 }} onClick={copy} aria-live="polite" aria-label={message} title={label ? undefined : message}>
       {icon && (
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span key={String(done)} className="ico" initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }}>
-            {done ? <Check size={14} /> : <Copy size={14} />}
+          <motion.span key={status} className="ico" aria-hidden="true" initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }}>
+            {status === 'copied' ? <Check size={14} /> : status === 'failed' ? <CircleAlert size={14} /> : <Copy size={14} />}
           </motion.span>
         </AnimatePresence>
       )}
-      {done ? 'Copiado' : label}
+      {label && message}
     </motion.button>
   )
 }

@@ -19,6 +19,8 @@ npm run build
 - `src/pages/` — inicio, catálogo, ficha de bloque, sonidos, docs, precios, novedades.
 - `public/llms.txt`, `public/r/` — índice para agentes y registro.
 
+Los comandos de instalación que aparecen en el sitio usan el origen desde el que se abre la página. El registro incluye los archivos compartidos en cada instalador; no depende de un servidor local. Al regenerar los índices, define `TACTO_URL` para publicar enlaces absolutos fuera de Vercel (en Vercel se usa la URL del despliegue).
+
 ## Origen del código y licencias
 
 **Código de terceros:** `src/vendor/bencho/` contiene 43 bloques gratuitos de Bencho (bencho.dev), tomados sin cambios de su registro público y publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso de licencia está en `src/vendor/bencho/LICENSE` y debe conservarse. Las fotografías originales no se incluyen: las imágenes de `public/lab`, `public/crowd` y `public/blocks` son propias. El nombre y la marca Bencho no se usan para identificar a Tacto.
