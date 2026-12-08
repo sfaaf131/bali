@@ -54,7 +54,7 @@ export default function Docs() {
           <Code>{`import { play, setMuted } from '@/lib/sound'\n\nplay('success')   // tick, pop, on, off, success, error, send, whoosh, lift, drop\nsetMuted(true)    // se guarda en el navegador`}</Code>
 
           <h2 id="agentes" className="h3">Uso con agentes</h2>
-          <p>Cada ficha tiene un botón <b>Copiar prompt</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>
+          <p>Cada ficha tiene un botón <b>Copiar para agente</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>
           <Code>{`Lee ${window.location.origin}/llms.txt y agrega una caja de prompt\ncon aprobación de comandos usando los bloques de Tacto.`}</Code>
           <p>El servidor MCP y la skill instalable están en desarrollo; cuando salgan, el agente podrá buscar bloques por descripción sin salir del editor.</p>
 

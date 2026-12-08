@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
+import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, Check, CircleCheck, FlaskConical, Grid3x3, Monitor, Moon, Plus, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
 import { play } from '../lib/sound'
@@ -9,7 +9,8 @@ import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
 import BlockPreview from '../ui/BlockPreview'
-import { FEELS, useFeel } from '../lib/feel'
+import { useFeel, type SpringConfig } from '../lib/feel'
+import { useLabSlugs } from '../lib/lab'
 import benchoLicense from '../vendor/bencho/LICENSE?raw'
 
 const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
@@ -61,7 +62,15 @@ Guarda el archivo como src/blocks/${b.file}.tsx sin cambiar nombres de clases (p
 ${src.code.trim()}
 \`\`\``
 
-const tabs = [['vista', 'Vista previa'], ['codigo', 'Código'], ['agente', 'Lo que lee el agente']] as const
+const tabs = [['vista', 'Vista previa'], ['codigo', 'Código'], ['agente', 'Contexto agente']] as const
+
+const withSettings = (base: string, b: Block, props: Record<string, number> | null, spring: SpringConfig | null) => {
+  const extra = [
+    spring && `- Resorte personalizado (useFeel().setCustomSpring): { stiffness: ${Math.round(spring.stiffness)}, damping: ${Math.round(spring.damping)}, mass: ${+spring.mass.toFixed(1)} }`,
+    props && `- Propiedades ajustadas: ${b.controls.map((c) => `${c.key}={${props[c.key] ?? c.value}}`).join(' ')}`,
+  ].filter(Boolean)
+  return extra.length ? `${base}\n\nAjustes activos en el banco de pruebas:\n${extra.join('\n')}` : base
+}
 const sizes = [['movil', 390, Smartphone, 'Móvil'], ['tableta', 720, Tablet, 'Tableta'], ['todo', 0, Monitor, 'Completo']] as const
 
 export default function BlockPage() {
@@ -78,7 +87,10 @@ export default function BlockPage() {
 }
 
 function BlockBench({ block }: { block: Block }) {
-  const { feel, theme } = useFeel()
+  const { theme, springConfig, customSpring, setCustomSpring } = useFeel()
+  const [labSlugs, lab] = useLabSlugs()
+  const go = useNavigate()
+  const [grid, setGrid] = useState(true)
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('vista')
   const [size, setSize] = useState<(typeof sizes)[number][0]>('todo')
   const [dark, setDark] = useState(false)
@@ -99,6 +111,9 @@ function BlockBench({ block }: { block: Block }) {
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
+  const inLab = labSlugs.includes(block.slug)
+  const agentText = withSettings(prompt(block, src), block, changed ? props : null, customSpring)
+  const setSpring = (patch: Partial<SpringConfig>) => setCustomSpring({ ...springConfig, ...patch })
 
   return (
     <section className="block-page">
@@ -116,10 +131,13 @@ function BlockBench({ block }: { block: Block }) {
             <span className="bench-count">{String(i + 1).padStart(2, '0')} / {blocks.length}</span>
             <Link to={`/b/${prev.slug}`} className="round" aria-label={`Anterior: ${prev.name}`}><ArrowLeft size={16} /></Link>
             <Link to={`/b/${next.slug}`} className="round" aria-label={`Siguiente: ${next.name}`}><ArrowRight size={16} /></Link>
+            <button type="button" className="bench-lab" aria-pressed={inLab} onClick={() => { lab.toggle(block.slug); play(inLab ? 'off' : 'pop') }}>
+              {inLab ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}{inLab ? 'En Lab' : 'Lab'}
+            </button>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
-              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} data-grid={grid} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
                   <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
                 </motion.div>
@@ -129,10 +147,10 @@ function BlockBench({ block }: { block: Block }) {
               <motion.div key={tab} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <div className="bench-file">
                   <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
-                  <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
-                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : prompt(block, src)} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
+                  <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar para agente".'}</small>
+                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : agentText} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
                 </div>
-                <Code max={520} lines>{tab === 'codigo' ? source : prompt(block, src)}</Code>
+                <Code max={520} lines>{tab === 'codigo' ? source : agentText}</Code>
                 {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={licensed(src.css)} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
               </motion.div>
             )}
@@ -146,13 +164,14 @@ function BlockBench({ block }: { block: Block }) {
                   </button>
                 ))}
               </div>
+              <button type="button" className="round" aria-pressed={grid} aria-label="Mostrar cuadrícula técnica" title="Cuadrícula técnica" onClick={() => { setGrid(!grid); play('tick') }}><Grid3x3 size={15} aria-hidden /></button>
               {theme === 'claro' && <button type="button" className="round" aria-pressed={dark} aria-label="Probar sobre fondo oscuro" title="Probar sobre fondo oscuro" onClick={() => { setDark(!dark); play(dark ? 'off' : 'on') }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
               <button type="button" className="round" aria-label="Repetir la animación" title="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={15} /></button>
             </div>
           )}
         </div>
         <aside className="inspector">
-          <div className="inspector-head">{block.name}<span className="tag" data-tier="gratis">MIT</span></div>
+          <div className="inspector-head">{block.name}<span className="tag" data-tier="gratis">{block.origin ?? 'Tacto'} · MIT</span></div>
           {block.dir && <p className="inspector-note">Bloque de {block.origin} (MIT). Sus opciones se pasan como propiedades; están en el código.</p>}
           {!block.dir && block.controls.map((c) => (
             <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>
@@ -161,7 +180,17 @@ function BlockBench({ block }: { block: Block }) {
             </label>
           ))}
           <div className="knob-row knob-static"><span>Resorte</span><FeelPicker id="inspector" /></div>
-          <dl className="spring"><div><dt>rigidez</dt><dd>{FEELS[feel].stiffness}</dd></div><div><dt>amortig.</dt><dd>{FEELS[feel].damping}</dd></div><div><dt>masa</dt><dd>{FEELS[feel].mass}</dd></div></dl>
+          {([['Rigidez', 'stiffness', 120, 850, 10], ['Amortig.', 'damping', 8, 55, 1], ['Masa', 'mass', 0.5, 2.5, 0.1]] as const).map(([label, key, min, max, step]) => {
+            const v = Math.min(max, Math.max(min, springConfig[key]))
+            return (
+              <label key={key} className="knob-row" style={{ '--p': `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties}>
+                <span>{label}</span><output>{key === 'mass' ? v.toFixed(1) : Math.round(v)}</output>
+                <input type="range" min={min} max={max} step={step} value={key === 'mass' ? +v.toFixed(1) : Math.round(v)} onChange={(e) => setSpring({ [key]: Number(e.target.value) })} />
+              </label>
+            )
+          })}
+          <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
+          {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null); play('off') }}>Restablecer resorte</button>}
           {block.sounds.length > 0 && (
             <div className="knob-row knob-static">
               <span>Sonidos</span>
@@ -169,7 +198,10 @@ function BlockBench({ block }: { block: Block }) {
             </div>
           )}
           {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1); play('off') }}>Restablecer ajustes</button>}
-          <CopyButton text={prompt(block, src)} label="Copiar prompt" className="btn btn-solid full inspector-cta" disabled={!ready} />
+          <div className="inspector-actions">
+            <CopyButton text={agentText} label="Copiar para agente" className="btn btn-solid full inspector-cta" disabled={!ready} />
+            <button type="button" className="btn full" onClick={() => { lab.add(block.slug); play('pop'); go('/lab') }}><FlaskConical size={15} aria-hidden /> Abrir en Lab</button>
+          </div>
         </aside>
       </div>
 

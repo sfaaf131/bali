@@ -34,7 +34,7 @@ Los bloques de Bencho son autocontenidos: no necesitan `FeelProvider`, y cada in
 ### Con agentes de código
 
 - `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código.
-- Cada página de bloque tiene un botón **Copiar prompt** con el código, las dependencias y las reglas de uso.
+- Cada página de bloque tiene un botón **Copiar para agente** con el código, las dependencias y las reglas de uso.
 
 ## Desarrollo
 

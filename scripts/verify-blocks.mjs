@@ -102,10 +102,10 @@ await scenario('corrupted storage', async (page) => {
 
 await scenario('sounds volume 0', async (page) => {
   await page.goto(`${base}/sonidos`)
-  await page.waitForSelector('.pad')
-  await page.locator('input[type=range]').fill('0')
+  await page.waitForSelector('.key-pad')
+  await page.locator('.sound-tools input[type=range]').fill('0')
   check('sounds volume 0', (await page.locator('.sound-tools output').textContent()) === '0%', 'volume output is not 0%')
-  for (const pad of await page.locator('.pad').all()) await pad.click()
+  for (const pad of await page.locator('.key-pad').all()) await pad.click()
 })
 
 for (const theme of ['claro', 'oscuro']) {

@@ -4,11 +4,11 @@ import { Check, CircleAlert, Copy } from 'lucide-react'
 import { FEELS, SKINS, useFeel, type FeelName, type SkinName } from '../lib/feel'
 import { play } from '../lib/sound'
 
-export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true, disabled }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean }) {
+export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(reset.current), [])
-  const message = status === 'copied' ? 'Copiado' : status === 'failed' ? 'No se pudo copiar' : label || 'Copiar comando'
+  const message = status === 'copied' ? 'Copiado' : status === 'failed' ? 'No se pudo copiar' : label || (name ? `Copiar comando de ${name}` : 'Copiar comando')
   const copy = async () => {
     if (disabled) return
     clearTimeout(reset.current)
