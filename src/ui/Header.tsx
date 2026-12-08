@@ -3,11 +3,9 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { GitBranch, Menu, Moon, Search, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { useFeel } from '../lib/feel'
-import { useLabSlugs } from '../lib/lab'
 import { play } from '../lib/sound'
 import { site } from '../lib/site'
 import Palette from './Palette'
-import { SkinPicker } from './bits'
 
 const nav = [['/bloques', 'Bloques'], ['/create', 'Create'], ['/lab', 'Lab'], ['/dna', 'DNA'], ['/sonidos', 'Sonidos'], ['/docs', 'Docs']]
 const mobileNav = [...nav, ['/open-source', 'Open source']]
@@ -16,7 +14,7 @@ function Logo() {
   return (
     <Link to="/" className="logo" title="Tacto, inicio">
       <motion.span className="logo-mark" whileHover={{ rotate: 90 }} whileTap={{ scale: 0.85 }}><i /></motion.span>
-      tacto<span className="logo-ver" aria-hidden="true">2.0</span>
+      tacto
     </Link>
   )
 }
@@ -29,9 +27,8 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const navOpen = openedAtPath === pathname
-  const [labSlugs] = useLabSlugs()
   const link = ([to, label]: string[]) => (
-    <NavLink key={to} to={to}>{label}{to === '/lab' && labSlugs.length > 0 && <b className="nav-count" aria-label={`${labSlugs.length} bloques en el Lab`}>{labSlugs.length}</b>}</NavLink>
+    <NavLink key={to} to={to}>{label}</NavLink>
   )
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o) } }
@@ -57,7 +54,6 @@ export default function Header() {
             <Search size={14} /> <span>Buscar bloques</span> <kbd>Ctrl K</kbd>
           </button>
           <div className="header-tools">
-            <SkinPicker id="header" />
             <button type="button" className="tool" aria-label={muted ? 'Activar sonidos' : 'Silenciar sonidos'} onClick={() => { toggleMuted(); if (muted) setTimeout(() => play('on'), 0) }}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>

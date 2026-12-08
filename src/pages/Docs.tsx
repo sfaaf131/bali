@@ -29,7 +29,7 @@ export default function Docs() {
 
           <h2 id="tema" className="h3">Tema y colores</h2>
           <p>Los bloques propios leen variables CSS. Cámbialas para adaptar los estilos a tus temas claro y oscuro.</p>
-          <Code>{`:root {\n  --bg: #f4f2ec;      /* fondo de página */\n  --surface: #fdfcfa; /* tarjetas */\n  --panel: #eae6dc;   /* paneles */\n  --sunken: #e4dfd4;  /* pistas y campos */\n  --ink: #141311;     /* texto y botones sólidos */\n  --muted: #57544c;   /* texto secundario */\n  --line: #d8d3c6;    /* bordes */\n  --accent: #e8481c;  /* un solo color de acento */\n  --ok: #116e43;\n  --bad: #c42b24;\n}`}</Code>
+          <Code>{`:root {\n  --bg: #ffffff;      /* fondo de página */\n  --surface: #ffffff; /* superficies */\n  --panel: #f5f5f7;   /* planos perla */\n  --sunken: #ededf0;  /* pistas y campos */\n  --ink: #0f1012;     /* texto y botones sólidos */\n  --muted: #5c5f66;   /* texto secundario */\n  --line: rgba(15, 16, 18, 0.08); /* líneas finas */\n  --accent: #ff4f1f;  /* un solo color de acento */\n  --ok: #137347;\n  --bad: #c92a2a;\n}`}</Code>
           <div className="swatches">{['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'accent', 'ok', 'bad'].map((s) => <span key={s}><i style={{ background: `var(--${s})` }} />--{s}</span>)}</div>
 
           <h2 id="movimiento" className="h3">Sistema de movimiento</h2>

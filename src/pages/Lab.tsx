@@ -62,7 +62,7 @@ export default function Lab() {
   const [slugs, lab] = useLabSlugs()
   const { theme, toggleTheme, skin, feel, muted, toggleMuted, springConfig, customSpring, setCustomSpring } = useFeel()
   const [cols, setCols] = useState<'1' | '2' | '3'>(() => (['1', '2', '3'].includes(params.get('cols') ?? '') ? (params.get('cols') as '1' | '2' | '3') : '2'))
-  const [surface, setSurface] = useState<Surface>(() => (['grid', 'light', 'dark'].includes(params.get('surface') ?? '') ? (params.get('surface') as Surface) : 'grid'))
+  const [surface, setSurface] = useState<Surface>(() => (['grid', 'light', 'dark'].includes(params.get('surface') ?? '') ? (params.get('surface') as Surface) : 'light'))
   const [width, setWidth] = useState<Width>('full')
   const [wide, setWide] = useState<Record<string, boolean>>({})
   const [runs, setRuns] = useState<Record<string, number>>({})

@@ -1,9 +1,8 @@
 import { Suspense, lazy, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, Plus } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import TactileDial from '../blocks/TactileDial'
 import { FEELS, useFeel, type FeelName } from '../lib/feel'
-import { useLabSlugs } from '../lib/lab'
 import { play } from '../lib/sound'
 
 const MorphPill = lazy(() => import('../blocks/MorphPill'))
@@ -11,10 +10,10 @@ const RadialMenu = lazy(() => import('../blocks/RadialMenu'))
 const InertiaDeck = lazy(() => import('../blocks/InertiaDeck'))
 
 const tabs = [
-  { slug: 'tactile-dial', label: '01 Dial', name: 'Dial con muescas' },
-  { slug: 'morph-pill', label: '02 Píldora', name: 'Píldora de estado' },
-  { slug: 'radial-menu', label: '03 Radial', name: 'Menú radial' },
-  { slug: 'inertia-deck', label: '04 Mazo', name: 'Mazo con inercia' },
+  { slug: 'tactile-dial', label: 'Dial', name: 'Dial con muescas' },
+  { slug: 'morph-pill', label: 'Píldora', name: 'Píldora de estado' },
+  { slug: 'radial-menu', label: 'Radial', name: 'Menú radial' },
+  { slug: 'inertia-deck', label: 'Mazo', name: 'Mazo con inercia' },
 ] as const
 
 function Instrument({ slug }: { slug: string }) {
@@ -45,12 +44,10 @@ function Impulse({ stiffness, damping, mass }: { stiffness: number; damping: num
 
 export default function HeroInstrument() {
   const { feel, setFeel, springConfig, customSpring, setCustomSpring } = useFeel()
-  const [labSlugs, lab] = useLabSlugs()
   const [active, setActive] = useState(0)
   const id = useId()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   const current = tabs[active]
-  const inLab = labSlugs.includes(current.slug)
 
   const pick = (i: number) => { setActive(i); play('tick') }
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -73,14 +70,7 @@ export default function HeroInstrument() {
             >{t.label}</button>
           ))}
         </div>
-        <div className="hi-actions">
-          <button
-            type="button" className="hi-lab" aria-pressed={inLab}
-            aria-label={inLab ? `Quitar ${current.name} del Lab` : `Añadir ${current.name} al Lab`}
-            onClick={() => { lab.toggle(current.slug); play(inLab ? 'off' : 'pop') }}
-          >{inLab ? <Check size={13} aria-hidden /> : <Plus size={13} aria-hidden />} Lab</button>
-          <Link to={`/b/${current.slug}`} className="hi-link">Ficha ↗</Link>
-        </div>
+        <Link to={`/b/${current.slug}`} className="hi-link" aria-label={`Abrir ${current.name}`} title="Abrir y ajustar"><ArrowUpRight size={15} aria-hidden /></Link>
       </div>
       <div className="hi-bay" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`}>
         <Suspense fallback={<span className="hi-wait" aria-hidden />}>
@@ -96,10 +86,6 @@ export default function HeroInstrument() {
         <label className="hi-slider" style={{ '--p': pct(springConfig.stiffness, 120, 850) } as React.CSSProperties}>
           <span>Rigidez</span><output>{Math.round(springConfig.stiffness)}</output>
           <input type="range" min={120} max={850} step={10} value={Math.min(850, Math.max(120, Math.round(springConfig.stiffness)))} onChange={(e) => setCustomSpring({ ...springConfig, stiffness: +e.target.value })} />
-        </label>
-        <label className="hi-slider" style={{ '--p': pct(springConfig.damping, 8, 55) } as React.CSSProperties}>
-          <span>Amortig.</span><output>{Math.round(springConfig.damping)}</output>
-          <input type="range" min={8} max={55} step={1} value={Math.min(55, Math.max(8, Math.round(springConfig.damping)))} onChange={(e) => setCustomSpring({ ...springConfig, damping: +e.target.value })} />
         </label>
         <div className="hi-telemetry">
           <Impulse {...springConfig} />

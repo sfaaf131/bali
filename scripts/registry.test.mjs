@@ -147,7 +147,7 @@ test('dna.json is a W3C DTCG token file and recipes.json lists curated layouts',
     }
   }
   assert.ok(dna.fontFamily.display.$value.length > 0)
-  assert.deepEqual(dna.dimension.radius.$value, { value: 14, unit: 'px' })
+  assert.deepEqual(dna.dimension.radius.$value, { value: 22, unit: 'px' })
   assert.equal(dna.$extensions['dev.tacto'].id, 'tacto')
   const presets = registry('dna-presets')
   assert.deepEqual(Object.keys(presets), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])

@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { blocks, bySlug, type Block } from '../blocks'
 import { play } from '../lib/sound'
-import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
 import HeroInstrument from '../ui/HeroInstrument'
 import { Command } from '../ui/bits'
@@ -23,7 +22,6 @@ const faqs = [
 ]
 
 const specimens = ['split-diff-scrubber', 'prompt-box', 'tool-approval', 'hold-button', 'elastic-slider', 'magnetic-button', 'voice-orb', 'bar-chart', 'sort-list']
-const agents = ['Claude Code', 'Cursor', 'Codex', 'Devin']
 
 export default function Home() {
   const [faq, setFaq] = useState<number | null>(null)
@@ -32,18 +30,16 @@ export default function Home() {
     <>
       <section className="hero-split wrap-wide">
         <div className="hero-copy">
-          <span className="hero-badge"><span className="eyebrow-dot" aria-hidden="true" /> OPEN SOURCE · MIT · {blocks.length} BLOQUES · 0 KB AUDIO</span>
+          <span className="hero-badge">Open source · MIT</span>
           <motion.h1 className="hero-title" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>Interfaces que se sienten al tacto.</motion.h1>
-          <p className="hero-sub">La capa de inteligencia de diseño open source para software hecho con IA: componentes con física real, una identidad de diseño portable y un compilador que va de la intención al código.</p>
+          <p className="hero-sub">La capa de inteligencia de diseño open source para software hecho con IA. Componentes con física real, una identidad portable y un compilador de la intención al código.</p>
           <div className="hero-actions">
-            <Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar {blocks.length} bloques</Link>
-            <Link to="/create" className="btn">Abrir Create</Link>
-            <a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">GitHub</a>
+            <Link to="/bloques" className="btn btn-solid" onClick={() => play('pop')}>Explorar bloques</Link>
+            <Link to="/create" className="btn btn-soft">Abrir Create</Link>
           </div>
           <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/tactile-dial.json`}</Command></div>
           <p className="hero-endpoints">
-            <span>{agents.join(' · ')}</span>
-            <span><a href="/llms.txt">/llms.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a> · <Link to="/open-source">Open source (MIT)</Link></span>
+            <a href="/llms.txt">/llms.txt</a><a href="/r/catalog.json">/r/catalog.json</a><a href="/api/mcp">/api/mcp</a>
           </p>
         </div>
         <HeroInstrument />
@@ -51,59 +47,43 @@ export default function Home() {
 
       <section className="wrap-wide section" aria-labelledby="originales">
         <header className="section-head">
-          <div>
-            <span className="section-index">01 / ORIGINALES DE TACTO</span>
-            <h2 id="originales">Diseñados desde cero para responder al gesto</h2>
-          </div>
+          <h2 id="originales">Hechos para responder al tacto</h2>
           <nav className="section-jump" aria-label="Filtrar por origen">
-            <Link to="/bloques?origen=tacto">Ver los {own} propios</Link>
-            <Link to="/bloques?origen=bencho">Bencho MIT ({vendored})</Link>
+            <Link to="/bloques?origen=tacto">{own} originales</Link>
+            <Link to="/bloques?origen=bencho">{vendored} Bencho MIT</Link>
+            <Link to="/bloques">Ver todos →</Link>
           </nav>
         </header>
         <div className="specimen-grid">
           {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} compact />)}
         </div>
-        <div className="section-cta">
-          <Link to="/bloques" className="btn btn-solid" onClick={() => play('tick')}>Explorar los {blocks.length} bloques</Link>
-          <Link to="/lab" className="btn">Abrir Tacto Lab</Link>
-        </div>
       </section>
 
       <section className="wrap-wide section" aria-labelledby="plataforma">
         <header className="section-head">
-          <div>
-            <span className="section-index">02 / PLATAFORMA DE DISEÑO</span>
-            <h2 id="plataforma">De la intención al código, con la misma identidad</h2>
-          </div>
+          <h2 id="plataforma">De la intención al código, con una sola identidad</h2>
         </header>
         <div className="platform-grid">
           <article className="spec-panel">
             <h3>Tacto Create</h3>
-            <p>Compilador de diseño: describes una aplicación y obtiene tres direcciones, una <code>TactoSpec</code> editable con deshacer y rehacer, y cinco archivos reales. Todo en tu navegador, a $0.</p>
+            <p>Describe una aplicación y obtén tres direcciones, una <code>TactoSpec</code> editable con deshacer y rehacer, y cinco archivos reales. Todo en tu navegador, a $0.</p>
             <p className="spec-flow">Intención → TactoSpec → Código</p>
-            <Link to="/create" className="btn btn-solid btn-sm">Abrir Tacto Create</Link>
+            <Link to="/create" className="spec-link">Abrir Create →</Link>
           </article>
           <article className="spec-panel">
             <h3>Tacto Lab</h3>
             <p>Combina bloques reales, ajusta la física de resortes y el tema en vivo, y exporta JSX, tokens CSS o contexto completo para tu agente.</p>
-            <Link to="/lab" className="btn btn-solid btn-sm">Abrir Tacto Lab</Link>
+            <Link to="/lab" className="spec-link">Abrir Lab →</Link>
           </article>
           <article className="spec-panel">
             <h3>Tacto DNA y MCP</h3>
             <p>Identidad de diseño en W3C DTCG 2025.10 y un servidor MCP de solo lectura con nueve herramientas (<code>/api/mcp</code> y stdio). <code>npm run vision</code> y <code>npm run upgrade-audit</code> auditan tu código.</p>
-            <ul className="spec-links">
-              <li><Link to="/dna">/dna</Link></li>
-              <li><a href="/r/dna.json">/r/dna.json</a></li>
-              <li><a href="/r/catalog.json">/r/catalog.json</a></li>
-              <li><a href="/llms.txt">/llms.txt</a></li>
-              <li><Link to="/docs#agentes">/docs#agentes</Link></li>
-            </ul>
+            <Link to="/dna" className="spec-link">Abrir DNA →</Link>
           </article>
         </div>
       </section>
 
       <section className="faq" aria-labelledby="preguntas">
-        <span className="section-index">03 / PREGUNTAS</span>
         <h2 id="preguntas">Preguntas frecuentes</h2>
         {faqs.map(([q, a], i) => (
           <div key={q} className="faq-item" data-open={faq === i}>
