@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
@@ -21,7 +21,7 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   }, [shown])
   return (
     <article className="card" data-slug={block.slug} data-wide={block.wide} ref={ref} style={block.wide ? undefined : { minHeight: heights[index % heights.length] }}>
-      <div className="card-stage">{seen && <motion.div initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}><Component {...defaults(block)} /></motion.div>}</div>
+      <div className="card-stage">{seen && <motion.div initial={{ opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}><Suspense fallback={null}><Component {...defaults(block)} /></Suspense></motion.div>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}{block.tier === 'pro' && <small>Pro</small>}</Link>
         <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>

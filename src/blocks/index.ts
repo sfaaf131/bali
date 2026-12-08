@@ -17,6 +17,7 @@ import SortList from './SortList'
 import AgentSteps from './AgentSteps'
 import { more } from './more'
 import { more2 } from './more2'
+import { bencho } from './bencho'
 
 
 export type Control = { key: string; label: string; min: number; max: number; step: number; value: number; unit?: string }
@@ -25,6 +26,7 @@ export type Block = {
   slug: string; file: string; name: string; desc: string; category: Category; tier: 'gratis' | 'pro'
   Component: ComponentType<Record<string, number>>
   wide?: boolean
+  origin?: string; dir?: string; exportName?: string
   controls: Control[]; sounds: SoundName[]
   motion: string; a11y: string; ai: string; use: string; avoid: string
 }
@@ -171,7 +173,9 @@ const defs: Def[] = [
 ]
 
 const order: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación', 'Datos', 'Texto', 'Fondos', 'Efectos', 'Secciones']
-export const blocks: Block[] = [...defs, ...more, ...more2].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category)).map((d) => ({
+// Los bloques propios que tienen un equivalente mejor en el código abierto importado salen del catálogo.
+const replaced = ['context-meter', 'dock', 'slide-confirm', 'toast-stack', 'checklist', 'burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']
+export const blocks: Block[] = [...bencho, ...[...defs, ...more, ...more2].filter((d) => !replaced.includes(d.slug))].sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category)).map((d) => ({
   ...d,
   Component: d.Component as unknown as ComponentType<Record<string, number>>,
 }))
@@ -187,7 +191,7 @@ export const blurbs: Record<Category, string> = {
   Efectos: 'Detalles de cursor y profundidad para las piezas destacadas.',
   Secciones: 'Partes completas de una página, listas para cambiarles el texto.',
 }
-export const featured = ['chat-thread', 'voice-orb', 'line-chart', 'tool-approval', 'aurora', 'knob', 'diff-view', 'word-rotate', 'date-picker', 'tilt-card', 'context-meter', 'donut-chart', 'slide-confirm', 'code-block', 'dock', 'dot-field', 'password-field', 'activity-pill', 'kpi-card', 'rank-bars', 'dialog', 'count-ticker', 'reasoning', 'progress-button']
+export const featured = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'tool-approval', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'chat-thread', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'diff-view', 'ascii-wake']
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'gratis').length

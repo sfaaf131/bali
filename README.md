@@ -21,7 +21,9 @@ npm run build
 
 ## Origen del código y licencias
 
-Todo el código, los textos, el nombre, el logotipo y los sonidos de este repositorio se escribieron desde cero para este proyecto. No se copió código, texto, marca ni recurso gráfico o de audio de otras librerías; solo se tomaron ideas generales de producto (catálogo de demos vivos, ficha por componente, sistema de movimiento, entrega a agentes), que no son protegibles.
+**Código de terceros:** `src/vendor/bencho/` contiene 43 bloques gratuitos de Bencho (bencho.dev), tomados sin cambios de su registro público y publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso de licencia está en `src/vendor/bencho/LICENSE` y debe conservarse. Las fotografías originales no se incluyen: las imágenes de `public/lab`, `public/crowd` y `public/blocks` son propias. El nombre y la marca Bencho no se usan para identificar a Tacto.
+
+Salvo el código de terceros indicado arriba, el código, los textos, el nombre, el logotipo y los sonidos de este repositorio se escribieron desde cero para este proyecto. Fuera de eso no se copió código, texto, marca ni recurso gráfico o de audio de otras librerías; solo se tomaron ideas generales de producto (catálogo de demos vivos, ficha por componente, sistema de movimiento, entrega a agentes), que no son protegibles.
 
 Dependencias de terceros: React, React Router, Motion y Lucide (MIT/ISC). Tipografías de Google Fonts bajo SIL Open Font License: Bricolage Grotesque, Geist, Geist Mono e Instrument Serif.
 

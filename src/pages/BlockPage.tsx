@@ -1,16 +1,31 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Volume2, Waves } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
-import { sourceOf } from '../blocks/sources'
+import { sourceOf, styleOf } from '../blocks/sources'
 import { play } from '../lib/sound'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import BlockCard from '../ui/BlockCard'
 import { FEELS, useFeel } from '../lib/feel'
 
-const prompt = (b: Block) => `Agrega el bloque "${b.name}" de Tacto a este proyecto.
+const prompt = (b: Block) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
+
+Qué es: ${b.desc}
+Origen: ${b.origin}, licencia MIT. Conserva el aviso de licencia junto al código.
+
+Dependencias: npm install framer-motion lucide-react (y las que importe el archivo).
+Guarda los archivos en src/components/${b.dir}/ junto con bencho-tokens.css en la carpeta superior.
+Uso: import { ${b.exportName} } from '@/components/${b.dir}/${b.file}'
+
+\`\`\`tsx
+${sourceOf(b).trim()}
+\`\`\`
+
+\`\`\`css
+${styleOf(b)?.trim()}
+\`\`\`` : `Agrega el bloque "${b.name}" de Tacto a este proyecto.
 
 Qué es: ${b.desc}
 Cuándo usarlo: ${b.use}
@@ -43,7 +58,7 @@ export default function BlockPage() {
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
   const { Component } = block
-  const usage = `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
+  const usage = block.dir ? `<${block.exportName} />` : `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
   const source = sourceOf(block)
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
@@ -70,18 +85,19 @@ export default function BlockPage() {
             {tab === 'vista' ? (
               <motion.div key="vista" className={`stage${dark ? ' dark-scope' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
-                  <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><Component {...props} /></motion.div>
+                  <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><Suspense fallback={null}><Component {...props} /></Suspense></motion.div>
                 </motion.div>
                 {width > 0 && <span className="stage-size">{width} px</span>}
               </motion.div>
             ) : (
               <motion.div key={tab} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <div className="bench-file">
-                  <span>{tab === 'codigo' ? `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
+                  <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar prompt".'}</small>
                   <CopyButton text={tab === 'codigo' ? source : prompt(block)} label="Copiar" className="btn btn-sm bench-copy" />
                 </div>
                 <Code max={520} lines>{tab === 'codigo' ? source : prompt(block)}</Code>
+                {tab === 'codigo' && styleOf(block) && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={styleOf(block)!} label="Copiar" className="btn btn-sm bench-copy" /></div><Code max={320} lines>{styleOf(block)!}</Code></>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -101,7 +117,8 @@ export default function BlockPage() {
         </div>
         <aside className="inspector">
           <h3>{block.name}<span className="tag" data-tier={block.tier}>{block.tier === 'gratis' ? 'Gratis' : 'Pro'}</span></h3>
-          {block.controls.map((c) => (
+          {block.dir && <p className="inspector-note">Bloque de {block.origin}, sin cambios. Sus opciones se pasan como propiedades; están en el código.</p>}
+          {!block.dir && block.controls.map((c) => (
             <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>
               <span>{c.label}</span><output>{props[c.key] ?? c.value}{c.unit ? ` ${c.unit}` : ''}</output>
               <input type="range" min={c.min} max={c.max} step={c.step} value={props[c.key] ?? c.value} onChange={(e) => setProps((p) => ({ ...p, [c.key]: Number(e.target.value) }))} />
@@ -123,9 +140,9 @@ export default function BlockPage() {
       <div className="panel">
         <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/bloques?cat=${block.category}`} className="tag">{block.category}</Link><span className="tag">React 19</span><span className="tag">motion</span><span className="tag">{source.trim().split('\n').length} líneas</span></div>
+        <div className="meta"><Link to={`/bloques?cat=${block.category}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">{block.origin} · MIT</a> : <span className="tag">motion</span>}<span className="tag">{source.trim().split('\n').length} líneas</span></div>
         <div className="facts-grid">
-          {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, ''], ['Notas para el agente', block.ai, Bot, 'agent']] as const).map(([t, d, Icon, tone]) => (
+          {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, ''], ['Notas para el agente', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>
           ))}
         </div>
@@ -135,13 +152,13 @@ export default function BlockPage() {
       <div className="sheet">
         <div className="sheet-col">
           <h2 className="h3">Instalación</h2>
-          <Command>{`npx shadcn@latest add @tacto/${block.slug}`}</Command>
+          {block.dir ? <><Command>npm install framer-motion lucide-react</Command><p className="muted">Copia el .tsx y el .css de la pestaña Código, más <code>bencho-tokens.css</code>. Código de {block.origin} bajo licencia MIT.</p></> : <><Command>{`npx shadcn@latest add @tacto/${block.slug}`}</Command>
           <p className="muted">O copia el archivo y sus dependencias:</p>
-          <Command>npm install motion lucide-react</Command>
+          <Command>npm install motion lucide-react</Command></>}
         </div>
         <div className="sheet-col">
           <h2 className="h3">Uso</h2>
-          <Code>{`import ${block.file} from '@/blocks/${block.file}'\n\n${usage}`}</Code>
+          <Code>{block.dir ? `import { ${block.exportName} } from '@/components/${block.dir}/${block.file}'\n\n${usage}` : `import ${block.file} from '@/blocks/${block.file}'\n\n${usage}`}</Code>
         </div>
       </div>
       {block.controls.length > 0 && (

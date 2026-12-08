@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -40,7 +41,7 @@ export default function Explorer() {
         <div className="explore-demo">
           <AnimatePresence mode="wait">
             <motion.div key={block.slug} initial={{ opacity: 0, y: 14, scale: 0.97, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -8, filter: 'blur(6px)', transition: { duration: 0.14 } }}>
-              <Component {...defaults(block)} />
+              <Suspense fallback={null}><Component {...defaults(block)} /></Suspense>
             </motion.div>
           </AnimatePresence>
         </div>
