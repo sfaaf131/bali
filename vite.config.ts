@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
+    assetsInlineLimit: 0,
     rolldownOptions: {
       // Solo lo que usan todas las páginas va en paquetes fijos; three y el resto viajan con el bloque que los pide.
       output: {

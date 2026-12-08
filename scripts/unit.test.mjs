@@ -111,3 +111,8 @@ test('open-source maintainer files are present', () => {
     assert.ok(read(file).trim().length > 0, file)
   }
 })
+
+test('vite never inlines assets, so strict font-src CSP is not broken by data: URIs', () => {
+  assert.match(read('vite.config.ts'), /assetsInlineLimit:\s*0\b/)
+  assert.match(read('vercel.json'), /font-src 'self'[;"]/)
+})
