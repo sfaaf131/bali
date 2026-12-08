@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { splitLines, tokenize } from '../src/lib/highlight.ts'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, contrastRatio, parseDnaOverride, toAgentContext, toCssTokens, toDtcgColor, toDtcgJson, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
+import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -201,4 +202,45 @@ test('layout recipes only reference real blocks', () => {
     for (const slug of recipe.recommendedBlocks) assert.ok(real.has(slug), `${recipe.id}: ${slug}`)
   }
   for (const preset of Object.values(DNA_PRESETS)) for (const slug of preset.recommendedBlocks) assert.ok(real.has(slug), `${preset.id}: ${slug}`)
+})
+
+test('selectModel routes tasks to the cheapest capable model', () => {
+  assert.equal(selectModel({ kind: 'deterministic-check' }), null)
+  assert.equal(selectModel({ kind: 'component-customize' }).id, 'gemini-2.5-flash-lite')
+  assert.equal(selectModel({ kind: 'layout-draft', requiresVision: true }).id, 'gemini-2.5-flash-lite')
+  assert.equal(selectModel({ kind: 'visual-critique' }).capabilities.includes('vision'), true)
+  assert.equal(selectModel({ kind: 'component-customize', allowFrontier: true }).tier, 'economy')
+  assert.equal(selectModel({ kind: 'complex-architecture' }).id, 'gemini-3.1-flash-lite')
+  assert.equal(selectModel({ kind: 'complex-architecture', allowFrontier: true }).id, 'gemini-4-neon')
+  assert.equal(selectModel({ kind: 'complex-architecture', allowFrontier: true, maxCostPerCallUsd: 0.01 }).tier, 'balanced')
+  assert.equal(selectModel({ kind: 'layout-draft', maxCostPerCallUsd: 0.0001 }), null)
+  assert.ok(MODEL_CATALOG.every((m) => m.inputUsd > m.cachedInputUsd))
+})
+
+test('estimateCostUsd computes exact USD', () => {
+  assert.ok(Math.abs(estimateCostUsd('gemini-2.5-flash-lite', { inputTokens: 1_000_000, cachedInputTokens: 1_000_000, outputTokens: 1_000_000 }) - 0.51) < 1e-9)
+  assert.ok(Math.abs(estimateCostUsd('gemini-4-neon', { inputTokens: 1000, outputTokens: 2000 }) - 0.033) < 1e-9)
+  const reference = MODEL_CATALOG.map((m) => estimateCostUsd(m.id, REFERENCE_USAGE))
+  assert.ok(Math.min(...reference) > 0.001 && Math.max(...reference) < 0.05)
+  assert.throws(() => estimateCostUsd('no-existe', { inputTokens: 1, outputTokens: 1 }), /desconocido/)
+  assert.throws(() => estimateCostUsd('gemini-4-neon', { inputTokens: -1, outputTokens: 1 }), /no negativos/)
+})
+
+test('runBoundedRepairLoop is honest and bounded', async () => {
+  const inspect = (n) => ({ errors: n })
+  assert.deepEqual(await runBoundedRepairLoop({ initialArtifact: 0, inspect }), { status: 'passed', iterations: 0, spentUsd: 0, artifact: 0, finalInspection: { errors: 0 } })
+  const none = await runBoundedRepairLoop({ initialArtifact: 3, inspect })
+  assert.deepEqual([none.status, none.iterations, none.spentUsd, none.artifact], ['unconfigured', 0, 0, 3])
+  assert.equal(none.finalInspection.errors, 3)
+  const fixed = await runBoundedRepairLoop({ initialArtifact: 3, inspect, repair: (n) => ({ artifact: n - 3, costUsd: 0.004 }) })
+  assert.deepEqual([fixed.status, fixed.iterations, fixed.artifact], ['passed', 1, 0])
+  assert.ok(Math.abs(fixed.spentUsd - 0.004) < 1e-12)
+  const converge = await runBoundedRepairLoop({ initialArtifact: 4, inspect, repair: (n) => ({ artifact: n - 2, costUsd: 0.003 }) })
+  assert.deepEqual([converge.status, converge.iterations, converge.artifact], ['passed', 2, 0])
+  const stalled = await runBoundedRepairLoop({ initialArtifact: 3, inspect, repair: (n) => ({ artifact: n, costUsd: 0.002 }), maxIterations: 5 })
+  assert.deepEqual([stalled.status, stalled.iterations], ['stalled', 1])
+  const broke = await runBoundedRepairLoop({ initialArtifact: 5, inspect, repair: (n) => ({ artifact: n - 1, costUsd: 0.06 }), maxIterations: 5 })
+  assert.deepEqual([broke.status, broke.iterations, broke.artifact], ['budget-exceeded', 1, 4])
+  const capped = await runBoundedRepairLoop({ initialArtifact: 9, inspect, repair: (n) => ({ artifact: n - 1, costUsd: 0.001 }), maxIterations: 2 })
+  assert.deepEqual([capped.status, capped.iterations, capped.artifact], ['max-iterations', 2, 7])
 })

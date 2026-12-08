@@ -42,6 +42,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
+      - run: npm run test:vision
       - name: Serve and verify
         run: |
           npx vite preview --host 127.0.0.1 --port 4173 >/tmp/preview.log 2>&1 &

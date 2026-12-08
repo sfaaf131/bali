@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { after, before, test } from 'node:test'
+import { assertAllowedTargetUrl, auditUrl } from './tacto-vision.mjs'
+
+const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
+const head = () => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Página de prueba</title>`
+
+const flawed = `${head()}<style>:root{--bg:#ffffff;--surface:#ffffff;--ink:#141311;--muted:#57544c;--accent:#e8481c;--r:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px}h1{font-size:32px}.faint{color:#cccccc;background:#ffffff}
+.wide{width:600px;height:40px;background:#e4dfd4}.tiny{width:18px;height:18px;padding:0;border:1px solid #141311;background:#fff}</style></head>
+<body><main><h1>Panel con defectos</h1><h4>Subtítulo que se salta niveles</h4><p class="faint">Texto casi invisible sobre blanco</p>
+<div class="wide">Caja de 600 px</div><img src="/missing.png" width="40" height="40"><button class="tiny" type="button" aria-label="Cerrar"></button></main></body></html>`
+
+const repaired = `${head()}<style>:root{--bg:#f4f2ec;--surface:#fdfcfa;--ink:#141311;--muted:#57544c;--accent:#e8481c;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px;max-width:720px}
+h1{font-size:32px;margin:0 0 12px}h2{font-size:22px;margin:16px 0 8px}p{color:var(--muted)}img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
+.card{background:var(--surface);border:1px solid #d8d3c6;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}</style></head>
+<body><main><h1>Panel reparado</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo alabastro.</p>
+<img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button></section></main></body></html>`
+
+let server
+let base
+before(async () => {
+  server = createServer((req, res) => {
+    if (req.url === '/flawed.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(flawed) }
+    if (req.url === '/repaired.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(repaired) }
+    if (req.url === '/ok.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end(PNG) }
+    res.writeHead(404); res.end('no encontrado')
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  base = `http://127.0.0.1:${server.address().port}`
+})
+after(() => new Promise((resolve) => server.close(resolve)))
+
+test('the SSRF guard rejects unsafe targets before launching a browser', async () => {
+  for (const bad of ['http://169.254.169.254/latest/meta-data/', 'file:///etc/passwd', 'https://evil.example/', 'http://10.0.0.5/', 'http://192.168.1.1/', 'http://172.16.0.1/', 'http://172.31.255.1/', 'ftp://127.0.0.1/', 'no es una url']) {
+    assert.throws(() => assertAllowedTargetUrl(bad), Error, bad)
+  }
+  assert.throws(() => assertAllowedTargetUrl('http://169.254.169.254/', ['169.254.169.254']), /enlace local/)
+  assert.equal(assertAllowedTargetUrl('http://127.0.0.1:4173/').hostname, '127.0.0.1')
+  assert.equal(assertAllowedTargetUrl('http://localhost:5173/').hostname, 'localhost')
+  assert.equal(assertAllowedTargetUrl('http://[::1]:4173/').hostname, '[::1]')
+  assert.ok(assertAllowedTargetUrl('https://bali-six-ebon.vercel.app/'))
+  assert.ok(assertAllowedTargetUrl('https://bali-rama-1.vercel.app/'))
+  assert.ok(assertAllowedTargetUrl('https://ejemplo.dev/', ['https://ejemplo.dev']))
+  assert.ok(assertAllowedTargetUrl('http://10.0.0.5:3000/', ['http://10.0.0.5:3000']))
+  await assert.rejects(auditUrl({ url: 'http://169.254.169.254/latest/meta-data/' }), /bloqueado/)
+  await assert.rejects(auditUrl({ url: 'https://evil.example/' }), /no permitido/)
+})
+
+test('Tacto Vision fails the flawed page and passes the repaired one', { timeout: 120000 }, async () => {
+  const bad = await auditUrl({ url: `${base}/flawed.html`, dnaPath })
+  assert.equal(bad.verdict, 'fail')
+  for (const dimension of ['layout-overflow', 'accessibility-wcag', 'dna-consistency', 'typography-hierarchy', 'media-privacy']) {
+    assert.ok(bad.dimensions[dimension], `falta ${dimension}: ${JSON.stringify(bad.dimensions)}`)
+  }
+  const codes = bad.viewports.flatMap((v) => v.findings.map((f) => f.code))
+  for (const code of ['HORIZONTAL_OVERFLOW', 'AXE_color-contrast', 'AXE_image-alt', 'DRIFT_BG', 'HEADING_SKIP', 'BROKEN_IMAGE', 'TAP_TARGET_SMALL']) assert.ok(codes.includes(code), `falta ${code}`)
+  const drift = bad.viewports[0].findings.find((f) => f.code === 'DRIFT_BG')
+  assert.equal(drift.measured, '#ffffff')
+  assert.equal(drift.expected, '#f4f2ec')
+  assert.match(drift.fix, /--bg: #f4f2ec/)
+  assert.ok(bad.repairPrompt.includes('## Errores') && bad.repairPrompt.length > 200)
+
+  const good = await auditUrl({ url: `${base}/repaired.html`, dnaPath })
+  assert.deepEqual(good.summary, { errors: 0, warnings: 0 }, JSON.stringify(good.viewports.flatMap((v) => v.findings), null, 1))
+  assert.equal(good.verdict, 'pass')
+})
