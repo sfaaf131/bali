@@ -23,7 +23,7 @@ npm run dev   # http://localhost:5173
 
 Note that consumers install blocks into `components/tacto/` (`components/tacto/lib/feel.tsx`, `components/tacto/blocks.css`, `components/tacto/<block>/`), so docs and agent prompts must reference those installed paths.
 
-After editing blocks, core files, or catalog metadata, run `npm run registry` to keep `public/r/`, `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`, and `public/sitemap.xml` synchronized (CI verifies they are up to date).
+After editing blocks, core files, or catalog metadata, run `npm run registry` to keep `public/r/`, `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`, and `public/sitemap.xml` synchronized (CI verifies they are up to date). If you update `public/icon.svg`, run `npm run icons` to regenerate the PNG and ICO icons.
 
 ## Third-party code
 

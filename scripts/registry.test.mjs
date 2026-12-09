@@ -58,12 +58,31 @@ test('curated MIT blocks ship self-contained with a unified target and the licen
     const item = registry(slug)
     const targets = item.files.map(({ target }) => target)
     assert.ok(targets[0].startsWith(`components/tacto/${slug}/`), slug)
+    assert.ok(targets.includes('components/tacto/tacto-tokens.css'), slug)
     assert.ok(targets.includes('components/tacto/LICENSES.txt'), slug)
     assert.ok(item.files.some(({ target }) => target.endsWith('.css')), slug)
     assert.doesNotMatch(item.files[0].content, /(?:src|href)=["']https?:/)
     assert.match(item.files[0].content, /\(MIT\)/)
   }
   assert.match(read('public/licencias.txt'), /Eduardo Calvo/)
+})
+
+test('every CSS custom property referenced in own and curated bundles is defined in the same bundle', () => {
+  const vendored = new Set(readdirSync('src/vendor/bencho', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name))
+  for (const { name } of items.filter(({ name }) => !vendored.has(name))) {
+    const item = registry(name)
+    const css = item.files.filter(({ target }) => target.endsWith('.css')).map(({ content }) => content).join('\n')
+    const defined = new Set([...css.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]))
+    for (const m of css.matchAll(/var\((--[a-z0-9-]+)(?:\s*,|\))/gi)) {
+      if (m[0].includes(',')) continue
+      assert.ok(defined.has(m[1]), `${name}: undefined CSS variable ${m[1]}`)
+    }
+  }
+})
+
+test('build-registry ignores ephemeral Vercel preview URLs', () => {
+  const src = read('scripts/build-registry.mjs')
+  assert.match(src, /process\.env\.VERCEL_ENV === 'production' \?/)
 })
 
 test('own blocks include the core and do not depend on localhost or another origin', () => {

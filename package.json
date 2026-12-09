@@ -11,6 +11,7 @@
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "og": "node scripts/create-og.mjs",
+    "icons": "node scripts/create-icons.mjs",
     "test": "node --test scripts/registry.test.mjs scripts/unit.test.mjs scripts/mcp.test.mjs",
     "audit:browser": "node scripts/browser-audit.mjs",
     "audit:blocks": "node scripts/verify-blocks.mjs",

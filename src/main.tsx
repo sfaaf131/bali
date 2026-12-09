@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { FeelProvider } from './lib/feel'
 import App from './App'
+import './blocks/tacto-tokens.css'
 import './styles.css'
 import './bench.css'
 

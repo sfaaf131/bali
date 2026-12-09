@@ -12,7 +12,7 @@ mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8')
 const file = (path, content = read(path), target = path) => ({ path, type: 'registry:file', target, content })
 const tacto = (path) => posix.join('components/tacto', path)
-const deployment = (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL
+const deployment = process.env.VERCEL_ENV === 'production' ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : ''
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
 const publicSite = base || 'https://bali-six-ebon.vercel.app'
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
@@ -21,7 +21,14 @@ const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[
 const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
 const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort()
 
-const coreFiles = [['src/lib/feel.tsx', 'lib/feel.tsx'], ['src/lib/sound.ts', 'lib/sound.ts'], ['src/lib/canvas.ts', 'lib/canvas.ts'], ['src/blocks/blocks.css', 'blocks.css']].map(([path, target]) => file(path, read(path), tacto(target)))
+const tactoTokens = file('src/blocks/tacto-tokens.css', read('src/blocks/tacto-tokens.css'), tacto('tacto-tokens.css'))
+const coreFiles = [
+  file('src/lib/feel.tsx', read('src/lib/feel.tsx'), tacto('lib/feel.tsx')),
+  file('src/lib/sound.ts', read('src/lib/sound.ts'), tacto('lib/sound.ts')),
+  file('src/lib/canvas.ts', read('src/lib/canvas.ts'), tacto('lib/canvas.ts')),
+  tactoTokens,
+  file('src/blocks/blocks.css', `@import './tacto-tokens.css';\n\n${read('src/blocks/blocks.css')}`, tacto('blocks.css')),
+]
 write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: core',
   description: 'Global spring provider, base styles, and utilities shared by Tacto own blocks.',
@@ -88,9 +95,9 @@ for (const [slug, component, title, category, description, motion, a11y, use, av
   const code = read(path)
   const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) => `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
   const dependencies = dependenciesOf([code])
-  const styles = importNames(code).filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => file(posix.join(dir, name), read(posix.join(dir, name)), targetOf(posix.join(dir, name), 'src/blocks/curated')))
+  const styles = importNames(code).filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => file(posix.join(dir, name), `@import '../tacto-tokens.css';\n\n${read(posix.join(dir, name))}`, targetOf(posix.join(dir, name), 'src/blocks/curated')))
   const meta = { license: 'MIT', author: 'Tacto' }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, license], meta })
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, tactoTokens, license], meta })
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta })
 }
 

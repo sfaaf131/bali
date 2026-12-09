@@ -1,0 +1,48 @@
+/* Tacto design tokens: light defaults and dark overrides (.dark or data-theme="dark"). */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --panel: #f2f2f3;
+  --sunken: #ececef;
+  --card: #f2f2f3;
+  --ink: #17181a;
+  --muted: #60636a;
+  --line: rgba(23, 24, 26, 0.08);
+  --line-strong: rgba(23, 24, 26, 0.16);
+  --accent: #ff5b22;
+  --accent-text: #c2360c;
+  --accent-ink: #ffffff;
+  --ok: #147a4b;
+  --bad: #d8362f;
+  --shadow: 0 1px 2px rgb(23 24 26 / 0.06), 0 10px 28px -14px rgb(23 24 26 / 0.18);
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --serif: Georgia, 'Times New Roman', serif;
+  --r: 16px;
+  --r-sm: 8px;
+  --r-xs: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+[data-theme='oscuro'],
+[data-theme='dark'],
+.dark {
+  --bg: #000000;
+  --surface: #1b1b1e;
+  --panel: var(--sunken);
+  --sunken: #222226;
+  --card: #121213;
+  --ink: #ffffff;
+  --muted: #98989f;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.17);
+  --accent: #ff6a35;
+  --accent-text: #ff8559;
+  --accent-ink: #17160f;
+  --ok: #3ccf8a;
+  --bad: #ff6b63;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -14px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}

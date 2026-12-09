@@ -152,7 +152,7 @@ export default function Docs() {
 
           <section id="theme">
             <h2>Theme & tokens</h2>
-            <p>Blocks read CSS custom properties so they automatically adapt to light and dark themes. Active values right now:</p>
+            <p>Every installed bundle ships <code>components/tacto/tacto-tokens.css</code> with default light and dark custom properties (triggered by <code>.dark</code> or <code>data-theme="dark"</code>). Override any token in your own stylesheet to match your brand:</p>
             <div className="docs-swatches" role="list" aria-label="Color tokens">
               {tokens.map((t) => <div key={t} role="listitem"><i style={{ background: `var(--${t})` }} /><code>--{t}</code></div>)}
             </div>

@@ -44,14 +44,18 @@ Requires Node 24 (recommended) or 22.18+ (`npm test` executes TypeScript files d
 
 ```bash
 npm ci
-npm run dev            # http://localhost:5173
-npm run registry       # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
-npm test               # registry, security scanner, unit, and MCP tests
-npm run test:vision    # Tacto Vision SSRF & Chromium verification
-npm run lint           # oxlint --deny-warnings (0 warnings)
-npm run build          # strict TypeScript + Vite production build
-npm run audit:blocks   # real browser check of all 111 block pages + axe WCAG 2.2 AA
-npm run mcp            # read-only stdio MCP server
+npm run dev                  # http://localhost:5173
+npm run registry             # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
+npm run icons                # regenerates public/favicon.ico, icon-*.png, and apple-touch-icon.png
+npm test                     # registry, security scanner, unit, and MCP tests
+npm run test:vision          # Tacto Vision SSRF & Chromium verification
+npm run typecheck            # strict TypeScript check (tsc -b)
+npm run lint                 # oxlint --deny-warnings (0 warnings)
+npm run build                # strict TypeScript + Vite production build
+npm run audit:blocks         # real browser check of all 111 block pages + axe WCAG 2.2 AA
+npm run audit:browser        # multi-viewport route & axe screenshot audit
+npm run benchmark:consistency # controlled 3-condition Chromium visual consistency benchmark
+npm run mcp                  # read-only stdio MCP server
 ```
 
 `TACTO_URL` sets the public origin when regenerating indexes outside Vercel. Optional environment variables are documented in [`.env.example`](.env.example).
