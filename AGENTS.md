@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Guide for coding agents consuming or contributing to Tacto 2.0: 114 open-source React blocks (MIT).
+Guide for coding agents consuming or contributing to Tacto 2.0: 111 open-source React blocks (MIT).
 
 ## Discovery
 
-- `/r/catalog.json`: structured manifest of all 114 blocks (category, license, dependencies, controls, and usage constraints).
+- `/r/catalog.json`: structured manifest of all 111 blocks (category, license, dependencies, controls, and usage constraints).
 - `/r/registry.json`: shadcn-compatible registry index.
 - `/r/<slug>.json`: self-contained block bundle with files and exact npm dependencies.
 - `/llms.txt`: concise agent index. `/llms-full.txt`: complete block reference with full source code.
@@ -37,7 +37,7 @@ npm test
 npm run test:vision
 npm run lint           # oxlint --deny-warnings
 npm run build          # strict TypeScript + Vite
-npm run audit:blocks   # browser audit of all 114 blocks + axe WCAG 2.2 AA
+npm run audit:blocks   # browser audit of all 111 blocks + axe WCAG 2.2 AA
 ```
 
 After changing blocks, core files, or catalog metadata, run `npm run registry` and confirm generated files are in sync. Do not modify `src/vendor/bencho/` except for documented bug or accessibility fixes.

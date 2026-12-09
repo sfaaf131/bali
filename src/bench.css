@@ -340,8 +340,6 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 .btn, .chip, .chip-on, .tool, .search, .card-lab, .card-open, .round { border-radius: 999px !important; }
 
 /* Sin brillos de color ni sombras duras desplazadas */
-.cur-beam-core { box-shadow: 0 0 0 1px var(--line-strong), 0 4px 12px rgb(0 0 0 / 0.28); }
-.cur-beam-light { filter: none; }
 .cur-orb-sphere { box-shadow: inset 0 0 18px rgb(255 255 255 / 0.14), inset 0 -10px 24px rgb(0 0 0 / 0.5), 0 10px 24px -12px rgb(0 0 0 / 0.55); }
 
 /* Sin rebotes: los easings con sobreimpulso de los demos importados pasan a ease-out corto */

@@ -4,7 +4,7 @@ This roadmap separates what ships and is verified today from work in progress or
 
 ## Available today (MIT, open source)
 
-- 114 polished MIT React blocks with a shadcn-compatible registry (`/r/*.json`) and 1-click CLI copy.
+- 111 polished MIT React blocks with a shadcn-compatible registry (`/r/*.json`) and 1-click CLI copy.
 - Unified spring motion system (`FeelProvider`, `useFeel()`, Calm/Elastic/Snappy presets) with `prefers-reduced-motion`.
 - Tacto Connect: read-only MCP server with 9 tools and 8 resources over stdio and HTTP (`/api/mcp`).
 - Tacto DNA (`/r/dna.json`), deterministic design compiler (`src/platform/compiler.ts`), Tacto Vision (`npm run vision`), and Tacto Upgrade (`npm run upgrade-audit`).

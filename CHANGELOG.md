@@ -5,15 +5,15 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 ## [2.0.0] - 2026-12-09
 
 ### Added
-- **100% English launch**: site interface, all 114 live block demos, catalog metadata, documentation, `llms.txt`, `llms-full.txt`, `catalog.json`, MCP server, API errors, and Open Graph image.
-- **Ordered, flush CSS Grid gallery**: 114 curated MIT blocks (38 × 3 desktop, 57 × 2 tablet; 33 = 11 × 3 on Home) eliminating ragged column endings and orphan cards.
+- **100% English launch**: site interface, all 111 live block demos, catalog metadata, documentation, `llms.txt`, `llms-full.txt`, `catalog.json`, MCP server, API errors, and Open Graph image.
+- **Ordered, flush CSS Grid gallery**: 111 curated MIT blocks (37 × 3 desktop; 33 = 11 × 3 on Home) eliminating ragged column endings and orphan cards.
 - **Editorial visual identity**: Bricolage Grotesque display typography paired with Geist body copy, left-aligned asymmetric hero, 3-tier radius hierarchy, custom geometric UI icons, Lenis smooth scroll, and View Transitions theme switching.
 - **Redesigned `/docs`**: sticky scroll-spy sidebar, WAI-ARIA arrow-key tablists and radiogroups, interactive spring workbench, light/dark token snippets, and dedicated `#privacy` section with one-click local storage clear.
-- **Security & quality gates**: static security scanner across all 115 registry bundles, hardened HTTP + stdio MCP guards (32 KB cap, prototype-pollution & nesting checks, exact origin allowlist without wildcards, API CSP `default-src 'none'`), IPv4-mapped IPv6 SSRF protection in Tacto Vision, TypeScript `strict: true`, and `oxlint --deny-warnings` (0 warnings).
+- **Security & quality gates**: static security scanner across all 112 registry bundles, hardened HTTP + stdio MCP guards (32 KB cap, prototype-pollution & nesting checks, exact origin allowlist without wildcards, API CSP `default-src 'none'`), IPv4-mapped IPv6 SSRF protection in Tacto Vision, TypeScript `strict: true`, and `oxlint --deny-warnings` (0 warnings).
 - **Performance & SEO**: automatic critical font `<link rel="preload">` injection, instant LCP hero paint, cached footer canvas color, dynamic per-route metadata/canonical/`noindex`, `manifest.webmanifest`, and CSP-clean JSON-LD structured data.
 
 ### Removed
-- Retired 20 low-signal or clashing blocks (`burst-like`, `rank-bars`, `gauge`, `heatmap`, `donut-chart`, `dot-field`, `grid-beams`, `word-rotate`, `split-reveal`, `spotlight-cards`, `section-hero`, `section-cta`, `section-features`, `glow-card`, `rating`, `count-ticker`, `skeleton`, `stepper`, `flow-lines`, `aurora`, `section-footer`).
+- Retired 24 low-signal or clashing blocks (`burst-like`, `rank-bars`, `gauge`, `heatmap`, `donut-chart`, `dot-field`, `grid-beams`, `word-rotate`, `split-reveal`, `spotlight-cards`, `section-hero`, `section-cta`, `section-features`, `glow-card`, `rating`, `count-ticker`, `skeleton`, `stepper`, `flow-lines`, `aurora`, `section-footer`, `dynamic-island`, `animated-beam`, `orbiting-circles`).
 - Removed unused routes/files (`CreateStudio`, `DnaStudio`, `Lab`, `OpenSource`, `Sounds`, `Studio`, `Versus`, `lib/lab`, `lib/projects`, `studio.css`, `@fontsource/inter`) and pruned dead CSS across all stylesheets.
 
 ## [1.0.0] - 2026-12-08

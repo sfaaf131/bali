@@ -2,7 +2,7 @@
 
 Open-source interactive React blocks and a unified spring motion system, built for developers and AI coding agents.
 
-- **114 MIT React blocks** (54 own, 43 vendored from Bencho, 17 adapted from SmoothUI, Motion Primitives, and Magic UI), with complete third-party attributions in `public/licencias.txt`.
+- **111 MIT React blocks** (54 own, 43 vendored from Bencho, 14 adapted from SmoothUI, Motion Primitives, and Magic UI), with complete third-party attributions in `public/licencias.txt`.
 - **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
 - **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
@@ -34,7 +34,7 @@ Self-contained blocks under `components/tacto/<block>/` ship with their own styl
 
 ### With coding agents
 
-- `/llms.txt` lists every block; `/llms-full.txt` includes full source code; `/r/catalog.json` provides structured metadata for all 114 blocks.
+- `/llms.txt` lists every block; `/llms-full.txt` includes full source code; `/r/catalog.json` provides structured metadata for all 111 blocks.
 - Connect over MCP: `{ "mcpServers": { "tacto": { "url": "https://bali-six-ebon.vercel.app/api/mcp" } } }`.
 - [`AGENTS.md`](AGENTS.md) summarizes conventions for agents consuming or contributing to Tacto.
 
@@ -50,7 +50,7 @@ npm test               # registry, security scanner, unit, and MCP tests
 npm run test:vision    # Tacto Vision SSRF & Chromium verification
 npm run lint           # oxlint --deny-warnings (0 warnings)
 npm run build          # strict TypeScript + Vite production build
-npm run audit:blocks   # real browser check of all 114 block pages + axe WCAG 2.2 AA
+npm run audit:blocks   # real browser check of all 111 block pages + axe WCAG 2.2 AA
 npm run mcp            # read-only stdio MCP server
 ```
 
@@ -69,7 +69,7 @@ npm run mcp            # read-only stdio MCP server
 ## Third-party code & licenses
 
 - `src/vendor/bencho/` contains 43 free MIT blocks from [Bencho](https://bencho.dev) (© 2026 Lorenzo Cabra). Notice preserved in `src/vendor/bencho/LICENSE` and `public/licencias.txt`. Tacto is not affiliated with Bencho.
-- `src/blocks/curated/` contains 17 MIT blocks adapted from SmoothUI, Motion Primitives, and Magic UI. Full copyright notices live in `public/licencias.txt`.
+- `src/blocks/curated/` contains 14 MIT blocks adapted from SmoothUI, Motion Primitives, and Magic UI. Full copyright notices live in `public/licencias.txt`.
 - Demo photography in `public/lab`, `public/crowd`, and `public/blocks` is self-hosted (CC0 1.0 Wikimedia Commons and Unsplash License; attributions in `public/licencias.txt`).
 - Self-hosted variable fonts (Bricolage Grotesque, Geist, Geist Mono) ship under SIL Open Font License (`public/licenses/`).
 

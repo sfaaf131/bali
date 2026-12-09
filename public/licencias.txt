@@ -37,7 +37,7 @@ The Unsplash License grants free commercial and non-commercial use without attri
 
 Additional Curated MIT Blocks (src/blocks/curated)
 
-Dynamic Island, Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Flow, Expandable Cards, Power Off Slide, and Apple Invites are adapted from SmoothUI (https://github.com/educlopez/smoothui):
+Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Flow, Expandable Cards, Power Off Slide, and Apple Invites are adapted from SmoothUI (https://github.com/educlopez/smoothui):
 
 MIT License
 
@@ -49,7 +49,7 @@ MIT License
 
 Copyright (c) 2024 ibelick
 
-Animated Beam, Orbiting Circles, Lens Zoom, Scratch to Reveal, and Border Beam are adapted from Magic UI (https://github.com/magicuidesign/magicui):
+Lens Zoom, Scratch to Reveal, and Border Beam are adapted from Magic UI (https://github.com/magicuidesign/magicui):
 
 MIT License
 

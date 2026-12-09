@@ -54,10 +54,8 @@
 - [Voice note](https://bali-six-ebon.vercel.app/b/voice-note) (MIT): Hold to record a waveform, swipe left to discard it and release to play it back.
 - [Step player](https://bali-six-ebon.vercel.app/b/step-player) (MIT): Press play and each step fills like a bar before moving to the next point.
 - [Action node](https://bali-six-ebon.vercel.app/b/action-node) (MIT): A single automation step as a card with its controls tucked into the corner.
-- [Dynamic island](https://bali-six-ebon.vercel.app/b/dynamic-island) (MIT): A pill that spring-morphs between idle, call, timer and music.
 - [Fluid AI orb](https://bali-six-ebon.vercel.app/b/siri-orb) (MIT): An orb of chromatic layers whose spin, glow and scale change with state.
 - [Contextual comment](https://bali-six-ebon.vercel.app/b/figma-comment) (MIT): An avatar pin that expands into a thread where you can write a reply.
-- [Agent flow](https://bali-six-ebon.vercel.app/b/animated-beam) (MIT): Four sources send beams of light into a central core that produces an interface.
 
 ### Feedback
 - [Inline alert](https://bali-six-ebon.vercel.app/b/alert-banner) (MIT): An alert with three tones that swaps in place and can be dismissed.
@@ -125,7 +123,6 @@
 - [Slingshot](https://bali-six-ebon.vercel.app/b/slingshot) (MIT): Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.
 - [Folding bill](https://bali-six-ebon.vercel.app/b/folding-bill) (MIT): A bill you can grab, drag and fold.
 - [Holographic card](https://bali-six-ebon.vercel.app/b/holographic-foil) (MIT): A card with 3D tilt and a prismatic sheen that follows the pointer.
-- [Ecosystem orbits](https://bali-six-ebon.vercel.app/b/orbiting-circles) (MIT): Two rings of nodes orbiting in opposite directions around an emblem; press to pause.
 - [Optical lens](https://bali-six-ebon.vercel.app/b/lens-zoom) (MIT): A circular lens follows the pointer and magnifies the photo 2.2 times.
 - [Scratch to reveal](https://bali-six-ebon.vercel.app/b/scratch-to-reveal) (MIT): A metallic layer you scratch with the pointer to reveal a badge.
 - [Orbiting border beam](https://bali-six-ebon.vercel.app/b/border-beam) (MIT): A status card with a beam of light traveling its border; press to change speed.

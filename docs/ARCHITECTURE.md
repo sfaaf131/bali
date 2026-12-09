@@ -6,7 +6,7 @@ This document separates verified production components from planned optional cap
 
 | Component | Description | Location | Verification |
 | --- | --- | --- | --- |
-| Catalog | 114 MIT React blocks (54 own, 43 Bencho, 17 curated) with full attributions in `/licencias.txt` | `src/blocks/`, `src/vendor/bencho/` | `npm run audit:blocks` checks all 114 pages under strict CSP |
+| Catalog | 111 MIT React blocks (54 own, 43 Bencho, 14 curated) with full attributions in `/licencias.txt` | `src/blocks/`, `src/vendor/bencho/` | `npm run audit:blocks` checks all 111 pages under strict CSP |
 | Registry | shadcn-compatible bundles (`/r/*.json`) and structured manifest (`/r/catalog.json`) | `public/r/`, `scripts/build-registry.mjs` | `npm run registry`, static security scan in `npm test`, real shadcn CLI E2E |
 | Tacto DNA | Portable W3C DTCG 2025.10 tokens, layout recipes, WCAG contrast & spring physics validator | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` |
 | Tacto Connect | Read-only MCP server (9 tools, 8 resources) over stdio and Streamable HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` |

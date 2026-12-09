@@ -121,7 +121,7 @@ const builtins: Block[] = [...defs, ...more, ...more2].map((d) => ({
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],
 }))
-const showcase = ['huddle', 'dynamic-island', 'card-swap', 'animated-beam', 'expandable-cards', 'context-meter', 'wallet-card', 'orbiting-circles', 'holographic-foil', 'stacked-bars', 'lens-zoom', 'border-beam', 'unlock-face-id', 'power-off-slide', 'asset-swap', 'scratch-to-reveal', 'siri-orb', 'apple-invites', 'figma-comment', 'wake-slider', 'text-morph', 'price-flow', 'toolbar-dynamic', 'toast-stack', 'image-compare', 'heat-word', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'ascii-wake']
+const showcase = ['huddle', 'card-swap', 'expandable-cards', 'context-meter', 'wallet-card', 'holographic-foil', 'stacked-bars', 'lens-zoom', 'border-beam', 'unlock-face-id', 'power-off-slide', 'asset-swap', 'scratch-to-reveal', 'siri-orb', 'apple-invites', 'figma-comment', 'wake-slider', 'text-morph', 'price-flow', 'toolbar-dynamic', 'toast-stack', 'image-compare', 'heat-word', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'ascii-wake']
 const rank = (b: Block) => { const n = showcase.indexOf(b.slug); return n < 0 ? showcase.length : n }
 export const blocks = [...bencho, ...curated, ...builtins].sort((a, b) => (a.origin ? 0 : 1) - (b.origin ? 0 : 1) || rank(a) - rank(b) || order.indexOf(a.category) - order.indexOf(b.category))
 export const categories: Category[] = order

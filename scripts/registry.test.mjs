@@ -10,9 +10,9 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
-  assert.equal(slugs.length, 114)
+  assert.equal(slugs.length, 111)
   assert.equal(new Set(slugs).size, slugs.length)
-  for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features', 'glow-card', 'rating', 'count-ticker', 'skeleton', 'stepper', 'flow-lines', 'aurora', 'section-footer']) {
+  for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features', 'glow-card', 'rating', 'count-ticker', 'skeleton', 'stepper', 'flow-lines', 'aurora', 'section-footer', 'dynamic-island', 'animated-beam', 'orbiting-circles']) {
     assert.ok(!slugs.includes(slug))
   }
   const indexed = [...read('public/llms.txt').matchAll(/\]\((?:https?:\/\/[^/]+)?\/b\/([\w-]+)\)/g)].map((match) => match[1])
@@ -48,8 +48,8 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
 })
 
 test('curated MIT blocks ship self-contained with a unified target and the license', () => {
-  const slugs = ['dynamic-island', 'unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic', 'animated-beam', 'orbiting-circles', 'expandable-cards', 'lens-zoom', 'power-off-slide', 'scratch-to-reveal', 'border-beam', 'apple-invites', 'text-morph']
-  assert.equal(slugs.length, 17)
+  const slugs = ['unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic', 'expandable-cards', 'lens-zoom', 'power-off-slide', 'scratch-to-reveal', 'border-beam', 'apple-invites', 'text-morph']
+  assert.equal(slugs.length, 14)
   for (const slug of slugs) {
     const item = registry(slug)
     const targets = item.files.map(({ target }) => target)
@@ -77,7 +77,7 @@ test('own blocks include the core and do not depend on localhost or another orig
 
 test('every registry item is valid, self-contained and free of local URLs', () => {
   const names = ['core', ...items.map(({ name }) => name)]
-  assert.equal(names.length, 115)
+  assert.equal(names.length, 112)
   for (const name of names) {
     const item = registry(name)
     assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
@@ -149,10 +149,10 @@ test('MIT and font licenses ship with the site', () => {
 test('catalog.json is a structured manifest of the whole registry', () => {
   const catalog = registry('catalog')
   assert.equal(catalog.name, 'tacto')
-  assert.equal(catalog.total, 114)
+  assert.equal(catalog.total, 111)
   assert.equal(catalog.items.length, catalog.total)
   assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
-  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'dynamic-island']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)
+  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'wallet-card']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)
   for (const slug of ['prompt-box']) {
     const item = catalog.items.find((i) => i.slug === slug)
     assert.ok(item, slug)
@@ -217,7 +217,7 @@ test('privacy and security hardening is in place', () => {
 test('registry bundles pass the static security scan', () => {
   const skip = new Set(['catalog', 'registry', 'dna', 'dna-presets', 'recipes'])
   const names = readdirSync(new URL('../public/r/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).filter((n) => !skip.has(n))
-  assert.ok(names.length >= 115, 'every block bundle plus core')
+  assert.ok(names.length >= 112, 'every block bundle plus core')
   const forbidden = [/\beval\s*\(/, /new\s+Function\b/, /dangerouslySetInnerHTML/, /document\.cookie/, /navigator\.sendBeacon/, /XMLHttpRequest/]
   const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/[^\n]*/g, '$1')
   for (const name of names) {

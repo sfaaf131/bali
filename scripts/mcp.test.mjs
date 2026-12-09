@@ -72,7 +72,7 @@ test('stdio server runs a real MCP session', async () => {
 
   const search = JSON.parse(body(await call(s, 'search_components', { query: 'context' })))
   assert.ok(search.results.some((r) => r.slug === 'context-meter'))
-  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 114)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 111)
   assert.equal((await call(s, 'search_components', { limit: 500 })).isError, true)
   assert.ok(JSON.parse(body(await call(s, 'search_components', { query: 'code' }))).results.length >= 2)
 
@@ -139,7 +139,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.deepEqual(list.map((r) => r.uri), ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima'])
   const catalog = (await s.send('resources/read', { uri: 'tacto://catalog' })).result.contents[0]
   assert.equal(catalog.mimeType, 'application/json')
-  assert.equal(JSON.parse(catalog.text).total, 114)
+  assert.equal(JSON.parse(catalog.text).total, 111)
   assert.equal((await s.send('resources/read', { uri: 'tacto://llms' })).result.contents[0].mimeType, 'text/markdown')
   assert.equal(JSON.parse((await s.send('resources/read', { uri: 'tacto://dna/tacto' })).result.contents[0].text).$extensions['dev.tacto'].id, 'tacto')
   assert.equal((await s.send('resources/read', { uri: 'tacto://secreto' })).error.code, -32002)

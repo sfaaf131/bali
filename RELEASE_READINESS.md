@@ -6,16 +6,16 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 
 | Area | Result |
 | --- | --- |
-| Catalog | 114 polished MIT React blocks (54 own, 43 Bencho, 17 curated; `npm run registry`: `registry: 114 blocks + core`) |
-| Layout | Ordered, flush CSS Grid: 38 × 3 desktop, 57 × 2 tablet, 11 × 3 Home showcase (0 orphan cards) |
-| Language | 100% English across site chrome, all 114 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
-| Tests | `npm test` 71/71 (including static security scan of all 115 registry bundles), `npm run test:vision` 2/2 |
+| Catalog | 111 polished MIT React blocks (54 own, 43 Bencho, 14 curated; `npm run registry`: `registry: 111 blocks + core`) |
+| Layout | Ordered, flush CSS Grid: 37 × 3 desktop, 11 × 3 Home showcase (0 orphan cards) |
+| Language | 100% English across site chrome, all 111 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
+| Tests | `npm test` 71/71 (including static security scan of all 112 registry bundles), `npm run test:vision` 2/2 |
 | Lint | `oxlint --deny-warnings`: 0 errors, 0 warnings |
 | Types | TypeScript `strict: true` across both configs: 0 errors |
 | Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
 | Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
-| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 114/114 block pages, search/palette/storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
-| Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `animated-beam`, and `prompt-box`: exit 0 under `components/tacto/...` |
+| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 111/111 block pages, search/palette/storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
+| Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...` |
 
 ## Security & Privacy
 

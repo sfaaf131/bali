@@ -2,7 +2,7 @@
   "name": "tacto",
   "version": "2.0.0",
   "homepage": "https://bali-six-ebon.vercel.app",
-  "total": 114,
+  "total": 111,
   "items": [
     {
       "slug": "accordion",
@@ -2665,25 +2665,6 @@
       "dependencies": []
     },
     {
-      "slug": "dynamic-island",
-      "name": "Dynamic island",
-      "description": "A pill that spring-morphs between idle, call, timer and music.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dynamic-island.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dynamic-island",
-      "dependencies": [
-        "motion"
-      ],
-      "use": "Live status of an agent, a call or a player.",
-      "avoid": "Information the user must read carefully.",
-      "motion": "The pill width and height follow a spring; content enters with a short fade and the equalizer beats in a loop.",
-      "a11y": "Modes are a radio group with keyboard support; the hang-up button is named. With reduced motion there is no animated equalizer.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
-    },
-    {
       "slug": "unlock-face-id",
       "name": "Face ID unlock",
       "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
@@ -2815,40 +2796,6 @@
       "motion": "Button width and position animate with layout and a spring.",
       "a11y": "It is a toolbar with named buttons; Escape collapses the search.",
       "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
-    },
-    {
-      "slug": "animated-beam",
-      "name": "Agent flow",
-      "description": "Four sources send beams of light into a central core that produces an interface.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/animated-beam.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/animated-beam",
-      "dependencies": [],
-      "use": "Explaining how several inputs combine into one result.",
-      "avoid": "Diagrams with many nodes.",
-      "motion": "Beams travel the curves with a looping stroke offset and the core pulses; with reduced motion they stay static.",
-      "a11y": "The whole is a named image; the source labels keep AA contrast.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
-    },
-    {
-      "slug": "orbiting-circles",
-      "name": "Ecosystem orbits",
-      "description": "Two rings of nodes orbiting in opposite directions around an emblem; press to pause.",
-      "category": "Effects",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/orbiting-circles.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/orbiting-circles",
-      "dependencies": [],
-      "use": "Showing an ecosystem of integrations.",
-      "avoid": "Lists the user must read.",
-      "motion": "Each ring spins with a linear CSS animation and the nodes counter-rotate to stay upright.",
-      "a11y": "It is a button with aria-pressed that pauses or resumes; the icons are named.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "expandable-cards",

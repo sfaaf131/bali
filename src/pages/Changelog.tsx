@@ -1,12 +1,12 @@
 const entries = [
-  { v: '2.0.0', iso: '2026-12-09', date: 'December 9, 2026', title: 'Tacto 2.0: 114 polished MIT blocks, 100% English & flush grid', items: [
-    'Curated catalog refined to 114 high-craft MIT blocks (54 own, 43 Bencho, 17 adapted from SmoothUI, Motion Primitives, and Magic UI) with full attributions in /licencias.txt.',
+  { v: '2.0.0', iso: '2026-12-09', date: 'December 9, 2026', title: 'Tacto 2.0: 111 polished MIT blocks, 100% English & flush grid', items: [
+    'Curated catalog refined to 111 high-craft MIT blocks (54 own, 43 Bencho, 14 adapted from SmoothUI, Motion Primitives, and Magic UI) with full attributions in /licencias.txt.',
     '100% English interface, live block demos, documentation, llms.txt, catalog.json, MCP server, and Open Graph card.',
-    'Ordered, flush 3-column desktop / 2-column tablet CSS Grid (38 × 3 and 57 × 2 exact) eliminating uneven column endings and orphan cards.',
+    'Ordered, flush 3-column desktop CSS Grid (37 × 3 exact) eliminating uneven column endings and orphan cards.',
     'Editorial typography pairing Bricolage Grotesque for headings with Geist for body copy, left-aligned asymmetric hero, custom geometric site icons, Lenis smooth scroll, and View Transitions theme switching.',
     'Redesigned /docs with sticky scroll-spy navigation, WAI-ARIA keyboard controls, interactive spring workbench, and dedicated #privacy section with one-click local storage wipe.',
     'Automated static security scanner across all registry bundles plus hardened HTTP and stdio MCP endpoints (32 KB cap, prototype-pollution and nesting guards, exact origin validation, API CSP).',
-    'Strict TypeScript (strict: true), zero-warning oxlint (--deny-warnings), critical font preloads, JSON-LD structured data, dynamic per-route SEO metadata, and continuous 114/114 Chromium CSP & WCAG 2.2 AA verification.',
+    'Strict TypeScript (strict: true), zero-warning oxlint (--deny-warnings), critical font preloads, JSON-LD structured data, dynamic per-route SEO metadata, and continuous 111/111 Chromium CSP & WCAG 2.2 AA verification.',
   ] },
   { v: '1.0.0', iso: '2026-12-08', date: 'December 8, 2026', title: 'Open-source MIT release', items: [
     'Published under the MIT license with self-hosted fonts and zero third-party requests.',

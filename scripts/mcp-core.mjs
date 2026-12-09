@@ -83,7 +83,7 @@ const tool = (name, title, description, properties, required = []) => ({
 const hexProps = Object.fromEntries(COLOR_KEYS.map((k) => [k, { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }]))
 
 export const TOOLS = [
-  tool('search_components', 'Search components', 'Search across all 114 Tacto blocks by query, category, or origin. Accent-insensitive.', {
+  tool('search_components', 'Search components', 'Search across all 111 Tacto blocks by query, category, or origin. Accent-insensitive.', {
     query: { type: 'string', maxLength: 100 },
     category: { type: 'string', maxLength: 40 },
     origin: { type: 'string', enum: ['Tacto'] },
@@ -260,7 +260,7 @@ const json = (value) => text(JSON.stringify(value, null, 2))
 const failure = (message) => ({ content: [{ type: 'text', text: message }], isError: true })
 
 const RESOURCES = [
-  { uri: 'tacto://catalog', name: 'Block catalog', description: 'Structured manifest of all 114 blocks.', mimeType: 'application/json', path: 'r/catalog.json' },
+  { uri: 'tacto://catalog', name: 'Block catalog', description: 'Structured manifest of all 111 blocks.', mimeType: 'application/json', path: 'r/catalog.json' },
   { uri: 'tacto://recipes', name: 'Layout recipes', description: 'Five curated Tacto layout recipes.', mimeType: 'application/json', path: 'r/recipes.json' },
   { uri: 'tacto://llms', name: 'llms.txt index', description: 'Agent-readable catalog index.', mimeType: 'text/markdown', path: 'llms.txt' },
   ...SKINS.map((skin) => ({ uri: `tacto://dna/${skin}`, name: `Identity ${skin}`, description: `Design identity "${skin}" in W3C DTCG 2025.10.`, mimeType: 'application/json', skin })),
@@ -287,7 +287,7 @@ export async function handleMcpMessage(msg, options = {}) {
           protocolVersion: SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0],
           capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } },
           serverInfo: SERVER_INFO,
-          instructions: 'Tacto Connect: catalog of 114 MIT React blocks, W3C DTCG design tokens, and layout recipes. All tools are read-only.',
+          instructions: 'Tacto Connect: catalog of 111 MIT React blocks, W3C DTCG design tokens, and layout recipes. All tools are read-only.',
         })
       }
       case 'ping': return result(id, {})

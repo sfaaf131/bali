@@ -758,16 +758,6 @@
       }
     },
     {
-      "name": "dynamic-island",
-      "type": "registry:block",
-      "title": "Dynamic island",
-      "description": "A pill that spring-morphs between idle, call, timer and music.",
-      "meta": {
-        "license": "MIT",
-        "author": "Tacto"
-      }
-    },
-    {
       "name": "unlock-face-id",
       "type": "registry:block",
       "title": "Face ID unlock",
@@ -832,26 +822,6 @@
       "type": "registry:block",
       "title": "Elastic toolbar",
       "description": "A floating bar that springs open into a search field and folds back.",
-      "meta": {
-        "license": "MIT",
-        "author": "Tacto"
-      }
-    },
-    {
-      "name": "animated-beam",
-      "type": "registry:block",
-      "title": "Agent flow",
-      "description": "Four sources send beams of light into a central core that produces an interface.",
-      "meta": {
-        "license": "MIT",
-        "author": "Tacto"
-      }
-    },
-    {
-      "name": "orbiting-circles",
-      "type": "registry:block",
-      "title": "Ecosystem orbits",
-      "description": "Two rings of nodes orbiting in opposite directions around an emblem; press to pause.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
