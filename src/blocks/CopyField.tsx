@@ -4,7 +4,7 @@ import { Check, Copy } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { holdMs?: number }
-const command = 'npx tacto add copy-field'
+const command = 'npx shadcn@latest add https://bali-six-ebon.vercel.app/r/copy-field.json'
 
 export default function CopyField({ holdMs = 1600 }: Props) {
   const [copied, setCopied] = useState(false)

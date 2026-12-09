@@ -1,8 +1,7 @@
-import type { Builtin, Control } from './index'
+import { c } from './types.ts'
+import type { BlockDef } from './types.ts'
 
-const c = (key: string, label: string, min: number, max: number, step: number, value: number, unit?: string): Control => ({ key, label, min, max, step, value, unit })
-
-export const more: Builtin[] = [
+export const more: BlockDef[] = [
   {
     slug: 'scramble-text', file: 'ScrambleText', name: 'Scramble text', category: 'Text', tier: 'free',
     desc: 'A line that reveals itself character by character through random glyphs.',

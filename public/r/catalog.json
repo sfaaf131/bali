@@ -5,15 +5,15 @@
   "total": 111,
   "items": [
     {
-      "slug": "accordion",
-      "name": "Accordion",
-      "description": "A list of questions where only one is open and the content rises as it appears.",
-      "category": "Navigation",
+      "slug": "prompt-box",
+      "name": "Prompt box",
+      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/accordion.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/accordion",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -21,61 +21,108 @@
       ],
       "controls": [
         {
-          "key": "rise",
-          "label": "Text travel",
-          "min": 0,
-          "max": 24,
-          "step": 1,
-          "value": 8,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "on",
-        "off"
-      ],
-      "use": "FAQs and grouped settings.",
-      "avoid": "Content the user needs to compare.",
-      "motion": "The height animates with the global spring and the plus sign rotates 45° into a cross.",
-      "a11y": "Buttons with aria-expanded.",
-      "ai": "Do not nest accordions."
-    },
-    {
-      "slug": "activity-pill",
-      "name": "Activity pill",
-      "description": "A pill that morphs between idle, working and done.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/activity-pill.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/activity-pill",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "workMs",
-          "label": "Work duration",
+          "key": "replyMs",
+          "label": "Reply duration",
           "min": 800,
-          "max": 8000,
+          "max": 5000,
           "step": 100,
-          "value": 2600,
+          "value": 2200,
           "unit": "ms"
         }
       ],
       "sounds": [
         "send",
-        "success",
+        "pop",
+        "tick",
         "off"
       ],
-      "use": "Global agent status in the top bar.",
-      "avoid": "Notifications that require a decision.",
-      "motion": "The container resizes with layout and the content crossfades with 4 px of blur over 200 ms.",
-      "a11y": "aria-live announces each state.",
-      "ai": "One process at a time; for several use a list."
+      "use": "Chats, agent panels and command bars where the user writes in natural language.",
+      "avoid": "Forms with structured fields or single-word searches.",
+      "motion": "The send button scales from 0.86 to 1 when there is text. The icon exits upward and stop enters from below (14 px). The progress bar is linear and lasts as long as the reply.",
+      "a11y": "Enter sends, Shift+Enter adds a line. The button label switches between \"Send\" and \"Stop\". The model menu exposes aria-expanded.",
+      "ai": "Wire `send` to your streaming client and use `busy` as the request state. Do not change the 140 px max height without checking the container."
+    },
+    {
+      "slug": "tool-approval",
+      "name": "Tool approval",
+      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "runMs",
+          "label": "Run duration",
+          "min": 600,
+          "max": 4000,
+          "step": 100,
+          "value": 1800,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "on",
+        "success",
+        "error"
+      ],
+      "use": "Agent actions with real effects: terminal, file writes, payments, sends.",
+      "avoid": "Read-only actions; asking permission for everything wears the user out.",
+      "motion": "The card changes height with layout. The status icon rotates −40° and scales from 0 to 1 on change. The buttons exit 8 px downward.",
+      "a11y": "Actions are native buttons in reading order: deny first, then allow. State is conveyed with text, not color alone.",
+      "ai": "Never run the command before `state` is \"running\". Always show the literal command about to run."
+    },
+    {
+      "slug": "stream-text",
+      "name": "Streaming text",
+      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/stream-text.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/stream-text",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "wordsPerSecond",
+          "label": "Speed",
+          "min": 4,
+          "max": 40,
+          "step": 1,
+          "value": 14,
+          "unit": "words/s"
+        },
+        {
+          "key": "thinkMs",
+          "label": "Thinking time",
+          "min": 400,
+          "max": 4000,
+          "step": 100,
+          "value": 1600,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop"
+      ],
+      "use": "Model answers and generated summaries.",
+      "avoid": "Static text or content the user needs to read immediately.",
+      "motion": "Each word enters with opacity 0→1, 4 px of rise and 6 px of blur over 350 ms. The \"Thinking\" shimmer sweeps the text every 1.6 s.",
+      "a11y": "The paragraph is an aria-live=\"polite\" region. With reduced motion the words appear without blur.",
+      "ai": "Feed `answer` with your stream fragments; the component does not need to know when it ends, only when the last one arrives."
     },
     {
       "slug": "agent-steps",
@@ -114,456 +161,36 @@
       "ai": "Replace the interval with real agent events and keep `at` as the only state."
     },
     {
-      "slug": "alert-banner",
-      "name": "Inline alert",
-      "description": "An alert with three tones that swaps in place and can be dismissed.",
-      "category": "Feedback",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/alert-banner.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/alert-banner",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "rise",
-          "label": "Travel",
-          "min": 0,
-          "max": 30,
-          "step": 1,
-          "value": 12,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "pop",
-        "success",
-        "error",
-        "off"
-      ],
-      "use": "Page states: saved, offline, new version.",
-      "avoid": "Messages that require a decision: use a dialog.",
-      "motion": "The alert enters from above and the previous one exits downward with popLayout and the global spring.",
-      "a11y": "The error tone uses role=\"alert\"; the others role=\"status\". The icon accompanies the color.",
-      "ai": "One alert at a time; for several use the toast stack."
-    },
-    {
-      "slug": "bar-chart",
-      "name": "Animated bars",
-      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
-      "category": "Data",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/bar-chart.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "bars",
-          "label": "Bars",
-          "min": 4,
-          "max": 12,
-          "step": 1,
-          "value": 7
-        },
-        {
-          "key": "round",
-          "label": "Rounding",
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "value": 8,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "whoosh"
-      ],
-      "use": "Short series: days, weeks, categories.",
-      "avoid": "More than 12 values.",
-      "motion": "Each bar animates its height with the global spring and a 30 ms delay after the previous one.",
-      "a11y": "The container is role=\"img\" with a description; the active value is shown as text.",
-      "ai": "Normalize your data to a percentage of the height. The default active bar is the maximum."
-    },
-    {
-      "slug": "chat-thread",
-      "name": "Chat thread",
-      "description": "A full conversation: type, send and the reply arrives word by word.",
+      "slug": "voice-orb",
+      "name": "Voice orb",
+      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
       "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/chat-thread.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
       "dependencies": [
-        "lucide-react",
         "motion",
         "react-dom"
       ],
       "controls": [
         {
-          "key": "thinkMs",
-          "label": "Think time",
-          "min": 200,
-          "max": 3000,
-          "step": 100,
-          "value": 900,
-          "unit": "ms"
+          "key": "hue",
+          "label": "Hue",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "value": 18,
+          "unit": "°"
         },
         {
-          "key": "wordMs",
-          "label": "Pace per word",
-          "min": 15,
-          "max": 150,
-          "step": 5,
-          "value": 45,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "send",
-        "pop"
-      ],
-      "use": "Assistants and agent panels.",
-      "avoid": "Comments or forums with nested threads.",
-      "motion": "Each bubble grows from the speaker's corner. The list scrolls itself to the latest message.",
-      "a11y": "The list is a role=\"log\" with aria-live; the form submits with Enter.",
-      "ai": "Replace `answers` with your streaming flow and keep the `id`s stable."
-    },
-    {
-      "slug": "code-block",
-      "name": "Code block",
-      "description": "Code with per-file tabs, highlighted lines and a copy button.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/code-block.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/code-block",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "holdMs",
-          "label": "Confirmation time",
-          "min": 600,
-          "max": 3000,
-          "step": 100,
-          "value": 1500,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop"
-      ],
-      "use": "Answers with one or several files.",
-      "avoid": "Diffs: use the change review.",
-      "motion": "The tab underline travels with layoutId. The code swaps with a 140 ms fade.",
-      "a11y": "Tabs with role=\"tab\"; line numbers are not selected when copying.",
-      "ai": "The coloring is minimal on purpose: swap in your highlighter if you need it."
-    },
-    {
-      "slug": "combobox",
-      "name": "Combobox",
-      "description": "A field that filters a list as you type, with keyboard support and an empty state.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/combobox.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/combobox",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "rows",
-          "label": "Visible rows",
-          "min": 2,
-          "max": 7,
-          "step": 1,
-          "value": 4
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop"
-      ],
-      "use": "Choosing among many known options.",
-      "avoid": "Fewer than five options: use a simple picker.",
-      "motion": "The list drops 6 px when opened; rows rearrange with layout when filtering.",
-      "a11y": "role=\"combobox\" with aria-expanded and aria-controls; arrows, Enter and Escape.",
-      "ai": "Filter on the server beyond a few hundred options."
-    },
-    {
-      "slug": "confetti",
-      "name": "Confetti",
-      "description": "A canvas confetti burst with gravity, spin and fade.",
-      "category": "Feedback",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/confetti.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/confetti",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "pieces",
-          "label": "Pieces",
-          "min": 20,
+          "key": "size",
+          "label": "Size",
+          "min": 80,
           "max": 200,
-          "step": 10,
-          "value": 70
-        },
-        {
-          "key": "power",
-          "label": "Power",
-          "min": 4,
-          "max": 16,
-          "step": 1,
-          "value": 9
-        }
-      ],
-      "sounds": [
-        "success"
-      ],
-      "use": "Real milestones: first task, payment completed.",
-      "avoid": "Frequent actions or error states.",
-      "motion": "Each piece fans upward, falls with gravity 0.32 and fades. The loop stops on its own.",
-      "a11y": "The canvas is decorative (aria-hidden). With reduced motion it only sounds.",
-      "ai": "Fire once per achievement; colors come from the theme variables."
-    },
-    {
-      "slug": "copy-field",
-      "name": "Copy field",
-      "description": "A command with a copy button that confirms with a check and a floating label.",
-      "category": "Feedback",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/copy-field.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/copy-field",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "holdMs",
-          "label": "Confirmation time",
-          "min": 600,
-          "max": 3000,
-          "step": 100,
-          "value": 1600,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "pop"
-      ],
-      "use": "Install commands, keys and links.",
-      "avoid": "Long text the user needs to read in full.",
-      "motion": "The icon swaps with scale 0.4→1 in 140 ms. The label rises 6 px and the border turns green.",
-      "a11y": "The whole field is a button; its label changes to \"Copied\".",
-      "ai": "Change `command`; do not remove the clipboard catch, it fails without permission."
-    },
-    {
-      "slug": "data-table",
-      "name": "Sortable table",
-      "description": "A table whose rows slide to their new position when the sort changes.",
-      "category": "Data",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/data-table.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/data-table",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "rows",
-          "label": "Rows",
-          "min": 2,
-          "max": 6,
-          "step": 1,
-          "value": 5
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Short comparison tables.",
-      "avoid": "Paginated or virtualized data.",
-      "motion": "Rows use layout: each travels to its new spot with the global spring. The arrow rotates 180°.",
-      "a11y": "Headers are buttons with aria-sort.",
-      "ai": "For more than 50 rows drop layout and sort without animation."
-    },
-    {
-      "slug": "date-picker",
-      "name": "Date picker",
-      "description": "A monthly calendar with months entering sideways and selection traveling between days.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/date-picker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/date-picker",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "travel",
-          "label": "Travel",
-          "min": 0,
-          "max": 60,
-          "step": 2,
-          "value": 22,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop"
-      ],
-      "use": "Picking a nearby date.",
-      "avoid": "Distant dates like birthdates: use text fields.",
-      "motion": "The month enters from the direction you move. The selection circle slides with layoutId.",
-      "a11y": "Each day is a button with the full date in its label; today is marked with color and weight.",
-      "ai": "The week starts on Monday; adjust `lead` if your region uses Sunday."
-    },
-    {
-      "slug": "dialog",
-      "name": "Confirmation dialog",
-      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dialog.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dialog",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "scale",
-          "label": "Initial scale",
-          "min": 70,
-          "max": 100,
-          "step": 1,
-          "value": 92,
-          "unit": "%"
-        },
-        {
-          "key": "blur",
-          "label": "Blur",
-          "min": 0,
-          "max": 10,
-          "step": 1,
-          "value": 3,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "on",
-        "off",
-        "success"
-      ],
-      "use": "Confirming irreversible actions.",
-      "avoid": "Informational notices: use an inline alert.",
-      "motion": "The panel enters with scale and a 14 px rise using the global spring; it exits in 120 ms.",
-      "a11y": "role=\"alertdialog\", initial focus on Cancel, circular Tab and focus return to the button.",
-      "ai": "The destructive action never receives initial focus."
-    },
-    {
-      "slug": "diff-view",
-      "name": "Change review",
-      "description": "Agent changes per file, with accept or reject for each hunk.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/diff-view.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "collapseMs",
-          "label": "Collapse duration",
-          "min": 100,
-          "max": 800,
-          "step": 20,
-          "value": 260,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "success",
-        "off",
-        "tick"
-      ],
-      "use": "Reviewing agent edits before applying them.",
-      "avoid": "Diffs of hundreds of lines: link to the full view.",
-      "motion": "The accepted hunk exits 40 px to the right and the rejected one to the left while its height collapses.",
-      "a11y": "Each button names the file it affects. The + and − signs accompany the color.",
-      "ai": "Apply the change only when the user accepts; rejection must be undoable."
-    },
-    {
-      "slug": "drawer",
-      "name": "Bottom sheet",
-      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/drawer.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/drawer",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "closeAt",
-          "label": "Close distance",
-          "min": 20,
-          "max": 160,
-          "step": 5,
-          "value": 70,
+          "step": 4,
+          "value": 132,
           "unit": "px"
         }
       ],
@@ -571,238 +198,11 @@
         "on",
         "off"
       ],
-      "use": "Contextual actions on mobile.",
-      "avoid": "Long forms on desktop.",
-      "motion": "It rises with the global spring. On release it closes past the threshold or above 500 px/s.",
-      "a11y": "role=\"dialog\"; Escape and the handle close it. Focus lands on the first action.",
-      "ai": "Drag only from the handle so inner scroll is not blocked."
-    },
-    {
-      "slug": "dropdown-menu",
-      "name": "Action menu",
-      "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropdown-menu.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropdown-menu",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stagger",
-          "label": "Stagger",
-          "min": 0,
-          "max": 80,
-          "step": 5,
-          "value": 30,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop",
-        "error"
-      ],
-      "use": "Secondary actions of a row or card.",
-      "avoid": "Primary navigation.",
-      "motion": "The menu grows from the button corner. Rows enter 8 px from the right, one after another.",
-      "a11y": "role=\"menu\" with arrows, Enter, Escape and single-key shortcuts.",
-      "ai": "Keep the destructive action last and separated."
-    },
-    {
-      "slug": "dropzone",
-      "name": "Dropzone",
-      "description": "A file drop area with drag feedback and per-file progress.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropzone.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropzone",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "uploadMs",
-          "label": "Upload duration",
-          "min": 400,
-          "max": 5000,
-          "step": 100,
-          "value": 1400,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "drop",
-        "success"
-      ],
-      "use": "Chat attachments and document uploads.",
-      "avoid": "A single required file inside a form.",
-      "motion": "The zone scales to 1.03 with a file over it. Each row appears growing in height and its bar advances linearly.",
-      "a11y": "It is a button: it also opens with click and keyboard.",
-      "ai": "Wire the bar to the real upload progress."
-    },
-    {
-      "slug": "elastic-slider",
-      "name": "Elastic slider",
-      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stretch",
-          "label": "Stretch",
-          "min": 0,
-          "max": 1.5,
-          "step": 0.05,
-          "value": 0.5
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Volume, brightness, intensity: continuous values without exact precision.",
-      "avoid": "Values that must be exact; use a number field.",
-      "motion": "The track grows from 12 to 22 px tall when pressed. Past the limit it stretches in X and squashes in Y; on release it returns with the global spring.",
-      "a11y": "role=\"slider\" with aria values and keyboard arrows in steps of 5.",
-      "ai": "For ranges other than 0–100, normalize before passing `initial`."
-    },
-    {
-      "slug": "empty-state",
-      "name": "Empty state",
-      "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
-      "category": "Feedback",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/empty-state.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/empty-state",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "float",
-          "label": "Float",
-          "min": 0,
-          "max": 14,
-          "step": 1,
-          "value": 6,
-          "unit": "px"
-        },
-        {
-          "key": "seconds",
-          "label": "Cycle",
-          "min": 1.5,
-          "max": 6,
-          "step": 0.1,
-          "value": 3.2,
-          "unit": "s"
-        }
-      ],
-      "sounds": [
-        "pop",
-        "off"
-      ],
-      "use": "Lists with no data yet.",
-      "avoid": "Load errors: explain the failure.",
-      "motion": "Three sheets float out of phase. On create, the void shrinks and the list rises 10 px.",
-      "a11y": "The illustration is decorative. Each row has its own labeled delete button.",
-      "ai": "Keep a single primary action in the empty state."
-    },
-    {
-      "slug": "feedback-bar",
-      "name": "Response actions",
-      "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/feedback-bar.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/feedback-bar",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "lift",
-          "label": "Thumb jump",
-          "min": 0,
-          "max": 12,
-          "step": 1,
-          "value": 5,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "pop",
-        "success",
-        "tick",
-        "whoosh"
-      ],
-      "use": "Below each assistant response.",
-      "avoid": "Content the model did not generate.",
-      "motion": "The thumb jumps and spins 14°. Regenerate does a full turn. The reasons appear staggered.",
-      "a11y": "Votes are buttons with aria-pressed inside a role=\"toolbar\".",
-      "ai": "Send the vote instantly; the reason is optional."
-    },
-    {
-      "slug": "file-tree",
-      "name": "File tree",
-      "description": "A collapsible tree that marks the files the agent modified or created.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/file-tree.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/file-tree",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "indent",
-          "label": "Indent",
-          "min": 8,
-          "max": 28,
-          "step": 1,
-          "value": 14,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "on",
-        "off",
-        "tick"
-      ],
-      "use": "Side panels of coding agents.",
-      "avoid": "Trees of thousands of nodes without virtualization.",
-      "motion": "Folders animate their height with the global spring and the arrow rotates 90°.",
-      "a11y": "role=\"tree\" with treeitem and aria-expanded.",
-      "ai": "The M and N marks come from your real diff. Open the folder with changes by default."
+      "use": "Voice assistants and calls with agents.",
+      "avoid": "Dense interfaces where an animated avatar distracts.",
+      "motion": "Three color blobs drift in 5 to 7 s loops and speed up to 1.3–1.9 s when thinking. The core pulses with a different sequence per state.",
+      "a11y": "It is a button with the current state in its label. The state is also shown as text below.",
+      "ai": "Drive `i` from your voice session state instead of the click. Do not use the orb as the only open-microphone indicator."
     },
     {
       "slug": "hold-button",
@@ -841,57 +241,15 @@
       "ai": "Call your action inside `onComplete`. Do not go below 600 ms for irreversible actions."
     },
     {
-      "slug": "knob",
-      "name": "Knob",
-      "description": "A dial you turn by dragging vertically, with marks that light up.",
+      "slug": "elastic-slider",
+      "name": "Elastic slider",
+      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
       "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/knob.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/knob",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "steps",
-          "label": "Steps",
-          "min": 5,
-          "max": 40,
-          "step": 1,
-          "value": 20
-        },
-        {
-          "key": "sweep",
-          "label": "Sweep",
-          "min": 120,
-          "max": 320,
-          "step": 10,
-          "value": 270,
-          "unit": "°"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Continuous parameters like temperature or volume.",
-      "avoid": "Values that must be typed precisely.",
-      "motion": "The knob rotates with the global spring. Each step sounds once.",
-      "a11y": "role=\"slider\" with keyboard arrows.",
-      "ai": "6 px of drag equal one step; adjust it if you change the step count."
-    },
-    {
-      "slug": "kpi-card",
-      "name": "Metric card",
-      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
-      "category": "Data",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/kpi-card.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/kpi-card",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -899,71 +257,212 @@
       ],
       "controls": [
         {
-          "key": "value",
-          "label": "Base value",
-          "min": 500,
-          "max": 90000,
-          "step": 100,
-          "value": 12840
-        },
-        {
-          "key": "delta",
-          "label": "Delta",
-          "min": -40,
-          "max": 40,
-          "step": 1,
-          "value": 12,
-          "unit": "%"
+          "key": "stretch",
+          "label": "Stretch",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "value": 0.5
         }
       ],
       "sounds": [
         "tick"
       ],
-      "use": "Dashboards and summaries.",
-      "avoid": "Tables of many metrics: use plain cells.",
-      "motion": "The number interpolates with the global spring. The sparkline morphs its points when the period changes.",
-      "a11y": "The period is a radiogroup. The delta uses an icon and sign besides color.",
-      "ai": "Format with the user locale. Do not animate if the value changes every second."
+      "use": "Volume, brightness, intensity: continuous values without exact precision.",
+      "avoid": "Values that must be exact; use a number field.",
+      "motion": "The track grows from 12 to 22 px tall when pressed. Past the limit it stretches in X and squashes in Y; on release it returns with the global spring.",
+      "a11y": "role=\"slider\" with aria values and keyboard arrows in steps of 5.",
+      "ai": "For ranges other than 0–100, normalize before passing `initial`."
     },
     {
-      "slug": "line-chart",
-      "name": "Line with cursor",
-      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
-      "category": "Data",
+      "slug": "spring-switch",
+      "name": "Spring switch",
+      "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/line-chart.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/line-chart",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
       "dependencies": [
         "motion",
         "react-dom"
       ],
       "controls": [
         {
-          "key": "points",
-          "label": "Points",
-          "min": 5,
-          "max": 30,
+          "key": "squash",
+          "label": "Widening",
+          "min": 0,
+          "max": 16,
           "step": 1,
-          "value": 12
+          "value": 8,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "on",
+        "off"
+      ],
+      "use": "Settings that apply instantly.",
+      "avoid": "Options that require saving; use a checkbox.",
+      "motion": "The knob grows in width while pressed and changes sides with layout. On and off have distinct sounds.",
+      "a11y": "Button with role=\"switch\" and aria-checked, wrapped in a clickable label.",
+      "ai": "Lift the `on` state to the parent if you need to persist it."
+    },
+    {
+      "slug": "slide-tabs",
+      "name": "Sliding tabs",
+      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-tabs.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-tabs",
+      "dependencies": [
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "travel",
+          "label": "Travel",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "value": 18,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Sibling views of the same object.",
+      "avoid": "Primary site navigation.",
+      "motion": "The indicator shares a layoutId. The panel enters and exits with offset, opacity and 4 px of blur according to direction.",
+      "a11y": "tablist, tab and tabpanel roles with aria-selected.",
+      "ai": "Keep 2 to 5 tabs; with more, use a menu."
+    },
+    {
+      "slug": "sort-list",
+      "name": "Sortable list",
+      "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/sort-list.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/sort-list",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "lift",
+          "label": "Lift",
+          "min": 1,
+          "max": 1.12,
+          "step": 0.01,
+          "value": 1.04,
+          "unit": "×"
+        }
+      ],
+      "sounds": [
+        "lift",
+        "drop",
+        "tick"
+      ],
+      "use": "Priorities, task queues and steps of a plan.",
+      "avoid": "Lists over 30 items without virtualization.",
+      "motion": "The dragged row scales up and gains shadow. Neighbors rearrange with layout and the global spring.",
+      "a11y": "Dragging starts only from the handle, which has its own label. Keyboard support is missing: add it before production.",
+      "ai": "Use stable identifiers as `value`, not the index."
+    },
+    {
+      "slug": "scramble-text",
+      "name": "Scramble text",
+      "description": "A line that reveals itself character by character through random glyphs.",
+      "category": "Text",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/scramble-text.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/scramble-text",
+      "dependencies": [
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "speed",
+          "label": "Interval",
+          "min": 12,
+          "max": 90,
+          "step": 2,
+          "value": 34,
+          "unit": "ms"
         },
         {
-          "key": "smooth",
-          "label": "Smoothing",
-          "min": 0,
-          "max": 50,
+          "key": "trail",
+          "label": "Glyph trail",
+          "min": 2,
+          "max": 16,
           "step": 1,
-          "value": 35,
-          "unit": "%"
+          "value": 7
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "System states, technical titles and changing figures.",
+      "avoid": "Long reading text or error messages.",
+      "motion": "A front advances one character per interval; behind it a trail of glyphs resolves into the final text. No springs: it is a stepped effect.",
+      "a11y": "The real text goes in aria-label and the glyphs stay hidden from screen readers.",
+      "ai": "Use a monospace font so the width does not jump. Do not apply it to paragraphs."
+    },
+    {
+      "slug": "shimmer-text",
+      "name": "Thinking state",
+      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
+      "category": "Text",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/shimmer-text.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/shimmer-text",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "seconds",
+          "label": "Shimmer cycle",
+          "min": 0.6,
+          "max": 4,
+          "step": 0.1,
+          "value": 1.6,
+          "unit": "s"
+        },
+        {
+          "key": "holdMs",
+          "label": "Time per phrase",
+          "min": 800,
+          "max": 5000,
+          "step": 100,
+          "value": 2200,
+          "unit": "ms"
         }
       ],
       "sounds": [],
-      "use": "Trends over time.",
-      "avoid": "Comparing many series at once.",
-      "motion": "The stroke animates pathLength from 0 to 1 in one second. The point and guide move with the global spring.",
-      "a11y": "role=\"img\" with a description and the value under the cursor as text.",
-      "ai": "The curves are cubic Béziers; with smoothing 0 they stay straight."
+      "use": "While the agent reasons or calls tools.",
+      "avoid": "Loads with known duration: use a progress bar.",
+      "motion": "The shimmer is a gradient sweeping in a linear loop. Each phrase enters 12 px from below with 4 px of blur over 280 ms.",
+      "a11y": "role=\"status\" with aria-live to announce each phase.",
+      "ai": "Pass the real agent phases; do not invent progress that does not exist."
     },
     {
       "slug": "magnetic-button",
@@ -1051,15 +550,15 @@
       "ai": "Do not put important links inside: they move."
     },
     {
-      "slug": "model-picker",
-      "name": "Model picker",
-      "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
-      "category": "Agents",
+      "slug": "bar-chart",
+      "name": "Animated bars",
+      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/model-picker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/model-picker",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/bar-chart.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1067,10 +566,18 @@
       ],
       "controls": [
         {
-          "key": "rise",
-          "label": "Travel",
+          "key": "bars",
+          "label": "Bars",
+          "min": 4,
+          "max": 12,
+          "step": 1,
+          "value": 7
+        },
+        {
+          "key": "round",
+          "label": "Rounding",
           "min": 0,
-          "max": 24,
+          "max": 14,
           "step": 1,
           "value": 8,
           "unit": "px"
@@ -1078,218 +585,107 @@
       ],
       "sounds": [
         "tick",
-        "pop"
+        "whoosh"
       ],
-      "use": "Choosing a model, mode or environment.",
-      "avoid": "Long lists: use the combobox.",
-      "motion": "The list grows from the top. The highlight moves between options on a firm spring.",
-      "a11y": "role=\"listbox\" with arrows, Enter and Escape; closes on outside click.",
-      "ai": "Do not exceed six options; group if there are more."
+      "use": "Short series: days, weeks, categories.",
+      "avoid": "More than 12 values.",
+      "motion": "Each bar animates its height with the global spring and a 30 ms delay after the previous one.",
+      "a11y": "The container is role=\"img\" with a description; the active value is shown as text.",
+      "ai": "Normalize your data to a percentage of the height. The default active bar is the maximum."
     },
     {
-      "slug": "pagination",
-      "name": "Pagination",
-      "description": "Compact pagination with a sliding indicator and ellipses.",
-      "category": "Navigation",
+      "slug": "line-chart",
+      "name": "Line with cursor",
+      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/pagination.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/pagination",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/line-chart.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/line-chart",
       "dependencies": [
-        "lucide-react",
         "motion",
         "react-dom"
       ],
       "controls": [
         {
-          "key": "pages",
-          "label": "Pages",
-          "min": 3,
+          "key": "points",
+          "label": "Points",
+          "min": 5,
           "max": 30,
           "step": 1,
-          "value": 9
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Tables and results with many pages.",
-      "avoid": "Infinite-scroll feeds.",
-      "motion": "The indicator travels between slots with layoutId and the global spring.",
-      "a11y": "aria-current marks the page; left and right arrows change it.",
-      "ai": "Keep the first and last page always visible."
-    },
-    {
-      "slug": "password-field",
-      "name": "Password field",
-      "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/password-field.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/password-field",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "min",
-          "label": "Minimum length",
-          "min": 6,
-          "max": 20,
-          "step": 1,
-          "value": 10
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Signup and password change.",
-      "avoid": "Login: do not show rules there.",
-      "motion": "The bars fill left to right with 40 ms of stagger. Each check grows with the global spring.",
-      "a11y": "The eye button uses aria-pressed; strength is announced with aria-live.",
-      "ai": "Do not block pasting or password managers."
-    },
-    {
-      "slug": "progress-button",
-      "name": "Progress button",
-      "description": "A button that goes from idle to working to done without moving.",
-      "category": "Feedback",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/progress-button.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/progress-button",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "workMs",
-          "label": "Work duration",
-          "min": 600,
-          "max": 4000,
-          "step": 100,
-          "value": 1800,
-          "unit": "ms"
+          "value": 12
         },
         {
-          "key": "restMs",
-          "label": "Rest after done",
-          "min": 600,
-          "max": 3000,
-          "step": 100,
-          "value": 1600,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "send",
-        "success"
-      ],
-      "use": "Actions that take one to ten seconds.",
-      "avoid": "Instant actions or minute-long processes.",
-      "motion": "The width changes with layout and the global spring. The label exits 14 px upward and the new one enters from below. The fill advances linearly.",
-      "a11y": "Uses aria-disabled instead of disabled so focus is not lost; the label change is announced with aria-live.",
-      "ai": "Replace the timers with your promise: `busy` while pending and `done` on resolve."
-    },
-    {
-      "slug": "prompt-box",
-      "name": "Prompt box",
-      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "replyMs",
-          "label": "Reply duration",
-          "min": 800,
-          "max": 5000,
-          "step": 100,
-          "value": 2200,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "send",
-        "pop",
-        "tick",
-        "off"
-      ],
-      "use": "Chats, agent panels and command bars where the user writes in natural language.",
-      "avoid": "Forms with structured fields or single-word searches.",
-      "motion": "The send button scales from 0.86 to 1 when there is text. The icon exits upward and stop enters from below (14 px). The progress bar is linear and lasts as long as the reply.",
-      "a11y": "Enter sends, Shift+Enter adds a line. The button label switches between \"Send\" and \"Stop\". The model menu exposes aria-expanded.",
-      "ai": "Wire `send` to your streaming client and use `busy` as the request state. Do not change the 140 px max height without checking the container."
-    },
-    {
-      "slug": "range-slider",
-      "name": "Range slider",
-      "description": "A slider with two ends that never cross, for picking an interval.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/range-slider.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/range-slider",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "max",
-          "label": "Maximum",
-          "min": 20,
-          "max": 200,
-          "step": 10,
-          "value": 100
-        },
-        {
-          "key": "gap",
-          "label": "Minimum gap",
+          "key": "smooth",
+          "label": "Smoothing",
           "min": 0,
+          "max": 50,
+          "step": 1,
+          "value": 35,
+          "unit": "%"
+        }
+      ],
+      "sounds": [],
+      "use": "Trends over time.",
+      "avoid": "Comparing many series at once.",
+      "motion": "The stroke animates pathLength from 0 to 1 in one second. The point and guide move with the global spring.",
+      "a11y": "role=\"img\" with a description and the value under the cursor as text.",
+      "ai": "The curves are cubic Béziers; with smoothing 0 they stay straight."
+    },
+    {
+      "slug": "kpi-card",
+      "name": "Metric card",
+      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
+      "category": "Data",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/kpi-card.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/kpi-card",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "value",
+          "label": "Base value",
+          "min": 500,
+          "max": 90000,
+          "step": 100,
+          "value": 12840
+        },
+        {
+          "key": "delta",
+          "label": "Delta",
+          "min": -40,
           "max": 40,
           "step": 1,
-          "value": 10
+          "value": 12,
+          "unit": "%"
         }
       ],
       "sounds": [
-        "lift",
-        "tick",
-        "drop"
+        "tick"
       ],
-      "use": "Price, date or budget filters.",
-      "avoid": "A single value: use the elastic slider.",
-      "motion": "The active end grows to 1.25. The one nearest the pressed point moves.",
-      "a11y": "Two role=\"slider\" with arrows and announced values.",
-      "ai": "Respect `gap` so the interval never becomes empty."
+      "use": "Dashboards and summaries.",
+      "avoid": "Tables of many metrics: use plain cells.",
+      "motion": "The number interpolates with the global spring. The sparkline morphs its points when the period changes.",
+      "a11y": "The period is a radiogroup. The delta uses an icon and sign besides color.",
+      "ai": "Format with the user locale. Do not animate if the value changes every second."
     },
     {
-      "slug": "reasoning",
-      "name": "Collapsible reasoning",
-      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
-      "category": "Agents",
+      "slug": "data-table",
+      "name": "Sortable table",
+      "description": "A table whose rows slide to their new position when the sort changes.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/reasoning.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/reasoning",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/data-table.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/data-table",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1297,113 +693,33 @@
       ],
       "controls": [
         {
-          "key": "stepMs",
-          "label": "Time per step",
-          "min": 300,
-          "max": 2500,
-          "step": 100,
-          "value": 900,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "on",
-        "off",
-        "tick"
-      ],
-      "use": "Models that expose their reasoning.",
-      "avoid": "Immediate answers without intermediate steps.",
-      "motion": "Each step enters 8 px from the left. When done, the list collapses with the global spring and the answer appears.",
-      "a11y": "The header is a button with aria-expanded; the thinking time remains as text.",
-      "ai": "Collapse when done, but let the user reopen it."
-    },
-    {
-      "slug": "response-pager",
-      "name": "Response versions",
-      "description": "Navigation between regenerated responses, with counter and dots.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/response-pager.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/response-pager",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "travel",
-          "label": "Travel",
-          "min": 0,
-          "max": 60,
-          "step": 2,
-          "value": 24,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Regenerated responses or conversation branches.",
-      "avoid": "List pagination.",
-      "motion": "The text enters from the direction you move and the bubble adjusts its height with layout.",
-      "a11y": "Left and right arrows; the counter is announced with aria-live.",
-      "ai": "Keep every version: do not discard the previous one when regenerating."
-    },
-    {
-      "slug": "scramble-text",
-      "name": "Scramble text",
-      "description": "A line that reveals itself character by character through random glyphs.",
-      "category": "Text",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/scramble-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/scramble-text",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "speed",
-          "label": "Interval",
-          "min": 12,
-          "max": 90,
-          "step": 2,
-          "value": 34,
-          "unit": "ms"
-        },
-        {
-          "key": "trail",
-          "label": "Glyph trail",
+          "key": "rows",
+          "label": "Rows",
           "min": 2,
-          "max": 16,
+          "max": 6,
           "step": 1,
-          "value": 7
+          "value": 5
         }
       ],
       "sounds": [
         "tick"
       ],
-      "use": "System states, technical titles and changing figures.",
-      "avoid": "Long reading text or error messages.",
-      "motion": "A front advances one character per interval; behind it a trail of glyphs resolves into the final text. No springs: it is a stepped effect.",
-      "a11y": "The real text goes in aria-label and the glyphs stay hidden from screen readers.",
-      "ai": "Use a monospace font so the width does not jump. Do not apply it to paragraphs."
+      "use": "Short comparison tables.",
+      "avoid": "Paginated or virtualized data.",
+      "motion": "Rows use layout: each travels to its new spot with the global spring. The arrow rotates 180°.",
+      "a11y": "Headers are buttons with aria-sort.",
+      "ai": "For more than 50 rows drop layout and sort without animation."
     },
     {
-      "slug": "section-logos",
-      "name": "Logo band",
-      "description": "A row of brands that appear staggered when scrolled into view.",
-      "category": "Sections",
+      "slug": "diff-view",
+      "name": "Change review",
+      "description": "Agent changes per file, with accept or reject for each hunk.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-logos.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-logos",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/diff-view.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1411,101 +727,36 @@
       ],
       "controls": [
         {
-          "key": "stagger",
-          "label": "Stagger",
-          "min": 0,
-          "max": 200,
-          "step": 5,
-          "value": 60,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [],
-      "use": "Brief social proof.",
-      "avoid": "If you have no customers to show yet.",
-      "motion": "Each brand enters with a 12 px rise and 4 px of blur.",
-      "a11y": "A list with each brand name in text.",
-      "ai": "The brands are fictional: swap in your customers'."
-    },
-    {
-      "slug": "section-stats",
-      "name": "Stats band",
-      "description": "Four figures that count up from zero when scrolled into view.",
-      "category": "Sections",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-stats.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-stats",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "seconds",
-          "label": "Duration",
-          "min": 0.5,
-          "max": 4,
-          "step": 0.1,
-          "value": 1.6,
-          "unit": "s"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Results summary.",
-      "avoid": "Live-changing figures: use the rolling counter.",
-      "motion": "Each figure counts with an ease-out curve and 120 ms of stagger.",
-      "a11y": "With reduced motion it shows the final value without counting.",
-      "ai": "The number writes straight to the DOM to avoid re-rendering every frame."
-    },
-    {
-      "slug": "section-testimonials",
-      "name": "Testimonials",
-      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
-      "category": "Sections",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-testimonials.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "everyMs",
-          "label": "Time per quote",
-          "min": 1500,
-          "max": 9000,
-          "step": 100,
-          "value": 4200,
+          "key": "collapseMs",
+          "label": "Collapse duration",
+          "min": 100,
+          "max": 800,
+          "step": 20,
+          "value": 260,
           "unit": "ms"
         }
       ],
       "sounds": [
+        "success",
+        "off",
         "tick"
       ],
-      "use": "Social proof on the home page.",
-      "avoid": "Long reviews.",
-      "motion": "The quote swaps with fade, 14 px and blur. The active bar fills linearly.",
-      "a11y": "It pauses on hover or focus; with reduced motion it does not rotate. Selection uses role=\"tab\".",
-      "ai": "Names and quotes are placeholders: replace them with real testimonials."
+      "use": "Reviewing agent edits before applying them.",
+      "avoid": "Diffs of hundreds of lines: link to the full view.",
+      "motion": "The accepted hunk exits 40 px to the right and the rejected one to the left while its height collapses.",
+      "a11y": "Each button names the file it affects. The + and − signs accompany the color.",
+      "ai": "Apply the change only when the user accepts; rejection must be undoable."
     },
     {
-      "slug": "shimmer-text",
-      "name": "Thinking state",
-      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
-      "category": "Text",
+      "slug": "file-tree",
+      "name": "File tree",
+      "description": "A collapsible tree that marks the files the agent modified or created.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/shimmer-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/shimmer-text",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/file-tree.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/file-tree",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1513,63 +764,12 @@
       ],
       "controls": [
         {
-          "key": "seconds",
-          "label": "Shimmer cycle",
-          "min": 0.6,
-          "max": 4,
-          "step": 0.1,
-          "value": 1.6,
-          "unit": "s"
-        },
-        {
-          "key": "holdMs",
-          "label": "Time per phrase",
-          "min": 800,
-          "max": 5000,
-          "step": 100,
-          "value": 2200,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [],
-      "use": "While the agent reasons or calls tools.",
-      "avoid": "Loads with known duration: use a progress bar.",
-      "motion": "The shimmer is a gradient sweeping in a linear loop. Each phrase enters 12 px from below with 4 px of blur over 280 ms.",
-      "a11y": "role=\"status\" with aria-live to announce each phase.",
-      "ai": "Pass the real agent phases; do not invent progress that does not exist."
-    },
-    {
-      "slug": "sidebar",
-      "name": "Collapsible sidebar",
-      "description": "A sidebar that collapses to icons, with active indicator and counters.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sidebar.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sidebar",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "wide",
-          "label": "Open width",
-          "min": 150,
-          "max": 240,
-          "step": 5,
-          "value": 190,
-          "unit": "px"
-        },
-        {
-          "key": "narrow",
-          "label": "Closed width",
-          "min": 44,
-          "max": 72,
-          "step": 2,
-          "value": 52,
+          "key": "indent",
+          "label": "Indent",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "value": 14,
           "unit": "px"
         }
       ],
@@ -1578,56 +778,22 @@
         "off",
         "tick"
       ],
-      "use": "Apps with several sections.",
-      "avoid": "Single-page sites.",
-      "motion": "The width animates with the global spring. Labels enter 6 px and exit instantly so they are not clipped.",
-      "a11y": "The button exposes aria-expanded; collapsed, each icon keeps its title.",
-      "ai": "Persist the open/closed state in the user preference."
+      "use": "Side panels of coding agents.",
+      "avoid": "Trees of thousands of nodes without virtualization.",
+      "motion": "Folders animate their height with the global spring and the arrow rotates 90°.",
+      "a11y": "role=\"tree\" with treeitem and aria-expanded.",
+      "ai": "The M and N marks come from your real diff. Open the folder with changes by default."
     },
     {
-      "slug": "slide-tabs",
-      "name": "Sliding tabs",
-      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
-      "category": "Navigation",
+      "slug": "terminal",
+      "name": "Live terminal",
+      "description": "A terminal window that types the command and releases the output line by line.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-tabs.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-tabs",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "travel",
-          "label": "Travel",
-          "min": 0,
-          "max": 60,
-          "step": 2,
-          "value": 18,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Sibling views of the same object.",
-      "avoid": "Primary site navigation.",
-      "motion": "The indicator shares a layoutId. The panel enters and exits with offset, opacity and 4 px of blur according to direction.",
-      "a11y": "tablist, tab and tabpanel roles with aria-selected.",
-      "ai": "Keep 2 to 5 tabs; with more, use a menu."
-    },
-    {
-      "slug": "sort-list",
-      "name": "Sortable list",
-      "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
-      "category": "Navigation",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sort-list.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sort-list",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/terminal.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1635,25 +801,33 @@
       ],
       "controls": [
         {
-          "key": "lift",
-          "label": "Lift",
-          "min": 1,
-          "max": 1.12,
-          "step": 0.01,
-          "value": 1.04,
-          "unit": "×"
+          "key": "typeMs",
+          "label": "Typing speed",
+          "min": 10,
+          "max": 140,
+          "step": 5,
+          "value": 45,
+          "unit": "ms"
+        },
+        {
+          "key": "lineMs",
+          "label": "Pause per line",
+          "min": 60,
+          "max": 900,
+          "step": 20,
+          "value": 260,
+          "unit": "ms"
         }
       ],
       "sounds": [
-        "lift",
-        "drop",
+        "error",
         "tick"
       ],
-      "use": "Priorities, task queues and steps of a plan.",
-      "avoid": "Lists over 30 items without virtualization.",
-      "motion": "The dragged row scales up and gains shadow. Neighbors rearrange with layout and the global spring.",
-      "a11y": "Dragging starts only from the handle, which has its own label. Keyboard support is missing: add it before production.",
-      "ai": "Use stable identifiers as `value`, not the index."
+      "use": "Showing commands the agent ran.",
+      "avoid": "Long logs: use a viewer with search.",
+      "motion": "The command types at fixed intervals. Each output line enters 6 px from the left over 180 ms.",
+      "a11y": "Output lives in an aria-live region. Success and failure use symbol and color.",
+      "ai": "Wire the real process output; do not fake results."
     },
     {
       "slug": "sources",
@@ -1689,86 +863,6 @@
       "motion": "The avatars spread apart when opened. The list grows in height and its rows enter with 40 ms of stagger.",
       "a11y": "Button with aria-expanded and an ordered list.",
       "ai": "Number the sources the same way as the citations in the text."
-    },
-    {
-      "slug": "spring-switch",
-      "name": "Spring switch",
-      "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
-      "category": "Inputs",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "squash",
-          "label": "Widening",
-          "min": 0,
-          "max": 16,
-          "step": 1,
-          "value": 8,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "on",
-        "off"
-      ],
-      "use": "Settings that apply instantly.",
-      "avoid": "Options that require saving; use a checkbox.",
-      "motion": "The knob grows in width while pressed and changes sides with layout. On and off have distinct sounds.",
-      "a11y": "Button with role=\"switch\" and aria-checked, wrapped in a clickable label.",
-      "ai": "Lift the `on` state to the parent if you need to persist it."
-    },
-    {
-      "slug": "stream-text",
-      "name": "Streaming text",
-      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
-      "category": "Agents",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/stream-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/stream-text",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "wordsPerSecond",
-          "label": "Speed",
-          "min": 4,
-          "max": 40,
-          "step": 1,
-          "value": 14,
-          "unit": "words/s"
-        },
-        {
-          "key": "thinkMs",
-          "label": "Thinking time",
-          "min": 400,
-          "max": 4000,
-          "step": 100,
-          "value": 1600,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "pop"
-      ],
-      "use": "Model answers and generated summaries.",
-      "avoid": "Static text or content the user needs to read immediately.",
-      "motion": "Each word enters with opacity 0→1, 4 px of rise and 6 px of blur over 350 ms. The \"Thinking\" shimmer sweeps the text every 1.6 s.",
-      "a11y": "The paragraph is an aria-live=\"polite\" region. With reduced motion the words appear without blur.",
-      "ai": "Feed `answer` with your stream fragments; the component does not need to know when it ends, only when the last one arrives."
     },
     {
       "slug": "suggestions",
@@ -1843,15 +937,15 @@
       "ai": "Lowercase and trim before comparing duplicates."
     },
     {
-      "slug": "terminal",
-      "name": "Live terminal",
-      "description": "A terminal window that types the command and releases the output line by line.",
-      "category": "Agents",
+      "slug": "dropzone",
+      "name": "Dropzone",
+      "description": "A file drop area with drag feedback and per-file progress.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/terminal.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropzone.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropzone",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1859,79 +953,77 @@
       ],
       "controls": [
         {
-          "key": "typeMs",
-          "label": "Typing speed",
-          "min": 10,
-          "max": 140,
-          "step": 5,
-          "value": 45,
+          "key": "uploadMs",
+          "label": "Upload duration",
+          "min": 400,
+          "max": 5000,
+          "step": 100,
+          "value": 1400,
           "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "drop",
+        "success"
+      ],
+      "use": "Chat attachments and document uploads.",
+      "avoid": "A single required file inside a form.",
+      "motion": "The zone scales to 1.03 with a file over it. Each row appears growing in height and its bar advances linearly.",
+      "a11y": "It is a button: it also opens with click and keyboard.",
+      "ai": "Wire the bar to the real upload progress."
+    },
+    {
+      "slug": "knob",
+      "name": "Knob",
+      "description": "A dial you turn by dragging vertically, with marks that light up.",
+      "category": "Inputs",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/knob.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/knob",
+      "dependencies": [
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "steps",
+          "label": "Steps",
+          "min": 5,
+          "max": 40,
+          "step": 1,
+          "value": 20
         },
         {
-          "key": "lineMs",
-          "label": "Pause per line",
-          "min": 60,
-          "max": 900,
-          "step": 20,
-          "value": 260,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "error",
-        "tick"
-      ],
-      "use": "Showing commands the agent ran.",
-      "avoid": "Long logs: use a viewer with search.",
-      "motion": "The command types at fixed intervals. Each output line enters 6 px from the left over 180 ms.",
-      "a11y": "Output lives in an aria-live region. Success and failure use symbol and color.",
-      "ai": "Wire the real process output; do not fake results."
-    },
-    {
-      "slug": "timeline",
-      "name": "Timeline",
-      "description": "Events that appear in order while the connecting line draws itself.",
-      "category": "Data",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/timeline.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/timeline",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stagger",
-          "label": "Stagger",
-          "min": 60,
-          "max": 600,
+          "key": "sweep",
+          "label": "Sweep",
+          "min": 120,
+          "max": 320,
           "step": 10,
-          "value": 220,
-          "unit": "ms"
+          "value": 270,
+          "unit": "°"
         }
       ],
       "sounds": [
         "tick"
       ],
-      "use": "History of a task or deploy.",
-      "avoid": "More than eight ungrouped events.",
-      "motion": "Each dot grows on a spring; the next segment draws linearly before the next dot.",
-      "a11y": "An ordered list with time in a time element.",
-      "ai": "The latest event carries the accent color."
+      "use": "Continuous parameters like temperature or volume.",
+      "avoid": "Values that must be typed precisely.",
+      "motion": "The knob rotates with the global spring. Each step sounds once.",
+      "a11y": "role=\"slider\" with keyboard arrows.",
+      "ai": "6 px of drag equal one step; adjust it if you change the step count."
     },
     {
-      "slug": "tool-approval",
-      "name": "Tool approval",
-      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
-      "category": "Agents",
+      "slug": "accordion",
+      "name": "Accordion",
+      "description": "A list of questions where only one is open and the content rises as it appears.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/accordion.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/accordion",
       "dependencies": [
         "lucide-react",
         "motion",
@@ -1939,25 +1031,221 @@
       ],
       "controls": [
         {
-          "key": "runMs",
-          "label": "Run duration",
+          "key": "rise",
+          "label": "Text travel",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "value": 8,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "on",
+        "off"
+      ],
+      "use": "FAQs and grouped settings.",
+      "avoid": "Content the user needs to compare.",
+      "motion": "The height animates with the global spring and the plus sign rotates 45° into a cross.",
+      "a11y": "Buttons with aria-expanded.",
+      "ai": "Do not nest accordions."
+    },
+    {
+      "slug": "activity-pill",
+      "name": "Activity pill",
+      "description": "A pill that morphs between idle, working and done.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/activity-pill.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/activity-pill",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "workMs",
+          "label": "Work duration",
+          "min": 800,
+          "max": 8000,
+          "step": 100,
+          "value": 2600,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "send",
+        "success",
+        "off"
+      ],
+      "use": "Global agent status in the top bar.",
+      "avoid": "Notifications that require a decision.",
+      "motion": "The container resizes with layout and the content crossfades with 4 px of blur over 200 ms.",
+      "a11y": "aria-live announces each state.",
+      "ai": "One process at a time; for several use a list."
+    },
+    {
+      "slug": "progress-button",
+      "name": "Progress button",
+      "description": "A button that goes from idle to working to done without moving.",
+      "category": "Feedback",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/progress-button.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/progress-button",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "workMs",
+          "label": "Work duration",
           "min": 600,
           "max": 4000,
           "step": 100,
           "value": 1800,
           "unit": "ms"
+        },
+        {
+          "key": "restMs",
+          "label": "Rest after done",
+          "min": 600,
+          "max": 3000,
+          "step": 100,
+          "value": 1600,
+          "unit": "ms"
         }
       ],
       "sounds": [
-        "on",
-        "success",
-        "error"
+        "send",
+        "success"
       ],
-      "use": "Agent actions with real effects: terminal, file writes, payments, sends.",
-      "avoid": "Read-only actions; asking permission for everything wears the user out.",
-      "motion": "The card changes height with layout. The status icon rotates −40° and scales from 0 to 1 on change. The buttons exit 8 px downward.",
-      "a11y": "Actions are native buttons in reading order: deny first, then allow. State is conveyed with text, not color alone.",
-      "ai": "Never run the command before `state` is \"running\". Always show the literal command about to run."
+      "use": "Actions that take one to ten seconds.",
+      "avoid": "Instant actions or minute-long processes.",
+      "motion": "The width changes with layout and the global spring. The label exits 14 px upward and the new one enters from below. The fill advances linearly.",
+      "a11y": "Uses aria-disabled instead of disabled so focus is not lost; the label change is announced with aria-live.",
+      "ai": "Replace the timers with your promise: `busy` while pending and `done` on resolve."
+    },
+    {
+      "slug": "copy-field",
+      "name": "Copy field",
+      "description": "A command with a copy button that confirms with a check and a floating label.",
+      "category": "Feedback",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/copy-field.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/copy-field",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "holdMs",
+          "label": "Confirmation time",
+          "min": 600,
+          "max": 3000,
+          "step": 100,
+          "value": 1600,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "pop"
+      ],
+      "use": "Install commands, keys and links.",
+      "avoid": "Long text the user needs to read in full.",
+      "motion": "The icon swaps with scale 0.4→1 in 140 ms. The label rises 6 px and the border turns green.",
+      "a11y": "The whole field is a button; its label changes to \"Copied\".",
+      "ai": "Change `command`; do not remove the clipboard catch, it fails without permission."
+    },
+    {
+      "slug": "confetti",
+      "name": "Confetti",
+      "description": "A canvas confetti burst with gravity, spin and fade.",
+      "category": "Feedback",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/confetti.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/confetti",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "pieces",
+          "label": "Pieces",
+          "min": 20,
+          "max": 200,
+          "step": 10,
+          "value": 70
+        },
+        {
+          "key": "power",
+          "label": "Power",
+          "min": 4,
+          "max": 16,
+          "step": 1,
+          "value": 9
+        }
+      ],
+      "sounds": [
+        "success"
+      ],
+      "use": "Real milestones: first task, payment completed.",
+      "avoid": "Frequent actions or error states.",
+      "motion": "Each piece fans upward, falls with gravity 0.32 and fades. The loop stops on its own.",
+      "a11y": "The canvas is decorative (aria-hidden). With reduced motion it only sounds.",
+      "ai": "Fire once per achievement; colors come from the theme variables."
+    },
+    {
+      "slug": "alert-banner",
+      "name": "Inline alert",
+      "description": "An alert with three tones that swaps in place and can be dismissed.",
+      "category": "Feedback",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/alert-banner.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/alert-banner",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "rise",
+          "label": "Travel",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "value": 12,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "pop",
+        "success",
+        "error",
+        "off"
+      ],
+      "use": "Page states: saved, offline, new version.",
+      "avoid": "Messages that require a decision: use a dialog.",
+      "motion": "The alert enters from above and the previous one exits downward with popLayout and the global spring.",
+      "a11y": "The error tone uses role=\"alert\"; the others role=\"status\". The icon accompanies the color.",
+      "ai": "One alert at a time; for several use the toast stack."
     },
     {
       "slug": "tooltip",
@@ -2000,6 +1288,51 @@
       "motion": "It appears with scale 0.9→1 from its base. After the first one, the next show without delay for 400 ms.",
       "a11y": "Opens on focus and closes with Escape. Uses role=\"tooltip\" and aria-describedby.",
       "ai": "Do not put actions inside the tooltip; only text and a shortcut."
+    },
+    {
+      "slug": "empty-state",
+      "name": "Empty state",
+      "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
+      "category": "Feedback",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/empty-state.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/empty-state",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "float",
+          "label": "Float",
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "value": 6,
+          "unit": "px"
+        },
+        {
+          "key": "seconds",
+          "label": "Cycle",
+          "min": 1.5,
+          "max": 6,
+          "step": 0.1,
+          "value": 3.2,
+          "unit": "s"
+        }
+      ],
+      "sounds": [
+        "pop",
+        "off"
+      ],
+      "use": "Lists with no data yet.",
+      "avoid": "Load errors: explain the failure.",
+      "motion": "Three sheets float out of phase. On create, the void shrinks and the list rises 10 px.",
+      "a11y": "The illustration is decorative. Each row has its own labeled delete button.",
+      "ai": "Keep a single primary action in the empty state."
     },
     {
       "slug": "typing-dots",
@@ -2045,36 +1378,301 @@
       "ai": "Show the dots only until the first token arrives."
     },
     {
-      "slug": "voice-orb",
-      "name": "Voice orb",
-      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
+      "slug": "chat-thread",
+      "name": "Chat thread",
+      "description": "A full conversation: type, send and the reply arrives word by word.",
       "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/chat-thread.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
       "dependencies": [
+        "lucide-react",
         "motion",
         "react-dom"
       ],
       "controls": [
         {
-          "key": "hue",
-          "label": "Hue",
-          "min": 0,
-          "max": 360,
-          "step": 1,
-          "value": 18,
-          "unit": "°"
+          "key": "thinkMs",
+          "label": "Think time",
+          "min": 200,
+          "max": 3000,
+          "step": 100,
+          "value": 900,
+          "unit": "ms"
         },
         {
-          "key": "size",
-          "label": "Size",
-          "min": 80,
-          "max": 200,
-          "step": 4,
-          "value": 132,
+          "key": "wordMs",
+          "label": "Pace per word",
+          "min": 15,
+          "max": 150,
+          "step": 5,
+          "value": 45,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "send",
+        "pop"
+      ],
+      "use": "Assistants and agent panels.",
+      "avoid": "Comments or forums with nested threads.",
+      "motion": "Each bubble grows from the speaker's corner. The list scrolls itself to the latest message.",
+      "a11y": "The list is a role=\"log\" with aria-live; the form submits with Enter.",
+      "ai": "Replace `answers` with your streaming flow and keep the `id`s stable."
+    },
+    {
+      "slug": "reasoning",
+      "name": "Collapsible reasoning",
+      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/reasoning.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/reasoning",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "stepMs",
+          "label": "Time per step",
+          "min": 300,
+          "max": 2500,
+          "step": 100,
+          "value": 900,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "on",
+        "off",
+        "tick"
+      ],
+      "use": "Models that expose their reasoning.",
+      "avoid": "Immediate answers without intermediate steps.",
+      "motion": "Each step enters 8 px from the left. When done, the list collapses with the global spring and the answer appears.",
+      "a11y": "The header is a button with aria-expanded; the thinking time remains as text.",
+      "ai": "Collapse when done, but let the user reopen it."
+    },
+    {
+      "slug": "code-block",
+      "name": "Code block",
+      "description": "Code with per-file tabs, highlighted lines and a copy button.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/code-block.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/code-block",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "holdMs",
+          "label": "Confirmation time",
+          "min": 600,
+          "max": 3000,
+          "step": 100,
+          "value": 1500,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop"
+      ],
+      "use": "Answers with one or several files.",
+      "avoid": "Diffs: use the change review.",
+      "motion": "The tab underline travels with layoutId. The code swaps with a 140 ms fade.",
+      "a11y": "Tabs with role=\"tab\"; line numbers are not selected when copying.",
+      "ai": "The coloring is minimal on purpose: swap in your highlighter if you need it."
+    },
+    {
+      "slug": "model-picker",
+      "name": "Model picker",
+      "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/model-picker.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/model-picker",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "rise",
+          "label": "Travel",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "value": 8,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop"
+      ],
+      "use": "Choosing a model, mode or environment.",
+      "avoid": "Long lists: use the combobox.",
+      "motion": "The list grows from the top. The highlight moves between options on a firm spring.",
+      "a11y": "role=\"listbox\" with arrows, Enter and Escape; closes on outside click.",
+      "ai": "Do not exceed six options; group if there are more."
+    },
+    {
+      "slug": "feedback-bar",
+      "name": "Response actions",
+      "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/feedback-bar.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/feedback-bar",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "lift",
+          "label": "Thumb jump",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "value": 5,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "pop",
+        "success",
+        "tick",
+        "whoosh"
+      ],
+      "use": "Below each assistant response.",
+      "avoid": "Content the model did not generate.",
+      "motion": "The thumb jumps and spins 14°. Regenerate does a full turn. The reasons appear staggered.",
+      "a11y": "Votes are buttons with aria-pressed inside a role=\"toolbar\".",
+      "ai": "Send the vote instantly; the reason is optional."
+    },
+    {
+      "slug": "response-pager",
+      "name": "Response versions",
+      "description": "Navigation between regenerated responses, with counter and dots.",
+      "category": "Agents",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/response-pager.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/response-pager",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "travel",
+          "label": "Travel",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "value": 24,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Regenerated responses or conversation branches.",
+      "avoid": "List pagination.",
+      "motion": "The text enters from the direction you move and the bubble adjusts its height with layout.",
+      "a11y": "Left and right arrows; the counter is announced with aria-live.",
+      "ai": "Keep every version: do not discard the previous one when regenerating."
+    },
+    {
+      "slug": "dialog",
+      "name": "Confirmation dialog",
+      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/dialog.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/dialog",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "scale",
+          "label": "Initial scale",
+          "min": 70,
+          "max": 100,
+          "step": 1,
+          "value": 92,
+          "unit": "%"
+        },
+        {
+          "key": "blur",
+          "label": "Blur",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "value": 3,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "on",
+        "off",
+        "success"
+      ],
+      "use": "Confirming irreversible actions.",
+      "avoid": "Informational notices: use an inline alert.",
+      "motion": "The panel enters with scale and a 14 px rise using the global spring; it exits in 120 ms.",
+      "a11y": "role=\"alertdialog\", initial focus on Cancel, circular Tab and focus return to the button.",
+      "ai": "The destructive action never receives initial focus."
+    },
+    {
+      "slug": "drawer",
+      "name": "Bottom sheet",
+      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/drawer.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/drawer",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "closeAt",
+          "label": "Close distance",
+          "min": 20,
+          "max": 160,
+          "step": 5,
+          "value": 70,
           "unit": "px"
         }
       ],
@@ -2082,11 +1680,413 @@
         "on",
         "off"
       ],
-      "use": "Voice assistants and calls with agents.",
-      "avoid": "Dense interfaces where an animated avatar distracts.",
-      "motion": "Three color blobs drift in 5 to 7 s loops and speed up to 1.3–1.9 s when thinking. The core pulses with a different sequence per state.",
-      "a11y": "It is a button with the current state in its label. The state is also shown as text below.",
-      "ai": "Drive `i` from your voice session state instead of the click. Do not use the orb as the only open-microphone indicator."
+      "use": "Contextual actions on mobile.",
+      "avoid": "Long forms on desktop.",
+      "motion": "It rises with the global spring. On release it closes past the threshold or above 500 px/s.",
+      "a11y": "role=\"dialog\"; Escape and the handle close it. Focus lands on the first action.",
+      "ai": "Drag only from the handle so inner scroll is not blocked."
+    },
+    {
+      "slug": "dropdown-menu",
+      "name": "Action menu",
+      "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropdown-menu.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropdown-menu",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "value": 30,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop",
+        "error"
+      ],
+      "use": "Secondary actions of a row or card.",
+      "avoid": "Primary navigation.",
+      "motion": "The menu grows from the button corner. Rows enter 8 px from the right, one after another.",
+      "a11y": "role=\"menu\" with arrows, Enter, Escape and single-key shortcuts.",
+      "ai": "Keep the destructive action last and separated."
+    },
+    {
+      "slug": "pagination",
+      "name": "Pagination",
+      "description": "Compact pagination with a sliding indicator and ellipses.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/pagination.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/pagination",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "pages",
+          "label": "Pages",
+          "min": 3,
+          "max": 30,
+          "step": 1,
+          "value": 9
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Tables and results with many pages.",
+      "avoid": "Infinite-scroll feeds.",
+      "motion": "The indicator travels between slots with layoutId and the global spring.",
+      "a11y": "aria-current marks the page; left and right arrows change it.",
+      "ai": "Keep the first and last page always visible."
+    },
+    {
+      "slug": "sidebar",
+      "name": "Collapsible sidebar",
+      "description": "A sidebar that collapses to icons, with active indicator and counters.",
+      "category": "Navigation",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/sidebar.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/sidebar",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "wide",
+          "label": "Open width",
+          "min": 150,
+          "max": 240,
+          "step": 5,
+          "value": 190,
+          "unit": "px"
+        },
+        {
+          "key": "narrow",
+          "label": "Closed width",
+          "min": 44,
+          "max": 72,
+          "step": 2,
+          "value": 52,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "on",
+        "off",
+        "tick"
+      ],
+      "use": "Apps with several sections.",
+      "avoid": "Single-page sites.",
+      "motion": "The width animates with the global spring. Labels enter 6 px and exit instantly so they are not clipped.",
+      "a11y": "The button exposes aria-expanded; collapsed, each icon keeps its title.",
+      "ai": "Persist the open/closed state in the user preference."
+    },
+    {
+      "slug": "range-slider",
+      "name": "Range slider",
+      "description": "A slider with two ends that never cross, for picking an interval.",
+      "category": "Inputs",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/range-slider.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/range-slider",
+      "dependencies": [
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "max",
+          "label": "Maximum",
+          "min": 20,
+          "max": 200,
+          "step": 10,
+          "value": 100
+        },
+        {
+          "key": "gap",
+          "label": "Minimum gap",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "value": 10
+        }
+      ],
+      "sounds": [
+        "lift",
+        "tick",
+        "drop"
+      ],
+      "use": "Price, date or budget filters.",
+      "avoid": "A single value: use the elastic slider.",
+      "motion": "The active end grows to 1.25. The one nearest the pressed point moves.",
+      "a11y": "Two role=\"slider\" with arrows and announced values.",
+      "ai": "Respect `gap` so the interval never becomes empty."
+    },
+    {
+      "slug": "date-picker",
+      "name": "Date picker",
+      "description": "A monthly calendar with months entering sideways and selection traveling between days.",
+      "category": "Inputs",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/date-picker.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/date-picker",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "travel",
+          "label": "Travel",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "value": 22,
+          "unit": "px"
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop"
+      ],
+      "use": "Picking a nearby date.",
+      "avoid": "Distant dates like birthdates: use text fields.",
+      "motion": "The month enters from the direction you move. The selection circle slides with layoutId.",
+      "a11y": "Each day is a button with the full date in its label; today is marked with color and weight.",
+      "ai": "The week starts on Monday; adjust `lead` if your region uses Sunday."
+    },
+    {
+      "slug": "combobox",
+      "name": "Combobox",
+      "description": "A field that filters a list as you type, with keyboard support and an empty state.",
+      "category": "Inputs",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/combobox.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/combobox",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "rows",
+          "label": "Visible rows",
+          "min": 2,
+          "max": 7,
+          "step": 1,
+          "value": 4
+        }
+      ],
+      "sounds": [
+        "tick",
+        "pop"
+      ],
+      "use": "Choosing among many known options.",
+      "avoid": "Fewer than five options: use a simple picker.",
+      "motion": "The list drops 6 px when opened; rows rearrange with layout when filtering.",
+      "a11y": "role=\"combobox\" with aria-expanded and aria-controls; arrows, Enter and Escape.",
+      "ai": "Filter on the server beyond a few hundred options."
+    },
+    {
+      "slug": "password-field",
+      "name": "Password field",
+      "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
+      "category": "Inputs",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/password-field.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/password-field",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "min",
+          "label": "Minimum length",
+          "min": 6,
+          "max": 20,
+          "step": 1,
+          "value": 10
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Signup and password change.",
+      "avoid": "Login: do not show rules there.",
+      "motion": "The bars fill left to right with 40 ms of stagger. Each check grows with the global spring.",
+      "a11y": "The eye button uses aria-pressed; strength is announced with aria-live.",
+      "ai": "Do not block pasting or password managers."
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline",
+      "description": "Events that appear in order while the connecting line draws itself.",
+      "category": "Data",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/timeline.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/timeline",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "min": 60,
+          "max": 600,
+          "step": 10,
+          "value": 220,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "History of a task or deploy.",
+      "avoid": "More than eight ungrouped events.",
+      "motion": "Each dot grows on a spring; the next segment draws linearly before the next dot.",
+      "a11y": "An ordered list with time in a time element.",
+      "ai": "The latest event carries the accent color."
+    },
+    {
+      "slug": "section-testimonials",
+      "name": "Testimonials",
+      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
+      "category": "Sections",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-testimonials.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
+      "dependencies": [
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "everyMs",
+          "label": "Time per quote",
+          "min": 1500,
+          "max": 9000,
+          "step": 100,
+          "value": 4200,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Social proof on the home page.",
+      "avoid": "Long reviews.",
+      "motion": "The quote swaps with fade, 14 px and blur. The active bar fills linearly.",
+      "a11y": "It pauses on hover or focus; with reduced motion it does not rotate. Selection uses role=\"tab\".",
+      "ai": "Names and quotes are placeholders: replace them with real testimonials."
+    },
+    {
+      "slug": "section-stats",
+      "name": "Stats band",
+      "description": "Four figures that count up from zero when scrolled into view.",
+      "category": "Sections",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-stats.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-stats",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "seconds",
+          "label": "Duration",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.1,
+          "value": 1.6,
+          "unit": "s"
+        }
+      ],
+      "sounds": [
+        "tick"
+      ],
+      "use": "Results summary.",
+      "avoid": "Live-changing figures: use the rolling counter.",
+      "motion": "Each figure counts with an ease-out curve and 120 ms of stagger.",
+      "a11y": "With reduced motion it shows the final value without counting.",
+      "ai": "The number writes straight to the DOM to avoid re-rendering every frame."
+    },
+    {
+      "slug": "section-logos",
+      "name": "Logo band",
+      "description": "A row of brands that appear staggered when scrolled into view.",
+      "category": "Sections",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-logos.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-logos",
+      "dependencies": [
+        "lucide-react",
+        "motion",
+        "react-dom"
+      ],
+      "controls": [
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "value": 60,
+          "unit": "ms"
+        }
+      ],
+      "sounds": [],
+      "use": "Brief social proof.",
+      "avoid": "If you have no customers to show yet.",
+      "motion": "Each brand enters with a 12 px rise and 4 px of blur.",
+      "a11y": "A list with each brand name in text.",
+      "ai": "The brands are fictional: swap in your customers'."
     },
     {
       "slug": "context-meter",

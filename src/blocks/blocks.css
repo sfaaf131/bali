@@ -292,10 +292,11 @@
 .tb-pbtn[aria-disabled='true'] { cursor: default; }
 .tb-pbtn > span { position: relative; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .tb-pbtn-fill { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 80%, transparent); transform-origin: left; }
-.tb-copy { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font: 13px var(--mono); transition: border-color 0.2s; }
+.tb-copy { position: relative; display: inline-flex; max-width: 100%; align-items: center; gap: 10px; height: 44px; padding: 0 8px 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font: 13px var(--mono); transition: border-color 0.2s; }
 .tb-copy:hover { border-color: var(--line-strong); }
 .tb-copy[data-copied='true'] { border-color: var(--ok); }
 .tb-copy > b { color: var(--accent); font-weight: 500; }
+.tb-copy > code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; min-width: 0; }
 .tb-copy-ico { width: 28px; height: 28px; border-radius: 9px; background: var(--sunken); display: grid; place-items: center; }
 .tb-copy[data-copied='true'] .tb-copy-ico { background: var(--ok); color: #fff; }
 .tb-copy-ico span { display: grid; }

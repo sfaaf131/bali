@@ -14,41 +14,23 @@
 - Read "When not to use" before picking a block.
 
 ## Blocks
-### Navigation
-- [Accordion](https://bali-six-ebon.vercel.app/b/accordion) (MIT): A list of questions where only one is open and the content rises as it appears.
-- [Activity pill](https://bali-six-ebon.vercel.app/b/activity-pill) (MIT): A pill that morphs between idle, working and done.
-- [Confirmation dialog](https://bali-six-ebon.vercel.app/b/dialog) (MIT): A modal dialog with blurred backdrop, trapped focus and Escape to close.
-- [Bottom sheet](https://bali-six-ebon.vercel.app/b/drawer) (MIT): A sheet that rises from the bottom and closes by dragging, with gesture velocity.
-- [Action menu](https://bali-six-ebon.vercel.app/b/dropdown-menu) (MIT): A context menu with shortcuts, staggered entry and a separated destructive action.
-- [Pagination](https://bali-six-ebon.vercel.app/b/pagination) (MIT): Compact pagination with a sliding indicator and ellipses.
-- [Collapsible sidebar](https://bali-six-ebon.vercel.app/b/sidebar) (MIT): A sidebar that collapses to icons, with active indicator and counters.
-- [Sliding tabs](https://bali-six-ebon.vercel.app/b/slide-tabs) (MIT): Tabs with an indicator that travels between options and content that enters from the direction you move.
-- [Sortable list](https://bali-six-ebon.vercel.app/b/sort-list) (MIT): List that reorders by dragging from the handle; the row lifts and the others make way.
-- [Magnifying dock](https://bali-six-ebon.vercel.app/b/dock) (MIT): A dock whose icons grow toward the cursor; the nearest one grows the most.
-- [Expanding search](https://bali-six-ebon.vercel.app/b/seek) (MIT): Press the search icon and it opens into the field as a single object.
-- [Create menu](https://bali-six-ebon.vercel.app/b/liq-create) (MIT): Press the pill and it stretches into the create menu.
-- [Now playing](https://bali-six-ebon.vercel.app/b/sound) (MIT): A playback bar that opens into a full player and folds back down.
-- [Carousel](https://bali-six-ebon.vercel.app/b/carousel) (MIT): Cards on a turntable that float, tilt under the cursor and spin when swiped.
-- [Elastic toolbar](https://bali-six-ebon.vercel.app/b/toolbar-dynamic) (MIT): A floating bar that springs open into a search field and folds back.
-- [Expandable cards](https://bali-six-ebon.vercel.app/b/expandable-cards) (MIT): Four photo strips; the chosen one springs wider and shows its caption.
-
 ### Agents
-- [Agent steps](https://bali-six-ebon.vercel.app/b/agent-steps) (MIT): Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.
-- [Chat thread](https://bali-six-ebon.vercel.app/b/chat-thread) (MIT): A full conversation: type, send and the reply arrives word by word.
-- [Code block](https://bali-six-ebon.vercel.app/b/code-block) (MIT): Code with per-file tabs, highlighted lines and a copy button.
-- [Change review](https://bali-six-ebon.vercel.app/b/diff-view) (MIT): Agent changes per file, with accept or reject for each hunk.
-- [Response actions](https://bali-six-ebon.vercel.app/b/feedback-bar) (MIT): Copy, rate and regenerate under a response, with reasons when voting down.
-- [File tree](https://bali-six-ebon.vercel.app/b/file-tree) (MIT): A collapsible tree that marks the files the agent modified or created.
-- [Model picker](https://bali-six-ebon.vercel.app/b/model-picker) (MIT): A dropdown of models with description, traveling highlight and full keyboard support.
 - [Prompt box](https://bali-six-ebon.vercel.app/b/prompt-box) (MIT): Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.
-- [Collapsible reasoning](https://bali-six-ebon.vercel.app/b/reasoning) (MIT): A "Thinking…" block that shows steps as they arrive and collapses itself when done.
-- [Response versions](https://bali-six-ebon.vercel.app/b/response-pager) (MIT): Navigation between regenerated responses, with counter and dots.
-- [Cited sources](https://bali-six-ebon.vercel.app/b/sources) (MIT): A pill with stacked sources that opens into a numbered list.
-- [Streaming text](https://bali-six-ebon.vercel.app/b/stream-text) (MIT): Answer that appears word by word with a blur, preceded by an expandable "Thinking" state.
-- [Prompt suggestions](https://bali-six-ebon.vercel.app/b/suggestions) (MIT): Suggestions that enter staggered; the chosen one flies into the prompt box.
-- [Live terminal](https://bali-six-ebon.vercel.app/b/terminal) (MIT): A terminal window that types the command and releases the output line by line.
 - [Tool approval](https://bali-six-ebon.vercel.app/b/tool-approval) (MIT): Card where the agent asks permission before running a command, with pending, running, done and denied states.
+- [Streaming text](https://bali-six-ebon.vercel.app/b/stream-text) (MIT): Answer that appears word by word with a blur, preceded by an expandable "Thinking" state.
+- [Agent steps](https://bali-six-ebon.vercel.app/b/agent-steps) (MIT): Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.
 - [Voice orb](https://bali-six-ebon.vercel.app/b/voice-orb) (MIT): Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.
+- [Change review](https://bali-six-ebon.vercel.app/b/diff-view) (MIT): Agent changes per file, with accept or reject for each hunk.
+- [File tree](https://bali-six-ebon.vercel.app/b/file-tree) (MIT): A collapsible tree that marks the files the agent modified or created.
+- [Live terminal](https://bali-six-ebon.vercel.app/b/terminal) (MIT): A terminal window that types the command and releases the output line by line.
+- [Cited sources](https://bali-six-ebon.vercel.app/b/sources) (MIT): A pill with stacked sources that opens into a numbered list.
+- [Prompt suggestions](https://bali-six-ebon.vercel.app/b/suggestions) (MIT): Suggestions that enter staggered; the chosen one flies into the prompt box.
+- [Chat thread](https://bali-six-ebon.vercel.app/b/chat-thread) (MIT): A full conversation: type, send and the reply arrives word by word.
+- [Collapsible reasoning](https://bali-six-ebon.vercel.app/b/reasoning) (MIT): A "Thinking…" block that shows steps as they arrive and collapses itself when done.
+- [Code block](https://bali-six-ebon.vercel.app/b/code-block) (MIT): Code with per-file tabs, highlighted lines and a copy button.
+- [Model picker](https://bali-six-ebon.vercel.app/b/model-picker) (MIT): A dropdown of models with description, traveling highlight and full keyboard support.
+- [Response actions](https://bali-six-ebon.vercel.app/b/feedback-bar) (MIT): Copy, rate and regenerate under a response, with reasons when voting down.
+- [Response versions](https://bali-six-ebon.vercel.app/b/response-pager) (MIT): Navigation between regenerated responses, with counter and dots.
 - [Context meter](https://bali-six-ebon.vercel.app/b/context-meter) (MIT): The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.
 - [Generate image](https://bali-six-ebon.vercel.app/b/generate) (MIT): Press Generate and an image resolves under the glass, big shapes first.
 - [Voice note](https://bali-six-ebon.vercel.app/b/voice-note) (MIT): Hold to record a waveform, swipe left to discard it and release to play it back.
@@ -57,45 +39,17 @@
 - [Fluid AI orb](https://bali-six-ebon.vercel.app/b/siri-orb) (MIT): An orb of chromatic layers whose spin, glow and scale change with state.
 - [Contextual comment](https://bali-six-ebon.vercel.app/b/figma-comment) (MIT): An avatar pin that expands into a thread where you can write a reply.
 
-### Feedback
-- [Inline alert](https://bali-six-ebon.vercel.app/b/alert-banner) (MIT): An alert with three tones that swaps in place and can be dismissed.
-- [Confetti](https://bali-six-ebon.vercel.app/b/confetti) (MIT): A canvas confetti burst with gravity, spin and fade.
-- [Copy field](https://bali-six-ebon.vercel.app/b/copy-field) (MIT): A command with a copy button that confirms with a check and a floating label.
-- [Empty state](https://bali-six-ebon.vercel.app/b/empty-state) (MIT): An empty state with a floating illustration that yields to the list when the first item is created.
-- [Progress button](https://bali-six-ebon.vercel.app/b/progress-button) (MIT): A button that goes from idle to working to done without moving.
-- [Tooltip](https://bali-six-ebon.vercel.app/b/tooltip) (MIT): A tooltip with initial delay that vanishes when moving between buttons.
-- [Typing bubble](https://bali-six-ebon.vercel.app/b/typing-dots) (MIT): A chat bubble with three dots that becomes the message when it arrives.
-- [Like](https://bali-six-ebon.vercel.app/b/like) (MIT): Press the heart and it bursts while the counter ticks up a digit.
-- [Emoji reactions](https://bali-six-ebon.vercel.app/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.
-- [Toast stack](https://bali-six-ebon.vercel.app/b/toast-stack) (MIT): Three toasts stacked at the edge; hover them and they fan out into a list.
-- [Pull to refresh](https://bali-six-ebon.vercel.app/b/pull) (MIT): Pull the card down and it stretches; release past the line to refresh.
-- [Voice room](https://bali-six-ebon.vercel.app/b/huddle) (MIT): A voice room with two people. Join and your orb enters while the others make space.
-- [Face ID unlock](https://bali-six-ebon.vercel.app/b/unlock-face-id) (MIT): Biometric button: it scans with a spinning arc and the face turns into a green check.
-
-### Data
-- [Animated bars](https://bali-six-ebon.vercel.app/b/bar-chart) (MIT): Bar chart that grows on a spring, highlights the active bar and swaps datasets.
-- [Sortable table](https://bali-six-ebon.vercel.app/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
-- [Metric card](https://bali-six-ebon.vercel.app/b/kpi-card) (MIT): A headline figure that counts up to its value, with a delta and a sparkline per period.
-- [Line with cursor](https://bali-six-ebon.vercel.app/b/line-chart) (MIT): A curve that draws itself, with a gradient area and a point that follows the cursor.
-- [Timeline](https://bali-six-ebon.vercel.app/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
-- [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.
-- [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another.
-- [Task tower](https://bali-six-ebon.vercel.app/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
-- [Palette](https://bali-six-ebon.vercel.app/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
-- [Card wallet](https://bali-six-ebon.vercel.app/b/wallet-card) (MIT): Three stacked cards; pick one and it springs to the front.
-- [Animated pricing](https://bali-six-ebon.vercel.app/b/price-flow) (MIT): Monthly and yearly switch with digits that roll vertically.
-
 ### Inputs
-- [Combobox](https://bali-six-ebon.vercel.app/b/combobox) (MIT): A field that filters a list as you type, with keyboard support and an empty state.
-- [Date picker](https://bali-six-ebon.vercel.app/b/date-picker) (MIT): A monthly calendar with months entering sideways and selection traveling between days.
-- [Dropzone](https://bali-six-ebon.vercel.app/b/dropzone) (MIT): A file drop area with drag feedback and per-file progress.
-- [Elastic slider](https://bali-six-ebon.vercel.app/b/elastic-slider) (MIT): Handleless slider that thickens when touched and stretches when dragged past the limit.
 - [Hold button](https://bali-six-ebon.vercel.app/b/hold-button) (MIT): Button for destructive actions that confirms by holding it down while it fills.
-- [Knob](https://bali-six-ebon.vercel.app/b/knob) (MIT): A dial you turn by dragging vertically, with marks that light up.
-- [Password field](https://bali-six-ebon.vercel.app/b/password-field) (MIT): A password field with an eye toggle, strength meter and rules that check off as met.
-- [Range slider](https://bali-six-ebon.vercel.app/b/range-slider) (MIT): A slider with two ends that never cross, for picking an interval.
+- [Elastic slider](https://bali-six-ebon.vercel.app/b/elastic-slider) (MIT): Handleless slider that thickens when touched and stretches when dragged past the limit.
 - [Spring switch](https://bali-six-ebon.vercel.app/b/spring-switch) (MIT): Switch whose knob widens when pressed and travels to the other side on a spring.
 - [Tags input](https://bali-six-ebon.vercel.app/b/tags-input) (MIT): A field that turns typed text into tags and shakes on a duplicate.
+- [Dropzone](https://bali-six-ebon.vercel.app/b/dropzone) (MIT): A file drop area with drag feedback and per-file progress.
+- [Knob](https://bali-six-ebon.vercel.app/b/knob) (MIT): A dial you turn by dragging vertically, with marks that light up.
+- [Range slider](https://bali-six-ebon.vercel.app/b/range-slider) (MIT): A slider with two ends that never cross, for picking an interval.
+- [Date picker](https://bali-six-ebon.vercel.app/b/date-picker) (MIT): A monthly calendar with months entering sideways and selection traveling between days.
+- [Combobox](https://bali-six-ebon.vercel.app/b/combobox) (MIT): A field that filters a list as you type, with keyboard support and an empty state.
+- [Password field](https://bali-six-ebon.vercel.app/b/password-field) (MIT): A password field with an eye toggle, strength meter and rules that check off as met.
 - [One-time code](https://bali-six-ebon.vercel.app/b/one-time-code) (MIT): Six boxes that act as one field: paste, autofill and delete just work.
 - [Label input](https://bali-six-ebon.vercel.app/b/label-input) (MIT): A field whose label floats up to the top border when focused.
 - [Slide to confirm](https://bali-six-ebon.vercel.app/b/slide-confirm) (MIT): Push the handle; past the mark it finishes the travel on its own.
@@ -109,6 +63,29 @@
 - [Signature](https://bali-six-ebon.vercel.app/b/signature) (MIT): Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.
 - [Aspect ratio](https://bali-six-ebon.vercel.app/b/aspect) (MIT): Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
 - [Slide to power off](https://bali-six-ebon.vercel.app/b/power-off-slide) (MIT): A track with a knob you drag with resistance until power off confirms.
+
+### Navigation
+- [Sliding tabs](https://bali-six-ebon.vercel.app/b/slide-tabs) (MIT): Tabs with an indicator that travels between options and content that enters from the direction you move.
+- [Sortable list](https://bali-six-ebon.vercel.app/b/sort-list) (MIT): List that reorders by dragging from the handle; the row lifts and the others make way.
+- [Accordion](https://bali-six-ebon.vercel.app/b/accordion) (MIT): A list of questions where only one is open and the content rises as it appears.
+- [Activity pill](https://bali-six-ebon.vercel.app/b/activity-pill) (MIT): A pill that morphs between idle, working and done.
+- [Confirmation dialog](https://bali-six-ebon.vercel.app/b/dialog) (MIT): A modal dialog with blurred backdrop, trapped focus and Escape to close.
+- [Bottom sheet](https://bali-six-ebon.vercel.app/b/drawer) (MIT): A sheet that rises from the bottom and closes by dragging, with gesture velocity.
+- [Action menu](https://bali-six-ebon.vercel.app/b/dropdown-menu) (MIT): A context menu with shortcuts, staggered entry and a separated destructive action.
+- [Pagination](https://bali-six-ebon.vercel.app/b/pagination) (MIT): Compact pagination with a sliding indicator and ellipses.
+- [Collapsible sidebar](https://bali-six-ebon.vercel.app/b/sidebar) (MIT): A sidebar that collapses to icons, with active indicator and counters.
+- [Magnifying dock](https://bali-six-ebon.vercel.app/b/dock) (MIT): A dock whose icons grow toward the cursor; the nearest one grows the most.
+- [Expanding search](https://bali-six-ebon.vercel.app/b/seek) (MIT): Press the search icon and it opens into the field as a single object.
+- [Create menu](https://bali-six-ebon.vercel.app/b/liq-create) (MIT): Press the pill and it stretches into the create menu.
+- [Now playing](https://bali-six-ebon.vercel.app/b/sound) (MIT): A playback bar that opens into a full player and folds back down.
+- [Carousel](https://bali-six-ebon.vercel.app/b/carousel) (MIT): Cards on a turntable that float, tilt under the cursor and spin when swiped.
+- [Elastic toolbar](https://bali-six-ebon.vercel.app/b/toolbar-dynamic) (MIT): A floating bar that springs open into a search field and folds back.
+- [Expandable cards](https://bali-six-ebon.vercel.app/b/expandable-cards) (MIT): Four photo strips; the chosen one springs wider and shows its caption.
+
+### Text
+- [Scramble text](https://bali-six-ebon.vercel.app/b/scramble-text) (MIT): A line that reveals itself character by character through random glyphs.
+- [Thinking state](https://bali-six-ebon.vercel.app/b/shimmer-text) (MIT): Status line with a shimmer that sweeps the text and changes phrase with a blur.
+- [Text morph](https://bali-six-ebon.vercel.app/b/text-morph) (MIT): One phrase morphs into another: each letter springs to its new place.
 
 ### Effects
 - [Magnetic button](https://bali-six-ebon.vercel.app/b/magnetic-button) (MIT): A button that lets itself be pulled toward the cursor when it is near.
@@ -127,15 +104,38 @@
 - [Scratch to reveal](https://bali-six-ebon.vercel.app/b/scratch-to-reveal) (MIT): A metallic layer you scratch with the pointer to reveal a badge.
 - [Orbiting border beam](https://bali-six-ebon.vercel.app/b/border-beam) (MIT): A status card with a beam of light traveling its border; press to change speed.
 
-### Text
-- [Scramble text](https://bali-six-ebon.vercel.app/b/scramble-text) (MIT): A line that reveals itself character by character through random glyphs.
-- [Thinking state](https://bali-six-ebon.vercel.app/b/shimmer-text) (MIT): Status line with a shimmer that sweeps the text and changes phrase with a blur.
-- [Text morph](https://bali-six-ebon.vercel.app/b/text-morph) (MIT): One phrase morphs into another: each letter springs to its new place.
+### Data
+- [Animated bars](https://bali-six-ebon.vercel.app/b/bar-chart) (MIT): Bar chart that grows on a spring, highlights the active bar and swaps datasets.
+- [Line with cursor](https://bali-six-ebon.vercel.app/b/line-chart) (MIT): A curve that draws itself, with a gradient area and a point that follows the cursor.
+- [Metric card](https://bali-six-ebon.vercel.app/b/kpi-card) (MIT): A headline figure that counts up to its value, with a delta and a sparkline per period.
+- [Sortable table](https://bali-six-ebon.vercel.app/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
+- [Timeline](https://bali-six-ebon.vercel.app/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
+- [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.
+- [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another.
+- [Task tower](https://bali-six-ebon.vercel.app/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
+- [Palette](https://bali-six-ebon.vercel.app/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
+- [Card wallet](https://bali-six-ebon.vercel.app/b/wallet-card) (MIT): Three stacked cards; pick one and it springs to the front.
+- [Animated pricing](https://bali-six-ebon.vercel.app/b/price-flow) (MIT): Monthly and yearly switch with digits that roll vertically.
+
+### Feedback
+- [Progress button](https://bali-six-ebon.vercel.app/b/progress-button) (MIT): A button that goes from idle to working to done without moving.
+- [Copy field](https://bali-six-ebon.vercel.app/b/copy-field) (MIT): A command with a copy button that confirms with a check and a floating label.
+- [Confetti](https://bali-six-ebon.vercel.app/b/confetti) (MIT): A canvas confetti burst with gravity, spin and fade.
+- [Inline alert](https://bali-six-ebon.vercel.app/b/alert-banner) (MIT): An alert with three tones that swaps in place and can be dismissed.
+- [Tooltip](https://bali-six-ebon.vercel.app/b/tooltip) (MIT): A tooltip with initial delay that vanishes when moving between buttons.
+- [Empty state](https://bali-six-ebon.vercel.app/b/empty-state) (MIT): An empty state with a floating illustration that yields to the list when the first item is created.
+- [Typing bubble](https://bali-six-ebon.vercel.app/b/typing-dots) (MIT): A chat bubble with three dots that becomes the message when it arrives.
+- [Like](https://bali-six-ebon.vercel.app/b/like) (MIT): Press the heart and it bursts while the counter ticks up a digit.
+- [Emoji reactions](https://bali-six-ebon.vercel.app/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.
+- [Toast stack](https://bali-six-ebon.vercel.app/b/toast-stack) (MIT): Three toasts stacked at the edge; hover them and they fan out into a list.
+- [Pull to refresh](https://bali-six-ebon.vercel.app/b/pull) (MIT): Pull the card down and it stretches; release past the line to refresh.
+- [Voice room](https://bali-six-ebon.vercel.app/b/huddle) (MIT): A voice room with two people. Join and your orb enters while the others make space.
+- [Face ID unlock](https://bali-six-ebon.vercel.app/b/unlock-face-id) (MIT): Biometric button: it scans with a spinning arc and the face turns into a green check.
 
 ### Sections
-- [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A row of brands that appear staggered when scrolled into view.
-- [Stats band](https://bali-six-ebon.vercel.app/b/section-stats) (MIT): Four figures that count up from zero when scrolled into view.
 - [Testimonials](https://bali-six-ebon.vercel.app/b/section-testimonials) (MIT): Testimonials that auto-rotate with a time bar and pause on hover.
+- [Stats band](https://bali-six-ebon.vercel.app/b/section-stats) (MIT): Four figures that count up from zero when scrolled into view.
+- [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A row of brands that appear staggered when scrolled into view.
 
 ### Backgrounds
 - [Heat word](https://bali-six-ebon.vercel.app/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press for the next shape.

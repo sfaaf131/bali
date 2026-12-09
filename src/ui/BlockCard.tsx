@@ -79,7 +79,7 @@ export default function BlockCard({ block }: { block: Block }) {
     copyTimer.current = setTimeout(() => setCopied(false), 1600)
   }
   return (
-    <article className="card" data-slug={block.slug} data-own={!block.dir} ref={ref} style={{ minHeight: 368 }}>
+    <article className="card" data-slug={block.slug} data-own={!block.dir} ref={ref}>
       <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} fixA11y={block.slug === 'stacked-bars' || block.slug === 'asset-swap'}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>

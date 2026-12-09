@@ -18,6 +18,9 @@ import { PLAN_HYPOTHESES, createCreditLedger, simulateUnitEconomics } from '../s
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
 import { fold } from '../src/lib/site.ts'
+import { ownDefs } from '../src/blocks/own-data.ts'
+import { benchoRows } from '../src/blocks/bencho-data.ts'
+import { curatedRows } from '../src/blocks/curated-data.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const roundTrip = (src) => tokenize(src).map((t) => t.text).join('')
@@ -81,37 +84,28 @@ test('sound names are the expected ten', () => {
   assert.ok(!soundNames.includes('tic'))
 })
 
-const catalog = ['index', 'more', 'more2'].map((name) => read(`src/blocks/${name}.ts`))
-
 test('catalog has no pro tier blocks', () => {
-  for (const src of [...catalog, read('src/blocks/bencho.ts')]) assert.doesNotMatch(src, /tier:\s*'pro'/)
+  for (const d of ownDefs) assert.notEqual(d.tier, 'pro', d.slug)
 })
 
 test('every catalog block points to an existing source file', () => {
-  const own = catalog.flatMap((src) => [...src.matchAll(/\bfile:\s*'(\w+)'/g)].map(([, file]) => file))
-  assert.ok(own.length > 0)
-  for (const file of own) assert.ok(existsSync(new URL(`../src/blocks/${file}.tsx`, import.meta.url)), file)
-  const vendored = [...read('src/blocks/bencho.ts').matchAll(/^\s*\['([\w-]+)',\s*'(\w+)'/gm)]
-  assert.equal(vendored.length, 43)
-  for (const [, slug, file] of vendored) assert.ok(existsSync(new URL(`../src/vendor/bencho/${slug}/${file}.tsx`, import.meta.url)), `${slug}/${file}`)
+  assert.ok(ownDefs.length > 0)
+  for (const d of ownDefs) assert.ok(existsSync(new URL(`../src/blocks/${d.file}.tsx`, import.meta.url)), d.file)
+  assert.equal(benchoRows.length, 43)
+  for (const [slug, file] of benchoRows) assert.ok(existsSync(new URL(`../src/vendor/bencho/${slug}/${file}.tsx`, import.meta.url)), `${slug}/${file}`)
+  for (const [slug, component] of curatedRows) assert.ok(existsSync(new URL(`../src/blocks/curated/${slug}/${component}.tsx`, import.meta.url)), `${slug}/${component}`)
 })
 
 test('control definitions have sane ranges', () => {
-  const str = "'(?:[^'\\\\]|\\\\.)*'"
-  const control = new RegExp(`\\bc\\(${str},\\s*${str},\\s*(-?[\\d.]+),\\s*(-?[\\d.]+),\\s*(-?[\\d.]+),\\s*(-?[\\d.]+)`, 'g')
-  let count = 0
-  for (const src of catalog) {
-    for (const [whole, min, max, step, value] of src.matchAll(control)) {
-      const [lo, hi, st, v] = [min, max, step, value].map(Number)
-      assert.ok(lo < hi && st > 0 && lo <= v && v <= hi, whole)
-      count++
-    }
+  const controls = ownDefs.flatMap((d) => d.controls)
+  assert.ok(controls.length > 50)
+  for (const control of controls) {
+    assert.ok(control.min < control.max && control.step > 0 && control.min <= control.value && control.value <= control.max, `${control.key} (${control.label})`)
   }
-  assert.ok(count > 50)
 })
 
 test('block sounds are valid sound names', () => {
-  const used = catalog.flatMap((src) => [...src.matchAll(/\bsounds:\s*\[([^\]]*)\]/g)].flatMap(([, list]) => [...list.matchAll(/'([\w-]+)'/g)].map(([, name]) => name)))
+  const used = ownDefs.flatMap((d) => d.sounds)
   assert.ok(used.length > 0)
   for (const name of used) assert.ok(soundNames.includes(name), name)
 })

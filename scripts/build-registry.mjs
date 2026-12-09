@@ -3,6 +3,9 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
 import { DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
+import { ownDefs } from '../src/blocks/own-data.ts'
+import { benchoRows } from '../src/blocks/bencho-data.ts'
+import { curatedRows } from '../src/blocks/curated-data.ts'
 
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
@@ -18,25 +21,6 @@ const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[
 const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
 const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort()
 
-const STR = `(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`
-const unquote = (a, b) => (a ?? b ?? '').replace(/\\(['"\\])/g, '$1')
-
-// Extracts string-tuple rows from a TS array literal without executing JSX/Vite globs.
-function parseTupleRows(src) {
-  const start = src.indexOf('const rows')
-  if (start < 0) return []
-  const body = src.slice(src.indexOf('= [', start) + 3)
-  const rows = []
-  for (const line of body.split('\n')) {
-    const trimmed = line.trim()
-    if (!trimmed.startsWith('[')) continue
-    if (trimmed === ']') break
-    const cells = [...trimmed.matchAll(new RegExp(STR, 'g'))].map((m) => unquote(m[1], m[2]))
-    if (cells.length >= 6) rows.push(cells)
-  }
-  return rows
-}
-
 const coreFiles = [['src/lib/feel.tsx', 'lib/feel.tsx'], ['src/lib/sound.ts', 'lib/sound.ts'], ['src/lib/canvas.ts', 'lib/canvas.ts'], ['src/blocks/blocks.css', 'blocks.css']].map(([path, target]) => file(path, read(path), tacto(target)))
 write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: core',
@@ -45,43 +29,33 @@ write('core', {
   files: coreFiles,
 })
 
-const catalog = read('src/blocks/index.ts')
-const index = catalog + '\n' + read('src/blocks/more.ts') + '\n' + read('src/blocks/more2.ts')
 const items = []
 const vendor = 'src/vendor/bencho'
-const vendorRows = parseTupleRows(read('src/blocks/bencho.ts'))
+const vendorRows = benchoRows
 const vendorSlugs = new Set(vendorRows.map(([slug]) => slug))
 if (vendorSlugs.size !== readdirSync(vendor, { withFileTypes: true }).filter((e) => e.isDirectory()).length) {
   throw new Error('Registry does not contain every vendored Bencho block.')
 }
 
-for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
+const ownFiles = readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))
+const ownByFile = new Map(ownDefs.map((d) => [d.file, d]))
+if (ownByFile.size !== ownDefs.length) throw new Error('Duplicate file names in own block definitions.')
+for (const f of ownFiles) {
   const name = f.replace('.tsx', '')
-  const m = index.match(new RegExp(`slug:\\s*${STR},\\s*(?:flagship:\\s*true,\\s*)?file:\\s*['"]${name}['"],\\s*name:\\s*${STR}[^\\n]*\\n\\s*desc:\\s*${STR}`))
-  if (!m) throw new Error(`Block source src/blocks/${f} is missing a matching catalog entry.`)
-  const slug = unquote(m[1], m[2])
-  const title = unquote(m[3], m[4])
-  const description = unquote(m[5], m[6])
+  const d = ownByFile.get(name)
+  if (!d) throw new Error(`Block source src/blocks/${f} is missing a matching catalog entry.`)
+}
+if (ownDefs.length !== ownFiles.length) throw new Error('Catalog contains own blocks without a matching source file.')
+
+for (const d of ownDefs) {
+  const f = `${d.file}.tsx`
+  const { slug, name: title, desc: description, category, tier, motion, a11y, ai, use, avoid, controls, sounds } = d
   if (vendorSlugs.has(slug)) continue
-  const next = index.indexOf('slug:', m.index + m[0].length)
-  const chunk = index.slice(m.index, next === -1 ? undefined : next)
-  const meta = (k) => {
-    const hit = chunk.match(new RegExp(`\\b${k}:\\s*${STR}`))
-    return hit ? unquote(hit[1], hit[2]) : ''
-  }
-  const controls = [...chunk.matchAll(new RegExp(`\\bc\\(${STR},\\s*${STR},\\s*(-?[\\d.]+),\\s*(-?[\\d.]+),\\s*(-?[\\d.]+),\\s*(-?[\\d.]+)(?:,\\s*${STR})?\\)`, 'g'))].map((cm) => {
-    const key = unquote(cm[1], cm[2])
-    const label = unquote(cm[3], cm[4])
-    const unit = unquote(cm[9], cm[10])
-    return { key, label, min: +cm[5], max: +cm[6], step: +cm[7], value: +cm[8], ...(unit ? { unit } : {}) }
-  })
-  const sounds = [...(chunk.match(/sounds:\s*\[([^\]]*)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((s) => s[1])
-  const flagship = /flagship:\s*true/.test(m[0])
+  const flagship = d.flagship === true
   const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
-  const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
   const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
-  items.push({ name: slug, type: 'registry:block', title, description, ...info, flagship, controls, sounds, dependencies, code: own.content })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content })
 }
 
 const license = file('public/licencias.txt', read('public/licencias.txt'), tacto('LICENSES.txt'))
@@ -104,7 +78,7 @@ for (const [slug, component, exportName, title, category, description] of vendor
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, code, path, exportName, dependencies, meta })
 }
 
-const curatedRows = parseTupleRows(read('src/blocks/curated.ts'))
+// curatedRows imported directly from src/blocks/curated-data.ts
 if (curatedRows.length !== readdirSync('src/blocks/curated', { withFileTypes: true }).filter((e) => e.isDirectory()).length) {
   throw new Error('Registry does not contain every curated block directory.')
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { posix } from 'node:path'
 import { test } from 'node:test'
 
@@ -120,6 +120,11 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
+  for (const path of ['favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
+    assert.ok(existsSync(`public/${path}`), `missing public/${path}`)
+    assert.doesNotMatch(`/${path}`, rewrite, path)
+  }
+  assert.ok(config.headers.some((h) => h.source.includes('favicon')), 'icon cache headers')
   for (const path of ['bloques', 'b/prompt-box', 'docs']) assert.match(`/${path}`, rewrite, path)
   const headers = (source) => Object.fromEntries(config.headers.find((h) => h.source === source).headers.map(({ key, value }) => [key, value]))
   const global = headers('/(.*)')
@@ -233,7 +238,7 @@ test('registry bundles pass the static security scan', () => {
       }
       if (!/\.(tsx?|css)$/.test(file.target)) continue
       for (const re of forbidden) assert.doesNotMatch(file.content, re, `${name}/${file.target}: ${re}`)
-      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg')
+      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg' && !u.startsWith('https://bali-six-ebon.vercel.app/'))
       assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
     }
   }
