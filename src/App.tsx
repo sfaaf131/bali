@@ -9,7 +9,6 @@ import { useFeel } from './lib/feel'
 const Catalog = lazy(() => import('./pages/Catalog'))
 const BlockPage = lazy(() => import('./pages/BlockPage'))
 const Docs = lazy(() => import('./pages/Docs'))
-const OpenSource = lazy(() => import('./pages/OpenSource'))
 const Changelog = lazy(() => import('./pages/Changelog'))
 
 class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
@@ -34,7 +33,6 @@ const pageTitles: [RegExp, string][] = [
   [/^\/$/, 'Tacto — bloques React open source para agentes de código'],
   [/^\/bloques/, 'Bloques — Tacto'],
   [/^\/docs/, 'Documentación — Tacto'],
-  [/^\/open-source/, 'Open source — Tacto'],
   [/^\/novedades/, 'Novedades — Tacto'],
 ]
 
@@ -63,8 +61,8 @@ export default function App() {
               <Route path="/lab" element={<Navigate to="/bloques" replace />} />
               <Route path="/sonidos" element={<Navigate to="/bloques" replace />} />
               <Route path="/docs" element={<Docs />} />
-              <Route path="/open-source" element={<OpenSource />} />
-              <Route path="/precios" element={<Navigate to="/open-source" replace />} />
+              <Route path="/open-source" element={<Navigate to="/docs#privacidad" replace />} />
+              <Route path="/precios" element={<Navigate to="/docs#privacidad" replace />} />
               <Route path="/novedades" element={<Changelog />} />
               <Route path="*" element={
                 <section className="wrap page not-found">

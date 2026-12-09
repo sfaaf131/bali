@@ -151,7 +151,7 @@
         "kpi-card",
         "bar-chart",
         "line-chart",
-        "donut-chart",
+        "stacked-bars",
         "data-table"
       ],
       "compositionRules": [

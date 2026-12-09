@@ -541,7 +541,7 @@ test('billing provider boundary keeps payments deferred', async () => {
   assert.equal(pro.monthlyCredits, PLAN_HYPOTHESES.pro.monthlyCredits)
   assert.equal(pro.dailyCreditCap, PLAN_HYPOTHESES.pro.dailyCreditCap)
   assert.equal(pro.maxRequestBudgetUsd, PLAN_HYPOTHESES.pro.maxRequestBudgetUsd)
-  assert.ok(pro.openSourceFeatures.includes('134 bloques MIT'))
+  assert.ok(pro.openSourceFeatures.includes('122 bloques MIT'))
   assert.deepEqual(entitlementsForPlan('community').cloudFeatures, [])
   assert.ok(entitlementsForPlan('studio').cloudFeatures.length > pro.cloudFeatures.length)
   assert.ok(entitlementsForPlan('creator').openSourceFeatures.every((f) => entitlementsForPlan('studio').openSourceFeatures.includes(f)))

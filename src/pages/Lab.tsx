@@ -173,7 +173,7 @@ export default function Lab() {
       {picking && (
         <div id="lab-picker" className="lab-picker" role="dialog" aria-label="Añadir bloque" onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closePicker() } }}>
           <div className="lab-picker-bar">
-            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 134 bloques…" aria-label="Buscar bloque para añadir" />
+            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 122 bloques…" aria-label="Buscar bloque para añadir" />
             <button type="button" className="tool" aria-label="Cerrar selector" onClick={closePicker}><X size={16} aria-hidden /></button>
           </div>
           <p className="lab-picker-note" aria-live="polite">{results.length} bloques{slugs.length >= MAX ? ` · límite de ${MAX} alcanzado` : ` · ${slugs.length} de ${MAX} en el lienzo`}</p>

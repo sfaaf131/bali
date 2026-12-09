@@ -83,7 +83,7 @@ export const DNA_PRESETS                             = {
     motion: { preset: 'calma', stiffness: 190, damping: 28, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
-    recommendedBlocks: ['agent-steps', 'tool-approval', 'prompt-box', 'donut-chart', 'sort-list'],
+    recommendedBlocks: ['agent-steps', 'tool-approval', 'prompt-box', 'stacked-bars', 'sort-list'],
     avoidPatterns: AVOID,
   },
   chicle: {
@@ -175,7 +175,7 @@ export const LAYOUT_RECIPES                 = [
     gridSpec: 'grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; filas separadas por líneas de 1 px',
     breakpoints: [{ query: '(max-width: 940px)', layout: 'Seis columnas.' }, { query: '(max-width: 560px)', layout: 'Una columna.' }],
     density: 'compacta',
-    recommendedBlocks: ['kpi-card', 'bar-chart', 'line-chart', 'donut-chart', 'data-table'],
+    recommendedBlocks: ['kpi-card', 'bar-chart', 'line-chart', 'stacked-bars', 'data-table'],
     compositionRules: ['Los números usan cifras tabulares y tipografía mono.', 'Cada métrica indica su unidad y su periodo.', 'Los gráficos tienen etiqueta textual además del color.', 'Un único color de acento marca lo que importa.'],
     antiPatterns: ['Tarjetas con brillo neón y degradados.', 'Colores como único canal para distinguir series.', 'Valores que cambian varias veces por segundo.'],
   },

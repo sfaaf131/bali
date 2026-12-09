@@ -49,8 +49,9 @@ for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
   const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
   const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
+  if (replaced.has(slug)) continue
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
-  if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, flagship, controls, sounds, dependencies, code: own.content })
+  items.push({ name: slug, type: 'registry:block', title, description, ...info, flagship, controls, sounds, dependencies, code: own.content })
 }
 const license = file('public/licencias.txt', read('public/licencias.txt'), tacto('LICENSES.txt'))
 const targetOf = (path, root) => tacto(posix.relative(root, path).replace('bencho-tokens.css', 'tokens.css'))
@@ -157,7 +158,7 @@ ${i.meta ? `- Licencia: [MIT](${base}/licencias.txt)
 ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
-const routes = ['/', '/bloques', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
+const routes = ['/', '/bloques', '/docs', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
 

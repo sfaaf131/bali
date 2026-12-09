@@ -3,7 +3,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/bloques</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/docs</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/open-source</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/novedades</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/llms.txt</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/accordion</loc></url>
@@ -22,8 +21,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/date-picker</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/dialog</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/diff-view</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/donut-chart</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/dot-field</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/drawer</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/dropdown-menu</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/dropzone</loc></url>
@@ -32,9 +29,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/feedback-bar</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/file-tree</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/flow-lines</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/gauge</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/grid-beams</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/heatmap</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/hold-button</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/knob</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/kpi-card</loc></url>
@@ -47,15 +41,11 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/progress-button</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/prompt-box</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/range-slider</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/rank-bars</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/rating</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/reasoning</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/response-pager</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/scramble-text</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/section-cta</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/section-features</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-footer</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/section-hero</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-logos</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-stats</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-testimonials</loc></url>
@@ -65,8 +55,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/slide-tabs</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/sort-list</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/sources</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/split-reveal</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/spotlight-cards</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/spring-switch</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/stepper</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/stream-text</loc></url>
@@ -78,7 +66,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/tooltip</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/typing-dots</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/voice-orb</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/word-rotate</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/context-meter</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/generate</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/voice-note</loc></url>

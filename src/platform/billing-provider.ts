@@ -20,7 +20,7 @@ export type BillingProvider = {
   handleWebhook(rawBody: string, signature: string): Promise<{ ok: true; event: BillingWebhookEvent } | DeferredResult>
 }
 
-const OPEN_SOURCE = ['134 bloques MIT', 'Tacto Create local', 'Tacto Lab', 'Tacto DNA', 'Tacto Vision', 'Tacto Upgrade', 'Servidor MCP de solo lectura']
+const OPEN_SOURCE = ['122 bloques MIT', 'Tacto Create local', 'Tacto Lab', 'Tacto DNA', 'Tacto Vision', 'Tacto Upgrade', 'Servidor MCP de solo lectura']
 const CLOUD: Record<PlanId, string[]> = {
   community: [],
   creator: ['Inferencia gestionada', 'Sincronización de proyectos'],

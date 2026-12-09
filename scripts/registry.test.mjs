@@ -10,7 +10,7 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
-  assert.equal(slugs.length, 134)
+  assert.equal(slugs.length, 122)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']) {
     assert.ok(!slugs.includes(slug))
@@ -77,7 +77,7 @@ test('own blocks include the core and do not depend on localhost or another orig
 
 test('every registry item is valid, self-contained and free of local URLs', () => {
   const names = ['core', ...items.map(({ name }) => name)]
-  assert.equal(names.length, 135)
+  assert.equal(names.length, 123)
   for (const name of names) {
     const item = registry(name)
     assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
@@ -95,7 +95,7 @@ test('robots.txt and sitemap.xml cover every public route', () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/)
   const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.equal(xml.split('<url>').length - 1, urls.length)
-  for (const route of ['/', '/bloques', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
+  for (const route of ['/', '/bloques', '/docs', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
   const blockRoutes = urls.filter((route) => route.startsWith('/b/')).map((route) => route.slice(3))
   assert.deepEqual(blockRoutes.toSorted(), items.map(({ name }) => name).toSorted())
   assert.equal(new Set(urls).size, urls.length)
@@ -144,7 +144,7 @@ test('MIT and font licenses ship with the site', () => {
 test('catalog.json is a structured manifest of the whole registry', () => {
   const catalog = registry('catalog')
   assert.equal(catalog.name, 'tacto')
-  assert.equal(catalog.total, 134)
+  assert.equal(catalog.total, 122)
   assert.equal(catalog.items.length, catalog.total)
   assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
   for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'dynamic-island']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)
@@ -207,4 +207,25 @@ test('privacy and security hardening is in place', () => {
   assert.match(cacheOf('/.well-known/security.txt'), /max-age=86400/)
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])
   for (const file of walk('src').filter((f) => /\.(tsx?|css)$/.test(f))) assert.ok(!read(file).includes('@fontsource/inter'), file)
+})
+
+test('registry bundles pass the static security scan', () => {
+  const skip = new Set(['catalog', 'registry', 'dna', 'dna-presets', 'recipes'])
+  const names = readdirSync(new URL('../public/r/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).filter((n) => !skip.has(n))
+  assert.ok(names.length >= 123, 'every block bundle plus core')
+  const forbidden = [/\beval\s*\(/, /new\s+Function\b/, /dangerouslySetInnerHTML/, /document\.cookie/, /navigator\.sendBeacon/, /XMLHttpRequest/]
+  const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/[^\n]*/g, '$1')
+  for (const name of names) {
+    const item = registry(name)
+    assert.ok(item.$schema && item.name === name && item.type && Array.isArray(item.files) && item.files.length > 0, name)
+    for (const file of item.files) {
+      for (const field of [file.path, file.target]) {
+        assert.ok(typeof field === 'string' && !field.split('/').includes('..') && !field.startsWith('/'), `${name}: ${field}`)
+      }
+      if (!/\.(tsx?|css)$/.test(file.target)) continue
+      for (const re of forbidden) assert.doesNotMatch(file.content, re, `${name}/${file.target}: ${re}`)
+      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg')
+      assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
+    }
+  }
 })

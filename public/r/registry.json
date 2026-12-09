@@ -100,18 +100,6 @@
       "description": "Cambios del agente por archivo, con aceptar o rechazar cada bloque."
     },
     {
-      "name": "donut-chart",
-      "type": "registry:block",
-      "title": "Gráfico de anillo",
-      "description": "Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor."
-    },
-    {
-      "name": "dot-field",
-      "type": "registry:block",
-      "title": "Campo de puntos",
-      "description": "Rejilla de puntos en canvas que respira y se aparta del cursor."
-    },
-    {
       "name": "drawer",
       "type": "registry:block",
       "title": "Hoja inferior",
@@ -158,24 +146,6 @@
       "type": "registry:block",
       "title": "Líneas de flujo",
       "description": "Ondas horizontales en canvas que se curvan hacia el cursor."
-    },
-    {
-      "name": "gauge",
-      "type": "registry:block",
-      "title": "Indicador de aguja",
-      "description": "Medio círculo con arco, marcas y aguja que oscila hasta el valor."
-    },
-    {
-      "name": "grid-beams",
-      "type": "registry:block",
-      "title": "Rejilla con haces",
-      "description": "Cuadrícula fina por la que viajan haces de luz horizontales y verticales."
-    },
-    {
-      "name": "heatmap",
-      "type": "registry:block",
-      "title": "Mapa de actividad",
-      "description": "Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor."
     },
     {
       "name": "hold-button",
@@ -250,12 +220,6 @@
       "description": "Deslizador con dos extremos que no se cruzan, para elegir un intervalo."
     },
     {
-      "name": "rank-bars",
-      "type": "registry:block",
-      "title": "Ranking en vivo",
-      "description": "Barras horizontales que cambian de valor y se reordenan solas."
-    },
-    {
       "name": "rating",
       "type": "registry:block",
       "title": "Calificación",
@@ -280,28 +244,10 @@
       "description": "Línea que se revela carácter a carácter pasando por glifos aleatorios."
     },
     {
-      "name": "section-cta",
-      "type": "registry:block",
-      "title": "Llamado final",
-      "description": "Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación."
-    },
-    {
-      "name": "section-features",
-      "type": "registry:block",
-      "title": "Funciones en mosaico",
-      "description": "Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla."
-    },
-    {
       "name": "section-footer",
       "type": "registry:block",
       "title": "Pie de página",
       "description": "Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor."
-    },
-    {
-      "name": "section-hero",
-      "type": "registry:block",
-      "title": "Portada",
-      "description": "Portada completa con píldora, titular por palabras, acciones y cifras de respaldo."
     },
     {
       "name": "section-logos",
@@ -356,18 +302,6 @@
       "type": "registry:block",
       "title": "Fuentes citadas",
       "description": "Píldora con las fuentes apiladas que se abre en una lista numerada."
-    },
-    {
-      "name": "split-reveal",
-      "type": "registry:block",
-      "title": "Entrada por letras",
-      "description": "Titular donde cada letra sube con un resorte y un retraso escalonado."
-    },
-    {
-      "name": "spotlight-cards",
-      "type": "registry:block",
-      "title": "Tarjetas con foco",
-      "description": "Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor."
     },
     {
       "name": "spring-switch",
@@ -434,12 +368,6 @@
       "type": "registry:block",
       "title": "Orbe de voz",
       "description": "Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando."
-    },
-    {
-      "name": "word-rotate",
-      "type": "registry:block",
-      "title": "Palabra rotativa",
-      "description": "Frase donde una palabra gira en su propio hueco y el resto se reacomoda."
     },
     {
       "name": "context-meter",

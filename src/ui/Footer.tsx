@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
         <div>
           <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/open-source">Open source</Link><Link to="/novedades">Novedades</Link>
+          <Link to="/bloques">Bloques</Link><Link to="/docs#privacidad">Privacidad y MIT</Link><Link to="/novedades">Novedades</Link>
         </div>
         <div>
           <h2>Recursos</h2>

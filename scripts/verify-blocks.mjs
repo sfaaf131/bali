@@ -103,7 +103,7 @@ await scenario('corrupted storage', async (page) => {
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
 for (const theme of ['claro', 'oscuro']) {
-  for (const route of ['/', '/bloques', '/b/prompt-box', '/b/context-meter', '/docs', '/open-source']) {
+  for (const route of ['/', '/bloques', '/b/prompt-box', '/b/context-meter', '/docs']) {
     await scenario(`axe ${theme} ${route}`, async (page) => {
       await page.goto(`${base}${route}`)
       await page.waitForLoadState('networkidle')

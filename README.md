@@ -2,7 +2,7 @@
 
 Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un resorte global, pensados para que un agente de código los instale y los adapte.
 
-- **134 bloques** React: MIT, con créditos en /licencias.txt.
+- **122 bloques** React: MIT, con créditos en /licencias.txt.
 - **10 sonidos** sintetizados con Web Audio, con tono ajustable. No hay archivos de audio.
 - **5 pieles** (Tacto, Cobalto, Bosque, Chicle, Lima), tema claro y oscuro.
 - **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
@@ -39,7 +39,7 @@ Los bloques con estilos propios (`components/tacto/<bloque>/`) son autocontenido
 
 ### Con agentes de código
 
-- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código; `/r/catalog.json` es el manifiesto estructurado de los 134 bloques.
+- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código; `/r/catalog.json` es el manifiesto estructurado de los 122 bloques.
 - [`AGENTS.md`](AGENTS.md) resume las reglas para agentes que usan o modifican Tacto.
 - Cada página de bloque tiene un botón **Copiar para agente** con el código, las dependencias y las reglas de uso.
 
@@ -55,7 +55,7 @@ npm test               # pruebas del registro, unitarias y del servidor MCP
 npm run test:vision    # prueba de Tacto Vision en Chromium (página con defectos frente a la reparada)
 npm run lint
 npm run build
-npm run audit:blocks   # revisa en un navegador las 134 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
+npm run audit:blocks   # revisa en un navegador las 122 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
 npm run audit:browser  # auditoría de rutas con capturas y axe-core
 npm run mcp            # servidor MCP de solo lectura por stdio
 npm run vision -- --url <url>              # auditoría visual determinista de una URL

@@ -80,9 +80,7 @@
 
 ### Fondos
 - [Aurora](/b/aurora) (MIT): Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
-- [Campo de puntos](/b/dot-field) (MIT): Rejilla de puntos en canvas que respira y se aparta del cursor.
 - [Líneas de flujo](/b/flow-lines) (MIT): Ondas horizontales en canvas que se curvan hacia el cursor.
-- [Rejilla con haces](/b/grid-beams) (MIT): Cuadrícula fina por la que viajan haces de luz horizontales y verticales.
 - [Mapa de calor](/b/heat-word) (MIT): Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
 - [Partículas](/b/particles) (MIT): Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
 - [Estela ASCII](/b/ascii-wake) (MIT): Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
@@ -91,12 +89,8 @@
 ### Datos
 - [Barras animadas](/b/bar-chart) (MIT): Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
 - [Tabla ordenable](/b/data-table) (MIT): Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
-- [Gráfico de anillo](/b/donut-chart) (MIT): Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.
-- [Indicador de aguja](/b/gauge) (MIT): Medio círculo con arco, marcas y aguja que oscila hasta el valor.
-- [Mapa de actividad](/b/heatmap) (MIT): Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.
 - [Tarjeta de métrica](/b/kpi-card) (MIT): Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.
 - [Línea con cursor](/b/line-chart) (MIT): Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.
-- [Ranking en vivo](/b/rank-bars) (MIT): Barras horizontales que cambian de valor y se reordenan solas.
 - [Línea de tiempo](/b/timeline) (MIT): Eventos que aparecen en orden mientras la línea que los une se dibuja.
 - [Barras apiladas](/b/stacked-bars) (MIT): Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.
 - [Intercambio de activos](/b/asset-swap) (MIT): Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.
@@ -134,7 +128,6 @@
 ### Efectos
 - [Botón magnético](/b/magnetic-button) (MIT): Botón que se deja atraer por el cursor cuando está cerca.
 - [Cinta continua](/b/marquee) (MIT): Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.
-- [Tarjetas con foco](/b/spotlight-cards) (MIT): Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.
 - [Cambio de tarjetas](/b/card-swap) (MIT): Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.
 - [Comparar imágenes](/b/image-compare) (MIT): Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.
 - [Acordeón de imágenes](/b/image-accordion) (MIT): Apunta a una imagen y se abre mientras sus vecinas ceden espacio.
@@ -153,15 +146,10 @@
 ### Texto
 - [Texto descifrado](/b/scramble-text) (MIT): Línea que se revela carácter a carácter pasando por glifos aleatorios.
 - [Estado pensando](/b/shimmer-text) (MIT): Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
-- [Entrada por letras](/b/split-reveal) (MIT): Titular donde cada letra sube con un resorte y un retraso escalonado.
-- [Palabra rotativa](/b/word-rotate) (MIT): Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
 - [Morfismo tipográfico](/b/text-morph) (MIT): Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.
 
 ### Secciones
-- [Llamado final](/b/section-cta) (MIT): Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.
-- [Funciones en mosaico](/b/section-features) (MIT): Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.
 - [Pie de página](/b/section-footer) (MIT): Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
-- [Portada](/b/section-hero) (MIT): Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.
 - [Franja de logos](/b/section-logos) (MIT): Fila de marcas que aparecen escalonadas al entrar en pantalla.
 - [Franja de cifras](/b/section-stats) (MIT): Cuatro cifras que cuentan desde cero al entrar en pantalla.
 - [Testimonios](/b/section-testimonials) (MIT): Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.

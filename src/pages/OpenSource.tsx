@@ -68,7 +68,7 @@ export default function OpenSource() {
           <div className="sheet-col">
             <h2 className="h3" id="hoy-futuro">Open source hoy</h2>
             <ul className="muted">
-              <li>Los 134 bloques con licencia MIT, para siempre y sin coste.</li>
+              <li>Los 122 bloques con licencia MIT, para siempre y sin coste.</li>
               <li>El compilador de diseño, Tacto DNA, Tacto Vision y Tacto Upgrade, que funcionan en tu equipo o en tu navegador.</li>
               <li>El servidor MCP de solo lectura y el registro compatible con shadcn.</li>
             </ul>

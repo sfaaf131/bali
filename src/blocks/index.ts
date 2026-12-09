@@ -154,7 +154,7 @@ const defs: Builtin[] = [
 
 const order: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación', 'Datos', 'Texto', 'Fondos', 'Efectos', 'Secciones']
 // Los bloques propios que tienen un equivalente mejor en el código abierto importado salen del catálogo.
-const replaced = ['context-meter', 'toast-stack', 'burst-like']
+const replaced = ['context-meter', 'toast-stack', 'burst-like', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features']
 const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.includes(d.slug)).map((d) => ({
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],

@@ -263,7 +263,7 @@
       "agent-steps",
       "tool-approval",
       "prompt-box",
-      "donut-chart",
+      "stacked-bars",
       "sort-list"
     ],
     "avoidPatterns": [

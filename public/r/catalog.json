@@ -2,7 +2,7 @@
   "name": "tacto",
   "version": "2.0.0-rc.1",
   "homepage": "https://bali-six-ebon.vercel.app",
-  "total": 134,
+  "total": 122,
   "items": [
     {
       "slug": "accordion",
@@ -625,88 +625,6 @@
       "ai": "Aplica el cambio solo cuando el usuario acepta; el rechazo debe poder deshacerse."
     },
     {
-      "slug": "donut-chart",
-      "name": "Gráfico de anillo",
-      "description": "Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el cursor.",
-      "category": "Datos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/donut-chart.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/donut-chart",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "thickness",
-          "label": "Grosor",
-          "min": 6,
-          "max": 24,
-          "step": 1,
-          "value": 14
-        },
-        {
-          "key": "gap",
-          "label": "Separación",
-          "min": 0,
-          "max": 8,
-          "step": 1,
-          "value": 3
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Partes de un total.",
-      "avoid": "Comparar valores cercanos: usa barras.",
-      "motion": "Los segmentos se dibujan en 700 ms con 80 ms de desfase. El activo engrosa 4 px y los demás bajan a 35%.",
-      "a11y": "El SVG lleva un resumen en aria-label y la leyenda es navegable con teclado.",
-      "ai": "No uses más de cinco segmentos."
-    },
-    {
-      "slug": "dot-field",
-      "name": "Campo de puntos",
-      "description": "Rejilla de puntos en canvas que respira y se aparta del cursor.",
-      "category": "Fondos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dot-field.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dot-field",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "gap",
-          "label": "Separación",
-          "min": 10,
-          "max": 36,
-          "step": 1,
-          "value": 18,
-          "unit": "px"
-        },
-        {
-          "key": "reach",
-          "label": "Alcance del cursor",
-          "min": 30,
-          "max": 200,
-          "step": 5,
-          "value": 90,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Fondos de portada y estados vacíos.",
-      "avoid": "Detrás de texto pequeño o tablas densas.",
-      "motion": "Cada punto varía su radio con una onda senoidal. Dentro del alcance del cursor se desplaza hasta 10 px y toma el color de acento.",
-      "a11y": "Es decorativo: el canvas lleva aria-hidden. Con movimiento reducido se dibuja un solo cuadro.",
-      "ai": "El bucle se pausa fuera de pantalla. Lee los colores de las variables CSS, no los fijes."
-    },
-    {
       "slug": "drawer",
       "name": "Hoja inferior",
       "description": "Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.",
@@ -1008,125 +926,6 @@
       "motion": "Cada línea es una senoide con fase propia. El cursor la atrae con una campana gaussiana de unos 95 px de ancho.",
       "a11y": "Decorativo, con aria-hidden. Respeta el movimiento reducido.",
       "ai": "No subas de 30 líneas: el costo crece con el ancho del lienzo."
-    },
-    {
-      "slug": "gauge",
-      "name": "Indicador de aguja",
-      "description": "Medio círculo con arco, marcas y aguja que oscila hasta el valor.",
-      "category": "Datos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/gauge.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/gauge",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "value",
-          "label": "Valor",
-          "min": 0,
-          "max": 100,
-          "step": 1,
-          "value": 68
-        },
-        {
-          "key": "ticks",
-          "label": "Marcas",
-          "min": 5,
-          "max": 41,
-          "step": 2,
-          "value": 21
-        }
-      ],
-      "sounds": [],
-      "use": "Puntajes, cuotas y salud de un servicio.",
-      "avoid": "Valores sin máximo conocido.",
-      "motion": "Arco, aguja y número leen el mismo valor animado. Con el ajuste Elástico la aguja rebasa y vuelve.",
-      "a11y": "El valor se anuncia en la etiqueta del SVG.",
-      "ai": "Limita la entrada a 0–100 antes de pasarla."
-    },
-    {
-      "slug": "grid-beams",
-      "name": "Rejilla con haces",
-      "description": "Cuadrícula fina por la que viajan haces de luz horizontales y verticales.",
-      "category": "Fondos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/grid-beams.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/grid-beams",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "beams",
-          "label": "Haces",
-          "min": 1,
-          "max": 14,
-          "step": 1,
-          "value": 6
-        },
-        {
-          "key": "seconds",
-          "label": "Duración base",
-          "min": 1,
-          "max": 8,
-          "step": 0.2,
-          "value": 3.2,
-          "unit": "s"
-        }
-      ],
-      "sounds": [],
-      "use": "Secciones técnicas, fondos de terminal y portadas de documentación.",
-      "avoid": "Fondos de formularios.",
-      "motion": "Cada haz recorre un carril de la rejilla en bucle lineal con un retraso negativo para que no arranquen juntos.",
-      "a11y": "Decorativo y sin interacción. Se detiene con movimiento reducido.",
-      "ai": "Los carriles van cada 28 px; si cambias el tamaño de la rejilla cambia también ese paso."
-    },
-    {
-      "slug": "heatmap",
-      "name": "Mapa de actividad",
-      "description": "Cuadrícula de días que aparece en diagonal y muestra el detalle al pasar el cursor.",
-      "category": "Datos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/heatmap.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/heatmap",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "weeks",
-          "label": "Semanas",
-          "min": 6,
-          "max": 26,
-          "step": 1,
-          "value": 16
-        },
-        {
-          "key": "stagger",
-          "label": "Escalonado",
-          "min": 0,
-          "max": 40,
-          "step": 1,
-          "value": 12,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [],
-      "use": "Historial de uso o contribuciones.",
-      "avoid": "Valores que necesitan lectura exacta.",
-      "motion": "Cada celda escala de 0 a 1 con un retraso proporcional a semana más día, lo que crea una onda diagonal.",
-      "a11y": "role=\"img\" con resumen; el detalle se anuncia con aria-live.",
-      "ai": "Cinco niveles de intensidad calculados con color-mix sobre el acento."
     },
     {
       "slug": "hold-button",
@@ -1605,46 +1404,6 @@
       "ai": "Respeta `gap` para que el intervalo nunca quede vacío."
     },
     {
-      "slug": "rank-bars",
-      "name": "Ranking en vivo",
-      "description": "Barras horizontales que cambian de valor y se reordenan solas.",
-      "category": "Datos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/rank-bars.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/rank-bars",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "everyMs",
-          "label": "Actualización",
-          "min": 800,
-          "max": 6000,
-          "step": 100,
-          "value": 2200,
-          "unit": "ms"
-        },
-        {
-          "key": "rows",
-          "label": "Filas",
-          "min": 3,
-          "max": 6,
-          "step": 1,
-          "value": 5
-        }
-      ],
-      "sounds": [],
-      "use": "Clasificaciones que cambian en tiempo real.",
-      "avoid": "Datos estáticos.",
-      "motion": "Las filas cambian de posición con layout y el resorte global; el ancho de cada barra anima a su nuevo valor.",
-      "a11y": "Lista ordenada con valores en texto. Con movimiento reducido no se actualiza sola.",
-      "ai": "Conecta `values` a tu fuente de datos y conserva el `key` por nombre."
-    },
-    {
       "slug": "rating",
       "name": "Calificación",
       "description": "Estrellas que se llenan escalonadas y describen la nota con una palabra.",
@@ -1803,75 +1562,6 @@
       "ai": "Usa una fuente monoespaciada para que el ancho no salte. No lo apliques a párrafos."
     },
     {
-      "slug": "section-cta",
-      "name": "Llamado final",
-      "description": "Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.",
-      "category": "Secciones",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-cta.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-cta",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "seconds",
-          "label": "Ciclo de los brillos",
-          "min": 3,
-          "max": 24,
-          "step": 1,
-          "value": 9,
-          "unit": "s"
-        }
-      ],
-      "sounds": [
-        "success",
-        "error"
-      ],
-      "use": "Final de una página de inicio.",
-      "avoid": "En medio de un flujo de compra.",
-      "motion": "Dos brillos derivan en sentidos opuestos. El formulario tiembla si el correo no es válido.",
-      "a11y": "El error se anuncia con role=\"alert\" y aria-invalid; la confirmación con role=\"status\".",
-      "ai": "Conecta `send` a tu servicio de correo."
-    },
-    {
-      "slug": "section-features",
-      "name": "Funciones en mosaico",
-      "description": "Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla.",
-      "category": "Secciones",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-features.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-features",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "lift",
-          "label": "Elevación al pasar",
-          "min": 0,
-          "max": 12,
-          "step": 1,
-          "value": 4,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Explicar tres ventajas del producto.",
-      "avoid": "Listas largas de funciones.",
-      "motion": "La rama se dibuja en 1.2 s; las barras crecen desde la base con 50 ms de desfase. Las tarjetas suben al pasar el cursor.",
-      "a11y": "Las ilustraciones son decorativas; el contenido está en títulos y párrafos.",
-      "ai": "Usa consultas de contenedor: se adapta al ancho donde lo pongas."
-    },
-    {
       "slug": "section-footer",
       "name": "Pie de página",
       "description": "Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.",
@@ -1905,51 +1595,6 @@
       "motion": "Cada enlace se desplaza y muestra una flecha. Las letras de la marca suben 8 px al pasar.",
       "a11y": "Cada columna es un nav con etiqueta; la marca grande es decorativa.",
       "ai": "Cambia \"marca\" por tu nombre; el tamaño se ajusta al contenedor."
-    },
-    {
-      "slug": "section-hero",
-      "name": "Portada",
-      "description": "Portada completa con píldora, titular por palabras, acciones y cifras de respaldo.",
-      "category": "Secciones",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-hero.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-hero",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stagger",
-          "label": "Escalonado",
-          "min": 20,
-          "max": 200,
-          "step": 5,
-          "value": 70,
-          "unit": "ms"
-        },
-        {
-          "key": "rise",
-          "label": "Subida",
-          "min": 0,
-          "max": 60,
-          "step": 2,
-          "value": 22,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "success",
-        "whoosh"
-      ],
-      "use": "Página de inicio de un producto.",
-      "avoid": "Páginas internas de la aplicación.",
-      "motion": "Cada elemento entra con subida, desenfoque de 6 px y 550 ms, escalonado.",
-      "a11y": "Un solo h2 con el titular completo; el brillo es decorativo.",
-      "ai": "Cambia los textos; conserva un solo botón principal."
     },
     {
       "slug": "section-logos",
@@ -2290,82 +1935,6 @@
       "motion": "Los avatares se separan al abrir. La lista crece en altura y sus filas entran con 40 ms de escalonado.",
       "a11y": "Botón con aria-expanded y lista ordenada.",
       "ai": "Numera las fuentes igual que las citas del texto."
-    },
-    {
-      "slug": "split-reveal",
-      "name": "Entrada por letras",
-      "description": "Titular donde cada letra sube con un resorte y un retraso escalonado.",
-      "category": "Texto",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/split-reveal.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/split-reveal",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stagger",
-          "label": "Escalonado",
-          "min": 5,
-          "max": 90,
-          "step": 1,
-          "value": 28,
-          "unit": "ms"
-        },
-        {
-          "key": "rise",
-          "label": "Recorrido",
-          "min": 8,
-          "max": 80,
-          "step": 2,
-          "value": 34,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "whoosh"
-      ],
-      "use": "Titulares de portada y pantallas de bienvenida.",
-      "avoid": "Listas, tablas o cualquier texto repetido.",
-      "motion": "Cada letra sube con rotación de 8° a 0° y resorte 320/20. El retraso crece por letra; las palabras no se parten al final de línea.",
-      "a11y": "El texto completo va en aria-label; las letras sueltas se ocultan al lector.",
-      "ai": "Úsalo una vez por pantalla. Con textos de más de 40 caracteres baja el escalonado."
-    },
-    {
-      "slug": "spotlight-cards",
-      "name": "Tarjetas con foco",
-      "description": "Grupo de tarjetas cuyo borde y fondo se iluminan donde pasa el cursor.",
-      "category": "Efectos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/spotlight-cards.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/spotlight-cards",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "size",
-          "label": "Tamaño del foco",
-          "min": 80,
-          "max": 360,
-          "step": 10,
-          "value": 180,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Rejillas de características y bentos.",
-      "avoid": "Tarjetas con una sola acción principal ya destacada.",
-      "motion": "Un solo evento de puntero actualiza dos variables CSS por tarjeta; el foco cruza de una tarjeta a la vecina sin cortes.",
-      "a11y": "No depende del foco para comunicar nada.",
-      "ai": "No uses estado de React para la posición: las variables CSS evitan renders."
     },
     {
       "slug": "spring-switch",
@@ -2800,47 +2369,6 @@
       "motion": "Tres manchas de color se desplazan en bucles de 5 a 7 s y aceleran a 1.3–1.9 s al pensar. El núcleo pulsa con una secuencia distinta por estado.",
       "a11y": "Es un botón con el estado actual en la etiqueta. El estado también se muestra como texto debajo.",
       "ai": "Controla `i` desde el estado de tu sesión de voz en vez del clic. No uses el orbe como único indicador de micrófono abierto."
-    },
-    {
-      "slug": "word-rotate",
-      "name": "Palabra rotativa",
-      "description": "Frase donde una palabra gira en su propio hueco y el resto se reacomoda.",
-      "category": "Texto",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/word-rotate.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/word-rotate",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "holdMs",
-          "label": "Tiempo por palabra",
-          "min": 700,
-          "max": 5000,
-          "step": 100,
-          "value": 1800,
-          "unit": "ms"
-        },
-        {
-          "key": "rise",
-          "label": "Recorrido",
-          "min": 8,
-          "max": 48,
-          "step": 2,
-          "value": 26,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Titulares de marketing con varias audiencias.",
-      "avoid": "Texto que el usuario necesita leer con calma.",
-      "motion": "La palabra entra rotando en X desde −70° y sale hacia arriba. El hueco anima su ancho con layout, así el texto vecino se desliza en vez de saltar.",
-      "a11y": "La frase completa con todas las variantes va en aria-label.",
-      "ai": "Mantén las palabras de largo parecido para que el salto de ancho sea corto."
     },
     {
       "slug": "context-meter",

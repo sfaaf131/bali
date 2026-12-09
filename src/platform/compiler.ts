@@ -45,7 +45,7 @@ export function inferArchetype(prompt: string): AppArchetype {
 const DEFAULT_BLOCKS: Record<SectionKind, string[]> = {
   'hero-split': ['context-meter', 'huddle'],
   'kpi-strip': ['kpi-card', 'bar-chart'],
-  'workspace-split': ['line-chart', 'donut-chart'],
+  'workspace-split': ['line-chart', 'stacked-bars'],
   'diff-review': ['diff-view', 'tool-approval'],
   'component-grid': ['card-swap', 'wake-slider', 'asset-swap'],
   'control-deck': ['wake-slider', 'elastic-slider'],
@@ -62,7 +62,7 @@ const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (
     recipeId: 'telemetry-dashboard', skin: 'cobalto', headline: (n) => `${n}: tus métricas en tiempo real`,
     sections: [
       { kind: 'kpi-strip', title: 'Pulso del negocio', subtitle: 'Las cifras que importan, con números tabulares y una lectura por tarjeta.', columns: 2, blocks: ['kpi-card', 'bar-chart'], badge: 'En vivo' },
-      { kind: 'workspace-split', title: 'Tendencias y reparto', subtitle: 'Series y composición para entender qué cambió y por qué.', columns: 2, blocks: ['line-chart', 'donut-chart'] },
+      { kind: 'workspace-split', title: 'Tendencias y reparto', subtitle: 'Series y composición para entender qué cambió y por qué.', columns: 2, blocks: ['line-chart', 'stacked-bars'] },
       { kind: 'control-deck', title: 'Controles de precisión', subtitle: 'Ajusta umbrales y rangos con una respuesta física inmediata.', columns: 2, blocks: ['wake-slider', 'elastic-slider'] },
       { kind: 'settings-panel', title: 'Preferencias', subtitle: 'Opciones del panel y acciones que piden confirmación.', columns: 2, blocks: ['spring-switch', 'hold-button'] },
     ],
