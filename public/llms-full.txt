@@ -711,7 +711,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   const [auto, setAuto] = useState(false)
   const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto) trigger.current?.focus() }
   useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
-  // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.
+  // Keep focus inside the dialog: Tab wraps between the first and last focusable element.
   const trap = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') return close('Cancelled', 'off')
     if (e.key !== 'Tab') return
@@ -988,7 +988,7 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
   const track = useRef<HTMLDivElement>(null)
   const [value, setValue] = useState(initial)
   const [active, setActive] = useState(false)
-  const over = useMotionValue(0) // píxeles arrastrados fuera de la pista
+  const over = useMotionValue(0) // pixels dragged past the track edge
   const scaleX = useTransform(over, (o) => 1 + (Math.abs(o) / 260) * stretch)
   const scaleY = useTransform(over, (o) => 1 - (Math.abs(o) / 260) * stretch * 0.45)
   const origin = useTransform(over, (o) => (o < 0 ? 'right center' : 'left center'))
@@ -1577,7 +1577,7 @@ export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
   const [page, setPage] = useState(1)
   const go = (p: number) => { const n = Math.max(1, Math.min(pages, p)); if (n !== page) { setPage(n); play('tick') } }
-  // Siempre cinco casillas: primera, última y una ventana alrededor de la actual.
+  // Always five slots: first, last, and a sliding window around the current page.
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (
@@ -2007,7 +2007,7 @@ import { motion } from 'motion/react'
 import { Aperture, Box, Hexagon, Layers3, Orbit, Triangle } from 'lucide-react'
 
 type Props = { stagger?: number }
-// Marcas ficticias: sustitúyelas por los logos de tus clientes.
+// Sample placeholder brands: replace with your customers' logos.
 const marks = [{ Icon: Hexagon, name: 'Hive' }, { Icon: Orbit, name: 'Orbit' }, { Icon: Layers3, name: 'Strata' }, { Icon: Triangle, name: 'Vertex' }, { Icon: Aperture, name: 'Iris' }, { Icon: Box, name: 'Cube' }]
 
 export default function SectionLogos({ stagger = 60 }: Props) {
@@ -2757,7 +2757,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const timer = useRef(0)
   const warm = useRef(false)
   useEffect(() => () => clearTimeout(timer.current), [])
-  // Tras el primer tooltip los siguientes aparecen sin espera, como en un menú nativo.
+  // After the first tooltip opens, adjacent tooltips appear immediately without delay.
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
   return (
@@ -21915,7 +21915,7 @@ Biometric button: it scans with a spinning arc and the face turns into a green c
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './UnlockFaceId.css'
@@ -21961,7 +21961,7 @@ Three stacked cards; pick one and it springs to the front.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './WalletCard.css'
@@ -22008,7 +22008,7 @@ A card with 3D tilt and a prismatic sheen that follows the pointer.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type PointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import './HolographicFoil.css'
@@ -22059,7 +22059,7 @@ An orb of chromatic layers whose spin, glow and scale change with state.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './SiriOrb.css'
@@ -22105,7 +22105,7 @@ An avatar pin that expands into a thread where you can write a reply.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22173,7 +22173,7 @@ Monthly and yearly switch with digits that roll vertically.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import './PriceFlow.css'
@@ -22218,7 +22218,7 @@ A floating bar that springs open into a search field and folds back.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+// Adapted from Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22274,7 +22274,7 @@ Four photo strips; the chosen one springs wider and shows its caption.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './ExpandableCards.css'
@@ -22311,7 +22311,7 @@ A circular lens follows the pointer and magnifies the photo 2.2 times.
 - Dependencies besides React: none
 
 ```tsx
-// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Adapted from Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useRef, useState, type PointerEvent } from 'react'
 import './LensZoom.css'
 
@@ -22343,7 +22343,7 @@ A track with a knob you drag with resistance until power off confirms.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22391,7 +22391,7 @@ A metallic layer you scratch with the pointer to reveal a badge.
 - Dependencies besides React: none
 
 ```tsx
-// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Adapted from Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import './ScratchToReveal.css'
 
@@ -22457,7 +22457,7 @@ A status card with a beam of light traveling its border; press to change speed.
 - Dependencies besides React: none
 
 ```tsx
-// Basado en Magic UI y Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
+// Adapted from Magic UI and Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
 import type { SVGProps } from 'react'
 import './BorderBeam.css'
@@ -22491,7 +22491,7 @@ Three fanned invites; pressing the front one springs it to the back.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './AppleInvites.css'
@@ -22534,7 +22534,7 @@ One phrase morphs into another: each letter springs to its new place.
 - Dependencies besides React: motion
 
 ```tsx
-// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Adapted from Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import './TextMorph.css'

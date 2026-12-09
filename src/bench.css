@@ -2,7 +2,7 @@
 body { background-image: none; font-size: 15px; }
 em { font: inherit; color: inherit; letter-spacing: inherit; }
 .bleed { width: min(1400px, 100% - 28px); margin-inline: auto; }
-/* cabecera */
+/* header */
 .header { padding: 4px 0; height: 56px; background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(18px) saturate(160%); }
 [data-theme='oscuro'] .header, [data-theme='dark'] .header { background: rgba(0, 0, 0, 0.72); }
 .header-in, .header[data-scrolled='true'] .header-in { width: calc(100% - 28px); height: 48px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; }
@@ -59,7 +59,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .faq-item p { font-size: 14.5px; padding-bottom: 18px; }
 .faq-more { margin-top: 26px; text-align: center; font-size: 13.5px; color: var(--muted); }
 .faq-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-/* pie */
+/* footer */
 .footer { margin-top: 130px; border: 0; padding: 0 14px 18px; background: none; }
 .footer-grid { width: min(1400px, 100% - 28px); margin: 0 auto; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); padding: 64px 0 36px; border-top: 1px solid var(--line); }
 .wordmark { font: 600 34px var(--display); letter-spacing: -0.035em; }
@@ -70,14 +70,14 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .footer-grid a:not(.wordmark):hover { color: var(--ink); transform: none; }
 .footer-wave { display: block; width: 100%; height: 164px; color: var(--ink); }
 .footer-end { width: auto; border: 0; margin-top: 12px; padding: 0; font: 13.5px var(--sans); }
-/* catálogo */
+/* catalog */
 .toolbar { margin-bottom: 14px; }
 .toolbar-end { display: flex; align-items: center; gap: 8px; }
 .chip { background: var(--sunken); height: 34px; }
 .chips { gap: 6px; }
 .chip-on { background: var(--ink); }
 .seg-pill { box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
-/* ficha */
+/* workbench */
 .block-page { width: min(1180px, 100% - 28px); margin-inline: auto; padding: 14px 0 0; }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 0; padding: 6px; border: 0; border-radius: 30px; background: var(--card); box-shadow: none; overflow: visible; }
 .bench-main { position: relative; display: flex; flex-direction: column; min-width: 0; border: 0; background: none; border-radius: 0; overflow: visible;
@@ -161,7 +161,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
   .bench-bar > a.round:nth-last-child(2) { display: none; }
 
 }
-/* bloques importados: sus variables siguen nuestro tema */
+/* vendored blocks: bind variables to the active theme */
 [data-theme='oscuro'], .dark-scope {
   --bencho-bg: #000000; --bencho-board: #141415; --bencho-card: #121213; --bencho-surface: #18181a; --bencho-surface-2: #202024; --bencho-surface-3: #28282d; --bencho-pane: #1c1c1f;
   --bencho-ink: #ffffff; --bencho-ink-rgb: 255, 255, 255; --bencho-ink-2: #b4b4b4; --bencho-ink-3: #9a9a9a; --bencho-ink-4: #959595; --bencho-ink-5: #6b6b6b;
@@ -202,7 +202,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
   .card-veil, .card-veil a:active { translate: none; transform: none; }
 
 }
-/* Bloques propios: más presencia en el lienzo y una losa blanca para los que venían sueltos sobre el gris. */
+/* Own blocks: visual framing and elevated slabs on neutral card surfaces */
 .stage-frame[data-own='true'] > div > * { zoom: 1.3; }
 .stage-frame[data-own='true']:is([data-slug^='section-'], [data-slug='confetti'], [data-slug='dialog'], [data-slug='drawer'], [data-slug='marquee']) > div > * { zoom: 1; }
 .card[data-own='true'] .card-stage > div > * { zoom: 1.12; }
@@ -247,21 +247,21 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
   .card-name { line-height: 28px; }
   .tb-kpi-seg button { min-height: 26px; }
 }
-/* Ficha de bloque: escenario limpio, sin cuadrícula. */
+/* Block stage: clean background without grid pattern */
 .stage { background-image: none; }
 .resource-page .code .tk-c { color: #a5a091; }
 
-/* Contraste AA en textos secundarios de bloques importados. */
+/* WCAG AA contrast for secondary labels inside imported blocks */
 .card .stb-tab:not([aria-selected='true']), .card .stb-unit, .card .stb-axis > span, .card .tst-text > span, .card .swp-label, .card .swp-fiat { color: #5c5f66; }
 [data-theme='oscuro'] .card .stb-tab:not([aria-selected='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
 
-/* Transiciones unificadas y pulsación táctil. */
+/* Unified transitions and tactile press feedback */
 .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease); }
 .btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: none; } .btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: none; } 
 }
 
-/* Los bloques importados usan la tipografía que ya cargamos, sin descargar otra. */
+/* Imported blocks reuse self-hosted typography with zero external font fetches */
 :root:root { --bencho-font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --bencho-font-sans: var(--bencho-font-ui); }
 
 .card { contain: layout style; }
@@ -273,10 +273,10 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .quickstart .command { margin: 0; max-width: 100%; }
 .quickstart .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Contraste AA del nombre en reposo de la sala de voz (el color propio del bloque queda en 4.2:1). */
+/* WCAG AA contrast for idle Huddle speaker names */
 :root:not([data-theme='oscuro']) .card .hdl-name, :root:not([data-theme='oscuro']) .stage:not(.dark-scope) .hdl-name { color: #5c5f66; }
 
-/* Retícula editorial compartida por / y /bloques */
+/* Shared editorial grid for Home and /blocks */
 .hero.hero-editorial { width: min(1400px, 100% - 28px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items: end; justify-items: start; gap: 20px 48px; padding: 44px 0 32px; text-align: left; overflow: visible; }
 .hero-editorial .display { font-size: clamp(36px, 4.3vw, 60px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; max-width: 18ch; }
 .hero-side { display: grid; justify-items: start; gap: 18px; }
@@ -290,20 +290,20 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .resource-hero { padding-top: 36px; }
 .eyebrow-label { font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
-/* Tipografía: display expresivo para titulares e identidad, Geist para texto */
+/* Typography: expressive display font for headings, Geist for body copy */
 .display, .h1, .h3, h1, h2, .logo, .wordmark, .faq h2, .card-name { font-family: var(--display); }
 
-/* Jerarquía de radios: 0 (arquitectura), 6-8 (herramienta), 16 (marcos), 999 (acciones) */
+/* Radius hierarchy: 0 (editorial), 6-8 (tools), 16 (frames), 999 (pills) */
 .faq, .faq-item, .sheet, .doc-table, .bench-bar { border-radius: 0 !important; }
 .code, .command, .field, .knob-row, .doc-demo, .palette, .card-name, .quickstart-tabs, .quickstart .command, .seg, .seg-pill, .tag { border-radius: 8px !important; }
 .seg-item, .quickstart-tabs button { border-radius: 6px !important; }
 .card, .bench, .panel { border-radius: 16px !important; }
 .btn, .chip, .chip-on, .tool, .search, .card-lab, .card-open, .round { border-radius: 999px !important; }
 
-/* Sin brillos de color ni sombras duras desplazadas */
+/* Neutral shadows without colored glows or hard offsets */
 .cur-orb-sphere { box-shadow: inset 0 0 18px rgb(255 255 255 / 0.14), inset 0 -10px 24px rgb(0 0 0 / 0.5), 0 10px 24px -12px rgb(0 0 0 / 0.55); }
 
-/* Sin rebotes: los easings con sobreimpulso de los demos importados pasan a ease-out corto */
+/* Smooth ease-out overrides for imported demo overshoot curves */
 :root .nod-act { transition: --zoom 160ms cubic-bezier(0.22, 1, 0.36, 1) }
 :root .ctx-chip { transition: background-color 160ms ease, scale 260ms cubic-bezier(0.22, 1, 0.36, 1) }
 :root .gdock-glyph { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) }
@@ -332,7 +332,7 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 :root .hdl { --hdl-pop: cubic-bezier(0.22, 1, 0.36, 1); }
 .hero-sm .lead, .hero-sm .display { margin-inline: 0; text-align: left; }
 
-/* Documentación */
+/* Documentation */
 .docs-shell { width: min(1400px, 100% - 28px); margin: 0 auto; display: grid; grid-template-columns: 210px minmax(0, 820px); gap: 56px; padding: 8px 0 90px; }
 .docs-rail { position: sticky; top: 84px; align-self: start; display: grid; border-left: 1px solid var(--line); }
 .docs-rail a { margin-left: -1px; padding: 7px 14px; border-left: 1px solid transparent; color: var(--muted); font: 450 14px var(--sans); transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }

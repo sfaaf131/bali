@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { blocks } from '../blocks'
 import { site } from '../lib/site'
 
-// Onda de puntos viva: deriva sola y reacciona al puntero. Solo se anima mientras el pie es visible.
+// Live dot wave: drifts gently and reacts to pointer movement. Only animates while visible.
 function FooterWave() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
@@ -13,7 +13,7 @@ function FooterWave() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, level: 0, target: 0 }
     let width = 0, height = 0, t = 0, last = 0, raf = 0, visible = false
-    // El color se resuelve fuera del bucle de 60 fps: solo cambia con el tema.
+    // Resolve theme color outside the 60fps loop; updates automatically when theme changes.
     let color = ['23', '24', '26']
     const updateColor = () => { color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? color }
     updateColor()

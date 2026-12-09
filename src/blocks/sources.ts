@@ -1,6 +1,6 @@
 import type { Block } from '.'
 
-// El código de cada bloque se pide solo al abrir su ficha: así ninguna página carga el de los demás.
+// Block source code is fetched lazily only when a block page is opened.
 const own = import.meta.glob('./*.tsx', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 const vendor = import.meta.glob('../vendor/bencho/*/*.{tsx,css}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 const curatedFiles = import.meta.glob('./curated/*/*.{tsx,css}', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>

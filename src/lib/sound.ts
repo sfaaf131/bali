@@ -1,4 +1,4 @@
-// Motor de sonidos de UI sintetizados con Web Audio. Sin archivos de audio.
+// Web Audio UI sound synthesizer. Zero external audio assets.
 export type SoundName =
   | 'tick' | 'pop' | 'on' | 'off' | 'success' | 'error' | 'send' | 'whoosh' | 'lift' | 'drop'
 
@@ -93,12 +93,12 @@ const recipes: Record<SoundName, (a: AudioContext) => void> = {
 }
 
 let hushed = false
-// Ejecuta algo sin sonido: los demos que se abren solos no deben sonar.
+// Runs a callback silently so auto-opened demos never emit audio.
 export function quiet(fn: () => void) { hushed = true; try { fn() } finally { hushed = false } }
 
 export function play(name: SoundName) {
   if (hushed || muted || volume <= 0) return
-  // Sin un gesto previo el navegador bloquea el audio: los demos que arrancan solos quedan en silencio.
+  // Without prior user activation, browsers block audio; auto-started demos remain silent.
   if (typeof navigator !== 'undefined' && navigator.userActivation && !navigator.userActivation.hasBeenActive) return
   try {
     const a = audio()
@@ -106,7 +106,7 @@ export function play(name: SoundName) {
       recipes[name](a)
       listeners.forEach((fn) => fn(name))
     }
-  } catch { /* sin audio disponible */ }
+  } catch { /* audio unavailable */ }
 }
 
 export const soundNames = Object.keys(recipes) as SoundName[]

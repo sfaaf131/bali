@@ -1,4 +1,4 @@
-// Compilador de diseño de Tacto: intención -> especificación versionada (IR) -> archivos reales. Módulo puro y determinista.
+// Tacto design compiler: intent -> versioned spec (IR) -> portable files. Pure and deterministic.
 import { DNA_PRESETS, parseDnaOverride, toAgentContext, toCssTokens, toDtcgJson, validateDna } from '../lib/dna.ts'
 import type { DnaConfig, DnaSkin, DnaValidation } from '../lib/dna.ts'
 

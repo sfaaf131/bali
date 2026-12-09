@@ -1,4 +1,4 @@
-// Tacto Vision: auditor determinista de calidad visual y consistencia con la identidad de diseño. Sin puntuaciones subjetivas.
+// Tacto Vision: deterministic visual quality and design-identity auditor. Zero subjective scores.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'

@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
-// Precarga las dos tipografías críticas (display y texto) en el HTML emitido para que el primer pintado no espere al CSS.
+// Preload the two critical variable fonts (display and body) so first paint does not wait for CSS.
 function preloadCriticalFonts(): Plugin {
   return {
     name: 'preload-critical-fonts',
@@ -30,7 +30,7 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 0,
     rolldownOptions: {
-      // Solo lo que usan todas las páginas va en paquetes fijos; three y el resto viajan con el bloque que los pide.
+      // Only code shared across all routes goes into fixed chunks; heavy block deps stay lazy.
       output: {
         codeSplitting: {
           groups: [

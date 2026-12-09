@@ -1,4 +1,4 @@
-// Identidad de diseño portable de Tacto. Módulo puro: sin DOM ni React, para usarlo en el navegador y en Node.
+// Portable Tacto design identity. Pure module: no DOM or React, usable in both browsers and Node.
 
 export type DnaColors = {
   bg: string; surface: string; panel: string; sunken: string; ink: string; muted: string
@@ -258,7 +258,7 @@ export function toDtcgJson(dna: DnaConfig) {
   const px = (value: number) => ({ $type: 'dimension', $value: { value, unit: 'px' } })
   return {
     $schema: 'https://www.designtokens.org/tr/2025.10/format/',
-    $description: `Identidad de diseño «${dna.name}» de Tacto: ${dna.tagline}.`,
+    $description: `Tacto "${dna.name}" design identity: ${dna.tagline}.`,
     color: { light: colorTokens(dna.light), dark: colorTokens(dna.dark) },
     fontFamily: {
       display: { $type: 'fontFamily', $value: family(dna.typography.display) },
@@ -275,7 +275,7 @@ export function toDtcgJson(dna: DnaConfig) {
   }
 }
 
-// Contraste y física
+// Contrast and spring physics
 
 const channel = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
 export function luminance(hex: string): number {
@@ -289,7 +289,7 @@ export function contrastRatio(hexA: string, hexB: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
-export type SpringAnalysis = { zeta: number; omega: number; regime: 'subamortiguado' | 'crítico' | 'sobreamortiguado'; settleMs: number; overshootPct: number }
+export type SpringAnalysis = { zeta: number; omega: number; regime: 'underdamped' | 'critical' | 'overdamped'; settleMs: number; overshootPct: number }
 export function analyzeSpring(stiffness: number, damping: number, mass: number): SpringAnalysis {
   const zeta = damping / (2 * Math.sqrt(stiffness * mass))
   let x = 0, v = 0, settle = 0, peak = 0
@@ -301,7 +301,7 @@ export function analyzeSpring(stiffness: number, damping: number, mass: number):
     if (x > peak) peak = x
   }
   return {
-    zeta, omega: Math.sqrt(stiffness / mass), regime: zeta < 0.98 ? 'subamortiguado' : zeta > 1.02 ? 'sobreamortiguado' : 'crítico',
+    zeta, omega: Math.sqrt(stiffness / mass), regime: zeta < 0.98 ? 'underdamped' : zeta > 1.02 ? 'overdamped' : 'critical',
     settleMs: Math.round(settle * 1000), overshootPct: Math.max(0, Math.round((peak - 1) * 1000) / 10),
   }
 }
@@ -355,7 +355,7 @@ export function validateDna(dna: DnaConfig): DnaValidation {
   return { valid: errors === 0, summary: { passed, warnings, errors }, contrast, spring, issues }
 }
 
-// Exportadores
+// Exporters
 
 const cssVars = (c: DnaColors, indent = '  ') => [
   ['--bg', c.bg], ['--surface', c.surface], ['--panel', c.panel], ['--sunken', c.sunken], ['--ink', c.ink], ['--muted', c.muted], ['--line', c.line], ['--line-strong', c.lineStrong],

@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react'
 
-// Navegación con flechas para tablist y radiogroup: mueve selección y foco a la vez (roving tabindex).
+// WAI-ARIA roving tabindex arrow-key navigation for tablist and radiogroup controls.
 export function onRovingKey<T extends string>(e: KeyboardEvent<HTMLElement>, keys: readonly T[], current: T, select: (next: T) => void) {
   const at = keys.indexOf(current)
   let next: T | undefined

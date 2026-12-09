@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useFeel } from '../lib/feel'
 
-// Simula el resorte activo para dibujar su curva real.
+// Simulates the active spring physics to plot its real response curve.
 export function SpringCurve() {
   const { spring, springConfig } = useFeel()
   const { stiffness, damping, mass } = springConfig

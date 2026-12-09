@@ -10,7 +10,7 @@ export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
   const [page, setPage] = useState(1)
   const go = (p: number) => { const n = Math.max(1, Math.min(pages, p)); if (n !== page) { setPage(n); play('tick') } }
-  // Siempre cinco casillas: primera, última y una ventana alrededor de la actual.
+  // Always five slots: first, last, and a sliding window around the current page.
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (

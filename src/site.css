@@ -1,6 +1,6 @@
 main { overflow-x: clip; }
 
-/* código */
+/* code blocks & workbench stage */
 .stage-frame[data-sized='true'] { outline: 1px dashed var(--line-strong); outline-offset: 14px; border-radius: 4px; }
 .stage-size { position: absolute; z-index: 1; left: 50%; bottom: 12px; translate: -50% 0; font: 11px var(--mono); color: var(--muted); padding: 3px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
 .spring { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -14,7 +14,7 @@ main { overflow-x: clip; }
 .code .ln::before { content: counter(ln); display: inline-block; width: 46px; padding-right: 16px; text-align: right; color: #5d5a50; user-select: none; }
 
 @media (min-width: 720px) {
-/* bloques pequeños: más presencia en tarjeta y ficha */
+/* compact blocks: slightly larger presence inside cards and stage */
 .card:is([data-slug='typing-dots'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) .card-stage > div > * { zoom: 1.2; }
 .stage-frame > div > * { zoom: 1.12; }
 .stage-frame:is([data-slug^='section-'], [data-slug='confetti'], [data-slug='dialog'], [data-slug='drawer']) > div > * { zoom: 1; }

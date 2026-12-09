@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { MotionConfig } from 'motion/react'
 import { isMuted, setMuted as persistMuted } from './sound'
 
-// Un solo ajuste decide cómo se mueve toda la interfaz.
+// A single spring preset governs motion across the entire interface.
 export const FEELS = {
   calma: { label: 'Calm', stiffness: 190, damping: 28, mass: 1 },
   elastico: { label: 'Elastic', stiffness: 430, damping: 17, mass: 1 },
@@ -100,7 +100,7 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// Sustituye el resorte para una parte del árbol sin tocar el ajuste global (por ejemplo, vistas previas).
+// Overrides the spring for a subtree without mutating global state (e.g. isolated previews).
 export function FeelOverride({ config, children }: { config: SpringConfig; children: ReactNode }) {
   const parent = useFeel()
   const value = useMemo<Ctx>(() => ({ ...parent, spring: { type: 'spring', ...config }, springConfig: config }), [parent, config])

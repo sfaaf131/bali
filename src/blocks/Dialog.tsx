@@ -15,7 +15,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   const [auto, setAuto] = useState(false)
   const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto) trigger.current?.focus() }
   useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
-  // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.
+  // Keep focus inside the dialog: Tab wraps between the first and last focusable element.
   const trap = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') return close('Cancelled', 'off')
     if (e.key !== 'Tab') return

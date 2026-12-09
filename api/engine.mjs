@@ -1,4 +1,4 @@
-// Motor de Tacto por HTTP (solo POST): compilación determinista y enrutado de costes. Sin respuestas simuladas de LLM.
+// Tacto HTTP engine endpoint (POST only): deterministic spec compilation and cost routing. No mocked LLM output.
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, selectModel } from '../scripts/ai-engine-runtime.mjs'

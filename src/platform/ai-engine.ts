@@ -1,4 +1,4 @@
-// Motor de IA de Tacto, independiente del proveedor. Módulo puro: sin globales del navegador, sin claves y sin respuestas simuladas.
+// Provider-agnostic AI routing and cost engine. Pure module: no browser globals, keys, or mocked output.
 
 export type ModelCapability = 'coding' | 'vision' | 'json' | 'cache'
 export type ModelTier = 'economy' | 'balanced' | 'frontier'
@@ -13,7 +13,7 @@ export type ModelInfo = {
   tier: ModelTier
 }
 
-// Precios en USD por millón de tokens, tal como se indicaron para diciembre de 2026. Revísalos en la página de cada proveedor antes de depender de ellos.
+// Reference USD per million tokens (December 2026). Check each provider's current pricing before relying on estimates.
 export const MODEL_CATALOG: ModelInfo[] = [
   { id: 'gemini-2.5-flash-lite', provider: 'Google', inputUsd: 0.1, cachedInputUsd: 0.01, outputUsd: 0.4, contextTokens: 1_000_000, capabilities: ['coding', 'vision', 'json', 'cache'], tier: 'economy' },
   { id: 'deepseek-v4-flash', provider: 'DeepSeek', inputUsd: 0.3, cachedInputUsd: 0.006, outputUsd: 1.2, contextTokens: 1_000_000, capabilities: ['coding', 'vision', 'json', 'cache'], tier: 'economy' },
@@ -24,7 +24,7 @@ export const MODEL_CATALOG: ModelInfo[] = [
 
 export type Usage = { inputTokens: number; cachedInputTokens?: number; outputTokens: number }
 
-// Una pantalla compacta: 1 000 tokens nuevos, 3 000 de contexto en caché (identidad y componentes) y 2 500 de salida.
+// Compact screen baseline: 1,000 uncached input tokens, 3,000 cached context tokens, and 2,500 output tokens.
 export const REFERENCE_USAGE: Usage = { inputTokens: 1000, cachedInputTokens: 3000, outputTokens: 2500 }
 
 export function estimateCostUsd(modelId: string, usage: Usage): number {

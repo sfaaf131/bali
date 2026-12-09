@@ -1,4 +1,4 @@
-// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Adapted from Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import './ScratchToReveal.css'
 

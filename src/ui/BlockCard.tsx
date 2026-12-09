@@ -20,7 +20,7 @@ function CardDemo({ children, shown, opened, fixA11y }: { children: ReactNode; s
     }, 500)
     return () => clearTimeout(t)
   }, [shown, opened])
-  // Corrige en la tarjeta dos problemas de accesibilidad del marcado importado sin tocar los archivos de Bencho.
+  // Fix two accessibility quirks in imported card markup without modifying vendored Bencho files.
   useEffect(() => {
     const root = ref.current
     if (!root || !fixA11y) return
@@ -42,8 +42,8 @@ function CardDemo({ children, shown, opened, fixA11y }: { children: ReactNode; s
 
 export default function BlockCard({ block }: { block: Block }) {
   const ref = useRef<HTMLElement>(null)
-  // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
-  // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
+  // Mount each demo near the viewport so over a hundred live animations never run simultaneously.
+  // Unmounts when scrolled out of range to keep idle CPU and GPU usage near zero.
   const seen = useInView(ref, { margin: '600px' })
   const isHeavy = heavyBlocks.has(block.slug)
   const [settled, setSettled] = useState(false)
@@ -66,7 +66,7 @@ export default function BlockCard({ block }: { block: Block }) {
     }
     if (wasSeen.current && measuredRef.current) el.style.minHeight = `${measuredRef.current}px`
   }, [seen])
-  // Los bloques que solo muestran un botón se abren una vez al entrar en pantalla, sin sonido ni foco.
+  // Blocks that start collapsed to a single button open once on entry, silently and without stealing focus.
   const shown = useInView(ref, { once: true, amount: 0.6 })
   const opened = useRef(false)
   const [copied, setCopied] = useState(false)

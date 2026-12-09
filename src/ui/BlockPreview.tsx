@@ -28,7 +28,7 @@ class PreviewBoundary extends Component<BoundaryProps, BoundaryState> {
 
 function loadPreview(block: Block, url?: string) {
   return lazy(async () => {
-    // Los bloques propios necesitan blocks.css antes de pintarse; se carga en paralelo y solo cuando hace falta.
+    // Own blocks require blocks.css before first paint; load it in parallel on demand.
     const [module] = await Promise.all([url ? import(/* @vite-ignore */ url) as Promise<BlockModule> : block.load(), block.dir ? null : import('../blocks/blocks.css')])
     return { default: module[block.exportName ?? 'default'] }
   })

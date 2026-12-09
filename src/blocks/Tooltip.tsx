@@ -16,7 +16,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const timer = useRef(0)
   const warm = useRef(false)
   useEffect(() => () => clearTimeout(timer.current), [])
-  // Tras el primer tooltip los siguientes aparecen sin espera, como en un menú nativo.
+  // After the first tooltip opens, adjacent tooltips appear immediately without delay.
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
   return (

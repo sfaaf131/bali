@@ -1,4 +1,4 @@
-// Tacto Upgrade: análisis estático y de solo lectura de CSS y TSX. Nunca ejecuta el código analizado.
+// Tacto Upgrade: static read-only CSS and TSX auditor. Never executes analyzed code.
 import { DNA_PRESETS, toCssTokens } from '../lib/dna.ts'
 import type { DnaSkin } from '../lib/dna.ts'
 
@@ -33,7 +33,7 @@ function hueOf(color: string): { hue: number; sat: number } | null {
   return { hue: (hue * 60 + 360) % 360, sat: d / (1 - Math.abs(max + min - 1) || 1) }
 }
 
-// Devuelve el texto de una etiqueta JSX desde `start`, respetando llaves y comillas.
+// Extracts a JSX opening tag starting at `start`, respecting nested braces and quotes.
 function tagAt(src: string, start: number): string {
   let depth = 0
   let quote = ''

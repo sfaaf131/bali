@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-// Rejilla ordenada: los hijos van directos en flujo de lectura y cada fila se estira a la misma altura.
+// Ordered CSS Grid wrapper: preserves DOM reading order and stretches every row to equal height.
 export default function Masonry({ children }: { children: ReactNode }) {
   return <div className="masonry">{children}</div>
 }

@@ -1,4 +1,4 @@
-// Tacto Connect por HTTP (Streamable HTTP, solo POST): función de Vercel.
+// Tacto Connect over HTTP (Streamable HTTP, POST only): Vercel serverless function.
 import { handleMcpMessage } from '../scripts/mcp-core.mjs'
 import { createRateLimiter, guardPost, send } from './_guard.mjs'
 

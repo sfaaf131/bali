@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { Aperture, Box, Hexagon, Layers3, Orbit, Triangle } from 'lucide-react'
 
 type Props = { stagger?: number }
-// Marcas ficticias: sustitúyelas por los logos de tus clientes.
+// Sample placeholder brands: replace with your customers' logos.
 const marks = [{ Icon: Hexagon, name: 'Hive' }, { Icon: Orbit, name: 'Orbit' }, { Icon: Layers3, name: 'Strata' }, { Icon: Triangle, name: 'Vertex' }, { Icon: Aperture, name: 'Iris' }, { Icon: Box, name: 'Cube' }]
 
 export default function SectionLogos({ stagger = 60 }: Props) {

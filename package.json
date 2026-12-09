@@ -54,13 +54,20 @@
     "type": "git",
     "url": "https://github.com/sfaaf131/bali.git"
   },
+  "bugs": {
+    "url": "https://github.com/sfaaf131/bali/issues"
+  },
   "homepage": "https://bali-six-ebon.vercel.app",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "keywords": [
     "react",
     "components",
     "microinteractions",
     "ui",
     "agents",
+    "mcp",
     "shadcn-registry",
     "motion",
     "open-source"

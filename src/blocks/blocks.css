@@ -1,4 +1,4 @@
-/* Estilos de los bloques. Prefijo tb- para no chocar con tu proyecto. */
+/* Own block styles. Prefixed with tb- to avoid class collisions. */
 .tb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 550; }
 .tb-btn:hover { border-color: var(--line-strong); }
 .tb-btn-solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -14,14 +14,14 @@
 @keyframes tb-blink { 50% { opacity: 0; } }
 @keyframes tb-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 
-/* botón de mantener */
+/* hold button */
 .tb-hold { position: relative; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--sunken); font-weight: 600; font-size: 14.5px; overflow: hidden; user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .tb-hold-face { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .tb-hold-fill-face::after { content: attr(data-label); }
 .tb-hold-fill { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bad); color: #fff; }
 .tb-hold[data-done='true'] .tb-hold-fill { background: var(--ok); }
 
-/* deslizador elástico */
+/* elastic slider */
 .tb-elastic { display: flex; align-items: center; gap: 12px; width: min(100%, 300px); }
 .tb-elastic-icon { color: var(--muted); flex: none; }
 .tb-elastic-track { flex: 1; border-radius: 999px; background: var(--sunken); overflow: hidden; cursor: grab; touch-action: none; }
@@ -36,7 +36,7 @@
 .tb-switch[data-on='true'] { background: var(--accent); justify-content: flex-end; }
 .tb-switch-knob { height: 20px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); display: block; }
 
-/* pestañas */
+/* tabs */
 .tb-tabs { width: min(100%, 320px); }
 .tb-tabs-list { display: flex; padding: 4px; border-radius: 14px; background: var(--sunken); }
 .tb-tab { position: relative; flex: 1; height: 34px; border-radius: 10px; font-size: 13.5px; font-weight: 550; color: var(--muted); transition: color 0.15s; }
@@ -73,7 +73,7 @@
 .tb-chip button:hover { background: var(--line-strong); }
 .tb-prompt-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent); transform-origin: left; }
 
-/* aprobación */
+/* approval */
 .tb-approval { width: min(100%, 330px); border-radius: 20px; border: 1px solid var(--line); background: var(--surface); padding: 16px; display: grid; gap: 12px; box-shadow: var(--shadow); }
 .tb-approval-head { display: flex; gap: 12px; align-items: center; }
 .tb-approval-head div { display: grid; }
@@ -259,7 +259,7 @@
 .tb-knob strong { display: block; font: 700 26px/1 var(--display); font-variant-numeric: tabular-nums; }
 .tb-knob small { font: 400 11px var(--mono); color: var(--muted); }
 
-/* ---------- Navegación (2) ---------- */
+/* ---------- Navigation (2) ---------- */
 .tb-acc { width: 100%; max-width: 340px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
 .tb-acc > div + div { border-top: 1px solid var(--line); }
 .tb-acc button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; text-align: left; font-size: 13.5px; font-weight: 550; }
@@ -402,7 +402,7 @@
 .tb-pager-dots i { width: 5px; height: 5px; border-radius: 5px; background: var(--line-strong); transition: width 0.25s, background 0.25s; }
 .tb-pager-dots i[data-on='true'] { width: 16px; background: var(--accent); }
 
-/* Navegación */
+/* Navigation */
 .tb-dialog-host { position: relative; width: 100%; height: 230px; display: grid; place-content: center; justify-items: center; gap: 8px; border-radius: 14px; overflow: hidden; }
 .tb-dialog-host > small { font: 11px var(--mono); color: var(--muted); }
 .tb-dialog-veil { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 28%, transparent); z-index: 3; padding: 12px; }

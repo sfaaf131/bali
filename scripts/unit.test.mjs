@@ -169,10 +169,10 @@ test('validateDna catches intentional defects', () => {
 test('analyzeSpring reports the real mechanics', () => {
   const elastic = analyzeSpring(430, 17, 1)
   assert.ok(Math.abs(elastic.zeta - 17 / (2 * Math.sqrt(430))) < 1e-9)
-  assert.equal(elastic.regime, 'subamortiguado')
+  assert.equal(elastic.regime, 'underdamped')
   assert.ok(elastic.settleMs > 0 && elastic.settleMs < 1200 && elastic.overshootPct > 0)
-  assert.equal(analyzeSpring(190, 28, 1).regime, 'crítico')
-  assert.equal(analyzeSpring(190, 40, 1).regime, 'sobreamortiguado')
+  assert.equal(analyzeSpring(190, 28, 1).regime, 'critical')
+  assert.equal(analyzeSpring(190, 40, 1).regime, 'overdamped')
 })
 
 test('parseDnaOverride clamps numbers and rejects malformed colors', () => {
@@ -441,8 +441,8 @@ test('unit economics never hide the worst case', () => {
   assert.equal(free.expected.paymentFeeUsd, 0)
   assert.equal(free.expected.grossMarginPct, null)
   assert.ok(free.expected.grossProfitUsd < 0)
-  assert.throws(() => simulateUnitEconomics({ planId: 'nada', ...base }), /desconocido/)
-  assert.throws(() => simulateUnitEconomics({ planId: 'pro', ...base, avgGenerationsPerMonth: -1 }), /no negativo/)
+  assert.throws(() => simulateUnitEconomics({ planId: 'nada', ...base }), /Unknown plan/)
+  assert.throws(() => simulateUnitEconomics({ planId: 'pro', ...base, avgGenerationsPerMonth: -1 }), /non-negative/)
   assert.equal(simulateUnitEconomics({ planId: 'pro', ...base, frontierEscalationRate: 5 }).expected.frontierRate, 1)
 })
 

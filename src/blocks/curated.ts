@@ -1,7 +1,7 @@
 import type { Block, BlockModule } from '.'
 
-// Bloques MIT adaptados de SmoothUI (© 2024 Eduardo Calvo) y Motion Primitives (© Ibelick).
-// Cada uno vive en src/blocks/curated/<slug> con su propio CSS y conserva el aviso de licencia en su cabecera.
+// MIT blocks adapted from SmoothUI (© 2024 Eduardo Calvo), Motion Primitives (© 2024 ibelick), and Magic UI.
+// Each block lives in src/blocks/curated/<slug> with its own CSS and retains its MIT license notice.
 const mods = import.meta.glob<BlockModule>('./curated/*/*.tsx')
 
 const rows: [slug: string, name: string, title: string, category: Block['category'], desc: string, motion: string, a11y: string, use: string, avoid: string][] = [

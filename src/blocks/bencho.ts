@@ -1,7 +1,7 @@
 import type { Block, BlockModule } from '.'
 
-// Bloques de Bencho (bencho.dev) publicados bajo licencia MIT. El código vive sin cambios en src/vendor/bencho.
-// Ver src/vendor/bencho/LICENSE.
+// Bencho (bencho.dev) blocks published under the MIT License. Vendored unmodified in src/vendor/bencho.
+// See src/vendor/bencho/LICENSE.
 const mods = import.meta.glob<BlockModule>('../vendor/bencho/*/*.tsx')
 
 const rows: [slug: string, file: string, name: string, title: string, category: Block['category'], desc: string][] = [

@@ -11,7 +11,7 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
   const track = useRef<HTMLDivElement>(null)
   const [value, setValue] = useState(initial)
   const [active, setActive] = useState(false)
-  const over = useMotionValue(0) // píxeles arrastrados fuera de la pista
+  const over = useMotionValue(0) // pixels dragged past the track edge
   const scaleX = useTransform(over, (o) => 1 + (Math.abs(o) / 260) * stretch)
   const scaleY = useTransform(over, (o) => 1 - (Math.abs(o) / 260) * stretch * 0.45)
   const origin = useTransform(over, (o) => (o < 0 ? 'right center' : 'left center'))
