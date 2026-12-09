@@ -15,7 +15,7 @@ export function SiriOrb() {
   const loop = (k: number) => ({ duration: t.spin * k, ease: 'linear' as const, repeat: Infinity })
   return (
     <div className="cur-orb">
-      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} transition={{ type: 'spring', stiffness: 160, damping: 18 }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
+      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
         <motion.span className="cur-orb-glow" animate={{ opacity: t.glow }} transition={{ duration: 0.5 }} aria-hidden />
         <span className="cur-orb-sphere" aria-hidden>
           <motion.span className="cur-orb-lobes" animate={spin(1, 1)} transition={loop(1)}>

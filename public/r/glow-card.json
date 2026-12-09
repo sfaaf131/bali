@@ -4,15 +4,13 @@
   "type": "registry:block",
   "title": "Tarjetas con foco",
   "description": "Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.",
-  "dependencies": [
-    "lucide-react"
-  ],
+  "dependencies": [],
   "files": [
     {
       "path": "src/blocks/curated/glow-card/GlowCard.tsx",
       "type": "registry:file",
       "target": "components/tacto/glow-card/GlowCard.tsx",
-      "content": "// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives\nimport { useRef, type PointerEvent } from 'react'\nimport { Cpu, Scale, Terminal, Zap } from 'lucide-react'\nimport './GlowCard.css'\n\nconst tiles = [[Terminal, 'CLI', 'Un comando por bloque'], [Cpu, 'MCP', '9 herramientas de lectura'], [Scale, 'MIT', 'Código tuyo, sin cuotas'], [Zap, '0 ms', 'Sin llamadas a terceros']] as const\n\nexport function GlowCard() {\n  const grid = useRef<HTMLDivElement>(null)\n  const move = (e: PointerEvent) => {\n    grid.current?.querySelectorAll<HTMLElement>('.cur-glow-tile').forEach((tile) => {\n      const r = tile.getBoundingClientRect()\n      tile.style.setProperty('--mx', `${e.clientX - r.left}px`)\n      tile.style.setProperty('--my', `${e.clientY - r.top}px`)\n    })\n  }\n  return (\n    <div className=\"cur-glow\" ref={grid} onPointerMove={move} role=\"list\" aria-label=\"Características\">\n      {tiles.map(([Icon, title, text]) => (\n        <div key={title} className=\"cur-glow-tile\" role=\"listitem\">\n          <Icon size={18} aria-hidden />\n          <b>{title}</b>\n          <small>{text}</small>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
+      "content": "// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives\nimport { useRef, type PointerEvent } from 'react'\nimport type { SVGProps } from 'react'\nimport './GlowCard.css'\n\nconst icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {\n  return <svg width={size} height={size} viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"square\" strokeLinejoin=\"miter\" aria-hidden=\"true\" {...props}><path d={d} /></svg>\n}\nconst Cpu = icon('M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4')\nconst Scale = icon('M4 8h16M12 4v16M7 20h10M5 8l-2.5 6h5ZM19 8l-2.5 6h5Z')\nconst Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')\nconst Zap = icon('M13 3 5 13h6l-1 8 8-10h-6Z')\n\nconst tiles = [[Terminal, 'CLI', 'Un comando por bloque'], [Cpu, 'MCP', '9 herramientas de lectura'], [Scale, 'MIT', 'Código tuyo, sin cuotas'], [Zap, '0 ms', 'Sin llamadas a terceros']] as const\n\nexport function GlowCard() {\n  const grid = useRef<HTMLDivElement>(null)\n  const move = (e: PointerEvent) => {\n    grid.current?.querySelectorAll<HTMLElement>('.cur-glow-tile').forEach((tile) => {\n      const r = tile.getBoundingClientRect()\n      tile.style.setProperty('--mx', `${e.clientX - r.left}px`)\n      tile.style.setProperty('--my', `${e.clientY - r.top}px`)\n    })\n  }\n  return (\n    <div className=\"cur-glow\" ref={grid} onPointerMove={move} role=\"list\" aria-label=\"Características\">\n      {tiles.map(([Icon, title, text]) => (\n        <div key={title} className=\"cur-glow-tile\" role=\"listitem\">\n          <Icon size={18} aria-hidden />\n          <b>{title}</b>\n          <small>{text}</small>\n        </div>\n      ))}\n    </div>\n  )\n}\n"
     },
     {
       "path": "src/blocks/curated/glow-card/GlowCard.css",

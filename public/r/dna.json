@@ -323,8 +323,7 @@
     "display": {
       "$type": "fontFamily",
       "$value": [
-        "Plus Jakarta Sans Variable",
-        "Geist Variable",
+        "Bricolage Grotesque Variable",
         "system-ui",
         "sans-serif"
       ]
@@ -354,14 +353,14 @@
     "radius": {
       "$type": "dimension",
       "$value": {
-        "value": 28,
+        "value": 16,
         "unit": "px"
       }
     },
     "radiusSm": {
       "$type": "dimension",
       "$value": {
-        "value": 12,
+        "value": 8,
         "unit": "px"
       }
     },

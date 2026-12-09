@@ -1,7 +1,7 @@
 .cur-orb { display: grid; justify-items: center; gap: 26px; }
 .cur-orb-wrap { position: relative; width: 150px; height: 150px; }
 .cur-orb-glow { position: absolute; inset: -26px; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(124 92 255 / 0.55), rgb(6 182 212 / 0.2) 58%, transparent 100%); filter: blur(10px); }
-.cur-orb-sphere { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1b1b3a, #07070f 75%); box-shadow: inset 0 0 18px rgb(255 255 255 / 0.14), inset 0 -10px 24px rgb(0 0 0 / 0.5), 0 10px 30px -10px rgb(79 70 229 / 0.6); isolation: isolate; }
+.cur-orb-sphere { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #1b1b3a, #07070f 75%); box-shadow: inset 0 0 18px rgb(255 255 255 / 0.14), inset 0 -10px 24px rgb(0 0 0 / 0.5), 0 10px 24px -12px rgb(0 0 0 / 0.55); isolation: isolate; }
 .cur-orb-lobes { position: absolute; inset: 0; filter: blur(18px) saturate(1.5); }
 .cur-orb-lobes i { position: absolute; width: 64%; height: 64%; border-radius: 50%; }
 .cur-orb-lobes .l1 { left: -6%; top: 2%; background: #4f46e5; }

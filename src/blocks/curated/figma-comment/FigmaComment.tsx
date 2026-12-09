@@ -1,8 +1,13 @@
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { SendHorizontal } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './FigmaComment.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const SendHorizontal = icon('M3 11l18-8-8 18-2-8ZM11 13l10-10')
 
 type Message = { who: string; text: string; time: string }
 
@@ -31,7 +36,7 @@ export function FigmaComment() {
   return (
     <div className="cur-fc" ref={root}>
       <div className="cur-fc-canvas" aria-hidden><span /><span /><span /></div>
-      <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }} data-open={open}>
+      <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : undefined} data-open={open}>
         <button type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Cerrar comentarios' : `Abrir comentarios (${thread.length})`} onClick={() => setOpen(!open)}>
           <img src="/crowd/one.jpg" alt="" width="34" height="34" />
         </button>

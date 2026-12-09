@@ -1,7 +1,15 @@
 // Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useId } from 'react'
-import { Bot, FileText, Plug, Terminal } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './AnimatedBeam.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Bot = icon('M5 8h14v11H5ZM12 4v4M9 12.5v1.5M15 12.5v1.5')
+const FileText = icon('M6 3h8l5 5v13H6ZM14 3v5h5')
+const Plug = icon('M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0ZM12 18v3')
+const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
 
 const sources = [[FileText, 'Prompt', 36], [Bot, 'Docs', 96], [Plug, 'MCP', 156], [Terminal, 'Código', 216]] as const
 

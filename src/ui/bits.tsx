@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, CircleAlert, Copy } from 'lucide-react'
+import { IcoCheck as Check, IcoAlert as CircleAlert, IcoCopy as Copy } from './icons'
 import { FEELS, SKINS, useFeel, type FeelName, type SkinName } from '../lib/feel'
 import { play } from '../lib/sound'
 

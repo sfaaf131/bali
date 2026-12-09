@@ -1,5 +1,4 @@
 import { soundNames } from '../lib/sound'
-import { History } from 'lucide-react'
 
 const entries = [
   { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: identidad de diseño, servidor MCP y Tacto Lab', items: [
@@ -29,7 +28,7 @@ export default function Changelog() {
   return (
     <section className="resource-page">
       <header className="hero hero-sm resource-hero">
-        <span className="tag"><History size={14} /> Novedades</span>
+        <span className="eyebrow-label">Novedades</span>
         <h1 className="display">Lo que cambió y lo que viene</h1>
         <p className="lead">Nuevos bloques, mejoras de la librería y lo que está en desarrollo.</p>
       </header>

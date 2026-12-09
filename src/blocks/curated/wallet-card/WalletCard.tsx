@@ -23,7 +23,7 @@ export function WalletCard() {
             key={c.id} type="button" className="cur-wallet-card" data-tone={c.tone} aria-pressed={front === c.id}
             onClick={() => bring(c.id)}
             animate={{ y: depth * -42, scale: 1 - depth * 0.04, zIndex: 10 - depth }}
-            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+            transition={reduce ? { duration: 0 } : undefined}
           >
             <span className="cur-wallet-top"><b>{c.name}</b><i aria-hidden /></span>
             <span className="cur-wallet-chip" aria-hidden />

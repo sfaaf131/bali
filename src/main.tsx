@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import { createRoot } from 'react-dom/client'

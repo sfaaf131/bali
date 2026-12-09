@@ -136,7 +136,7 @@ test('index.html pins theme-init.js with Subresource Integrity', () => {
 test('MIT and font licenses ship with the site', () => {
   assert.match(read('LICENSE'), /MIT License/)
   assert.ok(read('public/licencias.txt').length > 0)
-  for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'inter-OFL.txt', 'plus-jakarta-sans-OFL.txt']) {
+  for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'inter-OFL.txt', 'bricolage-grotesque-OFL.txt']) {
     assert.ok(read(`public/licenses/${file}`).length > 0, file)
   }
 })
@@ -176,7 +176,7 @@ test('dna.json is a W3C DTCG token file and recipes.json lists curated layouts',
     }
   }
   assert.ok(dna.fontFamily.display.$value.length > 0)
-  assert.deepEqual(dna.dimension.radius.$value, { value: 28, unit: 'px' })
+  assert.deepEqual(dna.dimension.radius.$value, { value: 16, unit: 'px' })
   assert.equal(dna.$extensions['dev.tacto'].id, 'tacto')
   const presets = registry('dna-presets')
   assert.deepEqual(Object.keys(presets), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])

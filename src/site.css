@@ -7,7 +7,7 @@ main { overflow-x: clip; }
 .vs-col header { padding: 22px 24px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
 .vs-col header span { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 99px; background: var(--sunken); color: var(--muted); }
 .vs-col header p { font-size: 15px; color: var(--muted); max-width: 40ch; }
-.vs-col[data-side='con'] { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--accent) 60%, transparent); }
+.vs-col[data-side='con'] { border-color: color-mix(in srgb, var(--accent) 55%, var(--line));  }
 .vs-col[data-side='con'] header span { background: var(--accent); color: var(--accent-ink); }
 .vs-col[data-side='con'] header p { color: var(--ink); }
 .vs-col[data-side='sin'] { background: color-mix(in srgb, var(--surface) 55%, transparent); }

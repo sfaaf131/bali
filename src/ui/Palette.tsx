@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { CornerDownLeft, Search } from 'lucide-react'
+import { IcoReturn as CornerDownLeft, IcoSearch as Search } from './icons'
 import { blocks } from '../blocks'
 import { play } from '../lib/sound'
 

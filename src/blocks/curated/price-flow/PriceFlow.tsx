@@ -8,7 +8,7 @@ function Digit({ value, direction }: { value: string; direction: number }) {
   return (
     <span className="cur-pf-digit" aria-hidden>
       <AnimatePresence initial={false}>
-        <motion.span key={value} initial={{ y: reduce ? 0 : direction * 100 + '%', opacity: reduce ? 0 : 1 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: reduce ? 0 : direction * -100 + '%', opacity: reduce ? 0 : 1, position: 'absolute' }} transition={{ type: 'spring', stiffness: 360, damping: 32 }}>{value}</motion.span>
+        <motion.span key={value} initial={{ y: reduce ? 0 : direction * 100 + '%', opacity: reduce ? 0 : 1 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: reduce ? 0 : direction * -100 + '%', opacity: reduce ? 0 : 1, position: 'absolute' }}>{value}</motion.span>
       </AnimatePresence>
     </span>
   )

@@ -3429,7 +3429,6 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/dynamic-island.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dynamic-island",
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "use": "Estado en vivo de un agente, una llamada o un reproductor.",
@@ -3525,7 +3524,6 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/figma-comment.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/figma-comment",
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "use": "Comentarios sobre un diseño o una página.",
@@ -3564,7 +3562,6 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/toolbar-dynamic",
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "use": "Barras de acciones compactas.",
@@ -3583,9 +3580,7 @@
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/animated-beam.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/animated-beam",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "use": "Explicar cómo varias entradas se combinan en un resultado.",
       "avoid": "Diagramas con muchos nodos.",
       "motion": "Los haces recorren las curvas con un desplazamiento de trazo en bucle y el núcleo late; con movimiento reducido quedan estáticos.",
@@ -3602,9 +3597,7 @@
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/orbiting-circles.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/orbiting-circles",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "use": "Mostrar un ecosistema de integraciones.",
       "avoid": "Listas que el usuario debe leer.",
       "motion": "Cada anillo gira con una animación CSS lineal y los nodos giran al revés para mantenerse derechos.",
@@ -3658,7 +3651,6 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/power-off-slide.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/power-off-slide",
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "use": "Acciones destructivas que requieren intención.",
@@ -3694,9 +3686,7 @@
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/border-beam.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/border-beam",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "use": "Estados en vivo y tarjetas destacadas.",
       "avoid": "Varias tarjetas a la vez.",
       "motion": "Un conic-gradient enmascarado gira con una propiedad CSS registrada; la velocidad cambia al pulsar.",
@@ -3732,9 +3722,7 @@
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/glow-card.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/glow-card",
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "use": "Resumir características en una rejilla compacta.",
       "avoid": "Contenido largo dentro de cada tesela.",
       "motion": "Un degradado radial sigue el puntero mediante variables CSS por tesela.",

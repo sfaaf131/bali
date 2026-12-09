@@ -22689,14 +22689,24 @@ Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y m
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [dynamic-island.json](/r/dynamic-island.json)
 - Uso: `import { DynamicIsland } from '@/components/tacto/dynamic-island/DynamicIsland'`
-- Dependencias aparte de React: lucide-react, motion
+- Dependencias aparte de React: motion
 
 ```tsx
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Music2, Pause, Phone, PhoneOff, Play, Timer } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './DynamicIsland.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Music2 = icon('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z')
+const Pause = icon('M7 4v16M17 4v16')
+const Phone = icon('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z')
+const PhoneOff = icon('M8 3h8v18H8ZM11 18h2')
+const Play = icon('M7 4v16l13-8Z')
+const Timer = icon('M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 11v4M9 3h6')
 
 const modes = [['idle', 'Reposo'], ['call', 'Llamada'], ['timer', 'Temporizador'], ['music', 'Música']] as const
 type Mode = (typeof modes)[number][0]
@@ -22717,7 +22727,7 @@ export function DynamicIsland() {
   return (
     <div className="cur-island">
       <div className="cur-island-stage">
-        <motion.div className="cur-island-pill" animate={size[mode]} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }} data-mode={mode}>
+        <motion.div className="cur-island-pill" animate={size[mode]} transition={reduce ? { duration: 0 } : undefined} data-mode={mode}>
           <motion.div key={mode} className="cur-island-body" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : 0.22, delay: reduce ? 0 : 0.08 }}>
             {mode === 'idle' && <span className="cur-island-dot" aria-hidden />}
             {mode === 'call' && (<>
@@ -22830,7 +22840,7 @@ export function WalletCard() {
             key={c.id} type="button" className="cur-wallet-card" data-tone={c.tone} aria-pressed={front === c.id}
             onClick={() => bring(c.id)}
             animate={{ y: depth * -42, scale: 1 - depth * 0.04, zIndex: 10 - depth }}
-            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+            transition={reduce ? { duration: 0 } : undefined}
           >
             <span className="cur-wallet-top"><b>{c.name}</b><i aria-hidden /></span>
             <span className="cur-wallet-chip" aria-hidden />
@@ -22920,7 +22930,7 @@ export function SiriOrb() {
   const loop = (k: number) => ({ duration: t.spin * k, ease: 'linear' as const, repeat: Infinity })
   return (
     <div className="cur-orb">
-      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} transition={{ type: 'spring', stiffness: 160, damping: 18 }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
+      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
         <motion.span className="cur-orb-glow" animate={{ opacity: t.glow }} transition={{ duration: 0.5 }} aria-hidden />
         <span className="cur-orb-sphere" aria-hidden>
           <motion.span className="cur-orb-lobes" animate={spin(1, 1)} transition={loop(1)}>
@@ -22946,14 +22956,19 @@ Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [figma-comment.json](/r/figma-comment.json)
 - Uso: `import { FigmaComment } from '@/components/tacto/figma-comment/FigmaComment'`
-- Dependencias aparte de React: lucide-react, motion
+- Dependencias aparte de React: motion
 
 ```tsx
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { SendHorizontal } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './FigmaComment.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const SendHorizontal = icon('M3 11l18-8-8 18-2-8ZM11 13l10-10')
 
 type Message = { who: string; text: string; time: string }
 
@@ -22982,7 +22997,7 @@ export function FigmaComment() {
   return (
     <div className="cur-fc" ref={root}>
       <div className="cur-fc-canvas" aria-hidden><span /><span /><span /></div>
-      <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }} data-open={open}>
+      <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : undefined} data-open={open}>
         <button type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Cerrar comentarios' : `Abrir comentarios (${thread.length})`} onClick={() => setOpen(!open)}>
           <img src="/crowd/one.jpg" alt="" width="34" height="34" />
         </button>
@@ -23022,7 +23037,7 @@ function Digit({ value, direction }: { value: string; direction: number }) {
   return (
     <span className="cur-pf-digit" aria-hidden>
       <AnimatePresence initial={false}>
-        <motion.span key={value} initial={{ y: reduce ? 0 : direction * 100 + '%', opacity: reduce ? 0 : 1 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: reduce ? 0 : direction * -100 + '%', opacity: reduce ? 0 : 1, position: 'absolute' }} transition={{ type: 'spring', stiffness: 360, damping: 32 }}>{value}</motion.span>
+        <motion.span key={value} initial={{ y: reduce ? 0 : direction * 100 + '%', opacity: reduce ? 0 : 1 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: reduce ? 0 : direction * -100 + '%', opacity: reduce ? 0 : 1, position: 'absolute' }}>{value}</motion.span>
       </AnimatePresence>
     </span>
   )
@@ -23054,14 +23069,22 @@ Barra flotante que se ensancha en un campo de búsqueda con un resorte y se plie
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [toolbar-dynamic.json](/r/toolbar-dynamic.json)
 - Uso: `import { ToolbarDynamic } from '@/components/tacto/toolbar-dynamic/ToolbarDynamic'`
-- Dependencias aparte de React: lucide-react, motion
+- Dependencias aparte de React: motion
 
 ```tsx
 // Basado en Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { MessageCircle, Search, Settings, User } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './ToolbarDynamic.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const MessageCircle = icon('M3 5h18v14H3ZM3 5l9 8 9-8')
+const Search = icon('M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20')
+const Settings = icon('M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2')
+const User = icon('M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21a8 8 0 0 1 16 0')
 
 const items = [[User, 'Usuario'], [MessageCircle, 'Mensajes'], [Search, 'Buscar'], [Settings, 'Ajustes']] as const
 
@@ -23073,11 +23096,11 @@ export function ToolbarDynamic() {
   useEffect(() => { if (searching) input.current?.focus() }, [searching])
   return (
     <div className="cur-tb" role="toolbar" aria-label="Barra de herramientas" onKeyDown={(e) => { if (e.key === 'Escape') setActive(null) }}>
-      <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+      <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
         {items.map(([Icon, label]) => {
           if (label === 'Buscar' && searching) {
             return (
-              <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+              <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : undefined}>
                 <Search size={17} aria-hidden />
                 <input ref={input} placeholder="Buscar…" aria-label="Buscar" onBlur={() => setActive(null)} />
               </motion.label>
@@ -23102,13 +23125,21 @@ Cuatro fuentes envían haces de luz a un núcleo central que produce una interfa
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [animated-beam.json](/r/animated-beam.json)
 - Uso: `import { AnimatedBeam } from '@/components/tacto/animated-beam/AnimatedBeam'`
-- Dependencias aparte de React: lucide-react
+- Dependencias aparte de React: ninguna
 
 ```tsx
 // Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useId } from 'react'
-import { Bot, FileText, Plug, Terminal } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './AnimatedBeam.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Bot = icon('M5 8h14v11H5ZM12 4v4M9 12.5v1.5M15 12.5v1.5')
+const FileText = icon('M6 3h8l5 5v13H6ZM14 3v5h5')
+const Plug = icon('M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0ZM12 18v3')
+const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
 
 const sources = [[FileText, 'Prompt', 36], [Bot, 'Docs', 96], [Plug, 'MCP', 156], [Terminal, 'Código', 216]] as const
 
@@ -23141,18 +23172,28 @@ Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; 
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [orbiting-circles.json](/r/orbiting-circles.json)
 - Uso: `import { OrbitingCircles } from '@/components/tacto/orbiting-circles/OrbitingCircles'`
-- Dependencias aparte de React: lucide-react
+- Dependencias aparte de React: ninguna
 
 ```tsx
 // Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useState } from 'react'
-import { Bot, Cloud, Code2, Cpu, Database, Terminal, type LucideIcon } from 'lucide-react'
+import type { ReactNode, SVGProps } from 'react'
 import './OrbitingCircles.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Bot = icon('M5 8h14v11H5ZM12 4v4M9 12.5v1.5M15 12.5v1.5')
+const Cloud = icon('M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9Z')
+const Code2 = icon('M8 7l-5 5 5 5M16 7l5 5-5 5')
+const Cpu = icon('M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4')
+const Database = icon('M5 6c0-1.5 3-3 7-3s7 1.5 7 3-3 3-7 3-7-1.5-7-3ZM5 6v12c0 1.5 3 3 7 3s7-1.5 7-3V6M5 12c0 1.5 3 3 7 3s7-1.5 7-3')
+const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
 
 const inner = [[Terminal, 'Terminal'], [Code2, 'Código'], [Cpu, 'Cálculo']] as const
 const outer = [[Bot, 'Agentes'], [Database, 'Datos'], [Cloud, 'Nube']] as const
 
-function Ring({ items, radius, reverse, duration }: { items: ReadonlyArray<readonly [LucideIcon, string]>; radius: number; reverse?: boolean; duration: number }) {
+function Ring({ items, radius, reverse, duration }: { items: ReadonlyArray<readonly [(props: { size?: number; role?: string; 'aria-label'?: string }) => ReactNode, string]>; radius: number; reverse?: boolean; duration: number }) {
   return (
     <div className="cur-orbit-ring" data-reverse={reverse} style={{ width: radius * 2, height: radius * 2, animationDuration: `${duration}s` }}>
       {items.map(([Icon, label], i) => {
@@ -23210,7 +23251,7 @@ export function ExpandableCards() {
   return (
     <div className="cur-xc" role="group" aria-label="Galería expandible">
       {cards.map((c, i) => (
-        <motion.button key={c.title} type="button" className="cur-xc-card" aria-expanded={open === i} onClick={() => setOpen(i)} animate={{ flexGrow: open === i ? 4 : 1 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 30 }}>
+        <motion.button key={c.title} type="button" className="cur-xc-card" aria-expanded={open === i} onClick={() => setOpen(i)} animate={{ flexGrow: open === i ? 4 : 1 }} transition={reduce ? { duration: 0 } : undefined}>
           <img src={c.src} alt="" width="320" height="390" />
           <span className="cur-xc-scrim"><b>{c.title}</b><small>{c.caption}</small></span>
         </motion.button>
@@ -23258,14 +23299,19 @@ Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [power-off-slide.json](/r/power-off-slide.json)
 - Uso: `import { PowerOffSlide } from '@/components/tacto/power-off-slide/PowerOffSlide'`
-- Dependencias aparte de React: lucide-react, motion
+- Dependencias aparte de React: motion
 
 ```tsx
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import { Power } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './PowerOffSlide.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Power = icon('M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0')
 
 const TRACK = 300, KNOB = 52, MAX = TRACK - KNOB - 12
 
@@ -23367,13 +23413,18 @@ Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la 
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [border-beam.json](/r/border-beam.json)
 - Uso: `import { BorderBeam } from '@/components/tacto/border-beam/BorderBeam'`
-- Dependencias aparte de React: lucide-react
+- Dependencias aparte de React: ninguna
 
 ```tsx
 // Basado en Magic UI y Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
-import { Plug } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './BorderBeam.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Plug = icon('M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0ZM12 18v3')
 
 export function BorderBeam() {
   const [fast, setFast] = useState(false)
@@ -23422,7 +23473,7 @@ export function AppleInvites() {
         const fan = [0, 1, 2][depth]
         return (
           <motion.button key={c.title} type="button" className="cur-inv-card" tabIndex={front ? 0 : -1} aria-hidden={!front || undefined} aria-label={front ? `${c.title}, ${c.when}. Pulsa para ver la siguiente invitación` : undefined} onClick={front ? cycle : undefined}
-            animate={{ rotate: [0, -7, 7][fan], x: [0, -26, 26][fan], y: fan * -6, scale: 1 - fan * 0.04, zIndex: 3 - fan }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 26 }}>
+            animate={{ rotate: [0, -7, 7][fan], x: [0, -26, 26][fan], y: fan * -6, scale: 1 - fan * 0.04, zIndex: 3 - fan }} transition={reduce ? { duration: 0 } : undefined}>
             <img src={c.src} alt="" width="320" height="390" />
             <span className="cur-inv-glass"><b>{c.title}</b><small>{c.when}</small></span>
           </motion.button>
@@ -23439,13 +23490,21 @@ Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.
 - Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [glow-card.json](/r/glow-card.json)
 - Uso: `import { GlowCard } from '@/components/tacto/glow-card/GlowCard'`
-- Dependencias aparte de React: lucide-react
+- Dependencias aparte de React: ninguna
 
 ```tsx
 // Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useRef, type PointerEvent } from 'react'
-import { Cpu, Scale, Terminal, Zap } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './GlowCard.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Cpu = icon('M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4')
+const Scale = icon('M4 8h16M12 4v16M7 20h10M5 8l-2.5 6h5ZM19 8l-2.5 6h5Z')
+const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
+const Zap = icon('M13 3 5 13h6l-1 8 8-10h-6Z')
 
 const tiles = [[Terminal, 'CLI', 'Un comando por bloque'], [Cpu, 'MCP', '9 herramientas de lectura'], [Scale, 'MIT', 'Código tuyo, sin cuotas'], [Zap, '0 ms', 'Sin llamadas a terceros']] as const
 
@@ -23502,7 +23561,7 @@ export function TextMorph() {
       <LayoutGroup>
         <span className="cur-morph-text" aria-hidden>
           {chars(text).map(({ ch, id }) => (
-            <motion.span key={id} layout="position" layoutId={`cur-morph-${id}`} className="cur-morph-ch" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 360, damping: 30 }}>{ch === ' ' ? '\u00a0' : ch}</motion.span>
+            <motion.span key={id} layout="position" layoutId={`cur-morph-${id}`} className="cur-morph-ch" transition={reduce ? { duration: 0 } : undefined}>{ch === ' ' ? '\u00a0' : ch}</motion.span>
           ))}
         </span>
       </LayoutGroup>

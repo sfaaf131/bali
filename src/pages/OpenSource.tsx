@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Bug, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
+import { IcoBook as BookOpen, IcoBug as Bug, IcoBranch as GitBranch, IcoScale as Scale, IcoShield as ShieldCheck, IcoTerminal as Terminal } from '../ui/icons'
 import { blocks } from '../blocks'
 import { useFeel } from '../lib/feel'
 import { site } from '../lib/site'
@@ -37,7 +37,7 @@ export default function OpenSource() {
   return (
     <section className="resource-page">
       <header className="hero hero-sm resource-hero">
-        <span className="tag"><Scale size={14} /> Open source</span>
+        <span className="eyebrow-label">Open source</span>
         <h1 className="display">Gratis, abierto y tuyo.</h1>
         <p className="lead">Tacto se publica como una librería de código abierto: <b>{blocks.length} bloques React</b>, y un sistema de movimiento bajo licencia MIT.</p>
         <div className="open-actions">

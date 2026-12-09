@@ -1,5 +1,4 @@
 import { FEELS, type FeelName } from '../lib/feel'
-import { BookOpen } from 'lucide-react'
 import Code from '../ui/Code'
 import { Command, FeelPicker } from '../ui/bits'
 import { SpringCurve } from '../ui/widgets'
@@ -10,7 +9,7 @@ export default function Docs() {
   return (
     <section className="resource-page">
       <header className="hero hero-sm resource-hero">
-        <span className="tag"><BookOpen size={14} /> Documentación</span>
+        <span className="eyebrow-label">Documentación</span>
         <h1 className="display">Todo en una página</h1>
         <p className="lead">Instala tu primer bloque y adapta el tema y el movimiento a tu proyecto.</p>
       </header>

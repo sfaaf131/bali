@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Waves } from 'lucide-react'
+import { IcoA11y as Accessibility, IcoArrowLeft as ArrowLeft, IcoArrowRight as ArrowRight, IcoBan as Ban, IcoBot as Bot, IcoCheckCircle as CircleCheck, IcoMonitor as Monitor, IcoMoon as Moon, IcoRotate as RotateCcw, IcoPhone as Smartphone, IcoSun as Sun, IcoTablet as Tablet, IcoWave as Waves } from '../ui/icons'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
@@ -29,12 +29,10 @@ const ownDependencies = (code: string) => {
 const prompt = (b: Block, src: Source) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
 
 Qué es: ${b.desc}
-Licencia MIT. Conserva el aviso de licencia junto al código.
+Licencia MIT. Conserva el aviso de licencia junto al código.${b.origin === 'Bencho' ? '' : ' Los avisos de copyright de los autores originales están en /licencias.txt.'}
 
 Instalación (incluye las dependencias y los recursos): ${install(b)}
-Si copias a mano, guarda el .tsx y el .css en components/tacto/${b.dir}/. Conserva este aviso de licencia en components/tacto/LICENSES.txt:
-
-${benchoLicense.trim()}
+Si copias a mano, guarda el .tsx y el .css en components/tacto/${b.dir}/. ${b.origin === 'Bencho' ? `Conserva este aviso de licencia en components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Conserva en components/tacto/LICENSES.txt los avisos de licencia de https://' + window.location.host + '/licencias.txt.'}
 
 Uso: import { ${b.exportName} } from '@/components/tacto/${b.dir}/${b.file}'
 
@@ -53,9 +51,9 @@ Reglas: ${b.ai}
 
 Instalación (incluye el núcleo y las dependencias): ${install(b)}
 Dependencias: npm install ${ownDependencies(src.code).join(' ')}
-Si copias a mano, copia también src/lib/feel.tsx (resorte global), src/lib/sound.ts (sonidos), src/blocks/blocks.css (estilos)${src.code.includes('../lib/canvas') ? ' y src/lib/canvas.ts (lienzo)' : ''}, y envuelve la app en <FeelProvider>.
+Si copias a mano, copia también components/tacto/lib/feel.tsx (resorte global), components/tacto/lib/sound.ts (sonidos), components/tacto/blocks.css (estilos)${src.code.includes('../lib/canvas') ? ' y components/tacto/lib/canvas.ts (lienzo)' : ''}, y envuelve la app en <FeelProvider>.
 Licencia: MIT.
-Guarda el archivo como src/blocks/${b.file}.tsx sin cambiar nombres de clases (prefijo tb-).
+Guarda el archivo como components/tacto/${b.file}.tsx sin cambiar nombres de clases (prefijo tb-).
 
 \`\`\`tsx
 ${src.code.trim()}
@@ -138,7 +136,7 @@ function BlockBench({ block }: { block: Block }) {
             ) : (
               <motion.div key={tab} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <div className="bench-file">
-                  <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `src/blocks/${block.file}.tsx` : 'prompt.md'}</span>
+                  <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `components/tacto/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar para agente".'}</small>
                   <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : agentText} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
                 </div>

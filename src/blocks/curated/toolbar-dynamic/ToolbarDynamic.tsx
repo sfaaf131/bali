@@ -1,8 +1,16 @@
 // Basado en Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { MessageCircle, Search, Settings, User } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './ToolbarDynamic.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const MessageCircle = icon('M3 5h18v14H3ZM3 5l9 8 9-8')
+const Search = icon('M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 20 20')
+const Settings = icon('M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2')
+const User = icon('M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21a8 8 0 0 1 16 0')
 
 const items = [[User, 'Usuario'], [MessageCircle, 'Mensajes'], [Search, 'Buscar'], [Settings, 'Ajustes']] as const
 
@@ -14,11 +22,11 @@ export function ToolbarDynamic() {
   useEffect(() => { if (searching) input.current?.focus() }, [searching])
   return (
     <div className="cur-tb" role="toolbar" aria-label="Barra de herramientas" onKeyDown={(e) => { if (e.key === 'Escape') setActive(null) }}>
-      <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+      <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
         {items.map(([Icon, label]) => {
           if (label === 'Buscar' && searching) {
             return (
-              <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+              <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : undefined}>
                 <Search size={17} aria-hidden />
                 <input ref={input} placeholder="Buscar…" aria-label="Buscar" onBlur={() => setActive(null)} />
               </motion.label>

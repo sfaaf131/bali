@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Search, X } from 'lucide-react'
+import { IcoSearch as Search, IcoClose as X } from '../ui/icons'
 import { blocks, categories, type Category } from '../blocks'
 import { play } from '../lib/sound'
 import BlockCard from '../ui/BlockCard'
@@ -27,7 +27,6 @@ export default function Catalog() {
   return (
     <>
       <section className="hero hero-sm">
-        <i className="hero-dots" data-side="r" aria-hidden />
         <h1 className="display">Bloques interactivos</h1>
         <p className="lead"><b>{blocks.length} componentes React open source</b>, vivos y ajustables. Abre cualquiera para afinarlo y <b>copiar su código</b>.</p>
       </section>

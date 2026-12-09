@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronDown } from 'lucide-react'
+import { IcoChevronDown as ChevronDown } from '../ui/icons'
 import { blocks, bySlug, featured, type Block } from '../blocks'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
@@ -24,12 +24,12 @@ function Quickstart() {
 }
 
 const faqs = [
-  ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos, y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
+  ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
   ['¿Cómo instalo un bloque o conecto mi agente?', 'Cada bloque se instala con un comando de shadcn (`npx shadcn@latest add <origen>/r/<bloque>.json`) y trae su botón "Copiar para agente". Tu agente puede leer /llms.txt y /r/catalog.json, o conectarse al servidor MCP de solo lectura en /api/mcp (9 herramientas, también por stdio con scripts/mcp-server.mjs). Solo la skill instalable para editores sigue en desarrollo.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react.'],
   ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques importados de Bencho conservan su atribución MIT.'],
   ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
-  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
+  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, además de tema claro y oscuro con variables CSS.'],
 ]
 
 
@@ -38,15 +38,16 @@ export default function Home() {
   const shown = featured.map((s) => bySlug(s)).filter((b): b is Block => !!b)
   return (
     <>
-      <section className="hero">
-        <i className="hero-dots" data-side="l" aria-hidden /><i className="hero-dots" data-side="r" aria-hidden />
-        <motion.h1 className="display" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Bloques de interfaz vivos <br />para agentes de código</motion.h1>
-        <motion.p className="lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
-          <b>{blocks.length} componentes React open source</b>, vivos y ajustables, listos para copiar en cualquier proyecto.
-        </motion.p>
-        <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
-          <Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link>
-        </motion.div>
+      <section className="hero hero-editorial">
+        <motion.h1 className="display" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Bloques de interfaz vivos para agentes de código</motion.h1>
+        <div className="hero-side">
+          <motion.p className="lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
+            <b>{blocks.length} componentes React open source</b>, listos para copiar o instalar por CLI y MCP.
+          </motion.p>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }}>
+            <Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link>
+          </motion.div>
+        </div>
       </section>
 
       <section className="bleed">

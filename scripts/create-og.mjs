@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const font = (path) => readFileSync(path).toString('base64')
-const jakarta = font('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+const display = font('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
 const geist = font('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
 const mono = font('node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
 const cover = `data:image/jpeg;base64,${readFileSync('public/lab/mount.jpg').toString('base64')}`
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${jakarta}) format('woff2');font-weight:200 800}
+@font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${display}) format('woff2');font-weight:200 800}
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,${geist}) format('woff2');font-weight:100 900}
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${mono}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:Geist,system-ui;position:relative}

@@ -214,7 +214,7 @@
 .tb-spot strong { font-size: 13.5px; }
 .tb-spot p { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .tb-magnet { padding: 46px 60px; }
-.tb-magnet button { height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; box-shadow: 0 14px 30px -14px var(--accent); }
+.tb-magnet button { height: 52px; padding: 0 26px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.25); }
 .tb-magnet button span { display: inline-flex; align-items: center; gap: 6px; }
 .tb-marquee { width: 100%; display: grid; gap: var(--tb-gap, 10px); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 .tb-marquee-row { display: flex; width: max-content; animation: tb-marquee var(--tb-dur, 22s) linear infinite; }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
-import { ArrowUpRight, Check, Copy } from 'lucide-react'
+import { IcoArrowUpRight as ArrowUpRight, IcoCheck as Check, IcoCopy as Copy } from './icons'
 import { defaults, type Block } from '../blocks'
 import { quiet } from '../lib/sound'
 import BlockPreview from './BlockPreview'

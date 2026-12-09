@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { IcoMenu as Menu, IcoMoon as Moon, IcoSearch as Search, IcoSun as Sun, IcoClose as X } from './icons'
 import { useFeel } from '../lib/feel'
 import { site } from '../lib/site'
 import Palette from './Palette'

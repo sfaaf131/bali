@@ -1,8 +1,13 @@
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import { Power } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './PowerOffSlide.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Power = icon('M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0')
 
 const TRACK = 300, KNOB = 52, MAX = TRACK - KNOB - 12
 

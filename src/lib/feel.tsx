@@ -124,6 +124,10 @@ export function FeelOverride({ config, children }: { config: SpringConfig; child
   )
 }
 
+export function useOptionalFeel() {
+  return useContext(FeelContext)
+}
+
 export function useFeel() {
   const c = useContext(FeelContext)
   if (!c) throw new Error('useFeel necesita <FeelProvider>')

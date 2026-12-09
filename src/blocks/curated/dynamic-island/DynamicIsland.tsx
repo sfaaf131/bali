@@ -1,8 +1,18 @@
 // Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Music2, Pause, Phone, PhoneOff, Play, Timer } from 'lucide-react'
+import type { SVGProps } from 'react'
 import './DynamicIsland.css'
+
+const icon = (d: string) => function Icon({ size = 16, ...props }: SVGProps<SVGSVGElement> & { size?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" {...props}><path d={d} /></svg>
+}
+const Music2 = icon('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z')
+const Pause = icon('M7 4v16M17 4v16')
+const Phone = icon('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z')
+const PhoneOff = icon('M8 3h8v18H8ZM11 18h2')
+const Play = icon('M7 4v16l13-8Z')
+const Timer = icon('M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 11v4M9 3h6')
 
 const modes = [['idle', 'Reposo'], ['call', 'Llamada'], ['timer', 'Temporizador'], ['music', 'Música']] as const
 type Mode = (typeof modes)[number][0]
@@ -23,7 +33,7 @@ export function DynamicIsland() {
   return (
     <div className="cur-island">
       <div className="cur-island-stage">
-        <motion.div className="cur-island-pill" animate={size[mode]} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }} data-mode={mode}>
+        <motion.div className="cur-island-pill" animate={size[mode]} transition={reduce ? { duration: 0 } : undefined} data-mode={mode}>
           <motion.div key={mode} className="cur-island-body" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : 0.22, delay: reduce ? 0 : 0.08 }}>
             {mode === 'idle' && <span className="cur-island-dot" aria-hidden />}
             {mode === 'call' && (<>
