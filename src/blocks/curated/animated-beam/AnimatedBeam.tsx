@@ -1,4 +1,4 @@
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useId } from 'react'
 import { Bot, FileText, Plug, Terminal } from 'lucide-react'
 import './AnimatedBeam.css'

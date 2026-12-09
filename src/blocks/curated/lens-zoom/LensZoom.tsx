@@ -1,4 +1,4 @@
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useRef, useState, type PointerEvent } from 'react'
 import './LensZoom.css'
 

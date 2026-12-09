@@ -1,4 +1,4 @@
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Music2, Pause, Phone, PhoneOff, Play, Timer } from 'lucide-react'

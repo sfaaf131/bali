@@ -15,10 +15,10 @@ function Quickstart() {
   const text = { cli: `npx shadcn@latest add ${origin}/r/huddle.json`, mcp: `${origin}/api/mcp`, llms: `${origin}/llms.txt` }[tab]
   return (
     <div className="quickstart">
-      <div className="quickstart-tabs" role="radiogroup" aria-label="Conectar un agente">
-        {quick.map(([key, label]) => <button key={key} type="button" role="radio" aria-checked={tab === key} onClick={() => setTab(key)}>{label}</button>)}
+      <div className="quickstart-tabs" role="tablist" aria-label="Conectar un agente">
+        {quick.map(([key, label]) => <button key={key} type="button" role="tab" id={`qs-tab-${key}`} aria-selected={tab === key} aria-controls="qs-panel" onClick={() => setTab(key)}>{label}</button>)}
       </div>
-      <div className="command">{tab === 'cli' && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
+      <div className="command" role="tabpanel" id="qs-panel" aria-labelledby={`qs-tab-${tab}`}>{tab === 'cli' && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
     </div>
   )
 }

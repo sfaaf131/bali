@@ -174,6 +174,8 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
       page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== target.origin) extras.external.push(u) })
       await page.goto(target.href, { waitUntil: 'load' })
       await page.waitForTimeout(600)
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), undefined, { timeout: 4000 }).catch(() => {})
+      await page.waitForTimeout(200)
       const screenshot = outDir ? join(outDir, `${name}.png`) : undefined
       if (screenshot) await page.screenshot({ path: screenshot, fullPage: false })
       const axe = await new AxeBuilder({ page }).analyze()

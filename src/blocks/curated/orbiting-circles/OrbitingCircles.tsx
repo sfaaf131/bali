@@ -1,4 +1,4 @@
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useState } from 'react'
 import { Bot, Cloud, Code2, Cpu, Database, Terminal, type LucideIcon } from 'lucide-react'
 import './OrbitingCircles.css'

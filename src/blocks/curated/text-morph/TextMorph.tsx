@@ -1,4 +1,4 @@
-// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import './TextMorph.css'

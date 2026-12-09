@@ -6,7 +6,7 @@ Este documento separa lo que existe y se puede comprobar hoy de lo que está pre
 
 | Pieza | Qué es | Dónde está | Cómo se comprueba |
 | --- | --- | --- | --- |
-| Catálogo | 134 bloques React: MIT, con créditos en /licencias.txt | `src/blocks/`, `src/vendor/bencho/` | `npm run audit:blocks` carga las 124 fichas |
+| Catálogo | 134 bloques React: MIT, con créditos en /licencias.txt | `src/blocks/`, `src/vendor/bencho/` | `npm run audit:blocks` carga las 134 fichas |
 | Registro | Paquetes compatibles con shadcn y manifiesto `/r/catalog.json` | `public/r/`, `scripts/build-registry.mjs` | `npm run registry` y `npm test` |
 | Tacto DNA | Identidad de diseño en W3C DTCG 2025.10, cinco pieles, recetas de disposición, validador de contraste y resorte | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` (contraste WCAG y física calculados, sin puntuaciones inventadas) |
 | Tacto Connect | Servidor MCP de solo lectura con nueve herramientas por stdio y por HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` ejecuta una sesión real |

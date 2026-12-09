@@ -22,9 +22,9 @@ export default function Docs() {
         <div className="prose">
           <h2 id="inicio" className="h3">Primeros pasos</h2>
           <p>Los bloques se instalan como código editable en tu proyecto de React. El <a href="/r/registry.json">registro compatible con shadcn</a> incluye las dependencias y los archivos que necesita cada bloque.</p>
-          <Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command>
-          <p>Para los bloques propios, importa los estilos y envuelve tu aplicación una vez:</p>
-          <Code>{`import { FeelProvider } from '@/lib/feel'\nimport '@/blocks/blocks.css'\n\n<FeelProvider>\n  <App />\n</FeelProvider>`}</Code>
+          <Command>{`npx shadcn@latest add ${window.location.origin}/r/huddle.json`}</Command>
+          <p>Para los bloques que comparten el resorte global, importa los estilos y envuelve tu aplicación una vez:</p>
+          <Code>{`import { FeelProvider } from '@/components/tacto/lib/feel'\nimport '@/components/tacto/blocks.css'\n\n<FeelProvider>\n  <App />\n</FeelProvider>`}</Code>
           <p>Los bloques con estilos propios no necesitan <code>FeelProvider</code>: cada instalador trae sus propios estilos y el aviso MIT.</p>
 
           <h2 id="tema" className="h3">Tema y colores</h2>

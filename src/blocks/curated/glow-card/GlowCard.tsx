@@ -1,4 +1,4 @@
-// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useRef, type PointerEvent } from 'react'
 import { Cpu, Scale, Terminal, Zap } from 'lucide-react'
 import './GlowCard.css'

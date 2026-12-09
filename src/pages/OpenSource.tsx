@@ -17,7 +17,7 @@ function clearTactoStorage() {
 const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
   [Terminal, 'CLI y MCP directo', `Instala cualquiera de los ${blocks.length} bloques con un solo comando de shadcn y conecta tu agente al servidor MCP de solo lectura (9 herramientas) en /api/mcp.`],
-  [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
+  [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. Tus preferencias de tema y resorte se guardan solo en tu navegador.'],
   [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt, el manifiesto en /r/catalog.json, la identidad de diseño en /r/dna.json y hay un servidor MCP de solo lectura en /api/mcp.'],
   [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
 ] as const

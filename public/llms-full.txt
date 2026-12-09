@@ -22692,7 +22692,7 @@ Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y m
 - Dependencias aparte de React: lucide-react, motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Music2, Pause, Phone, PhoneOff, Play, Timer } from 'lucide-react'
@@ -22759,7 +22759,7 @@ Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './UnlockFaceId.css'
@@ -22805,7 +22805,7 @@ Tres tarjetas apiladas; elige una y pasa al frente con un resorte.
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './WalletCard.css'
@@ -22852,7 +22852,7 @@ Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type PointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import './HolographicFoil.css'
@@ -22903,7 +22903,7 @@ Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './SiriOrb.css'
@@ -22949,7 +22949,7 @@ Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.
 - Dependencias aparte de React: lucide-react, motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { SendHorizontal } from 'lucide-react'
@@ -23012,7 +23012,7 @@ Interruptor mensual y anual con dígitos que ruedan en vertical.
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import './PriceFlow.css'
@@ -23057,7 +23057,7 @@ Barra flotante que se ensancha en un campo de búsqueda con un resorte y se plie
 - Dependencias aparte de React: lucide-react, motion
 
 ```tsx
-// Adaptado de Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { MessageCircle, Search, Settings, User } from 'lucide-react'
@@ -23105,7 +23105,7 @@ Cuatro fuentes envían haces de luz a un núcleo central que produce una interfa
 - Dependencias aparte de React: lucide-react
 
 ```tsx
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useId } from 'react'
 import { Bot, FileText, Plug, Terminal } from 'lucide-react'
 import './AnimatedBeam.css'
@@ -23144,7 +23144,7 @@ Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; 
 - Dependencias aparte de React: lucide-react
 
 ```tsx
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useState } from 'react'
 import { Bot, Cloud, Code2, Cpu, Database, Terminal, type LucideIcon } from 'lucide-react'
 import './OrbitingCircles.css'
@@ -23192,7 +23192,7 @@ Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su 
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './ExpandableCards.css'
@@ -23229,7 +23229,7 @@ Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.
 - Dependencias aparte de React: ninguna
 
 ```tsx
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useRef, useState, type PointerEvent } from 'react'
 import './LensZoom.css'
 
@@ -23261,7 +23261,7 @@ Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.
 - Dependencias aparte de React: lucide-react, motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { Power } from 'lucide-react'
@@ -23304,7 +23304,7 @@ Una capa metálica que se rasca con el puntero para revelar una insignia.
 - Dependencias aparte de React: ninguna
 
 ```tsx
-// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Basado en Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import './ScratchToReveal.css'
 
@@ -23370,7 +23370,7 @@ Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la 
 - Dependencias aparte de React: lucide-react
 
 ```tsx
-// Adaptado de Magic UI y Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
+// Basado en Magic UI y Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
 import { Plug } from 'lucide-react'
 import './BorderBeam.css'
@@ -23399,7 +23399,7 @@ Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Basado en SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './AppleInvites.css'
@@ -23442,7 +23442,7 @@ Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.
 - Dependencias aparte de React: lucide-react
 
 ```tsx
-// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useRef, type PointerEvent } from 'react'
 import { Cpu, Scale, Terminal, Zap } from 'lucide-react'
 import './GlowCard.css'
@@ -23481,7 +23481,7 @@ Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuev
 - Dependencias aparte de React: motion
 
 ```tsx
-// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
 import { useState } from 'react'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import './TextMorph.css'

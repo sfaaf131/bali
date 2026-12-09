@@ -1,4 +1,4 @@
-// Adaptado de Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+// Basado en Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { MessageCircle, Search, Settings, User } from 'lucide-react'
