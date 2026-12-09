@@ -25,8 +25,9 @@
 [data-skin='lima'] { --accent: #5d8f00; --accent-ink: #fff; }
 [data-skin='lima'][data-theme='oscuro'] { --accent: #c2f03a; --accent-ink: #10130a; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; overscroll-behavior: none; background: var(--bg); }
 body {
+  overscroll-behavior: none;
   background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
   background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px; background-attachment: fixed;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
@@ -304,3 +305,19 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
 .doc-table { overflow-x: auto; }
 .doc-table:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: var(--r-sm); }
 .tb-link { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+html[data-vt-theme='on']::view-transition-old(root),
+html[data-vt-theme='on']::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html[data-vt-theme='on']::view-transition-old(root) { z-index: 1; }
+html[data-vt-theme='on']::view-transition-new(root) { z-index: 2; animation: vt-theme-reveal 0.56s var(--ease) both; }
+@keyframes vt-theme-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 96%) var(--vt-y, 28px)); opacity: 0.68; }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 96%) var(--vt-y, 28px)); opacity: 1; }
+}
+html[data-theme-fade='on'], html[data-theme-fade='on'] body, html[data-theme-fade='on'] .header, html[data-theme-fade='on'] .header-in, html[data-theme-fade='on'] .card, html[data-theme-fade='on'] .footer, html[data-theme-fade='on'] .btn, html[data-theme-fade='on'] .tool, html[data-theme-fade='on'] .search, html[data-theme-fade='on'] .chip, html[data-theme-fade='on'] .sheet {
+  transition: background-color 0.42s var(--ease), color 0.38s var(--ease), border-color 0.38s var(--ease) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-vt-theme='on']::view-transition-new(root) { animation: none; }
+  html[data-theme-fade='on'], html[data-theme-fade='on'] * { transition: none !important; }
+}

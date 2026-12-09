@@ -68,7 +68,7 @@ test('own blocks include the core and do not depend on localhost or another orig
     assert.equal(item.registryDependencies, undefined)
     assert.deepEqual(item.files.slice(1), core)
     const packageName = (dep) => dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0]
-    const packageNames = [...item.files[0].content.matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react')
+    const packageNames = [...item.files.filter(({ target }) => /\.tsx?$/.test(target)).map(({ content }) => content).join('\n').matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react')
     const expected = [...new Set(['motion', ...packageNames])].sort()
     assert.deepEqual(item.dependencies, expected, `${name} dependencies`)
   }

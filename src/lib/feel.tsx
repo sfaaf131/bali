@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { MotionConfig } from 'motion/react'
 import { isMuted, setMuted as persistMuted } from './sound'
 
@@ -26,7 +27,7 @@ type Ctx = {
   spring: { type: 'spring'; stiffness: number; damping: number; mass: number }
   springConfig: SpringConfig
   customSpring: SpringConfig | null; setCustomSpring: (s: SpringConfig | null) => void
-  theme: 'claro' | 'oscuro'; toggleTheme: () => void
+  theme: 'claro' | 'oscuro'; toggleTheme: (origin?: { x: number; y: number }) => void
   skin: SkinName; setSkin: (s: SkinName) => void
   muted: boolean; toggleMuted: () => void
 }
@@ -46,6 +47,7 @@ export function FeelProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    document.documentElement.classList.toggle('dark', theme === 'oscuro')
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
     if (meta) meta.content = theme === 'oscuro' ? '#000000' : '#ffffff'
     writeStorage('tacto-theme', theme)
@@ -58,6 +60,36 @@ export function FeelProvider({ children }: { children: ReactNode }) {
     writeStorage('tacto-feel', feel)
   }, [feel])
 
+  const toggleTheme = useCallback((origin?: { x: number; y: number }) => {
+    const root = document.documentElement
+    const next = theme === 'claro' ? 'oscuro' : 'claro'
+    const apply = () => {
+      root.dataset.theme = next
+      root.classList.toggle('dark', next === 'oscuro')
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      if (meta) meta.content = next === 'oscuro' ? '#000000' : '#ffffff'
+      writeStorage('tacto-theme', next)
+      flushSync(() => setTheme(next))
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return apply()
+    if (typeof document.startViewTransition === 'function') {
+      const x = origin?.x ?? window.innerWidth - 56
+      const y = origin?.y ?? 28
+      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+      root.style.setProperty('--vt-x', `${x}px`)
+      root.style.setProperty('--vt-y', `${y}px`)
+      root.style.setProperty('--vt-r', `${r}px`)
+      root.dataset.vtTheme = 'on'
+      const vt = document.startViewTransition(apply)
+      void vt.finished.catch(() => {}).finally(() => { delete root.dataset.vtTheme })
+      return
+    }
+    root.dataset.themeFade = 'on'
+    apply()
+    setTimeout(() => { delete root.dataset.themeFade }, 460)
+  }, [theme])
+
   const value = useMemo<Ctx>(() => {
     const base = FEELS[feel in FEELS ? feel : 'elastico']
     const { stiffness, damping, mass } = customSpring
@@ -68,11 +100,11 @@ export function FeelProvider({ children }: { children: ReactNode }) {
       spring: { type: 'spring', stiffness, damping, mass },
       springConfig: { stiffness, damping, mass },
       customSpring, setCustomSpring,
-      theme, toggleTheme: () => setTheme((t) => (t === 'claro' ? 'oscuro' : 'claro')),
+      theme, toggleTheme,
       skin, setSkin,
       muted, toggleMuted: () => setMuted((m) => { persistMuted(!m); return !m }),
     }
-  }, [feel, setFeel, customSpring, theme, skin, muted])
+  }, [feel, setFeel, customSpring, theme, toggleTheme, skin, muted])
 
   return (
     <FeelContext.Provider value={value}>
