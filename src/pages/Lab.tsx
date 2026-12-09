@@ -177,7 +177,7 @@ export default function Lab() {
             <button type="button" className="tool" aria-label="Cerrar selector" onClick={closePicker}><X size={16} aria-hidden /></button>
           </div>
           <p className="lab-picker-note" aria-live="polite">{results.length} bloques{slugs.length >= MAX ? ` · límite de ${MAX} alcanzado` : ` · ${slugs.length} de ${MAX} en el lienzo`}</p>
-          <ul className="lab-picker-list">
+          <ul className="lab-picker-list" data-lenis-prevent>
             {results.map((b) => {
               const on = slugs.includes(b.slug)
               return (

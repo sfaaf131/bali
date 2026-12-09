@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
 import { blocks } from './blocks'
 import Footer from './ui/Footer'
+import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
 import { useFeel } from './lib/feel'
 const Catalog = lazy(() => import('./pages/Catalog'))
@@ -40,16 +41,9 @@ const pageTitles: [RegExp, string][] = [
 ]
 
 export default function App() {
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
   const { theme } = useFeel()
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'oscuro') }, [theme])
-  useEffect(() => {
-    if (hash) {
-      let id = hash.slice(1)
-      try { id = decodeURIComponent(id) } catch { /* hash malformado */ }
-      if (id) document.getElementById(id)?.scrollIntoView()
-    } else window.scrollTo(0, 0)
-  }, [pathname, hash])
   useEffect(() => {
     const block = pathname.startsWith('/b/') ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
     const title = block ? `${block.name} — Tacto` : pageTitles.find(([re]) => re.test(pathname))?.[1] ?? 'Página no encontrada — Tacto'
@@ -59,6 +53,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <SmoothScroll />
       <Header />
       <main id="contenido" tabIndex={-1}>
         <RouteBoundary key={pathname}>

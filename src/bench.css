@@ -425,3 +425,5 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 
 /* Los bloques importados usan la tipografía que ya cargamos, sin descargar otra. */
 :root:root { --bencho-font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --bencho-font-sans: var(--bencho-font-ui); }
+
+.card { contain: layout style; }

@@ -5,20 +5,44 @@ const font = (path) => readFileSync(path).toString('base64')
 const jakarta = font('node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
 const geist = font('node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
 const mono = font('node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+const cover = `data:image/jpeg;base64,${readFileSync('public/lab/mount.jpg').toString('base64')}`
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${jakarta}) format('woff2');font-weight:200 800}
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,${geist}) format('woff2');font-weight:100 900}
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${mono}) format('woff2');font-weight:100 900}
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#f6f4ef;color:#17160f;font-family:Geist,system-ui;background-image:radial-gradient(#dedacf 1px,transparent 1px);background-size:22px 22px;position:relative}
-.wrap{position:relative;z-index:1;height:100%;padding:48px 58px}.brand{display:flex;align-items:center;gap:12px;font:750 30px Jakarta}.mark{width:34px;height:34px;border-radius:11px;background:#17160f;display:grid;place-items:center}.mark i{width:13px;height:13px;border-radius:50%;background:#ff5b22;transform:translate(4px,-4px)}
-.badge{position:absolute;right:58px;top:50px;background:#17160f;color:#fff;border-radius:999px;padding:11px 18px;font:600 17px Geist}.hero{margin-top:78px;width:690px}h1{font:750 60px/.96 Jakarta;letter-spacing:-.052em}.lead{margin-top:24px;font:450 25px/1.35 Geist;color:#666257;max-width:620px}.lead b{color:#17160f}
-.command{margin-top:28px;display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #dedacf;border-radius:999px;padding:15px 20px;font:500 15px Mono;color:#3d3a32;box-shadow:0 12px 30px -20px rgba(23,22,15,.35)}.command span{color:#ff5b22}.facts{display:flex;gap:10px;margin-top:18px}.facts i{font:600 14px Geist;font-style:normal;border-radius:999px;background:#ece9e1;padding:8px 13px;color:#6e6b60}
-.demo{position:absolute;right:70px;top:150px;width:390px;height:350px}.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 24px 60px -32px rgba(23,22,15,.35);border:1px solid rgba(222,220,207,.7)}
-.prompt{inset:0 0 auto auto;width:360px;padding:20px}.prompt .field{height:88px;border-radius:18px;background:#f0eee7;padding:14px;color:#8a867a;font:500 16px Geist}.row{display:flex;align-items:center;margin-top:14px}.model{font:600 13px Geist;background:#ece9e1;border-radius:999px;padding:7px 10px;color:#6e6b60}.send{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#17160f;display:grid;place-items:center}.send::before{content:'';width:13px;height:13px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(-45deg) translate(1px,-1px)}
-.chart{right:20px;top:190px;width:300px;padding:22px}.chart h3{font:650 18px Geist}.bars{height:112px;display:flex;align-items:end;gap:13px;margin-top:18px}.bars i{flex:1;border-radius:9px 9px 4px 4px;background:#dedacf}.bars i:nth-child(1){height:38%}.bars i:nth-child(2){height:64%}.bars i:nth-child(3){height:50%}.bars i:nth-child(4){height:86%;background:#ff5b22}.bars i:nth-child(5){height:58%}
-.stars{right:225px;top:255px;width:160px;padding:18px;display:flex;gap:7px}.stars b{width:22px;height:22px;background:#ff5b22;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 100%,50% 76%,19% 100%,29% 60%,0 38%,37% 35%)}.stars b:nth-child(n+4){background:#dedacf}
-</style></head><body><div class="wrap"><div class="brand"><span class="mark"><i></i></span>tacto</div><div class="badge">Open source · MIT</div><div class="hero"><h1>Bloques de interfaz vivos<br>para agentes de código</h1><p class="lead"><b>116 componentes React interactivos</b>, sonidos sintetizados y un sistema de movimiento listo para copiar en tu proyecto.</p><div class="command"><span>$</span>npx shadcn add &lt;origen&gt;/r/prompt-box.json</div><div class="facts"><i>React 19</i><i>llms.txt</i><i>shadcn registry</i><i>sin cuenta</i></div></div></div><div class="demo"><div class="card prompt"><div class="field">Pídele algo al agente…</div><div class="row"><span class="model">Equilibrado</span><span class="send"></span></div></div><div class="card chart"><h3>10.401</h3><div class="bars"><i></i><i></i><i></i><i></i><i></i></div></div><div class="card stars"><b></b><b></b><b></b><b></b><b></b></div></div></body></html>`
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:Geist,system-ui;position:relative}
+canvas{position:absolute;left:0;bottom:0;width:1200px;height:170px}
+.wrap{position:relative;z-index:1;height:100%;padding:46px 58px}
+.brand{display:flex;align-items:center;gap:12px;font:750 30px Jakarta;letter-spacing:-.03em}
+.mark{width:34px;height:34px;border-radius:11px 11px 11px 4px;background:#fff;display:grid;place-items:center}.mark i{width:12px;height:12px;border-radius:50%;background:#ff6a35;transform:translate(4px,-4px)}
+.badge{position:absolute;right:58px;top:46px;background:#121213;border:1px solid rgba(255,255,255,.12);color:#b8b8be;border-radius:999px;padding:10px 18px;font:600 16px Geist}
+h1{margin-top:62px;width:640px;font:750 58px/1.02 Jakarta;letter-spacing:-.048em}
+.lead{margin-top:22px;width:600px;font:450 23px/1.38 Geist;color:#98989f}.lead b{color:#fff;font-weight:600}
+.command{margin-top:26px;display:inline-flex;align-items:center;gap:12px;background:#121213;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:14px 22px;font:500 15px Mono;color:#d4d4d8}.command span{color:#ff6a35}
+.facts{display:flex;gap:10px;margin-top:18px}.facts i{font:600 14px Geist;font-style:normal;border-radius:999px;background:#121213;border:1px solid rgba(255,255,255,.08);padding:8px 14px;color:#98989f}
+.card{position:absolute;background:#121213;border-radius:24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.island{right:96px;top:140px;width:390px;height:150px;display:grid;place-items:center}
+.pill{display:flex;align-items:center;gap:12px;width:330px;height:72px;padding:0 14px;border-radius:36px;background:#000;border:1px solid rgba(255,255,255,.1)}
+.pill img{width:44px;height:44px;border-radius:12px;object-fit:cover}.pill div{flex:1;line-height:1.2}.pill b{display:block;font:600 15px Geist}.pill small{font:400 12.5px Geist;color:#b3b3ba}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px}.eq i{width:3px;border-radius:2px;background:#ff6a35}
+.play{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}.play::before{content:'';width:3px;height:12px;background:#000;box-shadow:6px 0 0 #000;transform:translateX(-3px)}
+.ctx{right:58px;top:318px;width:420px;height:210px;padding:24px 26px}
+.ctx h3{font:500 16px Geist;color:#fff}.ctx .n{margin-top:6px;font:650 40px Jakarta;letter-spacing:-.03em}.ctx .n small{font:400 15px Geist;color:#98989f;letter-spacing:0;margin-left:8px}
+.bar{display:flex;gap:3px;height:34px;margin-top:14px}.bar i{border-radius:6px}
+.chips{display:flex;gap:8px;margin-top:16px}.chips i{font:500 12.5px Geist;font-style:normal;background:#222226;border-radius:999px;padding:6px 12px;color:#d4d4d8}
+</style></head><body><canvas id="w" width="2400" height="340"></canvas><div class="wrap"><div class="brand"><span class="mark"><i></i></span>tacto</div><div class="badge">Open source · MIT · MCP</div>
+<h1>Bloques de interfaz vivos para agentes de código</h1>
+<p class="lead"><b>124 bloques React interactivos</b>, tema claro/oscuro, Lab y servidor MCP. 0 cookies.</p>
+<div class="command"><span>$</span>npx shadcn@latest add bali-six-ebon.vercel.app/r/huddle.json</div>
+<div class="facts"><i>124 bloques</i><i>MIT</i><i>MCP</i><i>0 cookies</i></div>
+<div class="card island"><div class="pill"><img src="${cover}" alt=""><div><b>Altos nevados</b><small>Álbum de montaña</small></div><span class="eq"><i style="height:9px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:22px"></i></span><span class="play"></span></div></div>
+<div class="card ctx"><h3>Context</h3><div class="n">175.6K<small>of 200K</small></div><div class="bar"><i style="flex:46;background:#3b7bff"></i><i style="flex:20;background:#d77bf0"></i><i style="flex:5;background:#ff8a1f"></i><i style="flex:2;background:#ffc21a"></i><i style="flex:2;background:#2fd36b"></i><i style="flex:14;background:#2a2a2e"></i></div><div class="chips"><i>Chat</i><i>Files</i><i>Tools</i><i>Memory</i></div></div></div>
+<script>
+const c=document.getElementById('w'),x=c.getContext('2d');x.scale(2,2);const cols=134,rows=19,step=9
+for(let i=0;i<cols;i++){const u=i/(cols-1),env=Math.sin(u*Math.PI)**0.6,h=env*(0.34+0.3*Math.abs(Math.sin(u*21))+0.36*Math.abs(Math.sin(u*7.3+1)))
+for(let j=0;j<rows;j++){const d=(rows-j)/rows;if(d>h+0.04)continue;const a=0.5*(1-d/(h+0.05))**0.5*(0.35+0.65*j/rows);x.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';x.beginPath();x.arc(i*step+step/2,j*step+step/2,1.2+a*1.8,0,Math.PI*2);x.fill()}}
+</script></body></html>`
 
 const browser = await chromium.launch({ headless: true, channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })

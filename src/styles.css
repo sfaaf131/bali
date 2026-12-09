@@ -25,11 +25,10 @@
 [data-skin='lima'] { --accent: #5d8f00; --accent-ink: #fff; }
 [data-skin='lima'][data-theme='oscuro'] { --accent: #c2f03a; --accent-ink: #10130a; }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; overscroll-behavior: none; background: var(--bg); }
+html { scroll-padding-top: 90px; overscroll-behavior: none; background: var(--bg); }
 body {
   overscroll-behavior: none;
   background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 22px 22px; background-attachment: fixed;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 button, input, textarea { font: inherit; color: inherit; }
@@ -274,6 +273,8 @@ input[type='range']:active::-webkit-slider-thumb { transform: scale(1.25); }
   .toc { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 
 /* pieles */

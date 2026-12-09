@@ -68,7 +68,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} placeholder="Busca un bloque o una página…" aria-label="Buscar bloques y páginas" />
           <kbd>Esc</kbd>
         </div>
-        <ul>
+        <ul data-lenis-prevent>
           {items.map((it, i) => (
             <li key={it.to}>
               <button type="button" data-on={i === at} onPointerEnter={() => setAt(i)} onClick={() => pick(it.to)}>
