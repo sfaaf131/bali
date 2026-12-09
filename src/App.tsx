@@ -1,27 +1,41 @@
-import { Component, lazy, Suspense, useEffect, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
 import { blocks } from './blocks'
 import Footer from './ui/Footer'
 import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
+import Catalog from './pages/Catalog'
 import { useFeel } from './lib/feel'
-const Catalog = lazy(() => import('./pages/Catalog'))
-const BlockPage = lazy(() => import('./pages/BlockPage'))
-const Docs = lazy(() => import('./pages/Docs'))
-const Changelog = lazy(() => import('./pages/Changelog'))
+import { isChunkError, reloadOnceForStaleChunk } from './lib/chunkReload'
 
-class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
-  state = { error: false }
-  static getDerivedStateFromError() { return { error: true } }
+function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>) {
+  return lazy(() =>
+    load().catch((error: unknown) => {
+      if (isChunkError(error) && reloadOnceForStaleChunk()) return new Promise<never>(() => {})
+      throw error
+    }),
+  )
+}
+
+const BlockPage = lazyRoute(() => import('./pages/BlockPage'))
+const Docs = lazyRoute(() => import('./pages/Docs'))
+const Changelog = lazyRoute(() => import('./pages/Changelog'))
+
+class RouteBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
+  state: { error: unknown } = { error: null }
+  static getDerivedStateFromError(error: unknown) { return { error } }
+  componentDidCatch(error: unknown) {
+    if (isChunkError(error)) reloadOnceForStaleChunk()
+  }
   render() {
     if (!this.state.error) return this.props.children
     return (
       <section className="wrap page not-found">
         <h1 className="h1">Something went wrong loading this view</h1>
-        <p className="muted">You can retry or head back to the catalog.</p>
+        <p className="muted">You can reload the page or head back to the catalog.</p>
         <div className="hero-actions">
-          <button type="button" className="btn btn-solid" onClick={() => this.setState({ error: false })}>Retry</button>
+          <button type="button" className="btn btn-solid" onClick={() => window.location.reload()}>Reload</button>
           <Link to="/blocks" className="btn">Browse blocks</Link>
         </div>
       </section>

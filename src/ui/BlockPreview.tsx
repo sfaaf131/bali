@@ -1,5 +1,6 @@
 import { Component, Suspense, lazy, useState, type ReactNode } from 'react'
 import type { Block, BlockModule } from '../blocks'
+import { isChunkError, reloadOnceForStaleChunk } from '../lib/chunkReload'
 
 type BoundaryProps = { children: ReactNode; onRetry: (error: unknown) => void }
 type BoundaryState = { failure: { error: unknown } | null }
@@ -8,6 +9,10 @@ class PreviewBoundary extends Component<BoundaryProps, BoundaryState> {
   state: BoundaryState = { failure: null }
 
   static getDerivedStateFromError(error: unknown) { return { failure: { error } } }
+
+  componentDidCatch(error: unknown) {
+    if (isChunkError(error)) reloadOnceForStaleChunk()
+  }
 
   retry = () => {
     if (!this.state.failure) return

@@ -18,6 +18,7 @@ import { PLAN_HYPOTHESES, createCreditLedger, simulateUnitEconomics } from '../s
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
 import { fold } from '../src/lib/site.ts'
+import { isChunkError } from '../src/lib/chunkReload.ts'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { benchoRows } from '../src/blocks/bencho-data.ts'
 import { curatedRows } from '../src/blocks/curated-data.ts'
@@ -564,6 +565,9 @@ test('shared utilities, motion parity, mode aliases, and block hygiene hold', ()
     assert.match(read(`src/blocks/${file}`), /useEffect\(\(\) => \(\) => .*clearTimeout/, file)
   }
   assert.doesNotMatch(read('src/blocks/TypingDots.tsx'), /\bplay\(/)
+  assert.equal(isChunkError(new TypeError('Failed to fetch dynamically imported module: https://example.com/assets/Catalog-old.js')), true)
+  assert.equal(isChunkError(new TypeError('Importing a module script failed.')), true)
+  assert.equal(isChunkError(new Error('Normal runtime error')), false)
 })
 
 test('Spanish auto-naming keeps connectors lowercase', () => {
