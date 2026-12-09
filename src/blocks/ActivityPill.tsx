@@ -18,19 +18,19 @@ export default function ActivityPill({ workMs = 2600 }: Props) {
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'idle' && (
           <motion.span key="idle" layout="position" initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>
-            <Sparkle size={14} /> Pedir al agente
+            <Sparkle size={14} /> Ask the agent
           </motion.span>
         )}
         {state === 'working' && (
           <motion.span key="working" layout="position" className="tb-pill-work" initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>
             <span className="tb-pill-bars">{[0, 1, 2, 3].map((n) => <i key={n} style={{ animationDelay: `${n * 0.12}s` }} />)}</span>
-            <span><b>Editando 4 archivos</b><small>pagos/cliente.ts</small></span>
+            <span><b>Editing 4 files</b><small>payments/client.ts</small></span>
             <span className="tb-pill-prog"><motion.i initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: workMs / 1000, ease: 'linear' }} /></span>
           </motion.span>
         )}
         {state === 'done' && (
           <motion.span key="done" layout="position" initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>
-            <motion.i className="tb-pill-ok" initial={{ scale: 0 }} animate={{ scale: 1 }}><Check size={12} /></motion.i> Listo en 2.6 s
+            <motion.i className="tb-pill-ok" initial={{ scale: 0 }} animate={{ scale: 1 }}><Check size={12} /></motion.i> Done in 2.6 s
           </motion.span>
         )}
       </AnimatePresence>

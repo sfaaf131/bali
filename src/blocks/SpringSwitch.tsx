@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { play } from '../lib/sound'
 
 type Props = { squash?: number }
-const rows = ['Aprobar comandos automáticamente', 'Sonidos de interfaz', 'Reducir movimiento']
+const rows = ['Auto-approve commands', 'Haptic feedback', 'Reduced motion']
 
 function Switch({ squash, label, initial }: { squash: number; label: string; initial: boolean }) {
   const [on, setOn] = useState(initial)

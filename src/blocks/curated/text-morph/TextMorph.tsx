@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import './TextMorph.css'
 
-const phrases = ['Instalar bloque', 'Listo en tu repo', 'Sin dependencias']
+const phrases = ['Install block', 'Ready in your repo', 'Zero dependencies']
 
 function chars(text: string) {
   const seen: Record<string, number> = {}
@@ -15,7 +15,7 @@ export function TextMorph() {
   const reduce = useReducedMotion()
   const text = phrases[i]
   return (
-    <button type="button" className="cur-morph" onClick={() => setI((i + 1) % phrases.length)} aria-label={`${text}. Pulsa para cambiar la frase`}>
+    <button type="button" className="cur-morph" onClick={() => setI((i + 1) % phrases.length)} aria-label={`${text}. Press to change the phrase`}>
       <LayoutGroup>
         <span className="cur-morph-text" aria-hidden>
           {chars(text).map(({ ch, id }) => (

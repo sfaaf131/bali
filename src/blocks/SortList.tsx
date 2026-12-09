@@ -4,7 +4,7 @@ import { GripVertical } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { lift?: number }
-const initial = ['Escribir la migración', 'Actualizar el esquema', 'Correr las pruebas', 'Abrir el pull request']
+const initial = ['Write the migration', 'Update the schema', 'Run the tests', 'Open the pull request']
 
 function Row({ item, index, lift }: { item: string; index: number; lift: number }) {
   const controls = useDragControls()
@@ -20,7 +20,7 @@ function Row({ item, index, lift }: { item: string; index: number; lift: number 
     >
       <span className="tb-sort-num">{index + 1}</span>
       <span>{item}</span>
-      <button className="tb-sort-grip" aria-label={`Mover ${item}`} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
+      <button className="tb-sort-grip" aria-label={`Move ${item}`} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
     </Reorder.Item>
   )
 }

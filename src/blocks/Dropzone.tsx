@@ -4,7 +4,7 @@ import { Check, FileText, UploadCloud } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { uploadMs?: number }
-const samples = ['informe-q3.pdf', 'logs-agente.txt', 'captura.png', 'esquema.sql']
+const samples = ['q3-report.pdf', 'agent-logs.txt', 'screenshot.png', 'schema.sql']
 
 export default function Dropzone({ uploadMs = 1400 }: Props) {
   const [over, setOver] = useState(false)
@@ -26,8 +26,8 @@ export default function Dropzone({ uploadMs = 1400 }: Props) {
         onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files[0]?.name) }}>
         <motion.span animate={{ y: over ? -5 : 0 }}><UploadCloud size={22} /></motion.span>
-        <strong>Suelta un archivo o pulsa</strong>
-        <small>Hasta 3 archivos de ejemplo</small>
+        <strong>Drop a file or click</strong>
+        <small>Up to 3 sample files</small>
       </motion.button>
       <ul>
         <AnimatePresence initial={false}>

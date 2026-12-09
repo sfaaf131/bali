@@ -15,9 +15,9 @@ main { overflow-x: clip; }
 
 @media (min-width: 720px) {
 /* bloques pequeños: más presencia en tarjeta y ficha */
-.card:is([data-slug='typing-dots'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) .card-stage > div > * { zoom: 1.2; }
+.card:is([data-slug='typing-dots'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) .card-stage > div > * { zoom: 1.2; }
 .stage-frame > div > * { zoom: 1.12; }
 .stage-frame:is([data-slug^='section-'], [data-slug='confetti'], [data-slug='dialog'], [data-slug='drawer']) > div > * { zoom: 1; }
-.stage-frame:is([data-slug='typing-dots'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='rating'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) > div > * { zoom: 1.4; }
+.stage-frame:is([data-slug='typing-dots'], [data-slug='activity-pill'], [data-slug='tooltip'], [data-slug='sources'], [data-slug='shimmer-text'], [data-slug='magnetic-button'], [data-slug='progress-button'], [data-slug='hold-button'], [data-slug='copy-field'], [data-slug='scramble-text'], [data-slug='pagination'], [data-slug='dock'], [data-slug='suggestions']) > div > * { zoom: 1.4; }
 
 }

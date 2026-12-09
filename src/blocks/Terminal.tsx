@@ -4,10 +4,10 @@ import { RotateCcw } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { typeMs?: number; lineMs?: number }
-const command = 'npm run pruebas'
+const command = 'npm test'
 const output = [
-  ['dim', '> vitest run'], ['ok', '✓ pagos/cliente.test.ts (12)'], ['ok', '✓ pagos/sesion.test.ts (9)'],
-  ['bad', '✗ ui/Aviso.test.tsx (1 falló)'], ['dim', ''], ['', '21 pasan · 1 falla · 1.8 s'],
+  ['dim', '> vitest run'], ['ok', '✓ payments/client.test.ts (12)'], ['ok', '✓ payments/session.test.ts (9)'],
+  ['bad', '✗ ui/Banner.test.tsx (1 failed)'], ['dim', ''], ['', '21 pass · 1 fail · 1.8 s'],
 ]
 
 export default function Terminal({ typeMs = 45, lineMs = 260 }: Props) {
@@ -31,7 +31,7 @@ function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay:
   }, [typeMs, lineMs])
   return (
     <div className="tb-term">
-      <header><i /><i /><i /><span>zsh — proyecto</span><button aria-label="Repetir" onClick={onReplay}><RotateCcw size={12} /></button></header>
+      <header><i /><i /><i /><span>zsh — project</span><button aria-label="Replay" onClick={onReplay}><RotateCcw size={12} /></button></header>
       <pre aria-live="polite">
         <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className="tb-caret" />}</span>{'\n'}
         {output.slice(0, lines).map(([tone, text], i) => (

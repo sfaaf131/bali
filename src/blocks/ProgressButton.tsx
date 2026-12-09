@@ -6,7 +6,7 @@ import { play } from '../lib/sound'
 
 type Props = { workMs?: number; restMs?: number }
 type State = 'idle' | 'busy' | 'done'
-const label = { idle: 'Desplegar', busy: 'Desplegando…', done: 'Desplegado' }
+const label = { idle: 'Deploy', busy: 'Deploying…', done: 'Deployed' }
 
 export default function ProgressButton({ workMs = 1800, restMs = 1600 }: Props) {
   const { spring } = useFeel()

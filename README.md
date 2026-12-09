@@ -1,30 +1,25 @@
 # Tacto
 
-122 bloques React open source con un sistema de movimiento de resorte unificado, instalables por CLI y por MCP, pensados para que un agente de código los instale y los adapte. Sin cuentas, sin cookies y sin telemetría.
+Open-source interactive React blocks and a unified spring motion system, built for developers and AI coding agents.
 
-- **122 bloques** React: MIT, con créditos en /licencias.txt.
-- **Sonidos de interfaz opcionales**: 10 efectos sintetizados con Web Audio (sin archivos de audio), silenciados por defecto hasta que la persona usuaria los activa.
-- Tema claro y oscuro con View Transitions y tipografía editorial Bricolage Grotesque.
-- **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
-- **Tacto DNA** (`/r/dna.json`, `src/lib/dna.ts`): identidad de diseño portable en W3C DTCG 2025.10 con validador de contraste y resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
-- **Compilador de diseño** (`src/platform/compiler.ts`): (intención → `TactoSpec v1` → cinco archivos reales) con tres direcciones y validación, en el navegador y a coste $0.
-- **Tacto Connect**: servidor MCP de solo lectura con nueve herramientas (incluye `compile_design_spec`, `validate_design_spec` y `audit_existing_css`) por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
-- **Tacto Upgrade**: `npm run upgrade-audit -- --dir <carpeta>` analiza CSS y TSX de forma estática y de solo lectura.
-- **`/api/engine`**: compilación determinista y estimación de costes; la generación con LLM sigue inactiva sin `TACTO_AI_API_KEY` en el servidor. `src/platform/billing.ts` modela la economía por unidad; no hay ningún procesador de pagos activo.
-- **Tacto Vision**: `npm run vision -- --url <url>` audita una página con un navegador real y un veredicto determinista.
-- **Hecho para agentes**: `/llms.txt`, `/llms-full.txt`, el manifiesto estructurado `/r/catalog.json`, un registro compatible con shadcn en `/r/*.json` y la guía [`AGENTS.md`](AGENTS.md).
-- **Tipografías autoalojadas**: el sitio no hace peticiones a terceros.
-- Licencia MIT.
+- **114 MIT React blocks** (54 own, 43 vendored from Bencho, 17 adapted from SmoothUI, Motion Primitives, and Magic UI), with complete third-party attributions in `public/licencias.txt`.
+- **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
+- **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
+- **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
+- **Built for coding agents**: `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
+- **Tacto Connect (MCP)**: read-only Model Context Protocol server with 9 tools and 8 resources over stdio (`npm run mcp`) and Streamable HTTP (`/api/mcp`).
+- **Tacto DNA & Vision**: W3C DTCG 2025.10 tokens (`/r/dna.json`), deterministic Chromium auditor (`npm run vision`), and static CSS/TSX auditor (`npm run upgrade-audit`).
+- **Privacy & security first**: 0 cookies, 0 telemetry, 0 third-party network calls, strict CSP, `sha384` SRI, static registry security scanner, and MIT license.
 
-## Inicio rápido
+## Quick start
 
-Instala un bloque como código editable en tu proyecto:
+Install any block as editable source code in your React project:
 
 ```bash
-npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
+npx shadcn@latest add https://bali-six-ebon.vercel.app/r/huddle.json
 ```
 
-Los bloques propios comparten un núcleo que el instalador ya incluye en `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts` y `blocks.css`). Envuelve la aplicación una sola vez e importa los estilos:
+Own blocks share a core installed under `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts`, `blocks.css`). Wrap your app once and import the styles:
 
 ```tsx
 import { FeelProvider } from '@/components/tacto/lib/feel'
@@ -35,67 +30,50 @@ import '@/components/tacto/blocks.css'
 </FeelProvider>
 ```
 
-Los bloques con estilos propios (`components/tacto/<bloque>/`) son autocontenidos: no necesitan `FeelProvider`, y cada instalador trae sus estilos y el aviso MIT.
+Self-contained blocks under `components/tacto/<block>/` ship with their own stylesheet and `components/tacto/LICENSES.txt`, and work standalone without `FeelProvider`.
 
-### Con agentes de código
+### With coding agents
 
-- `/llms.txt` es el índice de bloques; `/llms-full.txt` trae la ficha completa con el código; `/r/catalog.json` es el manifiesto estructurado de los 122 bloques.
-- [`AGENTS.md`](AGENTS.md) resume las reglas para agentes que usan o modifican Tacto.
-- Cada página de bloque tiene un botón **Copiar para agente** con el código, las dependencias y las reglas de uso.
+- `/llms.txt` lists every block; `/llms-full.txt` includes full source code; `/r/catalog.json` provides structured metadata for all 114 blocks.
+- Connect over MCP: `{ "mcpServers": { "tacto": { "url": "https://bali-six-ebon.vercel.app/api/mcp" } } }`.
+- [`AGENTS.md`](AGENTS.md) summarizes conventions for agents consuming or contributing to Tacto.
 
-## Desarrollo
+## Development
 
-Requiere Node 24 (recomendado) o 22.18+; `npm test` ejecuta archivos TypeScript directamente.
+Requires Node 24 (recommended) or 22.18+ (`npm test` executes TypeScript files directly).
 
 ```bash
-npm install
+npm ci
 npm run dev            # http://localhost:5173
-npm run registry       # regenera public/r, llms*.txt, robots.txt y sitemap.xml
-npm test               # pruebas del registro, unitarias y del servidor MCP
-npm run test:vision    # prueba de Tacto Vision en Chromium (página con defectos frente a la reparada)
-npm run lint
-npm run build
-npm run audit:blocks   # revisa en un navegador las 122 fichas y los flujos clave (requiere un servidor en TACTO_BASE_URL, por defecto http://127.0.0.1:4173)
-npm run audit:browser  # auditoría de rutas con capturas y axe-core
-npm run mcp            # servidor MCP de solo lectura por stdio
-npm run vision -- --url <url>              # auditoría visual determinista de una URL
-npm run upgrade-audit -- --dir <carpeta>   # análisis estático de CSS y TSX
-npm run benchmark:consistency              # banco de pruebas controlado de consistencia de diseño
+npm run registry       # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
+npm test               # registry, security scanner, unit, and MCP tests
+npm run test:vision    # Tacto Vision SSRF & Chromium verification
+npm run lint           # oxlint --deny-warnings (0 warnings)
+npm run build          # strict TypeScript + Vite production build
+npm run audit:blocks   # real browser check of all 114 block pages + axe WCAG 2.2 AA
+npm run mcp            # read-only stdio MCP server
 ```
 
-`TACTO_URL` define el origen de los enlaces absolutos al regenerar los índices fuera de Vercel. Las variables opcionales están en [`.env.example`](.env.example).
+`TACTO_URL` sets the public origin when regenerating indexes outside Vercel. Optional environment variables are documented in [`.env.example`](.env.example).
 
-## Estructura
+## Repository layout
 
-- `src/blocks/`: un archivo por bloque propio, `blocks.css` (clases `tb-`) e `index.ts` con el catálogo.
-- `src/lib/`: resorte global y tema (`feel.tsx`), sonidos (`sound.ts`), lienzo y resaltado de código.
-- `src/pages/`, `src/ui/`: las páginas del sitio y sus piezas.
-- `src/vendor/bencho/`: bloques de Bencho y su licencia.
-- `public/r/`: registro compatible con shadcn. `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt` y `public/sitemap.xml` se generan con `npm run registry`.
-- `scripts/`: generador del registro, pruebas y auditorías.
-- `.github/workflows/ci.yml`: registro, pruebas, lint y build en cada cambio, y verificación en navegador.
+- `src/blocks/`: own React blocks (`tb-` CSS prefix in `blocks.css`), `curated/` adapted MIT blocks, and catalog definitions (`index.ts`, `more.ts`, `more2.ts`, `curated.ts`, `bencho.ts`).
+- `src/vendor/bencho/`: 43 vendored MIT blocks from [Bencho](https://bencho.dev) and their license.
+- `src/lib/`: `feel.tsx`, `sound.ts`, `canvas.ts`, `dna.ts`, `highlight.ts`, and `site.ts`.
+- `src/pages/`, `src/ui/`: site routes and UI components.
+- `api/`: hardened serverless endpoints (`/api/mcp`, `/api/engine`) with shared transport guards (`api/_guard.mjs`).
+- `public/r/`: generated shadcn-compatible registry (`npm run registry`).
+- `scripts/`: registry generator, MCP server, Tacto Vision, Tacto Upgrade, OG generator, and test suites.
 
-## Origen del código y licencias
+## Third-party code & licenses
 
-`src/vendor/bencho/` contiene 43 bloques gratuitos de [Bencho](https://bencho.dev), publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso está en `src/vendor/bencho/LICENSE` y debe conservarse. Se mantienen como en el origen salvo un ajuste mínimo de contraste WCAG AA en `huddle/Huddle.css` (`--hdl-mute`); además, `src/bench.css` sobrescribe el color de `.ctx-of` en la vitrina. Las fotografías de demostración de `public/lab`, `public/crowd` y `public/blocks` se almacenan en el propio sitio: cinco son de dominio público (CC0 1.0, vía Wikimedia Commons) y dos se publican bajo la Unsplash License; los autores están en `public/licencias.txt`. No forman parte de la licencia MIT del código. Tacto no está afiliado a Bencho.
+- `src/vendor/bencho/` contains 43 free MIT blocks from [Bencho](https://bencho.dev) (© 2026 Lorenzo Cabra). Notice preserved in `src/vendor/bencho/LICENSE` and `public/licencias.txt`. Tacto is not affiliated with Bencho.
+- `src/blocks/curated/` contains 17 MIT blocks adapted from SmoothUI, Motion Primitives, and Magic UI. Full copyright notices live in `public/licencias.txt`.
+- Demo photography in `public/lab`, `public/crowd`, and `public/blocks` is self-hosted (CC0 1.0 Wikimedia Commons and Unsplash License; attributions in `public/licencias.txt`).
+- Self-hosted variable fonts (Bricolage Grotesque, Geist, Geist Mono) ship under SIL Open Font License (`public/licenses/`).
 
-El resto del código, los textos, el nombre y los sonidos se escribieron para este proyecto.
+## Documentation
 
-Las tipografías (Bricolage Grotesque, Geist y Geist Mono) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
-
-El servidor MCP, Tacto DNA y Tacto Vision ya están incluidos (ver `docs/ARCHITECTURE.md`). Solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro ni `llms.txt`.
-
-## Documentación
-
-- [`CHANGELOG.md`](CHANGELOG.md): qué cambió en cada versión.
-- [`ROADMAP.md`](ROADMAP.md): qué existe hoy y qué está en desarrollo.
-- [`AGENTS.md`](AGENTS.md): reglas para agentes de código.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): arquitectura, economía por unidad y seguridad.
-- [`docs/STRIPE_CHECKLIST.md`](docs/STRIPE_CHECKLIST.md): lista para una futura activación de Stripe, que hoy está diferida.
-
-## Contribuir y seguridad
-
-- [`LICENSE`](LICENSE): MIT.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md): cómo proponer o modificar bloques.
-- [`SECURITY.md`](SECURITY.md): cómo reportar una vulnerabilidad.
-- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): código de conducta.
+- [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) · [`AGENTS.md`](AGENTS.md) · [`RELEASE_READINESS.md`](RELEASE_READINESS.md)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`LICENSE`](LICENSE) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)

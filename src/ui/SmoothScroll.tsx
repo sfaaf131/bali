@@ -2,6 +2,15 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 
+const legacyHashes: Record<string, string> = {
+  inicio: 'start',
+  agentes: 'agents',
+  movimiento: 'motion',
+  tema: 'theme',
+  privacidad: 'privacy',
+  licencia: 'license',
+}
+
 export default function SmoothScroll() {
   const { pathname, hash } = useLocation()
   const lenis = useRef<Lenis | null>(null)
@@ -15,8 +24,8 @@ export default function SmoothScroll() {
     const instance = lenis.current
     if (hash) {
       let id = hash.slice(1)
-      try { id = decodeURIComponent(id) } catch { /* hash malformado */ }
-      const target = id ? document.getElementById(id) : null
+      try { id = decodeURIComponent(id) } catch { /* malformed hash */ }
+      const target = id ? (document.getElementById(id) ?? document.getElementById(legacyHashes[id] ?? '')) : null
       if (!target) return
       if (instance) instance.scrollTo(target, { offset: -90 })
       else target.scrollIntoView()

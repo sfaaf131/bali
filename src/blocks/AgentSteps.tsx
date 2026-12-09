@@ -4,7 +4,7 @@ import { RotateCcw } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { stepMs?: number }
-const steps = ['Leer el repositorio', 'Planear los cambios', 'Editar 4 archivos', 'Correr las pruebas', 'Abrir el pull request']
+const steps = ['Read the repository', 'Plan the changes', 'Edit 4 files', 'Run the tests', 'Open the pull request']
 
 export default function AgentSteps({ stepMs = 1100 }: Props) {
   const [run, setRun] = useState(0)
@@ -28,9 +28,9 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
   return (
     <div className="tb-steps">
       <header>
-        <strong>{at >= steps.length ? 'Tarea terminada' : 'Agente trabajando'}</strong>
+        <strong>{at >= steps.length ? 'Task complete' : 'Agent working'}</strong>
         <span>{Math.min(at, steps.length)}/{steps.length}</span>
-        <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
+        <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
       </header>
       <div className="tb-steps-bar"><motion.span animate={{ width: `${(Math.min(at, steps.length) / steps.length) * 100}%` }} /></div>
       <ol>

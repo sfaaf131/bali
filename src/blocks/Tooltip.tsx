@@ -5,8 +5,8 @@ import { useFeel } from '../lib/feel'
 
 type Props = { delayMs?: number; offset?: number }
 const tools = [
-  { Icon: Bold, tip: 'Negrita', keys: 'Ctrl B' }, { Icon: Italic, tip: 'Cursiva', keys: 'Ctrl I' },
-  { Icon: Link2, tip: 'Enlace', keys: 'Ctrl K' }, { Icon: Sparkles, tip: 'Reescribir con IA', keys: 'Ctrl J' },
+  { Icon: Bold, tip: 'Bold', keys: 'Ctrl B' }, { Icon: Italic, tip: 'Italic', keys: 'Ctrl I' },
+  { Icon: Link2, tip: 'Link', keys: 'Ctrl K' }, { Icon: Sparkles, tip: 'Rewrite with AI', keys: 'Ctrl J' },
 ]
 
 export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
@@ -19,7 +19,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
   return (
-    <div className="tb-tips" role="toolbar" aria-label="Formato" onKeyDown={(e) => e.key === 'Escape' && leave()}>
+    <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">
           <button aria-describedby={open === i ? id : undefined} aria-label={tip} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => enter(i)} onBlur={leave}><Icon size={16} /></button>

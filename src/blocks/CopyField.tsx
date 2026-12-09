@@ -15,7 +15,7 @@ export default function CopyField({ holdMs = 1600 }: Props) {
     clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), holdMs)
   }
   return (
-    <button className="tb-copy" data-copied={copied} onClick={copy} aria-label={copied ? 'Copiado' : `Copiar: ${command}`}>
+    <button className="tb-copy" data-copied={copied} onClick={copy} aria-label={copied ? 'Copied' : `Copy: ${command}`}>
       <b>$</b><code>{command}</code>
       <span className="tb-copy-ico">
         <AnimatePresence mode="wait" initial={false}>
@@ -25,7 +25,7 @@ export default function CopyField({ holdMs = 1600 }: Props) {
         </AnimatePresence>
       </span>
       <AnimatePresence>
-        {copied && <motion.em initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }}>Copiado</motion.em>}
+        {copied && <motion.em initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }}>Copied</motion.em>}
       </AnimatePresence>
     </button>
   )

@@ -11,7 +11,7 @@ export default function Knob({ steps = 20, sweep = 270 }: Props) {
   const angle = -sweep / 2 + (v / steps) * sweep
   return (
     <div className="tb-knob">
-      <div className="tb-knob-dial" role="slider" tabIndex={0} aria-label="Temperatura del modelo" aria-valuemin={0} aria-valuemax={steps} aria-valuenow={v}
+      <div className="tb-knob-dial" role="slider" tabIndex={0} aria-label="Model temperature" aria-valuemin={0} aria-valuemax={steps} aria-valuenow={v}
         onPointerDown={(e) => { start.current = { y: e.clientY, v }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={(e) => start.current && set(start.current.v + Math.round((start.current.y - e.clientY) / 6))}
         onPointerUp={() => (start.current = null)}
@@ -21,7 +21,7 @@ export default function Knob({ steps = 20, sweep = 270 }: Props) {
         ))}
         <motion.span className="tb-knob-cap" animate={{ rotate: angle }}><b /></motion.span>
       </div>
-      <div><strong>{(v / steps).toFixed(2)}</strong><small>Temperatura · arrastra</small></div>
+      <div><strong>{(v / steps).toFixed(2)}</strong><small>Temperature · drag</small></div>
     </div>
   )
 }

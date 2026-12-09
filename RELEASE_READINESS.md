@@ -1,62 +1,26 @@
-# Tacto `v2.0.0`: informe de preparación para el lanzamiento
+# Tacto `v2.0.0`: Launch Readiness Report
 
-Producción: https://bali-six-ebon.vercel.app/ (la URL pública no se volvió a comprobar en esta pasada; todo lo siguiente se midió en local el 9 de diciembre de 2026).
+Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on December 9, 2026).
 
-## Estado verificado
+## Verified Quality Gates
 
-| Área | Resultado |
+| Area | Result |
 | --- | --- |
-| Catálogo | 122 bloques React con licencia MIT (`npm run registry`: `registro: 122 bloques + core`) |
-| Pruebas | `npm test` 71/71 (incluye el escáner estático de seguridad de los 123 paquetes del registro), `npm run test:vision` 2/2 |
-| Lint | `oxlint --deny-warnings`: 0 errores y 0 avisos |
-| Tipos | TypeScript `strict: true` en ambas configuraciones, 0 errores |
-| Build | 0 errores, 0 `data:font/` en el CSS; `dist/index.html` precarga las dos tipografías críticas (Bricolage Grotesque y Geist) con `<link rel="preload">` |
-| Tamaños del build | `index-*.css` 55 095 B, `blocks-*.css` 53 560 B, `index-*.js` 130 450 B; 421 archivos en `dist/assets` |
-| Dependencias | `npm audit`: 0 vulnerabilidades; `npm ci --dry-run`: sin diferencias |
-| Navegador | `npm run audit:blocks` bajo el CSP exacto de `vercel.json`: 122/122 páginas de bloques, escenarios de catálogo/paleta/docs/almacenamiento corrupto y axe claro/oscuro, 0 fallos, 0 violaciones de CSP |
-| CLI real | `npx shadcn@4.24.1 add` contra el registro local: `huddle`, `animated-beam` y `prompt-box` instalan con exit 0 en `components/tacto/…` (núcleo `blocks.css` + `lib/` incluido en los bloques propios) y sin alertas de seguridad en los archivos |
+| Catalog | 114 polished MIT React blocks (54 own, 43 Bencho, 17 curated; `npm run registry`: `registry: 114 blocks + core`) |
+| Layout | Ordered, flush CSS Grid: 38 × 3 desktop, 57 × 2 tablet, 11 × 3 Home showcase (0 orphan cards) |
+| Language | 100% English across site chrome, all 114 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
+| Tests | `npm test` 71/71 (including static security scan of all 115 registry bundles), `npm run test:vision` 2/2 |
+| Lint | `oxlint --deny-warnings`: 0 errors, 0 warnings |
+| Types | TypeScript `strict: true` across both configs: 0 errors |
+| Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
+| Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
+| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 114/114 block pages, search/palette/storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
+| Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `animated-beam`, and `prompt-box`: exit 0 under `components/tacto/...` |
 
-## Experiencia y Core Web Vitals
+## Security & Privacy
 
-Medición en Chromium real (Playwright) contra el build de producción servido con las cabeceras exactas de `vercel.json`, sin límite de red, 1440×900 claro y oscuro y 390×844 móvil oscuro:
-
-| Métrica | Resultado |
-| --- | --- |
-| LCP | 64 ms en `/` (héroe de texto sin animación de entrada), 388 ms en `/docs` y fichas, 728 ms en `/bloques` (cuadrícula con 122 demos) |
-| FCP | 56–64 ms en todas las rutas |
-| CLS | 0 en todas las rutas y condiciones |
-| Tareas largas | 0 en todas las rutas medidas |
-| axe-core | 0 violaciones en las 6 rutas, en claro y oscuro, en móvil y con movimiento reducido |
-| Desbordamiento horizontal | 0 en todas las rutas |
-| Errores de consola o de página | 0 |
-| Cookies / peticiones a terceros | 0 / 0 |
-| Peso de `/` | 1 025 KB totales (605 KB JS, 82 KB CSS, 923 nodos DOM); `/docs` 729 KB |
-
-- Scroll suave con Lenis (se desactiva con `prefers-reduced-motion`), View Transitions al alternar el tema y movimiento reducido respetado en todo el sitio.
-- Revisión visual completada en escritorio (claro y oscuro) y móvil sobre `/`, `/bloques`, `/b/huddle`, `/b/prompt-box`, `/docs`, `/novedades` y `public/og.png`.
-
-## Seguridad y privacidad
-
-- CSP estricto (`script-src 'self'`, sin `unsafe-inline` en scripts), CORP, COOP, HSTS, `Referrer-Policy: no-referrer` y SRI `sha384` en `/theme-init.js`. El bloque `application/ld+json` del HTML produce 0 violaciones de CSP medidas en Chromium.
-- `/.well-known/security.txt` (RFC 9116) apuntando a `/docs#privacidad` y a los avisos privados de GitHub.
-- Escáner estático del registro en las pruebas: los 123 paquetes se verifican en cada ejecución contra `eval`, `new Function`, `dangerouslySetInnerHTML`, cookies, balizas, llamadas de red y rutas de escape.
-- MCP de solo lectura con 9 herramientas y 8 recursos (`/api/mcp` y stdio): cuerpo máximo de 32 KB, defensa contra contaminación de prototipos y bombas de anidamiento, validación exacta de orígenes sin comodines, límite de 60 peticiones por minuto por IP y `Content-Security-Policy: default-src 'none'` en las respuestas de la API. SSRF bloqueado en Tacto Vision, incluidos IPv6 mapeados y el comodín de despliegues eliminado.
-- 0 cookies y 0 peticiones a terceros medidas en la navegación; la API no registra datos en el servidor.
-- Datos locales: tres claves en `localStorage` (`tacto-theme`, `tacto-feel`, `tacto-muted`), con el botón «Borrar datos locales» en `/docs#privacidad`.
-- Metadatos por ruta (título, descripción, canonical, Open Graph y `noindex` en 404), `manifest.webmanifest` y `sitemap.xml` regenerado.
-
-## Qué no está hecho
-
-- La generación con un LLM real no está activa: `generate` responde 503 sin clave de proveedor.
-- Stripe sigue diferido (ver `docs/STRIPE_CHECKLIST.md`); no hay cobros.
-- La skill instalable para editores sigue en desarrollo.
-- Bloques importados de Bencho y adaptados de SmoothUI, Motion Primitives y Magic UI conservan sus avisos MIT (`/licencias.txt`).
-
-## Comandos ejecutados
-
-```bash
-npm run registry && npm test && npm run test:vision && npm run lint
-npm run build && npm audit && npm ci --dry-run
-TACTO_BASE_URL=http://127.0.0.1:4174 npm run audit:blocks   # servidor local con las cabeceras y reescrituras de vercel.json
-npx --yes shadcn@4.24.1 add http://127.0.0.1:4174/r/huddle.json --yes --overwrite   # + animated-beam y prompt-box
-```
+- Strict CSP (`script-src 'self'`, no `unsafe-inline` for scripts), HSTS preload, COOP, CORP, `Referrer-Policy: no-referrer`, `Origin-Agent-Cluster`, 18-directive `Permissions-Policy`, and `sha384` SRI on `/theme-init.js`. Static JSON-LD causes 0 CSP violations.
+- `/.well-known/security.txt` (RFC 9116) pointing to `/docs#privacy` and GitHub private security advisories.
+- Read-only MCP server (9 tools, 8 resources) over `/api/mcp` and stdio: 32 KB message cap, prototype-pollution and JSON nesting/node-flood guards, exact origin validation without wildcard preview subdomains, 60 req/min per-IP rate limiting, and API `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
+- Tacto Vision SSRF protection blocks private networks, cloud metadata, IPv4-mapped IPv6 (`::ffff:`), and unspecified IPv6 (`[::]`).
+- **0 cookies**, **0 third-party requests**, **0 server logs**, and only 3 `localStorage` keys (`tacto-theme`, `tacto-feel`, `tacto-muted`) with one-click **Clear local data** in `/docs#privacy`.

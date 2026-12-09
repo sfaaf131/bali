@@ -16,7 +16,7 @@ function Quickstart() {
   const text = { cli: `npx shadcn@latest add ${origin}/r/huddle.json`, mcp: `${origin}/api/mcp`, llms: `${origin}/llms.txt` }[tab]
   return (
     <div className="quickstart">
-      <div className="quickstart-tabs" role="tablist" aria-label="Conectar un agente">
+      <div className="quickstart-tabs" role="tablist" aria-label="Connect an agent">
         {quick.map(([key, label]) => <button key={key} type="button" role="tab" id={`qs-tab-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} aria-controls="qs-panel" onClick={() => setTab(key)} onKeyDown={(e) => onRovingKey(e, quick.map(([k]) => k), tab, setTab)}>{label}</button>)}
       </div>
       <div className="command" role="tabpanel" id="qs-panel" aria-labelledby={`qs-tab-${tab}`}>{tab === 'cli' && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
@@ -25,14 +25,13 @@ function Quickstart() {
 }
 
 const faqs = [
-  ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
-  ['¿Cómo instalo un bloque o conecto mi agente?', 'Cada bloque se instala con un comando de shadcn (npx shadcn@latest add <origen>/r/<bloque>.json) y trae su botón "Copiar para agente". Tu agente puede leer /llms.txt y /r/catalog.json, o conectarse al servidor MCP de solo lectura en /api/mcp (9 herramientas, también por stdio con scripts/mcp-server.mjs). Solo la skill instalable para editores sigue en desarrollo.'],
-  ['¿Qué necesito instalar?', 'React 19 y la librería motion. Algunos bloques propios usan lucide-react para los iconos; cada paquete del registro declara las dependencias exactas que necesita.'],
-  ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques adaptados de otros autores conservan sus avisos MIT, recopilados en /licencias.txt.'],
-  ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
-  ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, además de tema claro y oscuro con variables CSS.'],
+  ['What is Tacto?', `An open-source collection of ${blocks.length} interactive React blocks and a unified spring motion system. Copy the code into your repo and own it—no runtime package to lock you in.`],
+  ['How do I install a block or connect my coding agent?', 'Install any block with one shadcn CLI command (npx shadcn@latest add <origin>/r/<block>.json) or use the "Copy for agent" button on any block page. Coding agents can read /llms.txt and /r/catalog.json, or connect to the read-only MCP server at /api/mcp (9 tools, also over stdio via scripts/mcp-server.mjs).'],
+  ['What dependencies are required?', 'React 19 and motion. Some own blocks also use lucide-react for icons; every registry bundle declares the exact packages it needs and the CLI installs them automatically.'],
+  ['Can I use it in commercial projects?', 'Yes. Tacto is published under the MIT license—use it freely in personal, commercial, and client projects. Third-party adapted blocks keep their MIT notices in /licencias.txt.'],
+  ['Does it respect reduced motion preferences?', 'Yes. Motion runs through a shared configuration that disables transforms and scales whenever the system requests prefers-reduced-motion.'],
+  ['Can I customize how everything moves?', 'Yes. Three presets—Calm, Elastic, and Snappy—plus live stiffness, damping, and mass sliders tune every spring together, alongside light and dark CSS variables.'],
 ]
-
 
 export default function Home() {
   const [faq, setFaq] = useState<number | null>(null)
@@ -40,27 +39,27 @@ export default function Home() {
   return (
     <>
       <section className="hero hero-editorial">
-        <h1 className="display">Bloques de interfaz vivos para agentes de código</h1>
+        <h1 className="display">Living UI blocks for coding agents</h1>
         <div className="hero-side">
           <p className="lead">
-            <b>{blocks.length} componentes React open source</b>, listos para copiar o instalar por CLI y MCP.
+            <b>{blocks.length} open-source React components</b>, ready to copy or install via CLI and MCP.
           </p>
           <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }}>
-            <Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link>
+            <Link to="/blocks" className="btn btn-solid">Explore blocks</Link>
           </motion.div>
         </div>
       </section>
 
       <section className="bleed">
         <Masonry>
-          {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} />)}
+          {shown.map((b) => <BlockCard key={b.slug} block={b} />)}
         </Masonry>
-        <div className="more"><Link to="/bloques" className="btn">Todos los bloques</Link></div>
+        <div className="more"><Link to="/blocks" className="btn">All blocks</Link></div>
         <Quickstart />
       </section>
 
       <section className="faq">
-        <h2>Preguntas</h2>
+        <h2>Questions</h2>
         {faqs.map(([q, a], i) => (
           <div key={q} className="faq-item" data-open={faq === i}>
             <button type="button" aria-expanded={faq === i} onClick={() => { setFaq(faq === i ? null : i) }}>
@@ -71,7 +70,7 @@ export default function Home() {
             </AnimatePresence>
           </div>
         ))}
-        <p className="faq-more">¿Otra duda? Revisa la <Link to="/docs">documentación</Link>.</p>
+        <p className="faq-more">More questions? Check the <Link to="/docs">documentation</Link>.</p>
       </section>
     </>
   )

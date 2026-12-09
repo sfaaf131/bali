@@ -6,7 +6,7 @@ import { play } from '../lib/sound'
 type Props = { max?: number }
 
 export default function TagsInput({ max = 6 }: Props) {
-  const [tags, setTags] = useState(['react', 'motion', 'agentes'])
+  const [tags, setTags] = useState(['react', 'motion', 'agents'])
   const [text, setText] = useState('')
   const shake = useAnimationControls()
   const add = () => {
@@ -20,11 +20,11 @@ export default function TagsInput({ max = 6 }: Props) {
       <AnimatePresence mode="popLayout" initial={false}>
         {tags.map((t) => (
           <motion.span key={t} layout className="tb-tag" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }}>
-            {t}<button aria-label={`Quitar ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
+            {t}<button aria-label={`Remove ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
           </motion.span>
         ))}
       </AnimatePresence>
-      <motion.input layout="position" value={text} placeholder={tags.length >= max ? `Máximo ${max}` : 'Agrega una etiqueta…'} aria-label="Nueva etiqueta" onChange={(e) => setText(e.target.value)}
+      <motion.input layout="position" value={text} placeholder={tags.length >= max ? `Max ${max}` : 'Add a tag…'} aria-label="New tag" onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add() }
           if (e.key === 'Backspace' && !text && tags.length) { play('off'); setTags(tags.slice(0, -1)) }

@@ -17,7 +17,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
   // El foco no sale del diálogo: Tab da la vuelta entre el primer y el último botón.
   const trap = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') return close('Cancelado', 'off')
+    if (e.key === 'Escape') return close('Cancelled', 'off')
     if (e.key !== 'Tab') return
     const f = [...panel.current!.querySelectorAll<HTMLElement>('button')]
     const first = f[0], last = f[f.length - 1]
@@ -26,19 +26,19 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   }
   return (
     <div className="tb-dialog-host">
-      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Borrar rama</button>
-      <small aria-live="polite">{result || 'Abre el diálogo'}</small>
+      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Delete branch</button>
+      <small aria-live="polite">{result || 'Open the dialog'}</small>
       <AnimatePresence>
         {open && (
-          <motion.div className="tb-dialog-veil" initial={{ opacity: 0, backdropFilter: 'blur(0px)' }} animate={{ opacity: 1, backdropFilter: `blur(${blur}px)` }} exit={{ opacity: 0, backdropFilter: 'blur(0px)' }} transition={{ duration: 0.18 }} onPointerDown={(e) => e.target === e.currentTarget && close('Cancelado', 'off')}>
+          <motion.div className="tb-dialog-veil" initial={{ opacity: 0, backdropFilter: 'blur(0px)' }} animate={{ opacity: 1, backdropFilter: `blur(${blur}px)` }} exit={{ opacity: 0, backdropFilter: 'blur(0px)' }} transition={{ duration: 0.18 }} onPointerDown={(e) => e.target === e.currentTarget && close('Cancelled', 'off')}>
             <motion.div ref={panel} className="tb-dialog" role="alertdialog" aria-modal="true" aria-labelledby="tb-dialog-t" aria-describedby="tb-dialog-d" onKeyDown={trap}
               initial={{ opacity: 0, scale: scale / 100, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: scale / 100, y: 8, transition: { duration: 0.12 } }} transition={spring}>
               <span className="tb-dialog-ico"><TriangleAlert size={17} /></span>
-              <strong id="tb-dialog-t">¿Borrar la rama?</strong>
-              <p id="tb-dialog-d">Se eliminará <code>arreglo/sesion</code> con sus 4 commits. No se puede deshacer.</p>
+              <strong id="tb-dialog-t">Delete this branch?</strong>
+              <p id="tb-dialog-d">This will delete <code>fix/session</code> with its 4 commits. It cannot be undone.</p>
               <footer>
-                <button className="tb-btn" data-first onClick={() => close('Cancelado', 'off')}>Cancelar</button>
-                <button className="tb-btn tb-btn-danger" onClick={() => close('Rama borrada', 'success')}>Borrar</button>
+                <button className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
+                <button className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
               </footer>
             </motion.div>
           </motion.div>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { play } from '../lib/sound'
 
 type Props = { speed?: number; trail?: number }
-const lines = ['Desplegando a producción', 'Compilando 214 módulos', 'Todas las pruebas en verde']
+const lines = ['Deploying to production', 'Compiling 214 modules', 'All tests passing']
 const glyphs = '▚▞▙▟▛▜01<>/=+*#'
 
 export default function ScrambleText({ speed = 34, trail = 7 }: Props) {
@@ -24,7 +24,7 @@ function ScrambleLine({ target, speed, trail, onNext }: Required<Props> & { targ
   return (
     <button className="tb-scramble" aria-label={target} onClick={onNext}>
       <span aria-hidden>{text.map((ch, i) => <i key={i} data-done={i < n - trail}>{ch}</i>)}</span>
-      <small>Pulsa para la siguiente línea</small>
+      <small>Click for the next line</small>
     </button>
   )
 }

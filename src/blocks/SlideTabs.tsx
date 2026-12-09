@@ -5,9 +5,9 @@ import { play } from '../lib/sound'
 
 type Props = { travel?: number }
 const tabs = [
-  { id: 'resumen', label: 'Resumen', title: '12 archivos cambiados', body: 'El agente refactorizó el cliente de pagos y agregó 9 pruebas.' },
-  { id: 'diff', label: 'Diff', title: '+248 / −91 líneas', body: 'La mayor parte del cambio está en checkout/session.ts.' },
-  { id: 'pruebas', label: 'Pruebas', title: '86 de 86 pasando', body: 'La suite completa corrió en 41 segundos.' },
+  { id: 'summary', label: 'Summary', title: '12 files changed', body: 'The agent refactored the payments client and added 9 tests.' },
+  { id: 'diff', label: 'Diff', title: '+248 / −91 lines', body: 'Most of the change is in checkout/session.ts.' },
+  { id: 'tests', label: 'Tests', title: '86 of 86 passing', body: 'The full suite ran in 41 seconds.' },
 ]
 
 export default function SlideTabs({ travel = 18 }: Props) {

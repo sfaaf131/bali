@@ -96,7 +96,7 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
     motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
-    recommendedBlocks: ['hold-button', 'magnetic-button', 'rating', 'card-swap', 'asset-swap'],
+    recommendedBlocks: ['hold-button', 'magnetic-button', 'like', 'card-swap', 'asset-swap'],
     avoidPatterns: AVOID,
   },
   lima: {

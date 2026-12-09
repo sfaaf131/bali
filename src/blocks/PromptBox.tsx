@@ -4,9 +4,9 @@ import { ArrowUp, ChevronDown, Paperclip, Square, X } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { replyMs?: number; placeholder?: string }
-const models = ['Rápido', 'Equilibrado', 'Profundo']
+const models = ['Fast', 'Balanced', 'Deep']
 
-export default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo al agente…' }: Props) {
+export default function PromptBox({ replyMs = 2200, placeholder = 'Ask the agent anything…' }: Props) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [model, setModel] = useState(models[1])
@@ -36,8 +36,8 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo 
       <AnimatePresence initial={false}>
         {file && (
           <motion.span className="tb-chip" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
-            informe-ventas.csv
-            <button aria-label="Quitar archivo" onClick={() => setFile(false)}><X size={12} /></button>
+            sales-report.csv
+            <button aria-label="Remove file" onClick={() => setFile(false)}><X size={12} /></button>
           </motion.span>
         )}
       </AnimatePresence>
@@ -45,13 +45,13 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo 
         ref={area}
         rows={1}
         value={text}
-        placeholder={busy ? 'Generando respuesta…' : placeholder}
+        placeholder={busy ? 'Generating response…' : placeholder}
         disabled={busy}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
       />
       <div className="tb-prompt-bar">
-        <button className="tb-icon-btn" aria-label="Adjuntar archivo" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
+        <button className="tb-icon-btn" aria-label="Attach file" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
         <div className="tb-prompt-model">
           <button className="tb-ghost" aria-expanded={menu} onClick={() => setMenu(!menu)}>{model} <ChevronDown size={14} /></button>
           <AnimatePresence>
@@ -66,7 +66,7 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Pídele algo 
         </div>
         <motion.button
           className="tb-send"
-          aria-label={busy ? 'Detener' : 'Enviar'}
+          aria-label={busy ? 'Stop' : 'Send'}
           disabled={!ready}
           animate={{ scale: ready ? 1 : 0.86, opacity: ready ? 1 : 0.4 }}
           whileTap={{ scale: 0.9 }}

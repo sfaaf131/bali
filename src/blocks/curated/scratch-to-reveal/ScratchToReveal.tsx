@@ -22,7 +22,7 @@ export function ScratchToReveal() {
     ctx.fillStyle = 'rgba(0,0,0,0.08)'
     for (let i = 0; i < H; i += 3) ctx.fillRect(0, i, W, 1)
     ctx.fillStyle = '#44464c'; ctx.font = '600 14px system-ui, sans-serif'; ctx.textAlign = 'center'
-    ctx.fillText('Rasca aquí', W / 2, H / 2 + 5)
+    ctx.fillText('Scratch here', W / 2, H / 2 + 5)
   }, [])
   useEffect(() => { paint() }, [paint])
   const scratch = (e: PointerEvent) => {
@@ -43,12 +43,12 @@ export function ScratchToReveal() {
   return (
     <div className="cur-scratch">
       <div className="cur-scratch-card">
-        <span className="cur-scratch-badge">MIT · 100% LIBRE</span>
+        <span className="cur-scratch-badge">MIT · 100% FREE</span>
         <canvas ref={canvas} data-revealed={revealed} aria-hidden onPointerDown={(e) => { drawing.current = true; e.currentTarget.setPointerCapture(e.pointerId); scratch(e) }} onPointerMove={scratch} onPointerUp={() => { drawing.current = false; check() }} onPointerCancel={() => { drawing.current = false }} />
       </div>
       <div className="cur-scratch-actions">
-        {!revealed && <button type="button" onClick={() => setRevealed(true)}>Revelar</button>}
-        <button type="button" onClick={() => { setRevealed(false); paint() }}>Reiniciar</button>
+        {!revealed && <button type="button" onClick={() => setRevealed(true)}>Reveal</button>}
+        <button type="button" onClick={() => { setRevealed(false); paint() }}>Restart</button>
       </div>
     </div>
   )

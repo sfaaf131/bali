@@ -72,9 +72,9 @@ test('stdio server runs a real MCP session', async () => {
 
   const search = JSON.parse(body(await call(s, 'search_components', { query: 'context' })))
   assert.ok(search.results.some((r) => r.slug === 'context-meter'))
-  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 122)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 114)
   assert.equal((await call(s, 'search_components', { limit: 500 })).isError, true)
-  assert.ok(JSON.parse(body(await call(s, 'search_components', { query: 'codigo' }))).results.length >= 2)
+  assert.ok(JSON.parse(body(await call(s, 'search_components', { query: 'code' }))).results.length >= 2)
 
   const component = JSON.parse(body(await call(s, 'get_component', { slug: 'prompt-box' })))
   assert.match(component.install, /^npx shadcn@latest add https?:\/\/.+\/r\/prompt-box\.json$/)
@@ -92,7 +92,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.match(dtcg.color.light.accent.$value.hex, /^#[0-9a-f]{6}$/)
   assert.match(body(await call(s, 'get_design_system', { skin: 'cobalto', format: 'css' })), /--accent: #2f5bff/)
   assert.match(body(await call(s, 'get_design_system', { format: 'tailwind' })), /@theme/)
-  assert.match(body(await call(s, 'get_design_system', { format: 'summary' })), /Resorte elastico/)
+  assert.match(body(await call(s, 'get_design_system', { format: 'summary' })), /Spring elastico/)
   assert.equal((await call(s, 'get_design_system', { skin: 'neon' })).isError, true)
 
   const recipe = JSON.parse(body(await call(s, 'get_layout_recipe', { recipeId: 'agent-console' })))
@@ -139,7 +139,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.deepEqual(list.map((r) => r.uri), ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima'])
   const catalog = (await s.send('resources/read', { uri: 'tacto://catalog' })).result.contents[0]
   assert.equal(catalog.mimeType, 'application/json')
-  assert.equal(JSON.parse(catalog.text).total, 122)
+  assert.equal(JSON.parse(catalog.text).total, 114)
   assert.equal((await s.send('resources/read', { uri: 'tacto://llms' })).result.contents[0].mimeType, 'text/markdown')
   assert.equal(JSON.parse((await s.send('resources/read', { uri: 'tacto://dna/tacto' })).result.contents[0].text).$extensions['dev.tacto'].id, 'tacto')
   assert.equal((await s.send('resources/read', { uri: 'tacto://secreto' })).error.code, -32002)
@@ -182,7 +182,7 @@ test('stdio server rejects hostile or oversized lines without crashing', async (
     const oversized = await new Promise((resolve, reject) => {
       const started = Date.now()
       const tick = () => {
-        const line = s.lines.map((l) => { try { return JSON.parse(l) } catch { return null } }).find((m) => m?.error?.message === 'El mensaje supera los 32 KB.')
+        const line = s.lines.map((l) => { try { return JSON.parse(l) } catch { return null } }).find((m) => m?.error?.message === 'Message exceeds 32 KB limit.')
         if (line) return resolve(line)
         if (Date.now() - started > 5000) return reject(new Error('sin respuesta para la línea grande'))
         setTimeout(tick, 10)
@@ -434,7 +434,7 @@ test('both endpoints reject simple-request CSRF and prototype pollution', async 
     for (const body of ['{"__proto__":{"polluted":true}}', '{"params":{"constructor":{}}}', '{"a":[{"b":{"prototype":1}}]}', '{"action":"capabilities","__proto__":null}']) {
       const res = await send({}, body)
       assert.equal(res.status, 400, `${name} ${body}`)
-      assert.match((await res.text()), /Claves no permitidas en el cuerpo JSON\./)
+      assert.match((await res.text()), /Disallowed keys in JSON body\./)
     }
     const res = await send({}, ping)
     assert.equal(({}).polluted, undefined)

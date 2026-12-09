@@ -10,7 +10,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
-[data-theme='oscuro'] {
+[data-theme='oscuro'], [data-theme='dark'] {
   --bg: #000000; --surface: #1b1b1e; --panel: #121213; --sunken: #222226; --card: #121213; --ink: #ffffff; --muted: #98989f;
   --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.17); --accent: #ff6a35; --accent-ink: #17160f; --ok: #3ccf8a; --bad: #ff6b63;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -14px rgb(0 0 0 / 0.7);
@@ -69,7 +69,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .full { width: 100%; }
 .ico { display: inline-flex; }
 .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font: 500 11px var(--mono); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
-.tag[data-tier='gratis'] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.tag[data-tier='free'] { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
 .tag[data-tier='pro'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .tag[data-tier='soon'] { border-style: dashed; }
 
@@ -132,8 +132,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .field input { border: 0; outline: 0; background: none; width: 150px; font-size: 14px; color: var(--ink); }
 
 /* tarjetas */
-.masonry { columns: 3 320px; column-gap: 18px; }
-.masonry > div { break-inside: avoid; margin-bottom: 18px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; transition: border-color 0.2s, box-shadow 0.25s; }
 .card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
 .card-stage { min-height: 210px; display: grid; place-items: center; padding: 34px 22px; }
@@ -227,7 +225,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } 
 }
 
-.masonry[data-wide='true'] { columns: 2 460px; }
 .card[data-wide='true'] .card-stage { padding: 14px; background: var(--bg); }
 .page-wait { min-height: 100vh; }
 

@@ -25,13 +25,13 @@ export function PowerOffSlide() {
     <div className="cur-power">
       <div className="cur-power-track" data-off={off}>
         <motion.span className="cur-power-fill" style={{ width: fill }} aria-hidden />
-        <motion.span className="cur-power-label" style={{ opacity: labelOpacity }} aria-hidden>Deslizar para apagar</motion.span>
-        {off && <span className="cur-power-done" role="status">Apagado</span>}
-        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Dispositivo apagado' : 'Deslizar para apagar. Pulsa Intro o flecha derecha para confirmar'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
+        <motion.span className="cur-power-label" style={{ opacity: labelOpacity }} aria-hidden>Slide to power off</motion.span>
+        {off && <span className="cur-power-done" role="status">Powered off</span>}
+        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Device powered off' : 'Slide to power off. Press Enter or ArrowRight to confirm'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
           <Power size={20} aria-hidden />
         </motion.button>
       </div>
-      <button type="button" className="cur-power-reset" onClick={reset} disabled={!off}>Reiniciar</button>
+      <button type="button" className="cur-power-reset" onClick={reset} disabled={!off}>Restart</button>
     </div>
   )
 }

@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react'
 
 type Props = { seconds?: number; gap?: number }
 const rows = [
-  ['Resortes', 'Sonido', 'Teclado', 'Tema oscuro', 'Prompts', 'Registro', 'TypeScript'],
-  ['Agentes', 'Streaming', 'Gráficos', 'Fondos', 'Formularios', 'Accesible', 'Sin runtime'],
+  ['Springs', 'Sound', 'Keyboard', 'Dark mode', 'Prompts', 'Registry', 'TypeScript'],
+  ['Agents', 'Streaming', 'Charts', 'Backgrounds', 'Forms', 'Accessible', 'No runtime'],
 ]
 
 export default function Marquee({ seconds = 22, gap = 10 }: Props) {

@@ -32,7 +32,7 @@ for (let i = 0; i < slugs.length; i += 20) {
     await page.waitForFunction(() => (document.querySelector('.stage-frame > div')?.children.length ?? 0) > 0, null, { timeout: 3000 }).catch(() => {})
     await page.waitForTimeout(450)
     const dom = await page.evaluate(() => ({
-      alert: document.body.textContent.includes('No se pudo cargar la vista previa.'),
+      alert: document.body.textContent.includes('Could not load preview.'),
       empty: (document.querySelector('.stage-frame > div')?.children.length ?? 0) === 0,
       images: [...document.querySelectorAll('.stage img')].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
       overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -62,16 +62,16 @@ async function scenario(name, run, { viewport = { width: 1440, height: 900 }, in
 const cards = (page) => page.locator('.masonry .card').count()
 
 await scenario('catalog search', async (page) => {
-  await page.goto(`${base}/bloques?q=codigo`)
+  await page.goto(`${base}/blocks?q=code`)
   await page.waitForSelector('.catalog-status')
   const names = await page.locator('.masonry a[aria-label]').evaluateAll((e) => e.map((a) => a.getAttribute('aria-label')))
-  check('catalog search', names.includes('Abrir Código de un solo uso') && names.includes('Abrir Bloque de código'), `accent search results: ${names}`)
+  check('catalog search', names.includes('Open One-time code') && names.includes('Open Code block'), `search results: ${names}`)
   await page.click('.field-clear')
   await page.waitForTimeout(600)
   check('catalog search', (await cards(page)) === slugs.length, 'clear did not restore all blocks')
   await page.fill('.field input', 'zzznomatch')
   await page.waitForSelector('.empty-state')
-  await page.click('text=Limpiar filtros')
+  await page.click('text=Clear filters')
   await page.waitForTimeout(600)
   check('catalog search', (await cards(page)) === slugs.length, 'reset did not restore all blocks')
 })
@@ -83,10 +83,10 @@ await scenario('palette', async (page) => {
   await page.keyboard.press('Control+k')
   await page.waitForSelector('.palette')
   await page.waitForFunction(() => document.activeElement?.closest('.palette'))
-  await page.keyboard.type('codigo')
+  await page.keyboard.type('code')
   await page.waitForSelector('.palette [role="option"]')
   const paletteHits = await page.evaluate(() => [...document.querySelectorAll('.palette [role="option"]')].map((el) => el.textContent ?? ''))
-  check('palette', paletteHits.some((n) => n.includes('Código de un solo uso')) && paletteHits.some((n) => n.includes('Bloque de código')), `codigo search: ${paletteHits.slice(0, 4).join(' | ')}`)
+  check('palette', paletteHits.some((n) => n.includes('One-time code')) && paletteHits.some((n) => n.includes('Code block')), `code search: ${paletteHits.slice(0, 4).join(' | ')}`)
   await page.keyboard.press('Escape')
   await page.waitForSelector('.palette', { state: 'detached' })
   check('palette', await page.evaluate(() => document.activeElement?.classList.contains('search')), 'focus not restored to the search button')
@@ -107,7 +107,7 @@ await scenario('corrupted storage', async (page) => {
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
 for (const theme of ['claro', 'oscuro']) {
-  for (const route of ['/', '/bloques', '/b/prompt-box', '/b/context-meter', '/docs']) {
+  for (const route of ['/', '/blocks', '/b/prompt-box', '/b/context-meter', '/docs', '/changelog']) {
     await scenario(`axe ${theme} ${route}`, async (page) => {
       await page.goto(`${base}${route}`)
       await page.waitForLoadState('networkidle')

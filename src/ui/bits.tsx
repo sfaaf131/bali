@@ -5,11 +5,11 @@ import { FEELS, useFeel, type FeelName } from '../lib/feel'
 import { onRovingKey } from './roving'
 import { play } from '../lib/sound'
 
-export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
+export function CopyButton({ text, label = 'Copy', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(reset.current), [])
-  const message = status === 'copied' ? 'Copiado' : status === 'failed' ? 'No se pudo copiar' : label || (name ? `Copiar comando de ${name}` : 'Copiar comando')
+  const message = status === 'copied' ? 'Copied' : status === 'failed' ? 'Failed to copy' : label || (name ? `Copy command for ${name}` : 'Copy command')
   const copy = async () => {
     if (disabled) return
     clearTimeout(reset.current)
@@ -49,7 +49,7 @@ export function Command({ children }: { children: string }) {
 export function FeelPicker({ id = 'feel' }: { id?: string }) {
   const { feel, setFeel, customSpring } = useFeel()
   return (
-    <div className="seg" role="radiogroup" aria-label="Estilo de movimiento">
+    <div className="seg" role="radiogroup" aria-label="Motion preset">
       {(Object.keys(FEELS) as FeelName[]).map((f) => (
         <button type="button" key={f} role="radio" aria-checked={!customSpring && feel === f} tabIndex={feel === f ? 0 : -1} className="seg-item" onClick={() => { setFeel(f); play('tick') }} onKeyDown={(e) => onRovingKey(e, Object.keys(FEELS) as FeelName[], feel, (next) => { setFeel(next); play('tick') })}>
           {!customSpring && feel === f && <motion.span layoutId={`${id}-seg`} className="seg-pill" />}
@@ -59,4 +59,3 @@ export function FeelPicker({ id = 'feel' }: { id?: string }) {
     </div>
   )
 }
-

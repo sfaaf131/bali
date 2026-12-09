@@ -6,9 +6,9 @@ import { play } from '../lib/sound'
 
 type Props = { travel?: number }
 const versions = [
-  'Separa los reintentos en un módulo y deja el cliente solo con la llamada.',
-  'Mantén un solo archivo, pero extrae la espera a una constante con nombre.',
-  'Usa una cola: cada reintento es un trabajo con su propio límite de tiempo.',
+  'Split the retries into a module and leave the client with only the call.',
+  'Keep a single file, but extract the timeout into a named constant.',
+  'Use a queue: each retry is a job with its own time limit.',
 ]
 
 export default function ResponsePager({ travel = 24 }: Props) {
@@ -23,10 +23,10 @@ export default function ResponsePager({ travel = 24 }: Props) {
           <motion.p key={i} custom={dir} variants={{ in: (d: number) => ({ x: d * travel, opacity: 0 }), on: { x: 0, opacity: 1 }, out: (d: number) => ({ x: d * -travel, opacity: 0 }) }} initial="in" animate="on" exit="out" transition={spring}>{versions[i]}</motion.p>
         </AnimatePresence>
       </motion.div>
-      <div className="tb-pager-nav" role="group" aria-label="Versiones de la respuesta">
-        <button aria-label="Versión anterior" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
+      <div className="tb-pager-nav" role="group" aria-label="Response versions">
+        <button aria-label="Previous version" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
         <span aria-live="polite">{i + 1} / {versions.length}</span>
-        <button aria-label="Versión siguiente" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
+        <button aria-label="Next version" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
         <span className="tb-pager-dots" aria-hidden>{versions.map((_, n) => <i key={n} data-on={n === i} />)}</span>
       </div>
     </div>

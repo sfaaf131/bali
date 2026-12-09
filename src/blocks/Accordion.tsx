@@ -5,9 +5,9 @@ import { play } from '../lib/sound'
 
 type Props = { rise?: number }
 const items = [
-  ['¿Qué puede ejecutar el agente?', 'Solo los comandos de la lista permitida. Todo lo demás pide aprobación.'],
-  ['¿Dónde se guardan los cambios?', 'En una rama aparte. Nada llega a main sin un pull request.'],
-  ['¿Puedo detenerlo a mitad de tarea?', 'Sí. Detener conserva lo hecho y deja el plan donde quedó.'],
+  ['What can the agent run?', 'Only the commands on the allow list. Everything else asks for approval.'],
+  ['Where are the changes saved?', 'On a separate branch. Nothing reaches main without a pull request.'],
+  ['Can I stop it mid-task?', 'Yes. Stopping keeps what is done and leaves the plan where it stopped.'],
 ]
 
 export default function Accordion({ rise = 8 }: Props) {

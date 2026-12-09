@@ -23,12 +23,12 @@ export function PriceFlow() {
   return (
     <div className="cur-pf">
       <div className="cur-pf-switch">
-        <span data-on={!yearly}>Mensual</span>
-        <button type="button" role="switch" aria-checked={yearly} aria-label="Facturación anual" onClick={toggle}><i /></button>
-        <span data-on={yearly}>Anual</span>
+        <span data-on={!yearly}>Monthly</span>
+        <button type="button" role="switch" aria-checked={yearly} aria-label="Yearly billing" onClick={toggle}><i /></button>
+        <span data-on={yearly}>Yearly</span>
       </div>
-      <p className="cur-pf-price" aria-live="polite"><span className="cur-pf-cur" aria-hidden>$</span><Digit value={text[0]} direction={dir} /><Digit value={text[1]} direction={dir} /><small>/mes</small><span className="cur-pf-sr">{`${price} dólares al mes`}</span></p>
-      <span className="cur-pf-badge" data-show={yearly}>Ahorras 17 %</span>
+      <p className="cur-pf-price" aria-live="polite"><span className="cur-pf-cur" aria-hidden>$</span><Digit value={text[0]} direction={dir} /><Digit value={text[1]} direction={dir} /><small>/mo</small><span className="cur-pf-sr">{`${price} dollars per month`}</span></p>
+      <span className="cur-pf-badge" data-show={yearly}>Save 17%</span>
     </div>
   )
 }

@@ -5,10 +5,10 @@ import { play } from '../lib/sound'
 
 type Props = { stagger?: number }
 const events = [
-  { Icon: GitCommitHorizontal, title: 'Commit: limpia la caché al renovar', time: '10:02' },
-  { Icon: Check, title: 'Pruebas: 148 pasan', time: '10:04' },
-  { Icon: GitPullRequest, title: 'Pull request abierto', time: '10:05' },
-  { Icon: Rocket, title: 'Desplegado en producción', time: '10:19' },
+  { Icon: GitCommitHorizontal, title: 'Commit: clear cache on renew', time: '10:02' },
+  { Icon: Check, title: 'Tests: 148 passing', time: '10:04' },
+  { Icon: GitPullRequest, title: 'Pull request opened', time: '10:05' },
+  { Icon: Rocket, title: 'Deployed to production', time: '10:19' },
 ]
 
 export default function Timeline({ stagger = 220 }: Props) {
@@ -25,7 +25,7 @@ export default function Timeline({ stagger = 220 }: Props) {
           </li>
         ))}
       </ol>
-      <button className="tb-icon-btn" aria-label="Repetir" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button className="tb-icon-btn" aria-label="Replay" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </div>
   )
 }

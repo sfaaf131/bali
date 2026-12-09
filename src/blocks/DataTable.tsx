@@ -6,15 +6,15 @@ import { play } from '../lib/sound'
 type Props = { rows?: number }
 type Row = { model: string; calls: number; cost: number; ms: number }
 const all: Row[] = [
-  { model: 'rápido-mini', calls: 9412, cost: 3.1, ms: 240 }, { model: 'equilibrado', calls: 4180, cost: 18.4, ms: 610 },
-  { model: 'profundo', calls: 902, cost: 41.7, ms: 1840 }, { model: 'visión', calls: 1276, cost: 9.8, ms: 930 },
-  { model: 'embeddings', calls: 22031, cost: 1.2, ms: 85 }, { model: 'voz', calls: 318, cost: 6.4, ms: 720 },
+  { model: 'swift-mini', calls: 9412, cost: 3.1, ms: 240 }, { model: 'balanced', calls: 4180, cost: 18.4, ms: 610 },
+  { model: 'deep', calls: 902, cost: 41.7, ms: 1840 }, { model: 'vision', calls: 1276, cost: 9.8, ms: 930 },
+  { model: 'embeddings', calls: 22031, cost: 1.2, ms: 85 }, { model: 'voice', calls: 318, cost: 6.4, ms: 720 },
 ]
 const cols: { key: keyof Row; label: string; fmt: (v: never) => string }[] = [
-  { key: 'model', label: 'Modelo', fmt: (v: string) => v },
-  { key: 'calls', label: 'Llamadas', fmt: (v: number) => v.toLocaleString('es') },
-  { key: 'cost', label: 'Costo', fmt: (v: number) => `$${v.toFixed(1)}` },
-  { key: 'ms', label: 'Latencia', fmt: (v: number) => `${v} ms` },
+  { key: 'model', label: 'Model', fmt: (v: string) => v },
+  { key: 'calls', label: 'Calls', fmt: (v: number) => v.toLocaleString('en-US') },
+  { key: 'cost', label: 'Cost', fmt: (v: number) => `$${v.toFixed(1)}` },
+  { key: 'ms', label: 'Latency', fmt: (v: number) => `${v} ms` },
 ]
 
 export default function DataTable({ rows = 5 }: Props) {

@@ -4,10 +4,10 @@ import { play } from '../lib/sound'
 
 type Props = { overlap?: number }
 const sources = [
-  { site: 'docs.ejemplo.dev', title: 'Tiempos de espera del cliente de pagos', hue: 18 },
-  { site: 'github.com', title: 'Issue 482: la sesión expira antes del banco', hue: 220 },
-  { site: 'blog.ejemplo.dev', title: 'Reintentos con respaldo exponencial', hue: 150 },
-  { site: 'rfc.ejemplo.org', title: 'Idempotencia en peticiones de cobro', hue: 280 },
+  { site: 'docs.example.dev', title: 'Payment client timeouts', hue: 18 },
+  { site: 'github.com', title: 'Issue 482: session expires before the bank', hue: 220 },
+  { site: 'blog.example.dev', title: 'Retries with exponential backoff', hue: 150 },
+  { site: 'rfc.example.org', title: 'Idempotency in charge requests', hue: 280 },
 ]
 
 export default function Sources({ overlap = 9 }: Props) {
@@ -18,7 +18,7 @@ export default function Sources({ overlap = 9 }: Props) {
         <span className="tb-sources-dots">
           {sources.map((s, i) => <motion.i key={s.site} animate={{ marginLeft: i === 0 ? 0 : open ? 4 : -overlap }} style={{ background: `oklch(0.7 0.15 ${s.hue})`, zIndex: sources.length - i }}>{s.site[0].toUpperCase()}</motion.i>)}
         </span>
-        {sources.length} fuentes
+        {sources.length} sources
       </motion.button>
       <AnimatePresence initial={false}>
         {open && (

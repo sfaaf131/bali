@@ -4,7 +4,7 @@ import { CornerDownLeft, X } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { stagger?: number }
-const ideas = ['Explica este error', 'Escribe las pruebas', 'Resume el pull request', 'Busca código duplicado', 'Mejora los nombres']
+const ideas = ['Explain this error', 'Write the tests', 'Summarize the pull request', 'Find duplicated code', 'Improve the naming']
 
 export default function Suggestions({ stagger = 60 }: Props) {
   const [picked, setPicked] = useState<string | null>(null)

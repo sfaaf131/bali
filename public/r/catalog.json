@@ -2,13 +2,13 @@
   "name": "tacto",
   "version": "2.0.0",
   "homepage": "https://bali-six-ebon.vercel.app",
-  "total": 122,
+  "total": 114,
   "items": [
     {
       "slug": "accordion",
-      "name": "Acordeón",
-      "description": "Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.",
-      "category": "Navegación",
+      "name": "Accordion",
+      "description": "A list of questions where only one is open and the content rises as it appears.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -22,7 +22,7 @@
       "controls": [
         {
           "key": "rise",
-          "label": "Recorrido del texto",
+          "label": "Text travel",
           "min": 0,
           "max": 24,
           "step": 1,
@@ -34,17 +34,17 @@
         "on",
         "off"
       ],
-      "use": "Preguntas frecuentes y ajustes agrupados.",
-      "avoid": "Contenido que el usuario debe comparar.",
-      "motion": "La altura anima con el resorte global y el signo más rota 45° hasta ser una equis.",
-      "a11y": "Botones con aria-expanded.",
-      "ai": "No anides acordeones."
+      "use": "FAQs and grouped settings.",
+      "avoid": "Content the user needs to compare.",
+      "motion": "The height animates with the global spring and the plus sign rotates 45° into a cross.",
+      "a11y": "Buttons with aria-expanded.",
+      "ai": "Do not nest accordions."
     },
     {
       "slug": "activity-pill",
-      "name": "Píldora de actividad",
-      "description": "Píldora que se transforma entre reposo, trabajo en curso y terminado.",
-      "category": "Navegación",
+      "name": "Activity pill",
+      "description": "A pill that morphs between idle, working and done.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -58,7 +58,7 @@
       "controls": [
         {
           "key": "workMs",
-          "label": "Duración del trabajo",
+          "label": "Work duration",
           "min": 800,
           "max": 8000,
           "step": 100,
@@ -71,17 +71,17 @@
         "success",
         "off"
       ],
-      "use": "Estado global del agente en la barra superior.",
-      "avoid": "Notificaciones que requieren una decisión.",
-      "motion": "El contenedor cambia de tamaño con layout y el contenido cruza con 4 px de desenfoque en 200 ms.",
-      "a11y": "aria-live anuncia cada estado.",
-      "ai": "Un solo proceso a la vez; para varios usa una lista."
+      "use": "Global agent status in the top bar.",
+      "avoid": "Notifications that require a decision.",
+      "motion": "The container resizes with layout and the content crossfades with 4 px of blur over 200 ms.",
+      "a11y": "aria-live announces each state.",
+      "ai": "One process at a time; for several use a list."
     },
     {
       "slug": "agent-steps",
-      "name": "Pasos del agente",
-      "description": "Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.",
-      "category": "Agentes",
+      "name": "Agent steps",
+      "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -95,7 +95,7 @@
       "controls": [
         {
           "key": "stepMs",
-          "label": "Tiempo por paso",
+          "label": "Time per step",
           "min": 300,
           "max": 3000,
           "step": 100,
@@ -107,17 +107,17 @@
         "tick",
         "success"
       ],
-      "use": "Tareas largas con varias etapas visibles.",
-      "avoid": "Operaciones de menos de dos segundos.",
-      "motion": "El check se dibuja con pathLength en 300 ms. La barra de avance usa el resorte global. Los pasos pendientes bajan a 45% de opacidad.",
-      "a11y": "Lista ordenada nativa. El contador \"2/5\" acompaña a la barra para no depender de ella.",
-      "ai": "Sustituye el intervalo por los eventos reales del agente y mantén `at` como único estado."
+      "use": "Long tasks with several visible stages.",
+      "avoid": "Operations under two seconds.",
+      "motion": "The check draws itself with pathLength in 300 ms. The progress bar uses the global spring. Pending steps drop to 45% opacity.",
+      "a11y": "Native ordered list. The \"2/5\" counter accompanies the bar so nothing depends on it alone.",
+      "ai": "Replace the interval with real agent events and keep `at` as the only state."
     },
     {
       "slug": "alert-banner",
-      "name": "Aviso en línea",
-      "description": "Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.",
-      "category": "Respuesta",
+      "name": "Inline alert",
+      "description": "An alert with three tones that swaps in place and can be dismissed.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -131,7 +131,7 @@
       "controls": [
         {
           "key": "rise",
-          "label": "Desplazamiento",
+          "label": "Travel",
           "min": 0,
           "max": 30,
           "step": 1,
@@ -145,58 +145,17 @@
         "error",
         "off"
       ],
-      "use": "Estados de la página: guardado, sin conexión, versión nueva.",
-      "avoid": "Mensajes que requieren decisión: usa un diálogo.",
-      "motion": "El aviso entra desde arriba y el anterior sale hacia abajo con popLayout y el resorte global.",
-      "a11y": "El tono de error usa role=\"alert\"; los demás role=\"status\". El icono acompaña al color.",
-      "ai": "Un aviso a la vez; para varios usa los avisos apilados."
-    },
-    {
-      "slug": "aurora",
-      "name": "Aurora",
-      "description": "Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.",
-      "category": "Fondos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/aurora.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/aurora",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "seconds",
-          "label": "Duración del ciclo",
-          "min": 4,
-          "max": 40,
-          "step": 1,
-          "value": 14,
-          "unit": "s"
-        },
-        {
-          "key": "blur",
-          "label": "Desenfoque",
-          "min": 10,
-          "max": 90,
-          "step": 2,
-          "value": 46,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Tarjetas de precio, portadas y fondos de modal.",
-      "avoid": "Superficies donde el contraste del texto ya es justo.",
-      "motion": "Tres elementos se trasladan y escalan en bucles de distinta duración. No usa JavaScript.",
-      "a11y": "Decorativo. La animación se detiene con prefers-reduced-motion.",
-      "ai": "Los colores salen de --accent con color-mix; cambia el acento y cambia la aurora."
+      "use": "Page states: saved, offline, new version.",
+      "avoid": "Messages that require a decision: use a dialog.",
+      "motion": "The alert enters from above and the previous one exits downward with popLayout and the global spring.",
+      "a11y": "The error tone uses role=\"alert\"; the others role=\"status\". The icon accompanies the color.",
+      "ai": "One alert at a time; for several use the toast stack."
     },
     {
       "slug": "bar-chart",
-      "name": "Barras animadas",
-      "description": "Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.",
-      "category": "Datos",
+      "name": "Animated bars",
+      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -210,7 +169,7 @@
       "controls": [
         {
           "key": "bars",
-          "label": "Barras",
+          "label": "Bars",
           "min": 4,
           "max": 12,
           "step": 1,
@@ -218,7 +177,7 @@
         },
         {
           "key": "round",
-          "label": "Redondeo",
+          "label": "Rounding",
           "min": 0,
           "max": 14,
           "step": 1,
@@ -230,17 +189,17 @@
         "tick",
         "whoosh"
       ],
-      "use": "Series cortas: días, semanas, categorías.",
-      "avoid": "Más de 12 valores.",
-      "motion": "Cada barra anima su altura con el resorte global y 30 ms de retraso respecto a la anterior.",
-      "a11y": "El contenedor es role=\"img\" con descripción; el valor activo se muestra como texto.",
-      "ai": "Normaliza tus datos a porcentaje de la altura. La barra activa por defecto es el máximo."
+      "use": "Short series: days, weeks, categories.",
+      "avoid": "More than 12 values.",
+      "motion": "Each bar animates its height with the global spring and a 30 ms delay after the previous one.",
+      "a11y": "The container is role=\"img\" with a description; the active value is shown as text.",
+      "ai": "Normalize your data to a percentage of the height. The default active bar is the maximum."
     },
     {
       "slug": "chat-thread",
-      "name": "Hilo de chat",
-      "description": "Conversación completa: escribe, envía y la respuesta llega palabra por palabra.",
-      "category": "Agentes",
+      "name": "Chat thread",
+      "description": "A full conversation: type, send and the reply arrives word by word.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -254,7 +213,7 @@
       "controls": [
         {
           "key": "thinkMs",
-          "label": "Espera antes de responder",
+          "label": "Think time",
           "min": 200,
           "max": 3000,
           "step": 100,
@@ -263,7 +222,7 @@
         },
         {
           "key": "wordMs",
-          "label": "Ritmo por palabra",
+          "label": "Pace per word",
           "min": 15,
           "max": 150,
           "step": 5,
@@ -275,17 +234,17 @@
         "send",
         "pop"
       ],
-      "use": "Asistentes y paneles de agente.",
-      "avoid": "Comentarios o foros con hilos anidados.",
-      "motion": "Cada burbuja crece desde la esquina de quien habla. La lista baja sola hasta el último mensaje.",
-      "a11y": "La lista es un role=\"log\" con aria-live; el formulario envía con Enter.",
-      "ai": "Reemplaza `answers` por tu flujo de streaming y conserva los `id` estables."
+      "use": "Assistants and agent panels.",
+      "avoid": "Comments or forums with nested threads.",
+      "motion": "Each bubble grows from the speaker's corner. The list scrolls itself to the latest message.",
+      "a11y": "The list is a role=\"log\" with aria-live; the form submits with Enter.",
+      "ai": "Replace `answers` with your streaming flow and keep the `id`s stable."
     },
     {
       "slug": "code-block",
-      "name": "Bloque de código",
-      "description": "Código con pestañas por archivo, líneas destacadas y botón de copiar.",
-      "category": "Agentes",
+      "name": "Code block",
+      "description": "Code with per-file tabs, highlighted lines and a copy button.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -299,7 +258,7 @@
       "controls": [
         {
           "key": "holdMs",
-          "label": "Tiempo de confirmación",
+          "label": "Confirmation time",
           "min": 600,
           "max": 3000,
           "step": 100,
@@ -311,17 +270,17 @@
         "tick",
         "pop"
       ],
-      "use": "Respuestas con uno o varios archivos.",
-      "avoid": "Diffs: usa la revisión de cambios.",
-      "motion": "El subrayado de la pestaña viaja con layoutId. El código cambia con un fundido de 140 ms.",
-      "a11y": "Pestañas con role=\"tab\"; los números de línea no se seleccionan al copiar.",
-      "ai": "El coloreado es mínimo a propósito: cámbialo por tu resaltador si lo necesitas."
+      "use": "Answers with one or several files.",
+      "avoid": "Diffs: use the change review.",
+      "motion": "The tab underline travels with layoutId. The code swaps with a 140 ms fade.",
+      "a11y": "Tabs with role=\"tab\"; line numbers are not selected when copying.",
+      "ai": "The coloring is minimal on purpose: swap in your highlighter if you need it."
     },
     {
       "slug": "combobox",
-      "name": "Buscador con lista",
-      "description": "Campo que filtra una lista mientras escribes, con teclado y estado sin resultados.",
-      "category": "Entradas",
+      "name": "Combobox",
+      "description": "A field that filters a list as you type, with keyboard support and an empty state.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -335,7 +294,7 @@
       "controls": [
         {
           "key": "rows",
-          "label": "Filas visibles",
+          "label": "Visible rows",
           "min": 2,
           "max": 7,
           "step": 1,
@@ -346,17 +305,17 @@
         "tick",
         "pop"
       ],
-      "use": "Elegir entre muchas opciones conocidas.",
-      "avoid": "Menos de cinco opciones: usa un selector simple.",
-      "motion": "La lista baja 6 px al abrir; las filas se reacomodan con layout al filtrar.",
-      "a11y": "role=\"combobox\" con aria-expanded y aria-controls; flechas, Enter y Escape.",
-      "ai": "Filtra en el servidor si hay más de unos cientos de opciones."
+      "use": "Choosing among many known options.",
+      "avoid": "Fewer than five options: use a simple picker.",
+      "motion": "The list drops 6 px when opened; rows rearrange with layout when filtering.",
+      "a11y": "role=\"combobox\" with aria-expanded and aria-controls; arrows, Enter and Escape.",
+      "ai": "Filter on the server beyond a few hundred options."
     },
     {
       "slug": "confetti",
-      "name": "Confeti",
-      "description": "Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.",
-      "category": "Respuesta",
+      "name": "Confetti",
+      "description": "A canvas confetti burst with gravity, spin and fade.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -370,7 +329,7 @@
       "controls": [
         {
           "key": "pieces",
-          "label": "Piezas",
+          "label": "Pieces",
           "min": 20,
           "max": 200,
           "step": 10,
@@ -378,7 +337,7 @@
         },
         {
           "key": "power",
-          "label": "Fuerza",
+          "label": "Power",
           "min": 4,
           "max": 16,
           "step": 1,
@@ -388,17 +347,17 @@
       "sounds": [
         "success"
       ],
-      "use": "Hitos reales: primera tarea, pago completado.",
-      "avoid": "Acciones frecuentes o estados de error.",
-      "motion": "Cada pieza sale en abanico hacia arriba, cae con gravedad 0.32 y se desvanece. El bucle se detiene solo.",
-      "a11y": "El canvas es decorativo (aria-hidden). Con movimiento reducido solo suena.",
-      "ai": "Dispara una sola vez por logro; los colores salen de las variables del tema."
+      "use": "Real milestones: first task, payment completed.",
+      "avoid": "Frequent actions or error states.",
+      "motion": "Each piece fans upward, falls with gravity 0.32 and fades. The loop stops on its own.",
+      "a11y": "The canvas is decorative (aria-hidden). With reduced motion it only sounds.",
+      "ai": "Fire once per achievement; colors come from the theme variables."
     },
     {
       "slug": "copy-field",
-      "name": "Campo para copiar",
-      "description": "Comando con botón de copiar que confirma con un check y una etiqueta flotante.",
-      "category": "Respuesta",
+      "name": "Copy field",
+      "description": "A command with a copy button that confirms with a check and a floating label.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -412,7 +371,7 @@
       "controls": [
         {
           "key": "holdMs",
-          "label": "Tiempo de confirmación",
+          "label": "Confirmation time",
           "min": 600,
           "max": 3000,
           "step": 100,
@@ -423,59 +382,17 @@
       "sounds": [
         "pop"
       ],
-      "use": "Comandos de instalación, claves y enlaces.",
-      "avoid": "Texto largo que el usuario necesita leer completo.",
-      "motion": "El icono cambia con escala 0.4→1 en 140 ms. La etiqueta sube 6 px y el borde pasa a verde.",
-      "a11y": "Todo el campo es un botón; su etiqueta cambia a \"Copiado\".",
-      "ai": "Cambia `command`; no quites el catch de clipboard, falla en contextos sin permiso."
-    },
-    {
-      "slug": "count-ticker",
-      "name": "Contador rodante",
-      "description": "Número donde cada dígito rueda en su propia columna hasta el nuevo valor.",
-      "category": "Respuesta",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/count-ticker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/count-ticker",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "start",
-          "label": "Valor",
-          "min": 0,
-          "max": 999999,
-          "step": 1,
-          "value": 48215
-        },
-        {
-          "key": "step",
-          "label": "Paso",
-          "min": 1,
-          "max": 20000,
-          "step": 1,
-          "value": 1379
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Métricas, precios y saldos que cambian en vivo.",
-      "avoid": "Valores que cambian varias veces por segundo.",
-      "motion": "Cada columna es un carrete de 0 a 9 que se desplaza en Y con el resorte global. Usa cifras tabulares para que el ancho no salte.",
-      "a11y": "El valor completo va en aria-label y la región es aria-live.",
-      "ai": "Formatea con el locale del usuario antes de dividir en caracteres."
+      "use": "Install commands, keys and links.",
+      "avoid": "Long text the user needs to read in full.",
+      "motion": "The icon swaps with scale 0.4→1 in 140 ms. The label rises 6 px and the border turns green.",
+      "a11y": "The whole field is a button; its label changes to \"Copied\".",
+      "ai": "Change `command`; do not remove the clipboard catch, it fails without permission."
     },
     {
       "slug": "data-table",
-      "name": "Tabla ordenable",
-      "description": "Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.",
-      "category": "Datos",
+      "name": "Sortable table",
+      "description": "A table whose rows slide to their new position when the sort changes.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -489,7 +406,7 @@
       "controls": [
         {
           "key": "rows",
-          "label": "Filas",
+          "label": "Rows",
           "min": 2,
           "max": 6,
           "step": 1,
@@ -499,17 +416,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Tablas cortas de comparación.",
-      "avoid": "Datos paginados o virtualizados.",
-      "motion": "Las filas usan layout: cada una viaja a su nuevo sitio con el resorte global. La flecha rota 180°.",
-      "a11y": "Los encabezados son botones con aria-sort.",
-      "ai": "Para más de 50 filas quita layout y ordena sin animación."
+      "use": "Short comparison tables.",
+      "avoid": "Paginated or virtualized data.",
+      "motion": "Rows use layout: each travels to its new spot with the global spring. The arrow rotates 180°.",
+      "a11y": "Headers are buttons with aria-sort.",
+      "ai": "For more than 50 rows drop layout and sort without animation."
     },
     {
       "slug": "date-picker",
-      "name": "Calendario",
-      "description": "Calendario mensual con meses que entran de lado y selección que viaja entre días.",
-      "category": "Entradas",
+      "name": "Date picker",
+      "description": "A monthly calendar with months entering sideways and selection traveling between days.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -523,7 +440,7 @@
       "controls": [
         {
           "key": "travel",
-          "label": "Recorrido",
+          "label": "Travel",
           "min": 0,
           "max": 60,
           "step": 2,
@@ -535,17 +452,17 @@
         "tick",
         "pop"
       ],
-      "use": "Elegir una fecha cercana.",
-      "avoid": "Fechas lejanas como nacimiento: usa campos de texto.",
-      "motion": "El mes entra desde el lado hacia el que avanzas. El círculo de selección se desliza con layoutId.",
-      "a11y": "Cada día es un botón con fecha completa en su etiqueta; hoy se marca con color y peso.",
-      "ai": "La semana empieza en lunes; ajusta `lead` si tu región usa domingo."
+      "use": "Picking a nearby date.",
+      "avoid": "Distant dates like birthdates: use text fields.",
+      "motion": "The month enters from the direction you move. The selection circle slides with layoutId.",
+      "a11y": "Each day is a button with the full date in its label; today is marked with color and weight.",
+      "ai": "The week starts on Monday; adjust `lead` if your region uses Sunday."
     },
     {
       "slug": "dialog",
-      "name": "Diálogo de confirmación",
-      "description": "Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.",
-      "category": "Navegación",
+      "name": "Confirmation dialog",
+      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -559,7 +476,7 @@
       "controls": [
         {
           "key": "scale",
-          "label": "Escala inicial",
+          "label": "Initial scale",
           "min": 70,
           "max": 100,
           "step": 1,
@@ -568,7 +485,7 @@
         },
         {
           "key": "blur",
-          "label": "Desenfoque",
+          "label": "Blur",
           "min": 0,
           "max": 10,
           "step": 1,
@@ -581,17 +498,17 @@
         "off",
         "success"
       ],
-      "use": "Confirmar acciones irreversibles.",
-      "avoid": "Avisos informativos: usa un aviso en línea.",
-      "motion": "El panel entra con escala y 14 px de subida usando el resorte global; sale en 120 ms.",
-      "a11y": "role=\"alertdialog\", foco inicial en Cancelar, Tab circular y retorno del foco al botón.",
-      "ai": "La acción destructiva nunca recibe el foco inicial."
+      "use": "Confirming irreversible actions.",
+      "avoid": "Informational notices: use an inline alert.",
+      "motion": "The panel enters with scale and a 14 px rise using the global spring; it exits in 120 ms.",
+      "a11y": "role=\"alertdialog\", initial focus on Cancel, circular Tab and focus return to the button.",
+      "ai": "The destructive action never receives initial focus."
     },
     {
       "slug": "diff-view",
-      "name": "Revisión de cambios",
-      "description": "Cambios del agente por archivo, con aceptar o rechazar cada bloque.",
-      "category": "Agentes",
+      "name": "Change review",
+      "description": "Agent changes per file, with accept or reject for each hunk.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -605,7 +522,7 @@
       "controls": [
         {
           "key": "collapseMs",
-          "label": "Duración del cierre",
+          "label": "Collapse duration",
           "min": 100,
           "max": 800,
           "step": 20,
@@ -618,17 +535,17 @@
         "off",
         "tick"
       ],
-      "use": "Revisar ediciones del agente antes de aplicarlas.",
-      "avoid": "Diffs de cientos de líneas: enlaza a la vista completa.",
-      "motion": "El bloque aceptado sale 40 px a la derecha y el rechazado a la izquierda, mientras colapsa su altura.",
-      "a11y": "Cada botón nombra el archivo que afecta. Los signos + y − acompañan al color.",
-      "ai": "Aplica el cambio solo cuando el usuario acepta; el rechazo debe poder deshacerse."
+      "use": "Reviewing agent edits before applying them.",
+      "avoid": "Diffs of hundreds of lines: link to the full view.",
+      "motion": "The accepted hunk exits 40 px to the right and the rejected one to the left while its height collapses.",
+      "a11y": "Each button names the file it affects. The + and − signs accompany the color.",
+      "ai": "Apply the change only when the user accepts; rejection must be undoable."
     },
     {
       "slug": "drawer",
-      "name": "Hoja inferior",
-      "description": "Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.",
-      "category": "Navegación",
+      "name": "Bottom sheet",
+      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -642,7 +559,7 @@
       "controls": [
         {
           "key": "closeAt",
-          "label": "Distancia para cerrar",
+          "label": "Close distance",
           "min": 20,
           "max": 160,
           "step": 5,
@@ -654,17 +571,17 @@
         "on",
         "off"
       ],
-      "use": "Acciones contextuales en móvil.",
-      "avoid": "Formularios largos en escritorio.",
-      "motion": "Sube con el resorte global. Al soltar, se cierra si pasó el umbral o si la velocidad supera 500 px/s.",
-      "a11y": "role=\"dialog\"; Escape y el asa la cierran. El foco entra en la primera acción.",
-      "ai": "Arrastra solo desde el asa para no bloquear el scroll interno."
+      "use": "Contextual actions on mobile.",
+      "avoid": "Long forms on desktop.",
+      "motion": "It rises with the global spring. On release it closes past the threshold or above 500 px/s.",
+      "a11y": "role=\"dialog\"; Escape and the handle close it. Focus lands on the first action.",
+      "ai": "Drag only from the handle so inner scroll is not blocked."
     },
     {
       "slug": "dropdown-menu",
-      "name": "Menú de acciones",
-      "description": "Menú contextual con atajos, entrada escalonada y acción destructiva separada.",
-      "category": "Navegación",
+      "name": "Action menu",
+      "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -678,7 +595,7 @@
       "controls": [
         {
           "key": "stagger",
-          "label": "Escalonado",
+          "label": "Stagger",
           "min": 0,
           "max": 80,
           "step": 5,
@@ -691,17 +608,17 @@
         "pop",
         "error"
       ],
-      "use": "Acciones secundarias de una fila o tarjeta.",
-      "avoid": "Navegación principal.",
-      "motion": "El menú crece desde la esquina del botón. Las filas entran 8 px desde la derecha, una tras otra.",
-      "a11y": "role=\"menu\" con flechas, Enter, Escape y atajos de una tecla.",
-      "ai": "Deja la acción destructiva al final y separada."
+      "use": "Secondary actions of a row or card.",
+      "avoid": "Primary navigation.",
+      "motion": "The menu grows from the button corner. Rows enter 8 px from the right, one after another.",
+      "a11y": "role=\"menu\" with arrows, Enter, Escape and single-key shortcuts.",
+      "ai": "Keep the destructive action last and separated."
     },
     {
       "slug": "dropzone",
-      "name": "Zona de carga",
-      "description": "Área para soltar archivos con respuesta al arrastre y progreso por archivo.",
-      "category": "Entradas",
+      "name": "Dropzone",
+      "description": "A file drop area with drag feedback and per-file progress.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -715,7 +632,7 @@
       "controls": [
         {
           "key": "uploadMs",
-          "label": "Duración de subida",
+          "label": "Upload duration",
           "min": 400,
           "max": 5000,
           "step": 100,
@@ -727,17 +644,17 @@
         "drop",
         "success"
       ],
-      "use": "Adjuntos de chat y carga de documentos.",
-      "avoid": "Un único archivo obligatorio dentro de un formulario.",
-      "motion": "La zona escala a 1.03 con un archivo encima. Cada fila aparece creciendo en altura y su barra avanza de forma lineal.",
-      "a11y": "Es un botón: también abre con clic y teclado.",
-      "ai": "Conecta la barra al progreso real de la subida."
+      "use": "Chat attachments and document uploads.",
+      "avoid": "A single required file inside a form.",
+      "motion": "The zone scales to 1.03 with a file over it. Each row appears growing in height and its bar advances linearly.",
+      "a11y": "It is a button: it also opens with click and keyboard.",
+      "ai": "Wire the bar to the real upload progress."
     },
     {
       "slug": "elastic-slider",
-      "name": "Deslizador elástico",
-      "description": "Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite.",
-      "category": "Entradas",
+      "name": "Elastic slider",
+      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -751,7 +668,7 @@
       "controls": [
         {
           "key": "stretch",
-          "label": "Estiramiento",
+          "label": "Stretch",
           "min": 0,
           "max": 1.5,
           "step": 0.05,
@@ -761,17 +678,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Volumen, brillo, intensidad: valores continuos sin precisión exacta.",
-      "avoid": "Valores que deben ser exactos; usa un campo numérico.",
-      "motion": "La pista pasa de 12 a 22 px de alto al pulsar. Fuera del límite se estira en X y se aplasta en Y; al soltar vuelve con el resorte global.",
-      "a11y": "role=\"slider\" con valores aria y flechas del teclado en pasos de 5.",
-      "ai": "Para rangos distintos de 0–100, normaliza antes de pasar `initial`."
+      "use": "Volume, brightness, intensity: continuous values without exact precision.",
+      "avoid": "Values that must be exact; use a number field.",
+      "motion": "The track grows from 12 to 22 px tall when pressed. Past the limit it stretches in X and squashes in Y; on release it returns with the global spring.",
+      "a11y": "role=\"slider\" with aria values and keyboard arrows in steps of 5.",
+      "ai": "For ranges other than 0–100, normalize before passing `initial`."
     },
     {
       "slug": "empty-state",
-      "name": "Estado vacío",
-      "description": "Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento.",
-      "category": "Respuesta",
+      "name": "Empty state",
+      "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -785,7 +702,7 @@
       "controls": [
         {
           "key": "float",
-          "label": "Flotación",
+          "label": "Float",
           "min": 0,
           "max": 14,
           "step": 1,
@@ -794,7 +711,7 @@
         },
         {
           "key": "seconds",
-          "label": "Ciclo",
+          "label": "Cycle",
           "min": 1.5,
           "max": 6,
           "step": 0.1,
@@ -806,17 +723,17 @@
         "pop",
         "off"
       ],
-      "use": "Listas sin datos todavía.",
-      "avoid": "Errores de carga: explica el fallo.",
-      "motion": "Tres hojas flotan desfasadas. Al crear, el vacío se encoge y la lista sube 10 px.",
-      "a11y": "La ilustración es decorativa. Cada fila tiene su botón de borrar con etiqueta.",
-      "ai": "Mantén una sola acción principal en el estado vacío."
+      "use": "Lists with no data yet.",
+      "avoid": "Load errors: explain the failure.",
+      "motion": "Three sheets float out of phase. On create, the void shrinks and the list rises 10 px.",
+      "a11y": "The illustration is decorative. Each row has its own labeled delete button.",
+      "ai": "Keep a single primary action in the empty state."
     },
     {
       "slug": "feedback-bar",
-      "name": "Acciones de respuesta",
-      "description": "Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.",
-      "category": "Agentes",
+      "name": "Response actions",
+      "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -830,7 +747,7 @@
       "controls": [
         {
           "key": "lift",
-          "label": "Salto del pulgar",
+          "label": "Thumb jump",
           "min": 0,
           "max": 12,
           "step": 1,
@@ -844,17 +761,17 @@
         "tick",
         "whoosh"
       ],
-      "use": "Debajo de cada respuesta del asistente.",
-      "avoid": "Contenido que no generó el modelo.",
-      "motion": "El pulgar salta y gira 14°. Regenerar da una vuelta completa. Los motivos aparecen escalonados.",
-      "a11y": "Los votos son botones con aria-pressed dentro de un role=\"toolbar\".",
-      "ai": "Envía el voto al instante; el motivo es opcional."
+      "use": "Below each assistant response.",
+      "avoid": "Content the model did not generate.",
+      "motion": "The thumb jumps and spins 14°. Regenerate does a full turn. The reasons appear staggered.",
+      "a11y": "Votes are buttons with aria-pressed inside a role=\"toolbar\".",
+      "ai": "Send the vote instantly; the reason is optional."
     },
     {
       "slug": "file-tree",
-      "name": "Árbol de archivos",
-      "description": "Árbol plegable que marca los archivos que el agente modificó o creó.",
-      "category": "Agentes",
+      "name": "File tree",
+      "description": "A collapsible tree that marks the files the agent modified or created.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -868,7 +785,7 @@
       "controls": [
         {
           "key": "indent",
-          "label": "Sangría",
+          "label": "Indent",
           "min": 8,
           "max": 28,
           "step": 1,
@@ -881,57 +798,17 @@
         "off",
         "tick"
       ],
-      "use": "Paneles laterales de agentes de código.",
-      "avoid": "Árboles de miles de nodos sin virtualizar.",
-      "motion": "Las carpetas animan su altura con el resorte global y la flecha rota 90°.",
-      "a11y": "role=\"tree\" con treeitem y aria-expanded.",
-      "ai": "Las marcas M y N salen de tu diff real. Abre por defecto la carpeta con cambios."
-    },
-    {
-      "slug": "flow-lines",
-      "name": "Líneas de flujo",
-      "description": "Ondas horizontales en canvas que se curvan hacia el cursor.",
-      "category": "Fondos",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/flow-lines.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/flow-lines",
-      "dependencies": [
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "lines",
-          "label": "Líneas",
-          "min": 4,
-          "max": 30,
-          "step": 1,
-          "value": 14
-        },
-        {
-          "key": "amplitude",
-          "label": "Amplitud",
-          "min": 2,
-          "max": 40,
-          "step": 1,
-          "value": 18,
-          "unit": "px"
-        }
-      ],
-      "sounds": [],
-      "use": "Encabezados de sección y tarjetas destacadas.",
-      "avoid": "Pantallas con mucha información encima.",
-      "motion": "Cada línea es una senoide con fase propia. El cursor la atrae con una campana gaussiana de unos 95 px de ancho.",
-      "a11y": "Decorativo, con aria-hidden. Respeta el movimiento reducido.",
-      "ai": "No subas de 30 líneas: el costo crece con el ancho del lienzo."
+      "use": "Side panels of coding agents.",
+      "avoid": "Trees of thousands of nodes without virtualization.",
+      "motion": "Folders animate their height with the global spring and the arrow rotates 90°.",
+      "a11y": "role=\"tree\" with treeitem and aria-expanded.",
+      "ai": "The M and N marks come from your real diff. Open the folder with changes by default."
     },
     {
       "slug": "hold-button",
-      "name": "Botón de mantener",
-      "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena.",
-      "category": "Entradas",
+      "name": "Hold button",
+      "description": "Button for destructive actions that confirms by holding it down while it fills.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -945,7 +822,7 @@
       "controls": [
         {
           "key": "duration",
-          "label": "Duración",
+          "label": "Duration",
           "min": 400,
           "max": 3000,
           "step": 50,
@@ -957,17 +834,17 @@
         "lift",
         "success"
       ],
-      "use": "Borrar, cancelar suscripciones, desplegar a producción.",
-      "avoid": "Acciones frecuentes o reversibles.",
-      "motion": "El relleno avanza lineal durante la duración. Al soltar antes, retrocede con el resorte global. Al pulsar escala a 0.97.",
-      "a11y": "Funciona con Espacio y Enter mantenidos. Soltar antes cancela sin efecto.",
-      "ai": "Llama a tu acción dentro de `onComplete`. No bajes la duración de 600 ms en acciones irreversibles."
+      "use": "Deleting, canceling subscriptions, deploying to production.",
+      "avoid": "Frequent or reversible actions.",
+      "motion": "The fill advances linearly for the duration. Released early, it rewinds with the global spring. Pressing scales to 0.97.",
+      "a11y": "Works with Space and Enter held down. Releasing early cancels with no effect.",
+      "ai": "Call your action inside `onComplete`. Do not go below 600 ms for irreversible actions."
     },
     {
       "slug": "knob",
-      "name": "Perilla",
-      "description": "Dial que se gira arrastrando en vertical, con marcas que se encienden.",
-      "category": "Entradas",
+      "name": "Knob",
+      "description": "A dial you turn by dragging vertically, with marks that light up.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -980,7 +857,7 @@
       "controls": [
         {
           "key": "steps",
-          "label": "Pasos",
+          "label": "Steps",
           "min": 5,
           "max": 40,
           "step": 1,
@@ -988,7 +865,7 @@
         },
         {
           "key": "sweep",
-          "label": "Recorrido",
+          "label": "Sweep",
           "min": 120,
           "max": 320,
           "step": 10,
@@ -999,17 +876,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Parámetros continuos como temperatura o volumen.",
-      "avoid": "Valores que hay que escribir con precisión.",
-      "motion": "La perilla rota con el resorte global. Cada paso suena una vez.",
-      "a11y": "role=\"slider\" con flechas del teclado.",
-      "ai": "6 px de arrastre equivalen a un paso; ajústalo si cambias el número de pasos."
+      "use": "Continuous parameters like temperature or volume.",
+      "avoid": "Values that must be typed precisely.",
+      "motion": "The knob rotates with the global spring. Each step sounds once.",
+      "a11y": "role=\"slider\" with keyboard arrows.",
+      "ai": "6 px of drag equal one step; adjust it if you change the step count."
     },
     {
       "slug": "kpi-card",
-      "name": "Tarjeta de métrica",
-      "description": "Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo.",
-      "category": "Datos",
+      "name": "Metric card",
+      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1023,7 +900,7 @@
       "controls": [
         {
           "key": "value",
-          "label": "Valor base",
+          "label": "Base value",
           "min": 500,
           "max": 90000,
           "step": 100,
@@ -1031,7 +908,7 @@
         },
         {
           "key": "delta",
-          "label": "Variación",
+          "label": "Delta",
           "min": -40,
           "max": 40,
           "step": 1,
@@ -1042,17 +919,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Tableros y resúmenes.",
-      "avoid": "Tablas de muchas métricas: usa celdas simples.",
-      "motion": "El número interpola con el resorte global. La minigráfica transforma sus puntos al cambiar de periodo.",
-      "a11y": "El periodo es un radiogroup. La variación usa icono y signo además del color.",
-      "ai": "Formatea con el locale del usuario. No animes si el valor cambia cada segundo."
+      "use": "Dashboards and summaries.",
+      "avoid": "Tables of many metrics: use plain cells.",
+      "motion": "The number interpolates with the global spring. The sparkline morphs its points when the period changes.",
+      "a11y": "The period is a radiogroup. The delta uses an icon and sign besides color.",
+      "ai": "Format with the user locale. Do not animate if the value changes every second."
     },
     {
       "slug": "line-chart",
-      "name": "Línea con cursor",
-      "description": "Curva que se dibuja sola, con área degradada y un punto que sigue al cursor.",
-      "category": "Datos",
+      "name": "Line with cursor",
+      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1065,7 +942,7 @@
       "controls": [
         {
           "key": "points",
-          "label": "Puntos",
+          "label": "Points",
           "min": 5,
           "max": 30,
           "step": 1,
@@ -1073,7 +950,7 @@
         },
         {
           "key": "smooth",
-          "label": "Suavizado",
+          "label": "Smoothing",
           "min": 0,
           "max": 50,
           "step": 1,
@@ -1082,17 +959,17 @@
         }
       ],
       "sounds": [],
-      "use": "Tendencias en el tiempo.",
-      "avoid": "Comparar muchas series a la vez.",
-      "motion": "El trazo anima pathLength de 0 a 1 en un segundo. El punto y la guía se mueven con el resorte global.",
-      "a11y": "role=\"img\" con descripción y el valor bajo el cursor como texto.",
-      "ai": "Las curvas son Bézier cúbicas; con suavizado 0 quedan rectas."
+      "use": "Trends over time.",
+      "avoid": "Comparing many series at once.",
+      "motion": "The stroke animates pathLength from 0 to 1 in one second. The point and guide move with the global spring.",
+      "a11y": "role=\"img\" with a description and the value under the cursor as text.",
+      "ai": "The curves are cubic Béziers; with smoothing 0 they stay straight."
     },
     {
       "slug": "magnetic-button",
-      "name": "Botón magnético",
-      "description": "Botón que se deja atraer por el cursor cuando está cerca.",
-      "category": "Efectos",
+      "name": "Magnetic button",
+      "description": "A button that lets itself be pulled toward the cursor when it is near.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1106,7 +983,7 @@
       "controls": [
         {
           "key": "strength",
-          "label": "Fuerza",
+          "label": "Strength",
           "min": 5,
           "max": 90,
           "step": 1,
@@ -1115,7 +992,7 @@
         },
         {
           "key": "reach",
-          "label": "Alcance",
+          "label": "Reach",
           "min": 40,
           "max": 220,
           "step": 5,
@@ -1126,17 +1003,17 @@
       "sounds": [
         "pop"
       ],
-      "use": "Llamadas a la acción de portada.",
-      "avoid": "Barras de herramientas o botones agrupados.",
-      "motion": "El botón se desplaza una fracción de la distancia al cursor y el contenido la mitad, lo que da profundidad. Vuelve con el resorte global.",
-      "a11y": "Sigue siendo un botón nativo; el efecto no cambia el área de foco.",
-      "ai": "Úsalo en una sola llamada a la acción por pantalla."
+      "use": "Hero calls to action.",
+      "avoid": "Toolbars or grouped buttons.",
+      "motion": "The button shifts a fraction of the distance to the cursor and the content half as much, which gives depth. It returns with the global spring.",
+      "a11y": "It stays a native button; the effect does not change the focus area.",
+      "ai": "Use it for a single call to action per screen."
     },
     {
       "slug": "marquee",
-      "name": "Cinta continua",
-      "description": "Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor.",
-      "category": "Efectos",
+      "name": "Marquee",
+      "description": "Two rows of tags scrolling in opposite directions that pause on hover.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1149,7 +1026,7 @@
       "controls": [
         {
           "key": "seconds",
-          "label": "Duración de la vuelta",
+          "label": "Loop duration",
           "min": 6,
           "max": 60,
           "step": 1,
@@ -1158,7 +1035,7 @@
         },
         {
           "key": "gap",
-          "label": "Separación",
+          "label": "Gap",
           "min": 4,
           "max": 28,
           "step": 1,
@@ -1167,17 +1044,17 @@
         }
       ],
       "sounds": [],
-      "use": "Listas de capacidades, clientes o integraciones.",
-      "avoid": "Contenido que el usuario debe leer completo.",
-      "motion": "Cada fila duplica su contenido y se traslada −50 % en bucle lineal. Los bordes se desvanecen con una máscara.",
-      "a11y": "La copia duplicada lleva aria-hidden. Se detiene con movimiento reducido y al pasar el cursor.",
-      "ai": "No pongas enlaces importantes dentro: se mueven."
+      "use": "Lists of capabilities, clients or integrations.",
+      "avoid": "Content the user must read in full.",
+      "motion": "Each row duplicates its content and translates −50% in a linear loop. The edges fade with a mask.",
+      "a11y": "The duplicated copy carries aria-hidden. It stops with reduced motion and on hover.",
+      "ai": "Do not put important links inside: they move."
     },
     {
       "slug": "model-picker",
-      "name": "Selector de modelo",
-      "description": "Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo.",
-      "category": "Agentes",
+      "name": "Model picker",
+      "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1191,7 +1068,7 @@
       "controls": [
         {
           "key": "rise",
-          "label": "Desplazamiento",
+          "label": "Travel",
           "min": 0,
           "max": 24,
           "step": 1,
@@ -1203,17 +1080,17 @@
         "tick",
         "pop"
       ],
-      "use": "Elegir modelo, modo o entorno.",
-      "avoid": "Listas largas: usa el buscador con lista.",
-      "motion": "La lista crece desde arriba. El resaltado se mueve entre opciones con un resorte firme.",
-      "a11y": "role=\"listbox\" con flechas, Enter y Escape; se cierra al pulsar fuera.",
-      "ai": "No pongas más de seis opciones; agrupa si hay más."
+      "use": "Choosing a model, mode or environment.",
+      "avoid": "Long lists: use the combobox.",
+      "motion": "The list grows from the top. The highlight moves between options on a firm spring.",
+      "a11y": "role=\"listbox\" with arrows, Enter and Escape; closes on outside click.",
+      "ai": "Do not exceed six options; group if there are more."
     },
     {
       "slug": "pagination",
-      "name": "Paginación",
-      "description": "Paginación compacta con indicador que se desliza y puntos suspensivos.",
-      "category": "Navegación",
+      "name": "Pagination",
+      "description": "Compact pagination with a sliding indicator and ellipses.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1227,7 +1104,7 @@
       "controls": [
         {
           "key": "pages",
-          "label": "Páginas",
+          "label": "Pages",
           "min": 3,
           "max": 30,
           "step": 1,
@@ -1237,17 +1114,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Tablas y resultados con muchas páginas.",
-      "avoid": "Feeds con scroll infinito.",
-      "motion": "El indicador viaja entre casillas con layoutId y el resorte global.",
-      "a11y": "aria-current marca la página; flechas izquierda y derecha la cambian.",
-      "ai": "Mantén siempre visibles la primera y la última página."
+      "use": "Tables and results with many pages.",
+      "avoid": "Infinite-scroll feeds.",
+      "motion": "The indicator travels between slots with layoutId and the global spring.",
+      "a11y": "aria-current marks the page; left and right arrows change it.",
+      "ai": "Keep the first and last page always visible."
     },
     {
       "slug": "password-field",
-      "name": "Contraseña con medidor",
-      "description": "Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse.",
-      "category": "Entradas",
+      "name": "Password field",
+      "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1261,7 +1138,7 @@
       "controls": [
         {
           "key": "min",
-          "label": "Largo mínimo",
+          "label": "Minimum length",
           "min": 6,
           "max": 20,
           "step": 1,
@@ -1271,17 +1148,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Registro y cambio de contraseña.",
-      "avoid": "Inicio de sesión: ahí no muestres reglas.",
-      "motion": "Las barras se llenan de izquierda a derecha con 40 ms de desfase. Cada check crece con el resorte global.",
-      "a11y": "El botón del ojo usa aria-pressed; la fuerza se anuncia con aria-live.",
-      "ai": "No bloquees pegar ni gestores de contraseñas."
+      "use": "Signup and password change.",
+      "avoid": "Login: do not show rules there.",
+      "motion": "The bars fill left to right with 40 ms of stagger. Each check grows with the global spring.",
+      "a11y": "The eye button uses aria-pressed; strength is announced with aria-live.",
+      "ai": "Do not block pasting or password managers."
     },
     {
       "slug": "progress-button",
-      "name": "Botón con progreso",
-      "description": "Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.",
-      "category": "Respuesta",
+      "name": "Progress button",
+      "description": "A button that goes from idle to working to done without moving.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1295,7 +1172,7 @@
       "controls": [
         {
           "key": "workMs",
-          "label": "Duración del trabajo",
+          "label": "Work duration",
           "min": 600,
           "max": 4000,
           "step": 100,
@@ -1304,7 +1181,7 @@
         },
         {
           "key": "restMs",
-          "label": "Pausa al terminar",
+          "label": "Rest after done",
           "min": 600,
           "max": 3000,
           "step": 100,
@@ -1316,17 +1193,17 @@
         "send",
         "success"
       ],
-      "use": "Acciones que tardan entre uno y diez segundos.",
-      "avoid": "Acciones instantáneas o procesos de minutos.",
-      "motion": "El ancho cambia con layout y el resorte global. La etiqueta sale 14 px hacia arriba y la nueva entra desde abajo. El relleno avanza lineal.",
-      "a11y": "Usa aria-disabled en vez de disabled para no perder el foco; el cambio de etiqueta se anuncia con aria-live.",
-      "ai": "Sustituye los temporizadores por tu promesa: `busy` mientras espera y `done` al resolver."
+      "use": "Actions that take one to ten seconds.",
+      "avoid": "Instant actions or minute-long processes.",
+      "motion": "The width changes with layout and the global spring. The label exits 14 px upward and the new one enters from below. The fill advances linearly.",
+      "a11y": "Uses aria-disabled instead of disabled so focus is not lost; the label change is announced with aria-live.",
+      "ai": "Replace the timers with your promise: `busy` while pending and `done` on resolve."
     },
     {
       "slug": "prompt-box",
-      "name": "Caja de prompt",
-      "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener.",
-      "category": "Agentes",
+      "name": "Prompt box",
+      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1340,7 +1217,7 @@
       "controls": [
         {
           "key": "replyMs",
-          "label": "Duración de respuesta",
+          "label": "Reply duration",
           "min": 800,
           "max": 5000,
           "step": 100,
@@ -1354,17 +1231,17 @@
         "tick",
         "off"
       ],
-      "use": "Chats, paneles de agente y barras de comandos donde el usuario escribe en lenguaje natural.",
-      "avoid": "Formularios con campos estructurados o búsquedas de una sola palabra.",
-      "motion": "El botón de enviar escala de 0.86 a 1 cuando hay texto. El icono sale hacia arriba y el de detener entra desde abajo (14 px). La barra de progreso es lineal y dura lo que dura la respuesta.",
-      "a11y": "Enter envía, Shift+Enter agrega línea. El botón cambia su etiqueta entre \"Enviar\" y \"Detener\". El menú de modelo expone aria-expanded.",
-      "ai": "Conecta `send` a tu cliente de streaming y usa `busy` como estado de la petición. No cambies la altura máxima de 140 px sin revisar el contenedor."
+      "use": "Chats, agent panels and command bars where the user writes in natural language.",
+      "avoid": "Forms with structured fields or single-word searches.",
+      "motion": "The send button scales from 0.86 to 1 when there is text. The icon exits upward and stop enters from below (14 px). The progress bar is linear and lasts as long as the reply.",
+      "a11y": "Enter sends, Shift+Enter adds a line. The button label switches between \"Send\" and \"Stop\". The model menu exposes aria-expanded.",
+      "ai": "Wire `send` to your streaming client and use `busy` as the request state. Do not change the 140 px max height without checking the container."
     },
     {
       "slug": "range-slider",
-      "name": "Rango doble",
-      "description": "Deslizador con dos extremos que no se cruzan, para elegir un intervalo.",
-      "category": "Entradas",
+      "name": "Range slider",
+      "description": "A slider with two ends that never cross, for picking an interval.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1377,7 +1254,7 @@
       "controls": [
         {
           "key": "max",
-          "label": "Máximo",
+          "label": "Maximum",
           "min": 20,
           "max": 200,
           "step": 10,
@@ -1385,7 +1262,7 @@
         },
         {
           "key": "gap",
-          "label": "Separación mínima",
+          "label": "Minimum gap",
           "min": 0,
           "max": 40,
           "step": 1,
@@ -1397,61 +1274,17 @@
         "tick",
         "drop"
       ],
-      "use": "Filtros de precio, fechas o presupuesto.",
-      "avoid": "Un solo valor: usa el deslizador elástico.",
-      "motion": "El extremo activo crece a 1.25. Se mueve el más cercano al punto pulsado.",
-      "a11y": "Dos role=\"slider\" con flechas y valores anunciados.",
-      "ai": "Respeta `gap` para que el intervalo nunca quede vacío."
-    },
-    {
-      "slug": "rating",
-      "name": "Calificación",
-      "description": "Estrellas que se llenan escalonadas y describen la nota con una palabra.",
-      "category": "Entradas",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/rating.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/rating",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "stars",
-          "label": "Estrellas",
-          "min": 3,
-          "max": 8,
-          "step": 1,
-          "value": 5
-        },
-        {
-          "key": "stagger",
-          "label": "Escalonado",
-          "min": 0,
-          "max": 120,
-          "step": 5,
-          "value": 45,
-          "unit": "ms"
-        }
-      ],
-      "sounds": [
-        "pop",
-        "success"
-      ],
-      "use": "Valorar respuestas del agente.",
-      "avoid": "Decisiones binarias: usa pulgar arriba o abajo.",
-      "motion": "Cada estrella pasa de escala 0.86 y −12° a 1 y 0° con resorte 500/16, con retraso creciente.",
-      "a11y": "radiogroup con una opción por estrella y la descripción en aria-live.",
-      "ai": "Permite quitar la nota volviendo a pulsar la misma estrella."
+      "use": "Price, date or budget filters.",
+      "avoid": "A single value: use the elastic slider.",
+      "motion": "The active end grows to 1.25. The one nearest the pressed point moves.",
+      "a11y": "Two role=\"slider\" with arrows and announced values.",
+      "ai": "Respect `gap` so the interval never becomes empty."
     },
     {
       "slug": "reasoning",
-      "name": "Razonamiento plegable",
-      "description": "Bloque \"Pensando…\" que muestra los pasos mientras llegan y se pliega solo al terminar.",
-      "category": "Agentes",
+      "name": "Collapsible reasoning",
+      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1465,7 +1298,7 @@
       "controls": [
         {
           "key": "stepMs",
-          "label": "Tiempo por paso",
+          "label": "Time per step",
           "min": 300,
           "max": 2500,
           "step": 100,
@@ -1478,17 +1311,17 @@
         "off",
         "tick"
       ],
-      "use": "Modelos que exponen su razonamiento.",
-      "avoid": "Respuestas inmediatas sin pasos intermedios.",
-      "motion": "Cada paso entra 8 px desde la izquierda. Al terminar, la lista se pliega con el resorte global y aparece la respuesta.",
-      "a11y": "El encabezado es un botón con aria-expanded; el tiempo pensado queda como texto.",
-      "ai": "Pliega al terminar, pero deja que el usuario lo reabra."
+      "use": "Models that expose their reasoning.",
+      "avoid": "Immediate answers without intermediate steps.",
+      "motion": "Each step enters 8 px from the left. When done, the list collapses with the global spring and the answer appears.",
+      "a11y": "The header is a button with aria-expanded; the thinking time remains as text.",
+      "ai": "Collapse when done, but let the user reopen it."
     },
     {
       "slug": "response-pager",
-      "name": "Versiones de respuesta",
-      "description": "Navegación entre respuestas regeneradas, con contador y puntos.",
-      "category": "Agentes",
+      "name": "Response versions",
+      "description": "Navigation between regenerated responses, with counter and dots.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1502,7 +1335,7 @@
       "controls": [
         {
           "key": "travel",
-          "label": "Recorrido",
+          "label": "Travel",
           "min": 0,
           "max": 60,
           "step": 2,
@@ -1513,17 +1346,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Respuestas regeneradas o ramas de conversación.",
-      "avoid": "Paginación de listas.",
-      "motion": "El texto entra desde el lado hacia el que avanzas y la burbuja ajusta su alto con layout.",
-      "a11y": "Flechas izquierda y derecha; el contador se anuncia con aria-live.",
-      "ai": "Conserva todas las versiones: no descartes la anterior al regenerar."
+      "use": "Regenerated responses or conversation branches.",
+      "avoid": "List pagination.",
+      "motion": "The text enters from the direction you move and the bubble adjusts its height with layout.",
+      "a11y": "Left and right arrows; the counter is announced with aria-live.",
+      "ai": "Keep every version: do not discard the previous one when regenerating."
     },
     {
       "slug": "scramble-text",
-      "name": "Texto descifrado",
-      "description": "Línea que se revela carácter a carácter pasando por glifos aleatorios.",
-      "category": "Texto",
+      "name": "Scramble text",
+      "description": "A line that reveals itself character by character through random glyphs.",
+      "category": "Text",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1536,7 +1369,7 @@
       "controls": [
         {
           "key": "speed",
-          "label": "Intervalo",
+          "label": "Interval",
           "min": 12,
           "max": 90,
           "step": 2,
@@ -1545,7 +1378,7 @@
         },
         {
           "key": "trail",
-          "label": "Cola de glifos",
+          "label": "Glyph trail",
           "min": 2,
           "max": 16,
           "step": 1,
@@ -1555,52 +1388,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Estados de sistema, títulos técnicos y cifras que cambian.",
-      "avoid": "Texto de lectura larga o mensajes de error.",
-      "motion": "Un frente avanza un carácter por intervalo; detrás deja una cola de glifos que se resuelve en el texto final. No usa resortes: es un efecto por pasos.",
-      "a11y": "El texto real va en aria-label y los glifos quedan ocultos al lector de pantalla.",
-      "ai": "Usa una fuente monoespaciada para que el ancho no salte. No lo apliques a párrafos."
-    },
-    {
-      "slug": "section-footer",
-      "name": "Pie de página",
-      "description": "Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.",
-      "category": "Secciones",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-footer.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-footer",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "shift",
-          "label": "Desplazamiento del enlace",
-          "min": 0,
-          "max": 12,
-          "step": 1,
-          "value": 4,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Cierre de cualquier sitio.",
-      "avoid": "Aplicaciones sin navegación pública.",
-      "motion": "Cada enlace se desplaza y muestra una flecha. Las letras de la marca suben 8 px al pasar.",
-      "a11y": "Cada columna es un nav con etiqueta; la marca grande es decorativa.",
-      "ai": "Cambia \"marca\" por tu nombre; el tamaño se ajusta al contenedor."
+      "use": "System states, technical titles and changing figures.",
+      "avoid": "Long reading text or error messages.",
+      "motion": "A front advances one character per interval; behind it a trail of glyphs resolves into the final text. No springs: it is a stepped effect.",
+      "a11y": "The real text goes in aria-label and the glyphs stay hidden from screen readers.",
+      "ai": "Use a monospace font so the width does not jump. Do not apply it to paragraphs."
     },
     {
       "slug": "section-logos",
-      "name": "Franja de logos",
-      "description": "Fila de marcas que aparecen escalonadas al entrar en pantalla.",
-      "category": "Secciones",
+      "name": "Logo band",
+      "description": "A row of brands that appear staggered when scrolled into view.",
+      "category": "Sections",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1614,7 +1412,7 @@
       "controls": [
         {
           "key": "stagger",
-          "label": "Escalonado",
+          "label": "Stagger",
           "min": 0,
           "max": 200,
           "step": 5,
@@ -1623,17 +1421,17 @@
         }
       ],
       "sounds": [],
-      "use": "Prueba social breve.",
-      "avoid": "Si aún no tienes clientes que mostrar.",
-      "motion": "Cada marca entra con 12 px de subida y desenfoque de 4 px.",
-      "a11y": "Lista con el nombre de cada marca en texto.",
-      "ai": "Las marcas son ficticias: sustitúyelas por las de tus clientes."
+      "use": "Brief social proof.",
+      "avoid": "If you have no customers to show yet.",
+      "motion": "Each brand enters with a 12 px rise and 4 px of blur.",
+      "a11y": "A list with each brand name in text.",
+      "ai": "The brands are fictional: swap in your customers'."
     },
     {
       "slug": "section-stats",
-      "name": "Franja de cifras",
-      "description": "Cuatro cifras que cuentan desde cero al entrar en pantalla.",
-      "category": "Secciones",
+      "name": "Stats band",
+      "description": "Four figures that count up from zero when scrolled into view.",
+      "category": "Sections",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1647,7 +1445,7 @@
       "controls": [
         {
           "key": "seconds",
-          "label": "Duración",
+          "label": "Duration",
           "min": 0.5,
           "max": 4,
           "step": 0.1,
@@ -1658,17 +1456,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Resumen de resultados.",
-      "avoid": "Cifras que cambian en vivo: usa el contador rodante.",
-      "motion": "Cada cifra cuenta con curva de salida rápida y 120 ms de desfase.",
-      "a11y": "Con movimiento reducido muestra el valor final sin contar.",
-      "ai": "El número se escribe directo en el DOM para no re-renderizar en cada cuadro."
+      "use": "Results summary.",
+      "avoid": "Live-changing figures: use the rolling counter.",
+      "motion": "Each figure counts with an ease-out curve and 120 ms of stagger.",
+      "a11y": "With reduced motion it shows the final value without counting.",
+      "ai": "The number writes straight to the DOM to avoid re-rendering every frame."
     },
     {
       "slug": "section-testimonials",
-      "name": "Testimonios",
-      "description": "Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor.",
-      "category": "Secciones",
+      "name": "Testimonials",
+      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
+      "category": "Sections",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1681,7 +1479,7 @@
       "controls": [
         {
           "key": "everyMs",
-          "label": "Tiempo por cita",
+          "label": "Time per quote",
           "min": 1500,
           "max": 9000,
           "step": 100,
@@ -1692,17 +1490,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Prueba social en la página de inicio.",
-      "avoid": "Reseñas largas.",
-      "motion": "La cita cambia con fundido, 14 px y desenfoque. La barra del activo se llena lineal.",
-      "a11y": "Se detiene con cursor o foco; con movimiento reducido no rota. Selección con role=\"tab\".",
-      "ai": "Los nombres y citas son de ejemplo: reemplázalos por testimonios reales."
+      "use": "Social proof on the home page.",
+      "avoid": "Long reviews.",
+      "motion": "The quote swaps with fade, 14 px and blur. The active bar fills linearly.",
+      "a11y": "It pauses on hover or focus; with reduced motion it does not rotate. Selection uses role=\"tab\".",
+      "ai": "Names and quotes are placeholders: replace them with real testimonials."
     },
     {
       "slug": "shimmer-text",
-      "name": "Estado pensando",
-      "description": "Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.",
-      "category": "Texto",
+      "name": "Thinking state",
+      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
+      "category": "Text",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1716,7 +1514,7 @@
       "controls": [
         {
           "key": "seconds",
-          "label": "Ciclo de brillo",
+          "label": "Shimmer cycle",
           "min": 0.6,
           "max": 4,
           "step": 0.1,
@@ -1725,7 +1523,7 @@
         },
         {
           "key": "holdMs",
-          "label": "Tiempo por frase",
+          "label": "Time per phrase",
           "min": 800,
           "max": 5000,
           "step": 100,
@@ -1734,17 +1532,17 @@
         }
       ],
       "sounds": [],
-      "use": "Mientras el agente razona o llama herramientas.",
-      "avoid": "Cargas con duración conocida: usa una barra de progreso.",
-      "motion": "El brillo es un degradado que se desplaza en bucle lineal. Cada frase entra 12 px desde abajo con 4 px de desenfoque en 280 ms.",
-      "a11y": "role=\"status\" con aria-live para anunciar cada fase.",
-      "ai": "Pasa las fases reales del agente; no inventes progreso que no existe."
+      "use": "While the agent reasons or calls tools.",
+      "avoid": "Loads with known duration: use a progress bar.",
+      "motion": "The shimmer is a gradient sweeping in a linear loop. Each phrase enters 12 px from below with 4 px of blur over 280 ms.",
+      "a11y": "role=\"status\" with aria-live to announce each phase.",
+      "ai": "Pass the real agent phases; do not invent progress that does not exist."
     },
     {
       "slug": "sidebar",
-      "name": "Barra lateral plegable",
-      "description": "Barra lateral que se contrae a iconos, con indicador activo y contadores.",
-      "category": "Navegación",
+      "name": "Collapsible sidebar",
+      "description": "A sidebar that collapses to icons, with active indicator and counters.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1758,7 +1556,7 @@
       "controls": [
         {
           "key": "wide",
-          "label": "Ancho abierto",
+          "label": "Open width",
           "min": 150,
           "max": 240,
           "step": 5,
@@ -1767,7 +1565,7 @@
         },
         {
           "key": "narrow",
-          "label": "Ancho cerrado",
+          "label": "Closed width",
           "min": 44,
           "max": 72,
           "step": 2,
@@ -1780,61 +1578,17 @@
         "off",
         "tick"
       ],
-      "use": "Aplicaciones con varias secciones.",
-      "avoid": "Sitios de una sola página.",
-      "motion": "El ancho anima con el resorte global. Las etiquetas entran 6 px y salen al instante para no cortarse.",
-      "a11y": "El botón expone aria-expanded; contraída, cada icono conserva su título.",
-      "ai": "Guarda el estado abierto/cerrado en la preferencia del usuario."
-    },
-    {
-      "slug": "skeleton",
-      "name": "Esqueleto de carga",
-      "description": "Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño.",
-      "category": "Respuesta",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/skeleton.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/skeleton",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "loadMs",
-          "label": "Duración de la carga",
-          "min": 500,
-          "max": 4000,
-          "step": 100,
-          "value": 1800,
-          "unit": "ms"
-        },
-        {
-          "key": "seconds",
-          "label": "Ciclo del brillo",
-          "min": 0.6,
-          "max": 3,
-          "step": 0.1,
-          "value": 1.3,
-          "unit": "s"
-        }
-      ],
-      "sounds": [
-        "tick"
-      ],
-      "use": "Listas y tarjetas que cargan en menos de unos segundos.",
-      "avoid": "Cargas largas: usa una barra de progreso.",
-      "motion": "El brillo recorre los huesos en bucle lineal. El contenido entra con 6 px de subida tras un fundido.",
-      "a11y": "El contenedor expone aria-busy. Con movimiento reducido el brillo se detiene.",
-      "ai": "Los huesos deben medir lo mismo que el contenido final para que nada salte."
+      "use": "Apps with several sections.",
+      "avoid": "Single-page sites.",
+      "motion": "The width animates with the global spring. Labels enter 6 px and exit instantly so they are not clipped.",
+      "a11y": "The button exposes aria-expanded; collapsed, each icon keeps its title.",
+      "ai": "Persist the open/closed state in the user preference."
     },
     {
       "slug": "slide-tabs",
-      "name": "Pestañas deslizantes",
-      "description": "Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves.",
-      "category": "Navegación",
+      "name": "Sliding tabs",
+      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1847,7 +1601,7 @@
       "controls": [
         {
           "key": "travel",
-          "label": "Recorrido",
+          "label": "Travel",
           "min": 0,
           "max": 60,
           "step": 2,
@@ -1858,17 +1612,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Vistas hermanas de un mismo objeto.",
-      "avoid": "Navegación principal del sitio.",
-      "motion": "El indicador comparte layoutId. El panel entra y sale con desplazamiento, opacidad y 4 px de desenfoque según la dirección.",
-      "a11y": "Roles tablist, tab y tabpanel con aria-selected.",
-      "ai": "Mantén entre 2 y 5 pestañas; con más, usa un menú."
+      "use": "Sibling views of the same object.",
+      "avoid": "Primary site navigation.",
+      "motion": "The indicator shares a layoutId. The panel enters and exits with offset, opacity and 4 px of blur according to direction.",
+      "a11y": "tablist, tab and tabpanel roles with aria-selected.",
+      "ai": "Keep 2 to 5 tabs; with more, use a menu."
     },
     {
       "slug": "sort-list",
-      "name": "Lista reordenable",
-      "description": "Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan.",
-      "category": "Navegación",
+      "name": "Sortable list",
+      "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1882,7 +1636,7 @@
       "controls": [
         {
           "key": "lift",
-          "label": "Elevación",
+          "label": "Lift",
           "min": 1,
           "max": 1.12,
           "step": 0.01,
@@ -1895,17 +1649,17 @@
         "drop",
         "tick"
       ],
-      "use": "Prioridades, colas de tareas y pasos de un plan.",
-      "avoid": "Listas de más de 30 elementos sin virtualizar.",
-      "motion": "La fila arrastrada escala y gana sombra. Las vecinas se reacomodan con layout y el resorte global.",
-      "a11y": "El arrastre empieza solo desde el asa, que tiene etiqueta propia. Falta soporte de teclado: agrégalo antes de producción.",
-      "ai": "Usa identificadores estables como `value`, no el índice."
+      "use": "Priorities, task queues and steps of a plan.",
+      "avoid": "Lists over 30 items without virtualization.",
+      "motion": "The dragged row scales up and gains shadow. Neighbors rearrange with layout and the global spring.",
+      "a11y": "Dragging starts only from the handle, which has its own label. Keyboard support is missing: add it before production.",
+      "ai": "Use stable identifiers as `value`, not the index."
     },
     {
       "slug": "sources",
-      "name": "Fuentes citadas",
-      "description": "Píldora con las fuentes apiladas que se abre en una lista numerada.",
-      "category": "Agentes",
+      "name": "Cited sources",
+      "description": "A pill with stacked sources that opens into a numbered list.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1918,7 +1672,7 @@
       "controls": [
         {
           "key": "overlap",
-          "label": "Solape",
+          "label": "Overlap",
           "min": 0,
           "max": 16,
           "step": 1,
@@ -1930,17 +1684,17 @@
         "on",
         "off"
       ],
-      "use": "Respuestas con búsqueda web o documentos.",
-      "avoid": "Respuestas sin fuentes verificables.",
-      "motion": "Los avatares se separan al abrir. La lista crece en altura y sus filas entran con 40 ms de escalonado.",
-      "a11y": "Botón con aria-expanded y lista ordenada.",
-      "ai": "Numera las fuentes igual que las citas del texto."
+      "use": "Answers with web search or documents.",
+      "avoid": "Answers without verifiable sources.",
+      "motion": "The avatars spread apart when opened. The list grows in height and its rows enter with 40 ms of stagger.",
+      "a11y": "Button with aria-expanded and an ordered list.",
+      "ai": "Number the sources the same way as the citations in the text."
     },
     {
       "slug": "spring-switch",
-      "name": "Interruptor con resorte",
-      "description": "Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte.",
-      "category": "Entradas",
+      "name": "Spring switch",
+      "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -1953,7 +1707,7 @@
       "controls": [
         {
           "key": "squash",
-          "label": "Ensanche",
+          "label": "Widening",
           "min": 0,
           "max": 16,
           "step": 1,
@@ -1965,53 +1719,17 @@
         "on",
         "off"
       ],
-      "use": "Ajustes que aplican al instante.",
-      "avoid": "Opciones que requieren guardar; usa una casilla.",
-      "motion": "La perilla crece en ancho mientras está pulsada y cambia de lado con layout. Encendido y apagado tienen sonidos distintos.",
-      "a11y": "Botón con role=\"switch\" y aria-checked, envuelto en una etiqueta clicable.",
-      "ai": "Sube el estado `on` al padre si necesitas persistirlo."
-    },
-    {
-      "slug": "stepper",
-      "name": "Asistente por pasos",
-      "description": "Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas.",
-      "category": "Navegación",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/stepper.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/stepper",
-      "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
-      ],
-      "controls": [
-        {
-          "key": "travel",
-          "label": "Recorrido",
-          "min": 0,
-          "max": 80,
-          "step": 2,
-          "value": 28,
-          "unit": "px"
-        }
-      ],
-      "sounds": [
-        "tick",
-        "success"
-      ],
-      "use": "Configuración inicial y flujos de alta.",
-      "avoid": "Formularios de un solo paso.",
-      "motion": "El riel se llena con scaleX. El contenido entra desde la derecha al avanzar y desde la izquierda al volver.",
-      "a11y": "aria-current=\"step\" en el paso activo; cada número es un botón.",
-      "ai": "Guarda el estado de cada paso para poder volver sin perder datos."
+      "use": "Settings that apply instantly.",
+      "avoid": "Options that require saving; use a checkbox.",
+      "motion": "The knob grows in width while pressed and changes sides with layout. On and off have distinct sounds.",
+      "a11y": "Button with role=\"switch\" and aria-checked, wrapped in a clickable label.",
+      "ai": "Lift the `on` state to the parent if you need to persist it."
     },
     {
       "slug": "stream-text",
-      "name": "Texto en streaming",
-      "description": "Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado \"Pensando\" que se puede abrir.",
-      "category": "Agentes",
+      "name": "Streaming text",
+      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2025,16 +1743,16 @@
       "controls": [
         {
           "key": "wordsPerSecond",
-          "label": "Velocidad",
+          "label": "Speed",
           "min": 4,
           "max": 40,
           "step": 1,
           "value": 14,
-          "unit": "pal/s"
+          "unit": "words/s"
         },
         {
           "key": "thinkMs",
-          "label": "Tiempo pensando",
+          "label": "Thinking time",
           "min": 400,
           "max": 4000,
           "step": 100,
@@ -2046,17 +1764,17 @@
         "tick",
         "pop"
       ],
-      "use": "Respuestas de modelos y resúmenes generados.",
-      "avoid": "Texto estático o contenido que el usuario necesita leer de inmediato.",
-      "motion": "Cada palabra entra con opacidad 0→1, 4 px de subida y 6 px de desenfoque en 350 ms. El brillo de \"Pensando\" recorre el texto cada 1.6 s.",
-      "a11y": "El párrafo es una región aria-live=\"polite\". Con movimiento reducido las palabras aparecen sin desenfoque.",
-      "ai": "Alimenta `answer` con los fragmentos de tu stream; el componente no necesita saber cuándo termina, solo cuándo llega el último."
+      "use": "Model answers and generated summaries.",
+      "avoid": "Static text or content the user needs to read immediately.",
+      "motion": "Each word enters with opacity 0→1, 4 px of rise and 6 px of blur over 350 ms. The \"Thinking\" shimmer sweeps the text every 1.6 s.",
+      "a11y": "The paragraph is an aria-live=\"polite\" region. With reduced motion the words appear without blur.",
+      "ai": "Feed `answer` with your stream fragments; the component does not need to know when it ends, only when the last one arrives."
     },
     {
       "slug": "suggestions",
-      "name": "Sugerencias de prompt",
-      "description": "Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.",
-      "category": "Agentes",
+      "name": "Prompt suggestions",
+      "description": "Suggestions that enter staggered; the chosen one flies into the prompt box.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2070,7 +1788,7 @@
       "controls": [
         {
           "key": "stagger",
-          "label": "Escalonado",
+          "label": "Stagger",
           "min": 0,
           "max": 200,
           "step": 5,
@@ -2082,17 +1800,17 @@
         "pop",
         "off"
       ],
-      "use": "Estado vacío de un chat.",
-      "avoid": "Conversaciones ya avanzadas.",
-      "motion": "La sugerencia elegida comparte layoutId con la píldora de destino, así se transforma en vez de desaparecer.",
-      "a11y": "Son botones nativos; la selección puede quitarse.",
-      "ai": "Genera las sugerencias según el contexto de la conversación y muestra cinco como máximo."
+      "use": "Empty state of a chat.",
+      "avoid": "Conversations already underway.",
+      "motion": "The chosen suggestion shares a layoutId with the destination pill, so it morphs instead of disappearing.",
+      "a11y": "They are native buttons; the selection can be removed.",
+      "ai": "Generate suggestions from the conversation context and show five at most."
     },
     {
       "slug": "tags-input",
-      "name": "Campo de etiquetas",
-      "description": "Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.",
-      "category": "Entradas",
+      "name": "Tags input",
+      "description": "A field that turns typed text into tags and shakes on a duplicate.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2106,7 +1824,7 @@
       "controls": [
         {
           "key": "max",
-          "label": "Máximo",
+          "label": "Maximum",
           "min": 1,
           "max": 10,
           "step": 1,
@@ -2118,17 +1836,17 @@
         "off",
         "error"
       ],
-      "use": "Etiquetas, destinatarios y filtros.",
-      "avoid": "Listas cerradas de opciones: usa una selección múltiple.",
-      "motion": "Las etiquetas entran desde escala 0.5 y las vecinas se reacomodan con layout. El error sacude el campo 6 px.",
-      "a11y": "Enter o coma agregan; Retroceso quita la última. Cada etiqueta tiene su botón de quitar.",
-      "ai": "Normaliza a minúsculas y recorta espacios antes de comparar duplicados."
+      "use": "Tags, recipients and filters.",
+      "avoid": "Closed option lists: use a multi-select.",
+      "motion": "Tags enter from scale 0.5 and neighbors rearrange with layout. The error shakes the field 6 px.",
+      "a11y": "Enter or comma adds; Backspace removes the last one. Each tag has its own remove button.",
+      "ai": "Lowercase and trim before comparing duplicates."
     },
     {
       "slug": "terminal",
-      "name": "Terminal en vivo",
-      "description": "Ventana de terminal que escribe el comando y va soltando la salida línea a línea.",
-      "category": "Agentes",
+      "name": "Live terminal",
+      "description": "A terminal window that types the command and releases the output line by line.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2142,7 +1860,7 @@
       "controls": [
         {
           "key": "typeMs",
-          "label": "Velocidad de tecleo",
+          "label": "Typing speed",
           "min": 10,
           "max": 140,
           "step": 5,
@@ -2151,7 +1869,7 @@
         },
         {
           "key": "lineMs",
-          "label": "Pausa por línea",
+          "label": "Pause per line",
           "min": 60,
           "max": 900,
           "step": 20,
@@ -2163,17 +1881,17 @@
         "error",
         "tick"
       ],
-      "use": "Mostrar comandos que ejecutó el agente.",
-      "avoid": "Registros largos: usa un visor con búsqueda.",
-      "motion": "El comando se escribe por intervalos fijos. Cada línea de salida entra 6 px desde la izquierda en 180 ms.",
-      "a11y": "La salida está en una región aria-live. Éxito y fallo usan símbolo y color.",
-      "ai": "Conecta la salida real del proceso; no simules resultados."
+      "use": "Showing commands the agent ran.",
+      "avoid": "Long logs: use a viewer with search.",
+      "motion": "The command types at fixed intervals. Each output line enters 6 px from the left over 180 ms.",
+      "a11y": "Output lives in an aria-live region. Success and failure use symbol and color.",
+      "ai": "Wire the real process output; do not fake results."
     },
     {
       "slug": "timeline",
-      "name": "Línea de tiempo",
-      "description": "Eventos que aparecen en orden mientras la línea que los une se dibuja.",
-      "category": "Datos",
+      "name": "Timeline",
+      "description": "Events that appear in order while the connecting line draws itself.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2187,7 +1905,7 @@
       "controls": [
         {
           "key": "stagger",
-          "label": "Escalonado",
+          "label": "Stagger",
           "min": 60,
           "max": 600,
           "step": 10,
@@ -2198,17 +1916,17 @@
       "sounds": [
         "tick"
       ],
-      "use": "Historial de una tarea o despliegue.",
-      "avoid": "Más de ocho eventos sin agrupar.",
-      "motion": "Cada punto crece con resorte; el tramo siguiente se dibuja lineal antes del próximo punto.",
-      "a11y": "Lista ordenada con hora en elemento time.",
-      "ai": "El último evento lleva el color de acento."
+      "use": "History of a task or deploy.",
+      "avoid": "More than eight ungrouped events.",
+      "motion": "Each dot grows on a spring; the next segment draws linearly before the next dot.",
+      "a11y": "An ordered list with time in a time element.",
+      "ai": "The latest event carries the accent color."
     },
     {
       "slug": "tool-approval",
-      "name": "Aprobación de herramienta",
-      "description": "Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado.",
-      "category": "Agentes",
+      "name": "Tool approval",
+      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2222,7 +1940,7 @@
       "controls": [
         {
           "key": "runMs",
-          "label": "Duración de ejecución",
+          "label": "Run duration",
           "min": 600,
           "max": 4000,
           "step": 100,
@@ -2235,17 +1953,17 @@
         "success",
         "error"
       ],
-      "use": "Acciones del agente con efectos reales: terminal, escritura de archivos, pagos, envíos.",
-      "avoid": "Acciones de solo lectura; pedir permiso para todo cansa al usuario.",
-      "motion": "La tarjeta cambia de alto con layout. El icono de estado rota −40° y escala de 0 a 1 al cambiar. Los botones salen 8 px hacia abajo.",
-      "a11y": "Las acciones son botones nativos en orden de lectura: primero denegar, luego permitir. El estado se comunica con texto, no solo con color.",
-      "ai": "Nunca ejecutes el comando antes de que `state` sea \"running\". Muestra siempre el comando literal que se va a correr."
+      "use": "Agent actions with real effects: terminal, file writes, payments, sends.",
+      "avoid": "Read-only actions; asking permission for everything wears the user out.",
+      "motion": "The card changes height with layout. The status icon rotates −40° and scales from 0 to 1 on change. The buttons exit 8 px downward.",
+      "a11y": "Actions are native buttons in reading order: deny first, then allow. State is conveyed with text, not color alone.",
+      "ai": "Never run the command before `state` is \"running\". Always show the literal command about to run."
     },
     {
       "slug": "tooltip",
       "name": "Tooltip",
-      "description": "Tooltip con espera inicial que desaparece al pasar de un botón a otro.",
-      "category": "Respuesta",
+      "description": "A tooltip with initial delay that vanishes when moving between buttons.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2259,7 +1977,7 @@
       "controls": [
         {
           "key": "delayMs",
-          "label": "Espera inicial",
+          "label": "Initial delay",
           "min": 0,
           "max": 900,
           "step": 50,
@@ -2268,7 +1986,7 @@
         },
         {
           "key": "offset",
-          "label": "Separación",
+          "label": "Offset",
           "min": 2,
           "max": 20,
           "step": 1,
@@ -2277,17 +1995,17 @@
         }
       ],
       "sounds": [],
-      "use": "Botones de solo icono.",
-      "avoid": "Información imprescindible o pantallas táctiles.",
-      "motion": "Aparece con escala 0.9→1 desde su base. Tras el primero, los siguientes se muestran sin espera durante 400 ms.",
-      "a11y": "Se abre con foco y se cierra con Escape. Usa role=\"tooltip\" y aria-describedby.",
-      "ai": "No pongas acciones dentro del tooltip; solo texto y atajo."
+      "use": "Icon-only buttons.",
+      "avoid": "Essential information or touch screens.",
+      "motion": "It appears with scale 0.9→1 from its base. After the first one, the next show without delay for 400 ms.",
+      "a11y": "Opens on focus and closes with Escape. Uses role=\"tooltip\" and aria-describedby.",
+      "ai": "Do not put actions inside the tooltip; only text and a shortcut."
     },
     {
       "slug": "typing-dots",
-      "name": "Burbuja escribiendo",
-      "description": "Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.",
-      "category": "Respuesta",
+      "name": "Typing bubble",
+      "description": "A chat bubble with three dots that becomes the message when it arrives.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2300,7 +2018,7 @@
       "controls": [
         {
           "key": "bounce",
-          "label": "Salto",
+          "label": "Bounce",
           "min": 2,
           "max": 12,
           "step": 1,
@@ -2309,7 +2027,7 @@
         },
         {
           "key": "typeMs",
-          "label": "Tiempo escribiendo",
+          "label": "Typing time",
           "min": 600,
           "max": 4000,
           "step": 100,
@@ -2320,17 +2038,17 @@
       "sounds": [
         "pop"
       ],
-      "use": "Chats mientras se espera la primera respuesta.",
-      "avoid": "Esperas de más de unos segundos sin otro indicador.",
-      "motion": "Los puntos saltan con 140 ms de desfase. La burbuja crece desde su esquina inferior izquierda.",
-      "a11y": "Los puntos tienen role=\"status\" con texto alternativo.",
-      "ai": "Muestra los puntos solo mientras no llega el primer token."
+      "use": "Chats while awaiting the first reply.",
+      "avoid": "Waits of more than a few seconds without another indicator.",
+      "motion": "The dots bounce 140 ms out of phase. The bubble grows from its bottom-left corner.",
+      "a11y": "The dots have role=\"status\" with alternative text.",
+      "ai": "Show the dots only until the first token arrives."
     },
     {
       "slug": "voice-orb",
-      "name": "Orbe de voz",
-      "description": "Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando.",
-      "category": "Agentes",
+      "name": "Voice orb",
+      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2343,7 +2061,7 @@
       "controls": [
         {
           "key": "hue",
-          "label": "Tono",
+          "label": "Hue",
           "min": 0,
           "max": 360,
           "step": 1,
@@ -2352,7 +2070,7 @@
         },
         {
           "key": "size",
-          "label": "Tamaño",
+          "label": "Size",
           "min": 80,
           "max": 200,
           "step": 4,
@@ -2364,17 +2082,17 @@
         "on",
         "off"
       ],
-      "use": "Asistentes de voz y llamadas con agentes.",
-      "avoid": "Interfaces densas donde un avatar animado distrae.",
-      "motion": "Tres manchas de color se desplazan en bucles de 5 a 7 s y aceleran a 1.3–1.9 s al pensar. El núcleo pulsa con una secuencia distinta por estado.",
-      "a11y": "Es un botón con el estado actual en la etiqueta. El estado también se muestra como texto debajo.",
-      "ai": "Controla `i` desde el estado de tu sesión de voz en vez del clic. No uses el orbe como único indicador de micrófono abierto."
+      "use": "Voice assistants and calls with agents.",
+      "avoid": "Dense interfaces where an animated avatar distracts.",
+      "motion": "Three color blobs drift in 5 to 7 s loops and speed up to 1.3–1.9 s when thinking. The core pulses with a different sequence per state.",
+      "a11y": "It is a button with the current state in its label. The state is also shown as text below.",
+      "ai": "Drive `i` from your voice session state instead of the click. Do not use the orb as the only open-microphone indicator."
     },
     {
       "slug": "context-meter",
-      "name": "Medidor de contexto",
-      "description": "La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.",
-      "category": "Agentes",
+      "name": "Context meter",
+      "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2386,9 +2104,9 @@
     },
     {
       "slug": "generate",
-      "name": "Generar imagen",
-      "description": "Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.",
-      "category": "Agentes",
+      "name": "Generate image",
+      "description": "Press Generate and an image resolves under the glass, big shapes first.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2398,9 +2116,9 @@
     },
     {
       "slug": "voice-note",
-      "name": "Nota de voz",
-      "description": "Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.",
-      "category": "Agentes",
+      "name": "Voice note",
+      "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2412,9 +2130,9 @@
     },
     {
       "slug": "step-player",
-      "name": "Reproductor de pasos",
-      "description": "Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.",
-      "category": "Agentes",
+      "name": "Step player",
+      "description": "Press play and each step fills like a bar before moving to the next point.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2424,9 +2142,9 @@
     },
     {
       "slug": "action-node",
-      "name": "Nodo de acción",
-      "description": "Tarjeta de un paso de automatización con sus controles plegados en la esquina.",
-      "category": "Agentes",
+      "name": "Action node",
+      "description": "A single automation step as a card with its controls tucked into the corner.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2438,9 +2156,9 @@
     },
     {
       "slug": "one-time-code",
-      "name": "Código de un solo uso",
-      "description": "Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.",
-      "category": "Entradas",
+      "name": "One-time code",
+      "description": "Six boxes that act as one field: paste, autofill and delete just work.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2452,9 +2170,9 @@
     },
     {
       "slug": "label-input",
-      "name": "Campo con etiqueta",
-      "description": "Un campo cuya etiqueta sube al borde superior cuando recibe el foco.",
-      "category": "Entradas",
+      "name": "Label input",
+      "description": "A field whose label floats up to the top border when focused.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2466,9 +2184,9 @@
     },
     {
       "slug": "slide-confirm",
-      "name": "Deslizar para confirmar",
-      "description": "Empuja el tirador; pasada la marca, termina el recorrido por sí solo.",
-      "category": "Entradas",
+      "name": "Slide to confirm",
+      "description": "Push the handle; past the mark it finishes the travel on its own.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2481,9 +2199,9 @@
     },
     {
       "slug": "liq-toggle",
-      "name": "Interruptor líquido",
-      "description": "Un interruptor cuya gota se estira mientras cruza la pista.",
-      "category": "Entradas",
+      "name": "Liquid toggle",
+      "description": "A toggle whose droplet stretches as it crosses the track.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2495,9 +2213,9 @@
     },
     {
       "slug": "wake-slider",
-      "name": "Deslizador con estela",
-      "description": "Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.",
-      "category": "Entradas",
+      "name": "Wake slider",
+      "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2507,9 +2225,9 @@
     },
     {
       "slug": "rolling-counter",
-      "name": "Contador rodante",
-      "description": "Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.",
-      "category": "Entradas",
+      "name": "Rolling counter",
+      "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2521,9 +2239,9 @@
     },
     {
       "slug": "time-scrubber",
-      "name": "Regla de tiempo",
-      "description": "Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.",
-      "category": "Entradas",
+      "name": "Time ruler",
+      "description": "Drag the ruler to set a time; fling it and it glides to the nearest step.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2533,9 +2251,9 @@
     },
     {
       "slug": "magnet-select",
-      "name": "Selector magnético",
-      "description": "Pulsa una opción y crece mientras empuja a las demás.",
-      "category": "Entradas",
+      "name": "Magnetic select",
+      "description": "Pick an option and it grows while pushing the others aside.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2547,9 +2265,9 @@
     },
     {
       "slug": "picker",
-      "name": "Asignar personas",
-      "description": "Asigna personas desde una lista y sus caras se apilan en la píldora.",
-      "category": "Entradas",
+      "name": "Assign people",
+      "description": "Assign people from a list and their faces stack into the pill.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2562,9 +2280,9 @@
     },
     {
       "slug": "checklist",
-      "name": "Lista de tareas",
-      "description": "Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.",
-      "category": "Entradas",
+      "name": "Checklist",
+      "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2576,9 +2294,9 @@
     },
     {
       "slug": "signature",
-      "name": "Firma",
-      "description": "Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.",
-      "category": "Entradas",
+      "name": "Signature",
+      "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2590,9 +2308,9 @@
     },
     {
       "slug": "aspect",
-      "name": "Proporción",
-      "description": "Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.",
-      "category": "Entradas",
+      "name": "Aspect ratio",
+      "description": "Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2602,9 +2320,9 @@
     },
     {
       "slug": "like",
-      "name": "Me gusta",
-      "description": "Pulsa el corazón y estalla mientras el contador sube un dígito.",
-      "category": "Respuesta",
+      "name": "Like",
+      "description": "Press the heart and it bursts while the counter ticks up a digit.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2617,9 +2335,9 @@
     },
     {
       "slug": "emoji-reactions",
-      "name": "Reacciones",
-      "description": "El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.",
-      "category": "Respuesta",
+      "name": "Emoji reactions",
+      "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2632,9 +2350,9 @@
     },
     {
       "slug": "toast-stack",
-      "name": "Pila de avisos",
-      "description": "Tres avisos apilados en el borde; al apuntarlos se separan en una lista.",
-      "category": "Respuesta",
+      "name": "Toast stack",
+      "description": "Three toasts stacked at the edge; hover them and they fan out into a list.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2647,9 +2365,9 @@
     },
     {
       "slug": "pull",
-      "name": "Tirar para actualizar",
-      "description": "Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.",
-      "category": "Respuesta",
+      "name": "Pull to refresh",
+      "description": "Pull the card down and it stretches; release past the line to refresh.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2659,9 +2377,9 @@
     },
     {
       "slug": "huddle",
-      "name": "Sala de voz",
-      "description": "Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.",
-      "category": "Respuesta",
+      "name": "Voice room",
+      "description": "A voice room with two people. Join and your orb enters while the others make space.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2675,9 +2393,9 @@
     },
     {
       "slug": "dock",
-      "name": "Barra con lupa",
-      "description": "Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.",
-      "category": "Navegación",
+      "name": "Magnifying dock",
+      "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2689,9 +2407,9 @@
     },
     {
       "slug": "seek",
-      "name": "Búsqueda desplegable",
-      "description": "Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.",
-      "category": "Navegación",
+      "name": "Expanding search",
+      "description": "Press the search icon and it opens into the field as a single object.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2701,9 +2419,9 @@
     },
     {
       "slug": "liq-create",
-      "name": "Menú de crear",
-      "description": "Pulsa la píldora y se extiende en el menú de creación.",
-      "category": "Navegación",
+      "name": "Create menu",
+      "description": "Press the pill and it stretches into the create menu.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2716,9 +2434,9 @@
     },
     {
       "slug": "sound",
-      "name": "Reproduciendo ahora",
-      "description": "Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.",
-      "category": "Navegación",
+      "name": "Now playing",
+      "description": "A playback bar that opens into a full player and folds back down.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2730,9 +2448,9 @@
     },
     {
       "slug": "carousel",
-      "name": "Carrusel",
-      "description": "Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.",
-      "category": "Navegación",
+      "name": "Carousel",
+      "description": "Cards on a turntable that float, tilt under the cursor and spin when swiped.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2742,9 +2460,9 @@
     },
     {
       "slug": "stacked-bars",
-      "name": "Barras apiladas",
-      "description": "Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.",
-      "category": "Datos",
+      "name": "Stacked bars",
+      "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2756,9 +2474,9 @@
     },
     {
       "slug": "asset-swap",
-      "name": "Intercambio de activos",
-      "description": "Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.",
-      "category": "Datos",
+      "name": "Asset swap",
+      "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2771,9 +2489,9 @@
     },
     {
       "slug": "todo-tower",
-      "name": "Torre de tareas",
-      "description": "Una lista de tareas apilada como ladrillos; quita una y el resto cae.",
-      "category": "Datos",
+      "name": "Task tower",
+      "description": "A task list stacked like bricks; remove one and the rest fall.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2785,9 +2503,9 @@
     },
     {
       "slug": "palette",
-      "name": "Paleta",
-      "description": "Un conjunto de colores que combinan; pulsa para una paleta nueva.",
-      "category": "Datos",
+      "name": "Palette",
+      "description": "A set of colors that work together; press for a fresh palette.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2799,9 +2517,9 @@
     },
     {
       "slug": "heat-word",
-      "name": "Mapa de calor",
-      "description": "Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.",
-      "category": "Fondos",
+      "name": "Heat word",
+      "description": "Dots that melt into a heatmap under the cursor; press for the next shape.",
+      "category": "Backgrounds",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2811,9 +2529,9 @@
     },
     {
       "slug": "particles",
-      "name": "Partículas",
-      "description": "Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.",
-      "category": "Fondos",
+      "name": "Particles",
+      "description": "Dots flee the cursor and spring back home; press for a shockwave.",
+      "category": "Backgrounds",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2823,9 +2541,9 @@
     },
     {
       "slug": "ascii-wake",
-      "name": "Estela ASCII",
-      "description": "Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.",
-      "category": "Fondos",
+      "name": "ASCII wake",
+      "description": "A cube drawn in ink dots: the cursor drags a wake of characters across it.",
+      "category": "Backgrounds",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2835,9 +2553,9 @@
     },
     {
       "slug": "card-swap",
-      "name": "Cambio de tarjetas",
-      "description": "Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.",
-      "category": "Efectos",
+      "name": "Card swap",
+      "description": "A stack of cards in depth: press or fling the front one and it dives to the back.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2847,9 +2565,9 @@
     },
     {
       "slug": "image-compare",
-      "name": "Comparar imágenes",
-      "description": "Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.",
-      "category": "Efectos",
+      "name": "Image compare",
+      "description": "Drag the line to compare two images; fling it and it glides to the edge.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2859,9 +2577,9 @@
     },
     {
       "slug": "image-accordion",
-      "name": "Acordeón de imágenes",
-      "description": "Apunta a una imagen y se abre mientras sus vecinas ceden espacio.",
-      "category": "Efectos",
+      "name": "Image accordion",
+      "description": "Point at an image and it opens while its neighbors give way.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2871,9 +2589,9 @@
     },
     {
       "slug": "tilt",
-      "name": "Tarjeta inclinable",
-      "description": "Una tarjeta que se hunde bajo el cursor en vez de levantarse.",
-      "category": "Efectos",
+      "name": "Tilt card",
+      "description": "A card that sinks under the cursor instead of lifting.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2883,9 +2601,9 @@
     },
     {
       "slug": "glass-bubble",
-      "name": "Burbuja de vidrio",
-      "description": "Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.",
-      "category": "Efectos",
+      "name": "Glass bubble",
+      "description": "Drag a glass ball over an image and watch it bend.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2895,9 +2613,9 @@
     },
     {
       "slug": "eye-tracker",
-      "name": "Ojos que siguen",
-      "description": "Dos ojos sobre un cubo suave que siguen el cursor por el bloque.",
-      "category": "Efectos",
+      "name": "Following eyes",
+      "description": "Two eyes on a soft cube that track the cursor across the block.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2907,9 +2625,9 @@
     },
     {
       "slug": "drag-ball",
-      "name": "Bola arrastrable",
-      "description": "Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.",
-      "category": "Efectos",
+      "name": "Draggable ball",
+      "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2922,9 +2640,9 @@
     },
     {
       "slug": "slingshot",
-      "name": "Honda",
-      "description": "Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.",
-      "category": "Efectos",
+      "name": "Slingshot",
+      "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2936,9 +2654,9 @@
     },
     {
       "slug": "folding-bill",
-      "name": "Billete plegable",
-      "description": "Un billete que puedes agarrar, arrastrar y doblar.",
-      "category": "Efectos",
+      "name": "Folding bill",
+      "description": "A bill you can grab, drag and fold.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2948,9 +2666,9 @@
     },
     {
       "slug": "dynamic-island",
-      "name": "Isla dinámica",
-      "description": "Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y música.",
-      "category": "Agentes",
+      "name": "Dynamic island",
+      "description": "A pill that spring-morphs between idle, call, timer and music.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2959,17 +2677,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Estado en vivo de un agente, una llamada o un reproductor.",
-      "avoid": "Información que el usuario debe leer con calma.",
-      "motion": "El ancho y el alto de la píldora siguen un resorte; el contenido entra con un fundido corto y el ecualizador late en bucle.",
-      "a11y": "Los modos son un grupo de radio con teclado; el botón de colgar tiene nombre. Con movimiento reducido no hay ecualizador animado.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Live status of an agent, a call or a player.",
+      "avoid": "Information the user must read carefully.",
+      "motion": "The pill width and height follow a spring; content enters with a short fade and the equalizer beats in a loop.",
+      "a11y": "Modes are a radio group with keyboard support; the hang-up button is named. With reduced motion there is no animated equalizer.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "unlock-face-id",
-      "name": "Desbloqueo Face ID",
-      "description": "Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un visto verde.",
-      "category": "Respuesta",
+      "name": "Face ID unlock",
+      "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
+      "category": "Feedback",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2978,17 +2696,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Confirmaciones de identidad o desbloqueos.",
-      "avoid": "Autenticación real: solo muestra el patrón visual.",
-      "motion": "Un arco gira mientras escanea y el visto se dibuja con pathLength al verificar.",
-      "a11y": "El estado se anuncia en una región de estado y el botón se desactiva mientras escanea.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Identity confirmations or unlocks.",
+      "avoid": "Real authentication: it only shows the visual pattern.",
+      "motion": "An arc spins while scanning and the check draws itself with pathLength on verify.",
+      "a11y": "State is announced in a status region and the button is disabled while scanning.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "wallet-card",
-      "name": "Cartera de tarjetas",
-      "description": "Tres tarjetas apiladas; elige una y pasa al frente con un resorte.",
-      "category": "Datos",
+      "name": "Card wallet",
+      "description": "Three stacked cards; pick one and it springs to the front.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -2997,17 +2715,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Selector de métodos de pago o cuentas.",
-      "avoid": "Listas largas de tarjetas.",
-      "motion": "Cada tarjeta se desplaza en vertical y escala según su profundidad con un resorte.",
-      "a11y": "Cada tarjeta es un botón con nombre y aria-pressed para la que está al frente.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Payment method or account picker.",
+      "avoid": "Long lists of cards.",
+      "motion": "Each card shifts vertically and scales by depth on a spring.",
+      "a11y": "Each card is a named button with aria-pressed for the front one.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "holographic-foil",
-      "name": "Tarjeta holográfica",
-      "description": "Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.",
-      "category": "Efectos",
+      "name": "Holographic card",
+      "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3016,17 +2734,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Tarjetas de edición limitada, logros o regalos.",
-      "avoid": "Contenido que debe ser interactivo con teclado.",
-      "motion": "La inclinación y el brillo siguen al puntero con resortes amortiguados y vuelven al centro al salir.",
-      "a11y": "Es decorativa (role img con nombre); el texto de la tarjeta mantiene contraste AA.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Limited-edition cards, achievements or gifts.",
+      "avoid": "Content that must be keyboard-interactive.",
+      "motion": "Tilt and sheen follow the pointer on damped springs and return to center on leave.",
+      "a11y": "It is decorative (img role with a name); the card text keeps AA contrast.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "siri-orb",
-      "name": "Orbe fluido IA",
-      "description": "Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.",
-      "category": "Agentes",
+      "name": "Fluid AI orb",
+      "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3035,17 +2753,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Asistentes de voz y agentes que escuchan o piensan.",
-      "avoid": "Pantallas con mucho texto.",
-      "motion": "Las capas giran en bucle más rápido o más lento según el modo y la escala usa un resorte.",
-      "a11y": "Los estados son un grupo de radio y el orbe tiene un nombre con el estado actual.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Voice assistants and agents that listen or think.",
+      "avoid": "Text-heavy screens.",
+      "motion": "The layers loop faster or slower by mode and the scale uses a spring.",
+      "a11y": "States are a radio group and the orb has a name with the current state.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "figma-comment",
-      "name": "Comentario contextual",
-      "description": "Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.",
-      "category": "Agentes",
+      "name": "Contextual comment",
+      "description": "An avatar pin that expands into a thread where you can write a reply.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3054,17 +2772,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Comentarios sobre un diseño o una página.",
-      "avoid": "Conversaciones largas.",
-      "motion": "El pin y la tarjeta cambian de tamaño con un resorte y un fundido corto.",
-      "a11y": "El botón expone aria-expanded; Escape y clic fuera cierran; el campo tiene etiqueta.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Comments on a design or a page.",
+      "avoid": "Long conversations.",
+      "motion": "The pin and card resize with a spring and a short fade.",
+      "a11y": "The button exposes aria-expanded; Escape and outside click close it; the field is labeled.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "price-flow",
-      "name": "Tarifa animada",
-      "description": "Interruptor mensual y anual con dígitos que ruedan en vertical.",
-      "category": "Datos",
+      "name": "Animated pricing",
+      "description": "Monthly and yearly switch with digits that roll vertically.",
+      "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3073,17 +2791,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Páginas de precios.",
-      "avoid": "Cifras que cambian varias veces por segundo.",
-      "motion": "Cada dígito sale y entra en vertical con un resorte según la dirección del cambio.",
-      "a11y": "El interruptor tiene role switch y el precio se anuncia en texto accesible.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Pricing pages.",
+      "avoid": "Figures that change several times per second.",
+      "motion": "Each digit exits and enters vertically on a spring following the direction of change.",
+      "a11y": "The switch has role switch and the price is announced in accessible text.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "toolbar-dynamic",
-      "name": "Barra elástica",
-      "description": "Barra flotante que se ensancha en un campo de búsqueda con un resorte y se pliega de nuevo.",
-      "category": "Navegación",
+      "name": "Elastic toolbar",
+      "description": "A floating bar that springs open into a search field and folds back.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3092,51 +2810,51 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Barras de acciones compactas.",
-      "avoid": "Navegación principal con muchas secciones.",
-      "motion": "El ancho y la posición de los botones se animan con layout y un resorte.",
-      "a11y": "Es un toolbar con botones con nombre; Escape pliega la búsqueda.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Compact action bars.",
+      "avoid": "Primary navigation with many sections.",
+      "motion": "Button width and position animate with layout and a spring.",
+      "a11y": "It is a toolbar with named buttons; Escape collapses the search.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "animated-beam",
-      "name": "Flujo de agentes",
-      "description": "Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.",
-      "category": "Agentes",
+      "name": "Agent flow",
+      "description": "Four sources send beams of light into a central core that produces an interface.",
+      "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/animated-beam.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/animated-beam",
       "dependencies": [],
-      "use": "Explicar cómo varias entradas se combinan en un resultado.",
-      "avoid": "Diagramas con muchos nodos.",
-      "motion": "Los haces recorren las curvas con un desplazamiento de trazo en bucle y el núcleo late; con movimiento reducido quedan estáticos.",
-      "a11y": "El conjunto es una imagen con nombre; el texto de las fuentes mantiene contraste AA.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Explaining how several inputs combine into one result.",
+      "avoid": "Diagrams with many nodes.",
+      "motion": "Beams travel the curves with a looping stroke offset and the core pulses; with reduced motion they stay static.",
+      "a11y": "The whole is a named image; the source labels keep AA contrast.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "orbiting-circles",
-      "name": "Órbitas de ecosistema",
-      "description": "Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.",
-      "category": "Efectos",
+      "name": "Ecosystem orbits",
+      "description": "Two rings of nodes orbiting in opposite directions around an emblem; press to pause.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/orbiting-circles.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/orbiting-circles",
       "dependencies": [],
-      "use": "Mostrar un ecosistema de integraciones.",
-      "avoid": "Listas que el usuario debe leer.",
-      "motion": "Cada anillo gira con una animación CSS lineal y los nodos giran al revés para mantenerse derechos.",
-      "a11y": "Es un botón con aria-pressed que pausa o reanuda; los iconos tienen nombre.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Showing an ecosystem of integrations.",
+      "avoid": "Lists the user must read.",
+      "motion": "Each ring spins with a linear CSS animation and the nodes counter-rotate to stay upright.",
+      "a11y": "It is a button with aria-pressed that pauses or resumes; the icons are named.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "expandable-cards",
-      "name": "Tarjetas expandibles",
-      "description": "Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.",
-      "category": "Navegación",
+      "name": "Expandable cards",
+      "description": "Four photo strips; the chosen one springs wider and shows its caption.",
+      "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3145,34 +2863,34 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Galerías editoriales y selectores de imagen.",
-      "avoid": "Más de seis elementos.",
-      "motion": "El crecimiento flex de cada tira sigue un resorte y el pie aparece con un fundido.",
-      "a11y": "Cada tira es un botón con aria-expanded; el foco es visible.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Editorial galleries and image pickers.",
+      "avoid": "More than six items.",
+      "motion": "Each strip's flex growth follows a spring and the caption fades in.",
+      "a11y": "Each strip is a button with aria-expanded; focus is visible.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "lens-zoom",
-      "name": "Lente óptico",
-      "description": "Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.",
-      "category": "Efectos",
+      "name": "Optical lens",
+      "description": "A circular lens follows the pointer and magnifies the photo 2.2 times.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/lens-zoom.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/lens-zoom",
       "dependencies": [],
-      "use": "Fotografía de producto y detalle de imágenes.",
-      "avoid": "Imágenes que deben consultarse con teclado.",
-      "motion": "La lente sigue el puntero sin retraso y recorta la misma imagen ampliada con background-position.",
-      "a11y": "Es una imagen descriptiva; el efecto es decorativo y la foto se ve completa sin él.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Product photography and image detail.",
+      "avoid": "Images that must be browsed by keyboard.",
+      "motion": "The lens tracks the pointer without lag and crops the same magnified image with background-position.",
+      "a11y": "It is a descriptive image; the effect is decorative and the photo reads fine without it.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "power-off-slide",
-      "name": "Deslizar para apagar",
-      "description": "Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.",
-      "category": "Entradas",
+      "name": "Slide to power off",
+      "description": "A track with a knob you drag with resistance until power off confirms.",
+      "category": "Inputs",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3181,51 +2899,51 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Acciones destructivas que requieren intención.",
-      "avoid": "Acciones frecuentes o reversibles.",
-      "motion": "El tirador sigue el arrastre con un resorte y vuelve al inicio si no llega al 80 %.",
-      "a11y": "El tirador es un botón: Intro o flecha derecha confirman; el estado se anuncia y Reiniciar lo restablece.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Destructive actions that require intent.",
+      "avoid": "Frequent or reversible actions.",
+      "motion": "The knob follows the drag on a spring and springs back if it does not reach 80%.",
+      "a11y": "The knob is a button: Enter or ArrowRight confirms; state is announced and Restart resets it.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "scratch-to-reveal",
-      "name": "Rascar para revelar",
-      "description": "Una capa metálica que se rasca con el puntero para revelar una insignia.",
-      "category": "Efectos",
+      "name": "Scratch to reveal",
+      "description": "A metallic layer you scratch with the pointer to reveal a badge.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/scratch-to-reveal",
       "dependencies": [],
-      "use": "Promociones y sorpresas.",
-      "avoid": "Información imprescindible.",
-      "motion": "El lienzo borra con destination-out al arrastrar y se desvanece al superar el 45 % rascado.",
-      "a11y": "La insignia está siempre en el DOM; hay botones Revelar y Reiniciar para teclado.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Promotions and surprises.",
+      "avoid": "Essential information.",
+      "motion": "The canvas erases with destination-out on drag and fades away past 45% scratched.",
+      "a11y": "The badge is always in the DOM; Reveal and Restart buttons cover keyboard users.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "border-beam",
-      "name": "Haz orbital en borde",
-      "description": "Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.",
-      "category": "Efectos",
+      "name": "Orbiting border beam",
+      "description": "A status card with a beam of light traveling its border; press to change speed.",
+      "category": "Effects",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/border-beam.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/border-beam",
       "dependencies": [],
-      "use": "Estados en vivo y tarjetas destacadas.",
-      "avoid": "Varias tarjetas a la vez.",
-      "motion": "Un conic-gradient enmascarado gira con una propiedad CSS registrada; la velocidad cambia al pulsar.",
-      "a11y": "Es un botón con aria-pressed y nombre completo; sin movimiento el haz queda fijo.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Live states and featured cards.",
+      "avoid": "Several cards at once.",
+      "motion": "A masked conic-gradient spins via a registered CSS property; speed changes on press.",
+      "a11y": "It is a button with aria-pressed and a full name; without motion the beam stays fixed.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it needs no extra dependencies."
     },
     {
       "slug": "apple-invites",
-      "name": "Invitaciones 3D",
-      "description": "Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.",
-      "category": "Fondos",
+      "name": "3D invites",
+      "description": "Three fanned invites; pressing the front one springs it to the back.",
+      "category": "Backgrounds",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3234,34 +2952,17 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Eventos, entradas y novedades.",
-      "avoid": "Listas largas.",
-      "motion": "Rotación, posición y escala de cada tarjeta siguen un resorte según su profundidad.",
-      "a11y": "Solo la tarjeta del frente es accesible y anuncia cómo avanzar.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
-    },
-    {
-      "slug": "glow-card",
-      "name": "Tarjetas con foco",
-      "description": "Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.",
-      "category": "Respuesta",
-      "origin": "Tacto",
-      "license": "MIT",
-      "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/glow-card.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/glow-card",
-      "dependencies": [],
-      "use": "Resumir características en una rejilla compacta.",
-      "avoid": "Contenido largo dentro de cada tesela.",
-      "motion": "Un degradado radial sigue el puntero mediante variables CSS por tesela.",
-      "a11y": "Es una lista con texto visible; el efecto es decorativo.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
+      "use": "Events, tickets and announcements.",
+      "avoid": "Long lists.",
+      "motion": "Rotation, position and scale of each card follow a spring by depth.",
+      "a11y": "Only the front card is focusable and announces how to advance.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     },
     {
       "slug": "text-morph",
-      "name": "Morfismo tipográfico",
-      "description": "Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.",
-      "category": "Texto",
+      "name": "Text morph",
+      "description": "One phrase morphs into another: each letter springs to its new place.",
+      "category": "Text",
       "origin": "Tacto",
       "license": "MIT",
       "flagship": false,
@@ -3270,11 +2971,11 @@
       "dependencies": [
         "motion"
       ],
-      "use": "Titulares que cambian de mensaje.",
-      "avoid": "Frases largas o que se leen de seguido.",
-      "motion": "Cada carácter tiene un layoutId y se recoloca con un resorte.",
-      "a11y": "Es un botón con la frase actual como nombre; los puntos son decorativos.",
-      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
+      "use": "Headlines that change message.",
+      "avoid": "Long phrases or copy read in sequence.",
+      "motion": "Each character has a layoutId and repositions on a spring.",
+      "a11y": "It is a button named by the current phrase; the dots are decorative.",
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
     }
   ]
 }

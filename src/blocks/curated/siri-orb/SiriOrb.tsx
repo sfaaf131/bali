@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './SiriOrb.css'
 
-const modes = [['idle', 'Reposo'], ['listening', 'Escuchando'], ['thinking', 'Pensando']] as const
+const modes = [['idle', 'Idle'], ['listening', 'Listening'], ['thinking', 'Thinking']] as const
 type Mode = (typeof modes)[number][0]
 const tune: Record<Mode, { spin: number; scale: number; glow: number }> = { idle: { spin: 24, scale: 1, glow: 0.4 }, listening: { spin: 10, scale: 1.08, glow: 0.75 }, thinking: { spin: 3.6, scale: 0.97, glow: 1 } }
 
@@ -15,7 +15,7 @@ export function SiriOrb() {
   const loop = (k: number) => ({ duration: t.spin * k, ease: 'linear' as const, repeat: Infinity })
   return (
     <div className="cur-orb">
-      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
+      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} role="img" aria-label={`AI orb: ${modes.find(([m]) => m === mode)?.[1]}`}>
         <motion.span className="cur-orb-glow" animate={{ opacity: t.glow }} transition={{ duration: 0.5 }} aria-hidden />
         <span className="cur-orb-sphere" aria-hidden>
           <motion.span className="cur-orb-lobes" animate={spin(1, 1)} transition={loop(1)}>
@@ -27,7 +27,7 @@ export function SiriOrb() {
           <span className="cur-orb-sheen" />
         </span>
       </motion.div>
-      <div className="cur-orb-modes" role="radiogroup" aria-label="Estado del orbe">
+      <div className="cur-orb-modes" role="radiogroup" aria-label="Orb state">
         {modes.map(([m, label]) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{label}</button>)}
       </div>
     </div>

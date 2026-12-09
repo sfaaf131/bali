@@ -6,7 +6,7 @@ import { play } from '../lib/sound'
 
 type Props = { duration?: number; label?: string; doneLabel?: string }
 
-export default function HoldButton({ duration = 1200, label = 'Mantén para borrar', doneLabel = 'Borrado' }: Props) {
+export default function HoldButton({ duration = 1200, label = 'Hold to delete', doneLabel = 'Deleted' }: Props) {
   const { spring } = useFeel()
   const [done, setDone] = useState(false)
   const progress = useMotionValue(0)

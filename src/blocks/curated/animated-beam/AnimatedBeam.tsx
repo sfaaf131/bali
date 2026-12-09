@@ -11,12 +11,12 @@ const FileText = icon('M6 3h8l5 5v13H6ZM14 3v5h5')
 const Plug = icon('M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0ZM12 18v3')
 const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
 
-const sources = [[FileText, 'Prompt', 36], [Bot, 'Docs', 96], [Plug, 'MCP', 156], [Terminal, 'Código', 216]] as const
+const sources = [[FileText, 'Prompt', 36], [Bot, 'Docs', 96], [Plug, 'MCP', 156], [Terminal, 'Code', 216]] as const
 
 export function AnimatedBeam() {
   const id = useId()
   return (
-    <div className="cur-beam" role="img" aria-label="Cuatro fuentes (Prompt, Docs, MCP y Código) fluyen hacia un núcleo y producen una interfaz">
+    <div className="cur-beam" role="img" aria-label="Four sources (Prompt, Docs, MCP and Code) flow into a core and produce an interface">
       <svg viewBox="0 0 380 252" aria-hidden>
         <defs>
           <linearGradient id={`${id}-g`} x1="0" x2="1" y1="0" y2="0">

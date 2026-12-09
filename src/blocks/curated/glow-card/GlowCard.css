@@ -1,7 +1,0 @@
-.cur-glow { display: grid; grid-template-columns: repeat(2, 150px); gap: 10px; }
-.cur-glow-tile { position: relative; display: grid; align-content: end; gap: 2px; height: 120px; padding: 16px; overflow: hidden; border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); --mx: -200px; --my: -200px; }
-.cur-glow-tile::before { content: ''; position: absolute; inset: 0; background: radial-gradient(180px circle at var(--mx) var(--my), rgb(255 106 53 / 0.22), transparent 65%); pointer-events: none; }
-.cur-glow-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: radial-gradient(120px circle at var(--mx) var(--my), #ff6a35, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
-.cur-glow-tile svg { position: absolute; right: 16px; top: 16px; color: var(--muted); }
-.cur-glow-tile b { font: 650 22px var(--display); letter-spacing: -0.02em; }
-.cur-glow-tile small { font: 400 12.5px var(--sans); color: var(--muted); }

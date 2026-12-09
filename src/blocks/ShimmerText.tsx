@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Sparkle } from 'lucide-react'
 
 type Props = { seconds?: number; holdMs?: number }
-const phases = ['Leyendo el repositorio', 'Buscando la causa', 'Escribiendo el parche', 'Corriendo las pruebas']
+const phases = ['Reading the repository', 'Finding the cause', 'Writing the patch', 'Running the tests']
 
 export default function ShimmerText({ seconds = 1.6, holdMs = 2200 }: Props) {
   const [i, setI] = useState(0)

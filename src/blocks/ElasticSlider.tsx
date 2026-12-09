@@ -39,7 +39,7 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={value}
-        aria-label="Volumen"
+        aria-label="Volume"
         style={{ scaleX, scaleY, transformOrigin: origin }}
         animate={{ height: active ? 22 : 12 }}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setActive(true); move(e.clientX) }}

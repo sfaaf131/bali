@@ -4,8 +4,8 @@ import { ChevronRight, RotateCcw } from 'lucide-react'
 import { play } from '../lib/sound'
 
 type Props = { wordsPerSecond?: number; thinkMs?: number }
-const answer = 'Revisé el flujo de pago y encontré la causa: la sesión expira antes de que el banco confirme. Subí el tiempo de espera a 90 segundos y agregué un reintento con respaldo. Las 86 pruebas pasan.'.split(' ')
-const thoughts = ['Leí checkout/session.ts', 'Reproduje el error con una tarjeta de prueba', 'Comparé los tiempos del proveedor']
+const answer = 'I reviewed the payment flow and found the cause: the session expires before the bank confirms. I raised the timeout to 90 seconds and added a backoff retry. All 86 tests pass.'.split(' ')
+const thoughts = ['Read checkout/session.ts', 'Reproduced the error with a test card', 'Compared provider timings']
 
 export default function StreamText({ wordsPerSecond = 14, thinkMs = 1600 }: Props) {
   const [run, setRun] = useState(0)
@@ -38,7 +38,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
       <button className="tb-stream-think" aria-expanded={open} onClick={() => { setOpen(!open); play('tick') }}>
         <motion.span animate={{ rotate: open ? 90 : 0 }} style={{ display: 'inline-flex' }}><ChevronRight size={14} /></motion.span>
         <span className={phase === 'thinking' ? 'tb-shimmer' : ''}>
-          {phase === 'thinking' ? 'Pensando…' : `Pensó ${(thinkMs / 1000).toFixed(1)} s`}
+          {phase === 'thinking' ? 'Thinking…' : `Thought for ${(thinkMs / 1000).toFixed(1)} s`}
         </span>
       </button>
       <AnimatePresence initial={false}>
@@ -56,7 +56,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
         ))}
         {phase === 'writing' && <span className="tb-caret" />}
       </p>
-      <button className="tb-icon-btn" aria-label="Repetir" onClick={onReplay}><RotateCcw size={14} /></button>
+      <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
     </div>
   )
 }

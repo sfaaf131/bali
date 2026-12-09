@@ -6,9 +6,9 @@ import { play } from '../lib/sound'
 
 type Props = { rise?: number }
 const models = [
-  { id: 'rapido', name: 'Rápido', note: 'Respuestas cortas, bajo costo', Icon: Zap },
-  { id: 'equilibrado', name: 'Equilibrado', note: 'Uso diario', Icon: Gauge },
-  { id: 'profundo', name: 'Profundo', note: 'Razona antes de responder', Icon: Brain },
+  { id: 'rapido', name: 'Fast', note: 'Short answers, low cost', Icon: Zap },
+  { id: 'equilibrado', name: 'Balanced', note: 'Everyday use', Icon: Gauge },
+  { id: 'profundo', name: 'Deep', note: 'Reasons before answering', Icon: Brain },
 ]
 
 export default function ModelPicker({ rise = 8 }: Props) {
@@ -39,7 +39,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
       </button>
       <AnimatePresence>
         {open && (
-          <motion.ul role="listbox" aria-label="Modelo" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul role="listbox" aria-label="Model" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
             {models.map((m, i) => (
               <li key={m.id} role="option" aria-selected={value === i} data-active={active === i} onPointerEnter={() => setActive(i)} onClick={() => pick(i)}>
                 {active === i && <motion.i layoutId="tb-model-hl" transition={{ type: 'spring', stiffness: 700, damping: 45 }} />}

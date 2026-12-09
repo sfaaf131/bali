@@ -5,21 +5,21 @@ import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 
 type Props = { rows?: number }
-const repos = ['tienda-web', 'tienda-api', 'pagos', 'panel-interno', 'docs', 'infra', 'app-movil', 'analitica']
+const repos = ['store-web', 'store-api', 'payments', 'admin-panel', 'docs', 'infra', 'mobile-app', 'analytics']
 
 export default function Combobox({ rows = 4 }: Props) {
   const { spring } = useFeel()
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
-  const [value, setValue] = useState('pagos')
+  const [value, setValue] = useState('payments')
   const found = repos.filter((r) => r.includes(text.trim().toLowerCase()))
   const pick = (r: string) => { setValue(r); setText(''); setOpen(false); play('pop') }
   return (
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
       <label>
         <Search size={14} />
-        <input role="combobox" aria-expanded={open} aria-controls="tb-combo-list" aria-autocomplete="list" aria-label="Repositorio" placeholder={value} value={text}
+        <input role="combobox" aria-expanded={open} aria-controls="tb-combo-list" aria-autocomplete="list" aria-label="Repository" placeholder={value} value={text}
           onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0) }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(found.length - 1, a + 1)); play('tick') }
@@ -31,7 +31,7 @@ export default function Combobox({ rows = 4 }: Props) {
       <AnimatePresence>
         {open && (
           <motion.ul id="tb-combo-list" role="listbox" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
-            {found.length === 0 && <li className="tb-combo-none">Sin resultados para “{text}”</li>}
+            {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
               <motion.li key={r} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>
                 <span>{r}</span>{r === value && <Check size={13} />}

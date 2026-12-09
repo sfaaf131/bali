@@ -87,7 +87,7 @@ const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (
     recipeId: 'specimen-catalog', skin: 'tacto', headline: (n) => `${n}: tienda con tacto`,
     sections: [
       { kind: 'hero-split', title: 'Producto destacado', subtitle: 'Explora el producto con gestos y ajusta lo que importa.', columns: 2, blocks: ['card-swap', 'huddle'], badge: 'Nuevo' },
-      { kind: 'component-grid', title: 'Elige a tu medida', subtitle: 'Valoraciones, rangos y confirmaciones claras.', columns: 3, blocks: ['rating', 'range-slider', 'hold-button'] },
+      { kind: 'component-grid', title: 'Elige a tu medida', subtitle: 'Valoraciones, rangos y confirmaciones claras.', columns: 3, blocks: ['price-flow', 'range-slider', 'hold-button'] },
       { kind: 'settings-panel', title: 'Pago y preferencias', subtitle: 'Opciones de envío y un pago con progreso visible.', columns: 2, blocks: ['spring-switch', 'progress-button'] },
     ],
   },

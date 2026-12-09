@@ -5,25 +5,25 @@ import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 
 type Props = { min?: number }
-const names = ['Muy débil', 'Débil', 'Aceptable', 'Fuerte', 'Muy fuerte']
+const names = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong']
 
 export default function PasswordField({ min = 10 }: Props) {
   const { spring } = useFeel()
   const [value, setValue] = useState('tacto2026')
   const [show, setShow] = useState(false)
   const rules = [
-    { ok: value.length >= min, text: `${min} caracteres o más` },
-    { ok: /[A-Z]/.test(value) && /[a-z]/.test(value), text: 'Mayúsculas y minúsculas' },
-    { ok: /\d/.test(value), text: 'Un número' },
-    { ok: /[^A-Za-z0-9]/.test(value), text: 'Un símbolo' },
+    { ok: value.length >= min, text: `${min}+ chars` },
+    { ok: /[A-Z]/.test(value) && /[a-z]/.test(value), text: 'Upper & lower' },
+    { ok: /\d/.test(value), text: 'One number' },
+    { ok: /[^A-Za-z0-9]/.test(value), text: 'One symbol' },
   ]
   const score = rules.filter((r) => r.ok).length
   return (
     <div className="tb-pass" data-score={score}>
       <label>
-        <input type={show ? 'text' : 'password'} value={value} aria-label="Contraseña" aria-describedby="tb-pass-rules" autoComplete="off" spellCheck={false}
+        <input type={show ? 'text' : 'password'} value={value} aria-label="Password" aria-describedby="tb-pass-rules" autoComplete="off" spellCheck={false}
           onChange={(e) => { const next = e.target.value; setValue(next) }} />
-        <button type="button" className="tb-icon-btn" aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={show} onClick={() => { setShow(!show); play('tick') }}>
+        <button type="button" className="tb-icon-btn" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => { setShow(!show); play('tick') }}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(show)} initial={{ scaleY: 0.2, opacity: 0 }} animate={{ scaleY: 1, opacity: 1 }} exit={{ scaleY: 0.2, opacity: 0 }} transition={{ duration: 0.1 }}>{show ? <EyeOff size={15} /> : <Eye size={15} />}</motion.span>
           </AnimatePresence>

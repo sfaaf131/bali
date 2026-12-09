@@ -1,4 +1,4 @@
-// Tacto Connect por stdio: un objeto JSON-RPC por línea. Nada más se escribe en stdout.
+// Tacto Connect over stdio: one JSON-RPC object per line. Nothing else is written to stdout.
 import { createInterface } from 'node:readline'
 import { handleMcpMessage } from './mcp-core.mjs'
 import { MAX_BODY, inspectPayload } from '../api/_guard.mjs'
@@ -11,17 +11,17 @@ lines.on('line', (line) => {
   if (!line.trim()) return
   queue = queue.then(async () => {
     if (Buffer.byteLength(line, 'utf8') > MAX_BODY) {
-      send({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'El mensaje supera los 32 KB.' } })
+      send({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Message exceeds 32 KB limit.' } })
       return
     }
     let message
     try { message = JSON.parse(line) } catch {
-      send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Error de análisis: JSON no válido.' } })
+      send({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error: invalid JSON.' } })
       return
     }
     if (message === null || typeof message !== 'object' || Array.isArray(message) || !inspectPayload(message).ok) {
       const id = message && typeof message === 'object' && !Array.isArray(message) && (typeof message.id === 'string' || typeof message.id === 'number') ? message.id : null
-      send({ jsonrpc: '2.0', id, error: { code: -32600, message: 'Claves no permitidas o estructura excesiva en el mensaje JSON.' } })
+      send({ jsonrpc: '2.0', id, error: { code: -32600, message: 'Disallowed keys or excessive structure in JSON message.' } })
       return
     }
     const response = await handleMcpMessage(message, { origin: process.env.TACTO_ORIGIN })

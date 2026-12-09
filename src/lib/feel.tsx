@@ -5,9 +5,9 @@ import { isMuted, setMuted as persistMuted } from './sound'
 
 // Un solo ajuste decide cómo se mueve toda la interfaz.
 export const FEELS = {
-  calma: { label: 'Calma', stiffness: 190, damping: 28, mass: 1 },
-  elastico: { label: 'Elástico', stiffness: 430, damping: 17, mass: 1 },
-  seco: { label: 'Seco', stiffness: 820, damping: 48, mass: 1 },
+  calma: { label: 'Calm', stiffness: 190, damping: 28, mass: 1 },
+  elastico: { label: 'Elastic', stiffness: 430, damping: 17, mass: 1 },
+  seco: { label: 'Snappy', stiffness: 820, damping: 48, mass: 1 },
 } as const
 export type FeelName = keyof typeof FEELS
 export type SpringConfig = { stiffness: number; damping: number; mass: number }
@@ -130,6 +130,6 @@ export function useOptionalFeel() {
 
 export function useFeel() {
   const c = useContext(FeelContext)
-  if (!c) throw new Error('useFeel necesita <FeelProvider>')
+  if (!c) throw new Error('useFeel requires <FeelProvider>')
   return c
 }

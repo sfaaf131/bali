@@ -4,9 +4,9 @@ import { motion, useReducedMotion } from 'motion/react'
 import './WalletCard.css'
 
 const cards = [
-  { id: 'obsidiana', name: 'Obsidiana', number: '•••• 4821', holder: 'Ines Vidal', tone: 'obsidian' },
-  { id: 'zafiro', name: 'Zafiro', number: '•••• 9034', holder: 'Ines Vidal', tone: 'sapphire' },
-  { id: 'titanio', name: 'Titanio', number: '•••• 1176', holder: 'Ines Vidal', tone: 'titanium' },
+  { id: 'obsidiana', name: 'Obsidian', number: '•••• 4821', holder: 'Ines Vidal', tone: 'obsidian' },
+  { id: 'zafiro', name: 'Sapphire', number: '•••• 9034', holder: 'Ines Vidal', tone: 'sapphire' },
+  { id: 'titanio', name: 'Titanium', number: '•••• 1176', holder: 'Ines Vidal', tone: 'titanium' },
 ] as const
 
 export function WalletCard() {
@@ -15,7 +15,7 @@ export function WalletCard() {
   const front = order[order.length - 1]
   const bring = (id: string) => setOrder((o) => [...o.filter((x) => x !== id), id])
   return (
-    <div className="cur-wallet" role="group" aria-label="Tarjetas de la cartera">
+    <div className="cur-wallet" role="group" aria-label="Wallet cards">
       {cards.map((c) => {
         const depth = order.length - 1 - order.indexOf(c.id)
         return (

@@ -15,14 +15,14 @@ export default function KpiCard({ value = 12840, delta = 12 }: Props) {
   const d = range === 2 ? -Math.abs(delta) / 2 : delta * (range + 1) / 2
   const mv = useMotionValue(0)
   useEffect(() => { const c = animate(mv, value * factor, spring); return () => c.stop() }, [value, factor, mv, spring])
-  const shown = useTransform(mv, (v) => `$${Math.round(v).toLocaleString('es')}`)
+  const shown = useTransform(mv, (v) => `$${Math.round(v).toLocaleString('en-US')}`)
   const pts = shape[range].map((y, i) => `${i * 20},${40 - y}`).join(' ')
   const up = d >= 0
   return (
     <div className="tb-kpi">
       <header>
-        <small>Ingresos</small>
-        <div className="tb-kpi-seg" role="radiogroup" aria-label="Periodo">
+        <small>Revenue</small>
+        <div className="tb-kpi-seg" role="radiogroup" aria-label="Period">
           {ranges.map((r, i) => (
             <button key={r} role="radio" aria-checked={range === i} onClick={() => { setRange(i); play('tick') }}>
               {range === i && <motion.i layoutId="tb-kpi-on" />}<span>{r}</span>

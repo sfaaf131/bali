@@ -6,7 +6,6 @@ import { defaults, type Block } from '../blocks'
 import { quiet } from '../lib/sound'
 import BlockPreview from './BlockPreview'
 
-const heights = [370, 440, 380, 420, 390, 450]
 const heavyBlocks = new Set(['folding-bill', 'particles', 'glass-bubble'])
 
 function CardDemo({ children, shown, opened, fixA11y }: { children: ReactNode; shown: boolean; opened: RefObject<boolean>; fixA11y: boolean }) {
@@ -41,7 +40,7 @@ function CardDemo({ children, shown, opened, fixA11y }: { children: ReactNode; s
   return <motion.div ref={ref} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
-export default function BlockCard({ block, index = 0 }: { block: Block; index?: number }) {
+export default function BlockCard({ block }: { block: Block }) {
   const ref = useRef<HTMLElement>(null)
   // El bloque se monta al acercarse a la pantalla: más de cien demos vivos no deben correr a la vez.
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
@@ -80,14 +79,14 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
     copyTimer.current = setTimeout(() => setCopied(false), 1600)
   }
   return (
-    <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : (block.wide ? 320 : heights[index % heights.length]) }}>
+    <article className="card" data-slug={block.slug} data-own={!block.dir} ref={ref} style={{ minHeight: 368 }}>
       <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} fixA11y={block.slug === 'stacked-bars' || block.slug === 'asset-swap'}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
-        <button type="button" className="card-lab" aria-label={copied ? `Comando CLI de ${block.name} copiado` : `Copiar comando CLI de ${block.name}`} title={copied ? "Copiado" : "Copiar comando CLI"} onClick={copy}>
+        <button type="button" className="card-lab" aria-label={copied ? `CLI command for ${block.name} copied` : `Copy CLI command for ${block.name}`} title={copied ? 'Copied' : 'Copy CLI command'} onClick={copy}>
           {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
         </button>
-        <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>
+        <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Open ${block.name}`} title="Open & customize"><ArrowUpRight size={16} /></Link>
       </div>
     </article>
   )

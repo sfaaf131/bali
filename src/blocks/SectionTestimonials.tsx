@@ -5,9 +5,9 @@ import { play } from '../lib/sound'
 
 type Props = { everyMs?: number }
 const quotes = [
-  { text: 'Dejamos de revisar interfaces a medio terminar. Ahora llegan con el detalle puesto.', name: 'Camila Soto', role: 'Líder de producto', hue: 18 },
-  { text: 'El agente dejó de inventar animaciones: usa las que ya definimos y se nota.', name: 'Diego Paredes', role: 'Ingeniero de interfaz', hue: 210 },
-  { text: 'Pasamos de tres días a una tarde para tener un panel presentable.', name: 'Laura Muñoz', role: 'Fundadora', hue: 150 },
+  { text: 'We stopped reviewing half-finished interfaces. Now they arrive with the detail in place.', name: 'Camila Soto', role: 'Product lead', hue: 18 },
+  { text: 'The agent stopped inventing animations: it uses the ones we already defined, and it shows.', name: 'Diego Paredes', role: 'Interface engineer', hue: 210 },
+  { text: 'We went from three days to one afternoon to have a presentable dashboard.', name: 'Laura Muñoz', role: 'Founder', hue: 150 },
 ]
 
 export default function SectionTestimonials({ everyMs = 4200 }: Props) {
@@ -28,9 +28,9 @@ export default function SectionTestimonials({ everyMs = 4200 }: Props) {
           <figcaption><i style={{ background: `oklch(0.72 0.14 ${q.hue})` }}>{q.name.split(' ').map((w) => w[0]).join('')}</i><span><strong>{q.name}</strong><small>{q.role}</small></span></figcaption>
         </motion.figure>
       </AnimatePresence>
-      <div className="tb-quote-nav" role="tablist" aria-label="Testimonios">
+      <div className="tb-quote-nav" role="tablist" aria-label="Testimonials">
         {quotes.map((x, n) => (
-          <button key={x.name} role="tab" aria-selected={n === i} aria-label={`Testimonio de ${x.name}`} onClick={() => { setI(n); play('tick') }}>
+          <button key={x.name} role="tab" aria-selected={n === i} aria-label={`Testimonial from ${x.name}`} onClick={() => { setI(n); play('tick') }}>
             {n === i && <motion.i key={`${i}-${paused}`} initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={paused ? spring : { duration: everyMs / 1000, ease: 'linear' }} />}
           </button>
         ))}

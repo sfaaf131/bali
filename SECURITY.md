@@ -1,29 +1,29 @@
-# Política de seguridad
+# Security Policy
 
-## Versiones con soporte
+## Supported versions
 
-| Versión | Soporte |
+| Version | Supported |
 | --- | --- |
-| `2.0.0` y `main` | Sí |
-| Anteriores | No |
+| `2.0.0` and `main` | Yes |
+| Earlier releases | No |
 
-## Cómo reportar una vulnerabilidad
+## Reporting a vulnerability
 
-No abras un issue público. Usa los avisos de seguridad privados de GitHub:
+Do not open a public issue. Use GitHub private security advisories:
 <https://github.com/sfaaf131/bali/security/advisories/new>
 
-Incluye una descripción, los pasos para reproducirla, la ruta o el bloque afectado y el impacto que estimas. Los contactos y la política también están publicados en `/.well-known/security.txt`.
+Include a clear description, reproduction steps, affected route or block, and estimated impact. Contact details and policy are also published at `/.well-known/security.txt`.
 
-## Postura de seguridad y privacidad
+## Security & privacy posture
 
-- Tacto es una aplicación estática de React y Vite, más un registro de código MIT para copiar. No tiene cuentas, cookies ni telemetría, y no hace peticiones a terceros: las tipografías están autoalojadas.
-- `vercel.json` define una CSP estricta (`script-src 'self'`, sin `unsafe-inline` para scripts) junto a `Strict-Transport-Security`, `Cross-Origin-Opener-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`. `/theme-init.js` se carga con integridad de subrecurso `sha384`, verificada en las pruebas.
-- Las respuestas de la API (`/api/mcp`, `/api/engine`) añaden `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
-- El servidor MCP (HTTP y stdio) está blindado: cuerpo máximo de 32 KB, defensa contra contaminación de prototipos y bombas de anidamiento JSON, validación exacta de orígenes (sin comodines de subdominios) y límite de 60 peticiones por minuto por IP.
-- Las pruebas incluyen un escáner estático de seguridad del registro: los 123 paquetes instalables (`/r/*.json` y `core.json`) se verifican en cada ejecución contra `eval`, `new Function`, `dangerouslySetInnerHTML`, cookies, balizas, llamadas de red y rutas de escape (`..` o rutas absolutas).
-- El resaltado de código se renderiza con elementos de React, sin `dangerouslySetInnerHTML`.
-- Solo tres claves se guardan en `localStorage`, en tu navegador: `tacto-theme`, `tacto-feel` y `tacto-muted`. Puedes borrarlas con el botón «Borrar datos locales» en `/docs#privacidad`.
+- Tacto is a static React + Vite application plus a copy-and-own MIT component registry. It has no user accounts, no cookies, no analytics or telemetry, and makes zero third-party network requests (all fonts and demo photos are self-hosted).
+- `vercel.json` enforces a strict CSP (`script-src 'self'`, no `unsafe-inline` for scripts), HSTS with `preload`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Origin-Agent-Cluster`, and an 18-directive `Permissions-Policy`. `/theme-init.js` is pinned with `sha384` Subresource Integrity verified in tests.
+- API endpoints (`/api/mcp`, `/api/engine`) add `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
+- Both HTTP and stdio MCP transports enforce a 32 KB message limit, prototype-pollution (`__proto__`/`constructor`/`prototype`) and JSON nesting/node-flood guards, exact origin validation (no wildcard preview subdomains), CSRF `application/json` checks, and bounded per-IP rate limiting (60 req/min).
+- Automated tests run a static security scanner over every installable registry bundle (`/r/*.json` and `core.json`) blocking `eval`, `new Function`, `dangerouslySetInnerHTML`, `document.cookie`, `sendBeacon`, `XMLHttpRequest`, path traversal (`..`), absolute targets, and unexpected external URLs.
+- Syntax highlighting renders plain React elements without `dangerouslySetInnerHTML`.
+- Only three keys are stored locally in `localStorage` (`tacto-theme`, `tacto-feel`, `tacto-muted`), with a one-click **Clear local data** control in `/docs#privacy`.
 
-## Divulgación
+## Disclosure
 
-Procuramos acusar recibo en un plazo de 7 días y avisarte cuando la corrección esté publicada. Pedimos que no divulgues el problema hasta entonces. Este es un proyecto mantenido por personas voluntarias, así que no podemos prometer plazos de resolución.
+We aim to acknowledge reports within 7 days and notify you once a fix is published. Please refrain from public disclosure until then.

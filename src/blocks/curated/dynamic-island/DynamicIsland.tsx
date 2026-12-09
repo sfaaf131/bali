@@ -14,7 +14,7 @@ const PhoneOff = icon('M8 3h8v18H8ZM11 18h2')
 const Play = icon('M7 4v16l13-8Z')
 const Timer = icon('M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM12 11v4M9 3h6')
 
-const modes = [['idle', 'Reposo'], ['call', 'Llamada'], ['timer', 'Temporizador'], ['music', 'Música']] as const
+const modes = [['idle', 'Idle'], ['call', 'Call'], ['timer', 'Timer'], ['music', 'Music']] as const
 type Mode = (typeof modes)[number][0]
 const size: Record<Mode, { w: number; h: number }> = { idle: { w: 132, h: 38 }, call: { w: 290, h: 64 }, timer: { w: 220, h: 56 }, music: { w: 330, h: 72 } }
 const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
@@ -38,23 +38,23 @@ export function DynamicIsland() {
             {mode === 'idle' && <span className="cur-island-dot" aria-hidden />}
             {mode === 'call' && (<>
               <img decoding="async" src="/crowd/four.jpg" alt="" width="36" height="36" className="cur-island-avatar" />
-              <span className="cur-island-text"><b>Ines</b><small>Llamada · {clock(seconds)}</small></span>
-              <button type="button" className="cur-island-end" aria-label="Colgar" onClick={() => pick('idle')}><PhoneOff size={15} aria-hidden /></button>
+              <span className="cur-island-text"><b>Ines</b><small>Call · {clock(seconds)}</small></span>
+              <button type="button" className="cur-island-end" aria-label="Hang up" onClick={() => pick('idle')}><PhoneOff size={15} aria-hidden /></button>
             </>)}
             {mode === 'timer' && (<>
               <Timer size={18} aria-hidden className="cur-island-accent" />
-              <span className="cur-island-text"><b>{clock(seconds)}</b><small>Temporizador</small></span>
+              <span className="cur-island-text"><b>{clock(seconds)}</b><small>Timer</small></span>
             </>)}
             {mode === 'music' && (<>
               <img decoding="async" src="/lab/mount.jpg" alt="" width="44" height="44" className="cur-island-cover" />
-              <span className="cur-island-text"><b>Altos nevados</b><small>Álbum de montaña</small></span>
+              <span className="cur-island-text"><b>Snowy Peaks</b><small>Mountain Album</small></span>
               <span className="cur-island-eq" data-paused={!playing} aria-hidden><i /><i /><i /><i /></span>
-              <button type="button" className="cur-island-play" aria-label={playing ? 'Pausar' : 'Reproducir'} aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}</button>
+              <button type="button" className="cur-island-play" aria-label={playing ? 'Pause' : 'Play'} aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}</button>
             </>)}
           </motion.div>
         </motion.div>
       </div>
-      <div className="cur-island-modes" role="radiogroup" aria-label="Modo de la isla">
+      <div className="cur-island-modes" role="radiogroup" aria-label="Island mode">
         {modes.map(([m, label]) => (
           <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => pick(m)}>
             {m === 'call' && <Phone size={13} aria-hidden />}{m === 'timer' && <Timer size={13} aria-hidden />}{m === 'music' && <Music2 size={13} aria-hidden />}{label}

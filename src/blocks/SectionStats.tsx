@@ -5,10 +5,10 @@ import { play } from '../lib/sound'
 
 type Props = { seconds?: number }
 const stats = [
-  { to: 4.2, dec: 1, unit: ' M', label: 'líneas revisadas' },
-  { to: 94, dec: 0, unit: ' %', label: 'cambios aceptados' },
-  { to: 12, dec: 0, unit: ' min', label: 'por tarea' },
-  { to: 310, dec: 0, unit: '', label: 'equipos' },
+  { to: 4.2, dec: 1, unit: ' M', label: 'lines reviewed' },
+  { to: 94, dec: 0, unit: ' %', label: 'changes accepted' },
+  { to: 12, dec: 0, unit: ' min', label: 'per task' },
+  { to: 310, dec: 0, unit: '', label: 'teams' },
 ]
 
 function Stat({ to, dec, unit, label, seconds, delay, run }: (typeof stats)[number] & { seconds: number; delay: number; run: number }) {
@@ -17,7 +17,7 @@ function Stat({ to, dec, unit, label, seconds, delay, run }: (typeof stats)[numb
   useEffect(() => {
     if (!seen || !ref.current) return
     const el = ref.current
-    const fmt = (v: number) => (el.textContent = v.toLocaleString('es', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + unit)
+    const fmt = (v: number) => (el.textContent = v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + unit)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fmt(to); return }
     const c = animate(0, to, { duration: seconds, delay, ease: [0.16, 1, 0.3, 1], onUpdate: fmt })
     return () => c.stop()
@@ -30,7 +30,7 @@ export default function SectionStats({ seconds = 1.6 }: Props) {
   return (
     <section className="tb-sec tb-stats">
       <ul>{stats.map((s, i) => <Stat key={s.label} {...s} seconds={seconds} delay={i * 0.12} run={run} />)}</ul>
-      <button className="tb-icon-btn" aria-label="Repetir conteo" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button className="tb-icon-btn" aria-label="Replay count" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </section>
   )
 }

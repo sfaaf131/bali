@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import './UnlockFaceId.css'
 
 type State = 'idle' | 'scanning' | 'ok'
-const label: Record<State, string> = { idle: 'Toca para desbloquear con Face ID', scanning: 'Escaneando rostro…', ok: 'Identidad verificada' }
+const label: Record<State, string> = { idle: 'Tap to unlock with Face ID', scanning: 'Scanning face…', ok: 'Identity verified' }
 
 export function UnlockFaceId() {
   const [state, setState] = useState<State>('idle')
@@ -18,7 +18,7 @@ export function UnlockFaceId() {
   }
   return (
     <div className="cur-fid">
-      <button type="button" className="cur-fid-btn" data-state={state} onClick={scan} aria-label={state === 'ok' ? 'Identidad verificada' : 'Desbloquear con Face ID'} disabled={state === 'scanning'}>
+      <button type="button" className="cur-fid-btn" data-state={state} onClick={scan} aria-label={state === 'ok' ? 'Identity verified' : 'Unlock with Face ID'} disabled={state === 'scanning'}>
         <svg viewBox="0 0 100 100" width="104" height="104" aria-hidden>
           <motion.g animate={{ opacity: state === 'ok' ? 0 : 1, scale: state === 'ok' ? 0.8 : 1 }} style={{ originX: '50px', originY: '50px' }} transition={{ duration: 0.25 }}>
             <path d="M24 38V26a2 2 0 0 1 2-2h12M62 24h12a2 2 0 0 1 2 2v12M76 62v12a2 2 0 0 1-2 2H62M38 76H26a2 2 0 0 1-2-2V62" className="cur-fid-frame" />

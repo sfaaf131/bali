@@ -5,7 +5,7 @@ import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 
 type Props = { stepMs?: number }
-const thoughts = ['El error aparece solo con sesiones de más de una hora.', 'El token se renueva, pero el cliente guarda el anterior.', 'Falta invalidar la caché después de renovar.', 'Propongo limpiar la caché dentro de renovar().']
+const thoughts = ['The error only appears with sessions older than an hour.', 'The token is renewed, but the client keeps the old one.', 'The cache is not invalidated after renewing.', 'I propose clearing the cache inside renew().']
 
 export default function Reasoning({ stepMs = 900 }: Props) {
   const { spring } = useFeel()
@@ -21,7 +21,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
     <div className="tb-reason">
       <button aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
         <Brain size={14} />
-        <span data-busy={!done}>{done ? `Pensó ${((thoughts.length * stepMs) / 1000).toFixed(1)} s` : 'Pensando…'}</span>
+        <span data-busy={!done}>{done ? `Thought for ${((thoughts.length * stepMs) / 1000).toFixed(1)} s` : 'Thinking…'}</span>
         <motion.i animate={{ rotate: open ? 180 : 0 }} transition={spring}><ChevronDown size={14} /></motion.i>
       </button>
       <AnimatePresence initial={false}>
@@ -33,7 +33,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
       </AnimatePresence>
       {done && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-          La sesión vencía porque la caché conservaba el token viejo. <button className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Repetir</button>
+          The session was expiring because the cache kept the old token. <button className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Replay</button>
         </motion.p>
       )}
     </div>

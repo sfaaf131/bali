@@ -354,7 +354,7 @@
     "recommendedBlocks": [
       "hold-button",
       "magnetic-button",
-      "rating",
+      "like",
       "card-swap",
       "asset-swap"
     ],

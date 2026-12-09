@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bali-six-ebon.vercel.app/</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/bloques</loc></url>
+  <url><loc>https://bali-six-ebon.vercel.app/blocks</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/docs</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/novedades</loc></url>
+  <url><loc>https://bali-six-ebon.vercel.app/changelog</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/llms.txt</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/accordion</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/activity-pill</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/agent-steps</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/alert-banner</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/aurora</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/bar-chart</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/chat-thread</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/code-block</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/combobox</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/confetti</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/copy-field</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/count-ticker</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/data-table</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/date-picker</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/dialog</loc></url>
@@ -28,7 +26,6 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/empty-state</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/feedback-bar</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/file-tree</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/flow-lines</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/hold-button</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/knob</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/kpi-card</loc></url>
@@ -41,22 +38,18 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/progress-button</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/prompt-box</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/range-slider</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/rating</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/reasoning</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/response-pager</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/scramble-text</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/section-footer</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-logos</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-stats</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/section-testimonials</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/shimmer-text</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/sidebar</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/skeleton</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/slide-tabs</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/sort-list</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/sources</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/spring-switch</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/stepper</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/stream-text</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/suggestions</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/tags-input</loc></url>
@@ -125,6 +118,5 @@
   <url><loc>https://bali-six-ebon.vercel.app/b/scratch-to-reveal</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/border-beam</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/apple-invites</loc></url>
-  <url><loc>https://bali-six-ebon.vercel.app/b/glow-card</loc></url>
   <url><loc>https://bali-six-ebon.vercel.app/b/text-morph</loc></url>
 </urlset>

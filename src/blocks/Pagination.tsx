@@ -14,18 +14,18 @@ export default function Pagination({ pages = 9 }: Props) {
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (
-    <nav className="tb-pages" aria-label="Paginación" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(page - 1); if (e.key === 'ArrowRight') go(page + 1) }}>
-      <button aria-label="Anterior" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>
+    <nav className="tb-pages" aria-label="Pagination" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(page - 1); if (e.key === 'ArrowRight') go(page + 1) }}>
+      <button aria-label="Previous" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>
       {shown.map((p, i) => (
         <span key={i} className="tb-pages-cell">
           {i > 0 && p - shown[i - 1] > 1 && <em aria-hidden>…</em>}
-          <button aria-current={p === page ? 'page' : undefined} aria-label={`Página ${p}`} onClick={() => go(p)}>
+          <button aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => go(p)}>
             {p === page && <motion.i layoutId="tb-pages-on" transition={spring} />}
             <span>{p}</span>
           </button>
         </span>
       ))}
-      <button aria-label="Siguiente" disabled={page === pages} onClick={() => go(page + 1)}><ChevronRight size={15} /></button>
+      <button aria-label="Next" disabled={page === pages} onClick={() => go(page + 1)}><ChevronRight size={15} /></button>
     </nav>
   )
 }

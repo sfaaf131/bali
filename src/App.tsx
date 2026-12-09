@@ -18,24 +18,29 @@ class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean 
     if (!this.state.error) return this.props.children
     return (
       <section className="wrap page not-found">
-        <h1 className="h1">Algo salió mal al cargar esta vista</h1>
-        <p className="muted">Puedes reintentar o volver al catálogo mientras revisamos el problema.</p>
+        <h1 className="h1">Something went wrong loading this view</h1>
+        <p className="muted">You can retry or head back to the catalog.</p>
         <div className="hero-actions">
-          <button type="button" className="btn btn-solid" onClick={() => this.setState({ error: false })}>Reintentar</button>
-          <Link to="/bloques" className="btn">Ver bloques</Link>
+          <button type="button" className="btn btn-solid" onClick={() => this.setState({ error: false })}>Retry</button>
+          <Link to="/blocks" className="btn">Browse blocks</Link>
         </div>
       </section>
     )
   }
 }
 
+function RedirectWithSearch({ to }: { to: string }) {
+  const { search } = useLocation()
+  return <Navigate to={`${to}${search}`} replace />
+}
+
 const CANONICAL = 'https://bali-six-ebon.vercel.app'
 
 const pageMeta: [RegExp, string, string][] = [
-  [/^\/$/, 'Tacto — bloques React open source para agentes de código', '122 bloques React open source y un sistema de movimiento que tu agente de código puede instalar.'],
-  [/^\/bloques/, 'Bloques — Tacto', 'Catálogo completo de los 122 bloques React interactivos de Tacto, con vista previa en vivo e instalación por CLI y MCP.'],
-  [/^\/docs/, 'Documentación — Tacto', 'Instala bloques por CLI en segundos, conecta tu agente por MCP y audita la seguridad de cada archivo.'],
-  [/^\/novedades/, 'Novedades — Tacto', 'Historial de versiones de Tacto: nuevos bloques, sistema de movimiento y mejoras del registro.'],
+  [/^\/$/, 'Tacto — Open-source React blocks for coding agents', `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.`],
+  [/^\/blocks/, 'Blocks — Tacto', `Full catalog of ${blocks.length} interactive React blocks with live previews and CLI & MCP installation.`],
+  [/^\/docs/, 'Documentation — Tacto', 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.'],
+  [/^\/changelog/, 'Changelog — Tacto', 'Tacto release history: new blocks, motion system updates, and registry security improvements.'],
 ]
 
 function syncMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -56,9 +61,9 @@ export default function App() {
     const isBlockRoute = pathname.startsWith('/b/')
     const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
     const page = pageMeta.find(([re]) => re.test(pathname))
-    const known = !!block || !!page || /^\/(lab|sonidos|open-source|precios)/.test(pathname)
-    const title = block ? `${block.name} — Tacto` : page?.[1] ?? 'Página no encontrada — Tacto'
-    const description = block ? block.desc : page?.[2] ?? 'La página que buscas no existe en Tacto.'
+    const known = !!block || !!page || /^\/(bloques|novedades|lab|sonidos|open-source|precios)/.test(pathname)
+    const title = block ? `${block.name} — Tacto` : page?.[1] ?? 'Page not found — Tacto'
+    const description = block ? block.desc : page?.[2] ?? 'The page you are looking for does not exist on Tacto.'
     document.title = title
     syncMeta('name', 'description', description)
     syncMeta('property', 'og:title', title)
@@ -79,31 +84,33 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#contenido">Saltar al contenido</a>
+      <a className="skip-link" href="#content">Skip to content</a>
       <SmoothScroll />
       <Header />
-      <main id="contenido" tabIndex={-1}>
+      <main id="content" tabIndex={-1}>
         <RouteBoundary key={pathname}>
           <Suspense fallback={<div className="page-wait" />}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/bloques" element={<Catalog />} />
+              <Route path="/blocks" element={<Catalog />} />
+              <Route path="/bloques" element={<RedirectWithSearch to="/blocks" />} />
               <Route path="/b/:slug" element={<BlockPage />} />
-              <Route path="/lab" element={<Navigate to="/bloques" replace />} />
-              <Route path="/sonidos" element={<Navigate to="/bloques" replace />} />
+              <Route path="/lab" element={<Navigate to="/blocks" replace />} />
+              <Route path="/sonidos" element={<Navigate to="/blocks" replace />} />
               <Route path="/docs" element={<Docs />} />
-              <Route path="/open-source" element={<Navigate to="/docs#privacidad" replace />} />
-              <Route path="/precios" element={<Navigate to="/docs#privacidad" replace />} />
-              <Route path="/novedades" element={<Changelog />} />
+              <Route path="/open-source" element={<Navigate to="/docs#privacy" replace />} />
+              <Route path="/precios" element={<Navigate to="/docs#privacy" replace />} />
+              <Route path="/changelog" element={<Changelog />} />
+              <Route path="/novedades" element={<Navigate to="/changelog" replace />} />
               <Route path="*" element={
                 <section className="wrap page not-found">
                   <span className="tag">404</span>
-                  <h1 className="h1">No encontramos esa página</h1>
-                  <p className="muted">El enlace puede haber cambiado. Explora el catálogo completo o vuelve al inicio.</p>
+                  <h1 className="h1">Page not found</h1>
+                  <p className="muted">This link may have changed. Explore the full catalog or head back home.</p>
                   <div className="hero-actions">
-                    <Link to="/bloques" className="btn btn-solid">Explorar bloques</Link>
-                    <Link to="/" className="btn">Ir al inicio</Link>
-                    <Link to="/docs" className="btn btn-quiet">Documentación</Link>
+                    <Link to="/blocks" className="btn btn-solid">Explore blocks</Link>
+                    <Link to="/" className="btn">Go home</Link>
+                    <Link to="/docs" className="btn btn-quiet">Documentation</Link>
                   </div>
                 </section>
               } />

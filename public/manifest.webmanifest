@@ -1,10 +1,10 @@
 {
   "name": "Tacto",
   "short_name": "Tacto",
-  "description": "122 bloques React open source y un sistema de movimiento que tu agente de código puede instalar.",
+  "description": "114 open-source React blocks and a unified motion system your coding agent can install.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#000000",
-  "lang": "es"
+  "lang": "en"
 }

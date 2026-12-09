@@ -7,16 +7,16 @@ type Props = { indent?: number }
 type Node = { name: string; mark?: 'M' | 'N'; children?: Node[] }
 const tree: Node[] = [
   { name: 'src', children: [
-    { name: 'pagos', children: [{ name: 'cliente.ts', mark: 'M' }, { name: 'sesion.ts', mark: 'M' }, { name: 'reintento.ts', mark: 'N' }] },
-    { name: 'ui', children: [{ name: 'Boton.tsx' }, { name: 'Aviso.tsx' }] },
+    { name: 'payments', children: [{ name: 'client.ts', mark: 'M' }, { name: 'session.ts', mark: 'M' }, { name: 'retry.ts', mark: 'N' }] },
+    { name: 'ui', children: [{ name: 'Button.tsx' }, { name: 'Banner.tsx' }] },
     { name: 'app.tsx' },
   ] },
-  { name: 'pruebas', children: [{ name: 'pagos.test.ts', mark: 'N' }] },
+  { name: 'tests', children: [{ name: 'payments.test.ts', mark: 'N' }] },
   { name: 'package.json' },
 ]
 
 function Branch({ node, depth, indent }: { node: Node; depth: number; indent: number }) {
-  const [open, setOpen] = useState(depth < 1 || node.name === 'pagos')
+  const [open, setOpen] = useState(depth < 1 || node.name === 'payments')
   const folder = !!node.children
   return (
     <li role="treeitem" aria-expanded={folder ? open : undefined}>
@@ -38,5 +38,5 @@ function Branch({ node, depth, indent }: { node: Node; depth: number; indent: nu
 }
 
 export default function FileTree({ indent = 14 }: Props) {
-  return <ul className="tb-tree" role="tree" aria-label="Archivos del proyecto">{tree.map((n) => <Branch key={n.name} node={n} depth={0} indent={indent} />)}</ul>
+  return <ul className="tb-tree" role="tree" aria-label="Project files">{tree.map((n) => <Branch key={n.name} node={n} depth={0} indent={indent} />)}</ul>
 }

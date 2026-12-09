@@ -24,12 +24,12 @@ export default function RangeSlider({ max = 100, gap = 10 }: Props) {
   const pct = (n: number) => `${(n / max) * 100}%`
   return (
     <div className="tb-range">
-      <header><span>Presupuesto de tokens</span><output>{v[0]}k – {v[1]}k</output></header>
+      <header><span>Token budget</span><output>{v[0]}k – {v[1]}k</output></header>
       <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={() => { setHeld(null); play('drop') }}>
         <i style={{ left: pct(v[0]), right: `${100 - (v[1] / max) * 100}%` }} />
         {v.map((n, i) => (
           <span key={i} className="tb-range-thumb" style={{ left: pct(n) }}>
-            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Mínimo' : 'Máximo'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}
+            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Minimum' : 'Maximum'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}
               animate={{ scale: held === i ? 1.25 : 1 }} transition={spring}
               onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(i, n + 1); if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(i, n - 1) }} />
           </span>

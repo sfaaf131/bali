@@ -18,8 +18,8 @@ export default function LineChart({ points = 12, smooth = 35 }: Props) {
   const i = hover ?? points - 1
   return (
     <div className="tb-chart">
-      <header><div><small>Latencia media</small><strong>{Math.round(420 - data[i] * 2.6)} ms</strong></div><span className="tb-chart-delta">−18 %</span></header>
-      <svg viewBox={`0 0 ${W} ${H}`} className="tb-line" role="img" aria-label="Latencia media en las últimas horas"
+      <header><div><small>Average latency</small><strong>{Math.round(420 - data[i] * 2.6)} ms</strong></div><span className="tb-chart-delta">−18 %</span></header>
+      <svg viewBox={`0 0 ${W} ${H}`} className="tb-line" role="img" aria-label="Average latency over the last few hours"
         onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.round(((e.clientX - r.left) / r.width) * (points - 1))) }}
         onPointerLeave={() => setHover(null)}>
         <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></linearGradient></defs>

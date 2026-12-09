@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { play } from '../lib/sound'
 
 type Props = { hue?: number; size?: number }
-const states = ['En espera', 'Escuchando', 'Pensando', 'Hablando'] as const
+const states = ['Idle', 'Listening', 'Thinking', 'Speaking'] as const
 
 const moves = [
   { scale: [1, 1.03, 1], duration: 4 },
@@ -21,7 +21,7 @@ export default function VoiceOrb({ hue = 18, size = 132 }: Props) {
       <motion.button
         className="tb-orb"
         style={{ width: size, height: size }}
-        aria-label={`Agente de voz: ${states[i]}. Pulsa para cambiar de estado`}
+        aria-label={`Voice agent: ${states[i]}. Press to change state`}
         whileTap={{ scale: 0.94 }}
         onClick={() => { play(i === 3 ? 'off' : 'on'); setI((i + 1) % states.length) }}
       >

@@ -19,8 +19,8 @@ class PreviewBoundary extends Component<BoundaryProps, BoundaryState> {
     if (!this.state.failure) return this.props.children
     return (
       <div className="center-note">
-        <p role="alert">No se pudo cargar la vista previa.</p>
-        <button type="button" className="btn btn-sm" onClick={this.retry}>Reintentar</button>
+        <p role="alert">Could not load preview.</p>
+        <button type="button" className="btn btn-sm" onClick={this.retry}>Retry</button>
       </div>
     )
   }
@@ -58,5 +58,5 @@ export default function BlockPreview({ block, children }: { block: Block; childr
     previews.set(block, preview)
     setDemo(preview)
   }
-  return <PreviewBoundary onRetry={retry}><Suspense fallback={<span className="preview-wait" role="status" aria-label="Cargando bloque" />}>{children(Demo)}</Suspense></PreviewBoundary>
+  return <PreviewBoundary onRetry={retry}><Suspense fallback={<span className="preview-wait" role="status" aria-label="Loading block" />}>{children(Demo)}</Suspense></PreviewBoundary>
 }

@@ -5,7 +5,7 @@ import { useFeel } from '../lib/feel'
 import { play } from '../lib/sound'
 
 type Props = { travel?: number }
-const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
 
 export default function DatePicker({ travel = 22 }: Props) {
@@ -20,11 +20,11 @@ export default function DatePicker({ travel = 22 }: Props) {
   return (
     <div className="tb-date">
       <header>
-        <button className="tb-icon-btn" aria-label="Mes anterior" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
+        <button className="tb-icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
         <strong aria-live="polite">{months[view.getMonth()]} {view.getFullYear()}</strong>
-        <button className="tb-icon-btn" aria-label="Mes siguiente" onClick={() => move(1)}><ChevronRight size={15} /></button>
+        <button className="tb-icon-btn" aria-label="Next month" onClick={() => move(1)}><ChevronRight size={15} /></button>
       </header>
-      <div className="tb-date-week" aria-hidden>{['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => <span key={d}>{d}</span>)}</div>
+      <div className="tb-date-week" aria-hidden>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
       <div className="tb-date-clip">
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.div key={key(view)} className="tb-date-grid" custom={dir} variants={{ in: (d: number) => ({ x: d * travel, opacity: 0 }), on: { x: 0, opacity: 1 }, out: (d: number) => ({ x: d * -travel, opacity: 0 }) }} initial="in" animate="on" exit="out" transition={spring}>
@@ -32,7 +32,7 @@ export default function DatePicker({ travel = 22 }: Props) {
             {Array.from({ length: count }, (_, i) => {
               const d = new Date(view.getFullYear(), view.getMonth(), i + 1), on = key(d) === key(picked)
               return (
-                <button key={i} aria-pressed={on} data-today={key(d) === key(today)} aria-label={`${i + 1} de ${months[view.getMonth()]}`} onClick={() => { setPicked(d); play('pop') }}>
+                <button key={i} aria-pressed={on} data-today={key(d) === key(today)} aria-label={`${months[view.getMonth()]} ${i + 1}`} onClick={() => { setPicked(d); play('pop') }}>
                   {on && <motion.i layoutId="tb-date-on" transition={spring} />}<span>{i + 1}</span>
                 </button>
               )

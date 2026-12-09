@@ -74,23 +74,23 @@ export default function Footer() {
       <div className="footer-grid">
         <div>
           <Link to="/" className="wordmark">tacto<span>.ui</span></Link>
-          <p>Bloques React interactivos y microinteracciones, vivos y listos para ajustar.</p>
+          <p>Interactive React blocks and micro-interactions, live and ready to tune.</p>
         </div>
         <div>
-          <h2>Bloques</h2>
+          <h2>Blocks</h2>
           {blocks.slice(0, 6).map((b) => <Link key={b.slug} to={`/b/${b.slug}`}>{b.name}</Link>)}
         </div>
         <div>
-          <h2>Producto</h2>
-          <Link to="/bloques">Bloques</Link><Link to="/docs#privacidad">Privacidad y MIT</Link><Link to="/novedades">Novedades</Link>
+          <h2>Product</h2>
+          <Link to="/blocks">Blocks</Link><Link to="/docs#privacy">Privacy & MIT</Link><Link to="/changelog">Changelog</Link>
         </div>
         <div>
-          <h2>Recursos</h2>
-          <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <h2>Resources</h2>
+          <Link to="/docs">Getting started</Link><Link to="/docs#motion">Motion</Link><Link to="/docs#agents">For agents</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <FooterWave />
-      <div className="footer-end"><span>© 2026 Tacto</span><span>Código abierto bajo licencia MIT.</span></div>
+      <div className="footer-end"><span>© 2026 Tacto</span><span>Open source under MIT license.</span></div>
     </footer>
   )
 }

@@ -1,30 +1,22 @@
-# Hoja de ruta
+# Roadmap
 
-Esta hoja de ruta separa lo que existe hoy de lo que está en desarrollo o es solo una intención. Si algo no aparece en «Disponible hoy», no lo des por funcionando.
+This roadmap separates what ships and is verified today from work in progress or future ideas.
 
-## Disponible hoy (MIT, código abierto)
+## Available today (MIT, open source)
 
-- 122 bloques React (MIT) con registro compatible con shadcn.
-- Compilador de diseño (`src/platform/compiler.ts`): compilador de intención a `TactoSpec v1` y cinco archivos, con validación incluida.
-- Tacto Connect: servidor MCP de solo lectura con nueve herramientas, por stdio y en `/api/mcp`.
-- Tacto Vision (`npm run vision`) y Tacto Upgrade (`npm run upgrade-audit`).
-- `/api/engine`: compilación determinista y estimación de costes.
-- `AGENTS.md`, `/llms.txt`, `/llms-full.txt` y `/r/catalog.json` para agentes de código.
+- 114 polished MIT React blocks with a shadcn-compatible registry (`/r/*.json`) and 1-click CLI copy.
+- Unified spring motion system (`FeelProvider`, `useFeel()`, Calm/Elastic/Snappy presets) with `prefers-reduced-motion`.
+- Tacto Connect: read-only MCP server with 9 tools and 8 resources over stdio and HTTP (`/api/mcp`).
+- Tacto DNA (`/r/dna.json`), deterministic design compiler (`src/platform/compiler.ts`), Tacto Vision (`npm run vision`), and Tacto Upgrade (`npm run upgrade-audit`).
+- `AGENTS.md`, `/llms.txt`, `/llms-full.txt`, and `/r/catalog.json` for coding agents.
 
-## En desarrollo
+## In progress
 
-- Skill instalable para editores, para buscar y aplicar bloques sin salir del editor.
-- Variantes de cada bloque en Tailwind.
-- Adaptador de un proveedor de modelos de lenguaje en `/api/engine`. Hoy, `generate` responde 503 `unconfigured` sin `TACTO_AI_API_KEY`, y no se produce ningún contenido simulado.
+- Installable editor skill to search and install Tacto blocks directly from coding editors.
+- Tailwind utility variants for every block.
+- Optional server-side LLM provider adapter for `/api/engine` (`generate` currently returns `503 unconfigured` without `TACTO_AI_API_KEY`).
 
-## Futuro Tacto Cloud (opcional, sin fecha)
+## Principles
 
-- Proyectos alojados con varios usuarios y sincronización.
-- Inferencia gestionada con créditos y auditoría visual alojada.
-- Facturación con Stripe. **No está activa**: los pagos en vivo están diferidos hasta una aprobación expresa (ver `docs/STRIPE_CHECKLIST.md`).
-
-## Principios
-
-- Todo lo de «Disponible hoy» seguirá siendo MIT y funcionará sin cuenta.
-- Las herramientas locales y el servidor MCP de solo lectura no dependerán de un servicio de pago.
-- Ninguna fecha ni cifra aparece aquí sin respaldo; lo que no está construido se dice tal cual.
+- Everything under "Available today" stays MIT-licensed and works with zero accounts, zero cookies, and zero telemetry.
+- Local tooling and the read-only MCP server never depend on paid services.

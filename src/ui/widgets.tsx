@@ -26,13 +26,13 @@ export function SpringCurve() {
         <line x1="0" x2="260" y1="32" y2="32" className="curve-target" />
         <motion.path key={shape} d={path} className="curve-line" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7, ease: 'easeOut' }} />
       </svg>
-      <button type="button" className="curve-track" aria-label="Repetir animación del resorte" onClick={() => setRun((r) => r + 1)}>
+      <button type="button" className="curve-track" aria-label="Replay spring animation" onClick={() => setRun((r) => r + 1)}>
         <motion.span key={`${shape}-${run}`} className="curve-ball" initial={reduced ? false : { left: '0%' }} animate={{ left: 'calc(100% - 22px)' }} transition={spring} />
       </button>
       <dl className="curve-data">
-        <div><dt>rigidez</dt><dd>{Math.round(stiffness)}</dd></div>
-        <div><dt>amortiguación</dt><dd>{Math.round(damping)}</dd></div>
-        <div><dt>se asienta en</dt><dd>{Math.round(settle * 1000)} ms</dd></div>
+        <div><dt>stiffness</dt><dd>{Math.round(stiffness)}</dd></div>
+        <div><dt>damping</dt><dd>{Math.round(damping)}</dd></div>
+        <div><dt>settles in</dt><dd>{Math.round(settle * 1000)} ms</dd></div>
       </dl>
     </div>
   )

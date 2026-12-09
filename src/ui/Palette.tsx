@@ -5,13 +5,13 @@ import { IcoReturn as CornerDownLeft, IcoSearch as Search } from './icons'
 import { blocks } from '../blocks'
 import { play } from '../lib/sound'
 
-// Pliega acentos y diéresis para buscar sin tildes: "codigo" encuentra "Código".
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 const pages = [
-  { to: '/bloques', name: 'Todos los bloques', hint: 'Página' },
-  { to: '/docs', name: 'Documentación', hint: 'Página' }, { to: '/docs#privacidad', name: 'Privacidad y seguridad', hint: 'Página' },
-  { to: '/novedades', name: 'Novedades', hint: 'Página' },
+  { to: '/blocks', name: 'All blocks', hint: 'Page' },
+  { to: '/docs', name: 'Documentation', hint: 'Page' },
+  { to: '/docs#privacy', name: 'Privacy & security', hint: 'Page' },
+  { to: '/changelog', name: 'Changelog', hint: 'Page' },
 ]
 
 export default function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -48,7 +48,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
   return (
     <motion.div className="palette-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div
-        className="palette" role="dialog" aria-modal="true" aria-label="Buscar" ref={dialog}
+        className="palette" role="dialog" aria-modal="true" aria-label="Search" ref={dialog}
         initial={{ opacity: 0, y: -16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -10, scale: 0.97 }}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => {
@@ -74,7 +74,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
       >
         <div className="palette-input">
           <Search size={16} />
-          <input ref={input} role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-activedescendant={items[at] ? `palette-option-${items[at].to}` : undefined} value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} placeholder="Busca un bloque o una página…" aria-label="Buscar bloques y páginas" />
+          <input ref={input} role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-activedescendant={items[at] ? `palette-option-${items[at].to}` : undefined} value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} placeholder="Search blocks or pages…" aria-label="Search blocks and pages" />
           <kbd>Esc</kbd>
         </div>
         <ul id="palette-list" role="listbox" data-lenis-prevent>
@@ -86,7 +86,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
               </button>
             </li>
           ))}
-          {items.length === 0 && <li className="palette-empty">Nada coincide con “{q}”.</li>}
+          {items.length === 0 && <li className="palette-empty">No results for “{q}”.</li>}
         </ul>
       </motion.div>
     </motion.div>

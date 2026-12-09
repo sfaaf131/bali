@@ -6,15 +6,15 @@ import { play } from '../lib/sound'
 
 type Props = { stagger?: number }
 const items = [
-  { Icon: Pencil, text: 'Renombrar', keys: 'R' }, { Icon: Copy, text: 'Duplicar', keys: 'D' },
-  { Icon: Archive, text: 'Archivar', keys: 'A' }, { Icon: Trash2, text: 'Borrar', keys: '⌫', danger: true },
+  { Icon: Pencil, text: 'Rename', keys: 'R' }, { Icon: Copy, text: 'Duplicate', keys: 'D' },
+  { Icon: Archive, text: 'Archive', keys: 'A' }, { Icon: Trash2, text: 'Delete', keys: '⌫', danger: true },
 ]
 
 export default function DropdownMenu({ stagger = 30 }: Props) {
   const { spring } = useFeel()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
-  const [last, setLast] = useState('Sesión 14')
+  const [last, setLast] = useState('Session 14')
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
   return (
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
-      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-label="Más acciones" onClick={() => { setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
+      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-label="More actions" onClick={() => { setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
       <AnimatePresence>
         {open && (
           <motion.ul role="menu" style={{ originX: 1, originY: 0 }} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }} transition={spring}>

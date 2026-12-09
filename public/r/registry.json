@@ -6,374 +6,332 @@
     {
       "name": "accordion",
       "type": "registry:block",
-      "title": "Acordeón",
-      "description": "Lista de preguntas donde solo una está abierta y el contenido sube al aparecer."
+      "title": "Accordion",
+      "description": "A list of questions where only one is open and the content rises as it appears."
     },
     {
       "name": "activity-pill",
       "type": "registry:block",
-      "title": "Píldora de actividad",
-      "description": "Píldora que se transforma entre reposo, trabajo en curso y terminado."
+      "title": "Activity pill",
+      "description": "A pill that morphs between idle, working and done."
     },
     {
       "name": "agent-steps",
       "type": "registry:block",
-      "title": "Pasos del agente",
-      "description": "Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja."
+      "title": "Agent steps",
+      "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself."
     },
     {
       "name": "alert-banner",
       "type": "registry:block",
-      "title": "Aviso en línea",
-      "description": "Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar."
-    },
-    {
-      "name": "aurora",
-      "type": "registry:block",
-      "title": "Aurora",
-      "description": "Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS."
+      "title": "Inline alert",
+      "description": "An alert with three tones that swaps in place and can be dismissed."
     },
     {
       "name": "bar-chart",
       "type": "registry:block",
-      "title": "Barras animadas",
-      "description": "Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos."
+      "title": "Animated bars",
+      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets."
     },
     {
       "name": "chat-thread",
       "type": "registry:block",
-      "title": "Hilo de chat",
-      "description": "Conversación completa: escribe, envía y la respuesta llega palabra por palabra."
+      "title": "Chat thread",
+      "description": "A full conversation: type, send and the reply arrives word by word."
     },
     {
       "name": "code-block",
       "type": "registry:block",
-      "title": "Bloque de código",
-      "description": "Código con pestañas por archivo, líneas destacadas y botón de copiar."
+      "title": "Code block",
+      "description": "Code with per-file tabs, highlighted lines and a copy button."
     },
     {
       "name": "combobox",
       "type": "registry:block",
-      "title": "Buscador con lista",
-      "description": "Campo que filtra una lista mientras escribes, con teclado y estado sin resultados."
+      "title": "Combobox",
+      "description": "A field that filters a list as you type, with keyboard support and an empty state."
     },
     {
       "name": "confetti",
       "type": "registry:block",
-      "title": "Confeti",
-      "description": "Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento."
+      "title": "Confetti",
+      "description": "A canvas confetti burst with gravity, spin and fade."
     },
     {
       "name": "copy-field",
       "type": "registry:block",
-      "title": "Campo para copiar",
-      "description": "Comando con botón de copiar que confirma con un check y una etiqueta flotante."
-    },
-    {
-      "name": "count-ticker",
-      "type": "registry:block",
-      "title": "Contador rodante",
-      "description": "Número donde cada dígito rueda en su propia columna hasta el nuevo valor."
+      "title": "Copy field",
+      "description": "A command with a copy button that confirms with a check and a floating label."
     },
     {
       "name": "data-table",
       "type": "registry:block",
-      "title": "Tabla ordenable",
-      "description": "Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden."
+      "title": "Sortable table",
+      "description": "A table whose rows slide to their new position when the sort changes."
     },
     {
       "name": "date-picker",
       "type": "registry:block",
-      "title": "Calendario",
-      "description": "Calendario mensual con meses que entran de lado y selección que viaja entre días."
+      "title": "Date picker",
+      "description": "A monthly calendar with months entering sideways and selection traveling between days."
     },
     {
       "name": "dialog",
       "type": "registry:block",
-      "title": "Diálogo de confirmación",
-      "description": "Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape."
+      "title": "Confirmation dialog",
+      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close."
     },
     {
       "name": "diff-view",
       "type": "registry:block",
-      "title": "Revisión de cambios",
-      "description": "Cambios del agente por archivo, con aceptar o rechazar cada bloque."
+      "title": "Change review",
+      "description": "Agent changes per file, with accept or reject for each hunk."
     },
     {
       "name": "drawer",
       "type": "registry:block",
-      "title": "Hoja inferior",
-      "description": "Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto."
+      "title": "Bottom sheet",
+      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity."
     },
     {
       "name": "dropdown-menu",
       "type": "registry:block",
-      "title": "Menú de acciones",
-      "description": "Menú contextual con atajos, entrada escalonada y acción destructiva separada."
+      "title": "Action menu",
+      "description": "A context menu with shortcuts, staggered entry and a separated destructive action."
     },
     {
       "name": "dropzone",
       "type": "registry:block",
-      "title": "Zona de carga",
-      "description": "Área para soltar archivos con respuesta al arrastre y progreso por archivo."
+      "title": "Dropzone",
+      "description": "A file drop area with drag feedback and per-file progress."
     },
     {
       "name": "elastic-slider",
       "type": "registry:block",
-      "title": "Deslizador elástico",
-      "description": "Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más allá del límite."
+      "title": "Elastic slider",
+      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit."
     },
     {
       "name": "empty-state",
       "type": "registry:block",
-      "title": "Estado vacío",
-      "description": "Estado vacío con ilustración que flota y que da paso a la lista al crear el primer elemento."
+      "title": "Empty state",
+      "description": "An empty state with a floating illustration that yields to the list when the first item is created."
     },
     {
       "name": "feedback-bar",
       "type": "registry:block",
-      "title": "Acciones de respuesta",
-      "description": "Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra."
+      "title": "Response actions",
+      "description": "Copy, rate and regenerate under a response, with reasons when voting down."
     },
     {
       "name": "file-tree",
       "type": "registry:block",
-      "title": "Árbol de archivos",
-      "description": "Árbol plegable que marca los archivos que el agente modificó o creó."
-    },
-    {
-      "name": "flow-lines",
-      "type": "registry:block",
-      "title": "Líneas de flujo",
-      "description": "Ondas horizontales en canvas que se curvan hacia el cursor."
+      "title": "File tree",
+      "description": "A collapsible tree that marks the files the agent modified or created."
     },
     {
       "name": "hold-button",
       "type": "registry:block",
-      "title": "Botón de mantener",
-      "description": "Botón para acciones destructivas que se confirma manteniéndolo pulsado mientras se llena."
+      "title": "Hold button",
+      "description": "Button for destructive actions that confirms by holding it down while it fills."
     },
     {
       "name": "knob",
       "type": "registry:block",
-      "title": "Perilla",
-      "description": "Dial que se gira arrastrando en vertical, con marcas que se encienden."
+      "title": "Knob",
+      "description": "A dial you turn by dragging vertically, with marks that light up."
     },
     {
       "name": "kpi-card",
       "type": "registry:block",
-      "title": "Tarjeta de métrica",
-      "description": "Cifra principal que cuenta hasta su valor, con variación y una minigráfica por periodo."
+      "title": "Metric card",
+      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period."
     },
     {
       "name": "line-chart",
       "type": "registry:block",
-      "title": "Línea con cursor",
-      "description": "Curva que se dibuja sola, con área degradada y un punto que sigue al cursor."
+      "title": "Line with cursor",
+      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor."
     },
     {
       "name": "magnetic-button",
       "type": "registry:block",
-      "title": "Botón magnético",
-      "description": "Botón que se deja atraer por el cursor cuando está cerca."
+      "title": "Magnetic button",
+      "description": "A button that lets itself be pulled toward the cursor when it is near."
     },
     {
       "name": "marquee",
       "type": "registry:block",
-      "title": "Cinta continua",
-      "description": "Dos filas de etiquetas que se desplazan en sentidos opuestos y se detienen al pasar el cursor."
+      "title": "Marquee",
+      "description": "Two rows of tags scrolling in opposite directions that pause on hover."
     },
     {
       "name": "model-picker",
       "type": "registry:block",
-      "title": "Selector de modelo",
-      "description": "Lista desplegable de modelos con descripción, resaltado que viaja y teclado completo."
+      "title": "Model picker",
+      "description": "A dropdown of models with description, traveling highlight and full keyboard support."
     },
     {
       "name": "pagination",
       "type": "registry:block",
-      "title": "Paginación",
-      "description": "Paginación compacta con indicador que se desliza y puntos suspensivos."
+      "title": "Pagination",
+      "description": "Compact pagination with a sliding indicator and ellipses."
     },
     {
       "name": "password-field",
       "type": "registry:block",
-      "title": "Contraseña con medidor",
-      "description": "Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumplirse."
+      "title": "Password field",
+      "description": "A password field with an eye toggle, strength meter and rules that check off as met."
     },
     {
       "name": "progress-button",
       "type": "registry:block",
-      "title": "Botón con progreso",
-      "description": "Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar."
+      "title": "Progress button",
+      "description": "A button that goes from idle to working to done without moving."
     },
     {
       "name": "prompt-box",
       "type": "registry:block",
-      "title": "Caja de prompt",
-      "description": "Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un botón que pasa de enviar a detener."
+      "title": "Prompt box",
+      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop."
     },
     {
       "name": "range-slider",
       "type": "registry:block",
-      "title": "Rango doble",
-      "description": "Deslizador con dos extremos que no se cruzan, para elegir un intervalo."
-    },
-    {
-      "name": "rating",
-      "type": "registry:block",
-      "title": "Calificación",
-      "description": "Estrellas que se llenan escalonadas y describen la nota con una palabra."
+      "title": "Range slider",
+      "description": "A slider with two ends that never cross, for picking an interval."
     },
     {
       "name": "reasoning",
       "type": "registry:block",
-      "title": "Razonamiento plegable",
-      "description": "Bloque \"Pensando…\" que muestra los pasos mientras llegan y se pliega solo al terminar."
+      "title": "Collapsible reasoning",
+      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done."
     },
     {
       "name": "response-pager",
       "type": "registry:block",
-      "title": "Versiones de respuesta",
-      "description": "Navegación entre respuestas regeneradas, con contador y puntos."
+      "title": "Response versions",
+      "description": "Navigation between regenerated responses, with counter and dots."
     },
     {
       "name": "scramble-text",
       "type": "registry:block",
-      "title": "Texto descifrado",
-      "description": "Línea que se revela carácter a carácter pasando por glifos aleatorios."
-    },
-    {
-      "name": "section-footer",
-      "type": "registry:block",
-      "title": "Pie de página",
-      "description": "Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor."
+      "title": "Scramble text",
+      "description": "A line that reveals itself character by character through random glyphs."
     },
     {
       "name": "section-logos",
       "type": "registry:block",
-      "title": "Franja de logos",
-      "description": "Fila de marcas que aparecen escalonadas al entrar en pantalla."
+      "title": "Logo band",
+      "description": "A row of brands that appear staggered when scrolled into view."
     },
     {
       "name": "section-stats",
       "type": "registry:block",
-      "title": "Franja de cifras",
-      "description": "Cuatro cifras que cuentan desde cero al entrar en pantalla."
+      "title": "Stats band",
+      "description": "Four figures that count up from zero when scrolled into view."
     },
     {
       "name": "section-testimonials",
       "type": "registry:block",
-      "title": "Testimonios",
-      "description": "Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor."
+      "title": "Testimonials",
+      "description": "Testimonials that auto-rotate with a time bar and pause on hover."
     },
     {
       "name": "shimmer-text",
       "type": "registry:block",
-      "title": "Estado pensando",
-      "description": "Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque."
+      "title": "Thinking state",
+      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur."
     },
     {
       "name": "sidebar",
       "type": "registry:block",
-      "title": "Barra lateral plegable",
-      "description": "Barra lateral que se contrae a iconos, con indicador activo y contadores."
-    },
-    {
-      "name": "skeleton",
-      "type": "registry:block",
-      "title": "Esqueleto de carga",
-      "description": "Marcador de carga con brillo que cede su lugar al contenido real sin salto de diseño."
+      "title": "Collapsible sidebar",
+      "description": "A sidebar that collapses to icons, with active indicator and counters."
     },
     {
       "name": "slide-tabs",
       "type": "registry:block",
-      "title": "Pestañas deslizantes",
-      "description": "Pestañas con indicador que viaja entre opciones y contenido que entra desde el lado hacia donde te mueves."
+      "title": "Sliding tabs",
+      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move."
     },
     {
       "name": "sort-list",
       "type": "registry:block",
-      "title": "Lista reordenable",
-      "description": "Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás se apartan."
+      "title": "Sortable list",
+      "description": "List that reorders by dragging from the handle; the row lifts and the others make way."
     },
     {
       "name": "sources",
       "type": "registry:block",
-      "title": "Fuentes citadas",
-      "description": "Píldora con las fuentes apiladas que se abre en una lista numerada."
+      "title": "Cited sources",
+      "description": "A pill with stacked sources that opens into a numbered list."
     },
     {
       "name": "spring-switch",
       "type": "registry:block",
-      "title": "Interruptor con resorte",
-      "description": "Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un resorte."
-    },
-    {
-      "name": "stepper",
-      "type": "registry:block",
-      "title": "Asistente por pasos",
-      "description": "Asistente con riel de progreso y contenido que entra del lado hacia el que avanzas."
+      "title": "Spring switch",
+      "description": "Switch whose knob widens when pressed and travels to the other side on a spring."
     },
     {
       "name": "stream-text",
       "type": "registry:block",
-      "title": "Texto en streaming",
-      "description": "Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado \"Pensando\" que se puede abrir."
+      "title": "Streaming text",
+      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state."
     },
     {
       "name": "suggestions",
       "type": "registry:block",
-      "title": "Sugerencias de prompt",
-      "description": "Sugerencias que entran escalonadas; la elegida vuela a la caja de envío."
+      "title": "Prompt suggestions",
+      "description": "Suggestions that enter staggered; the chosen one flies into the prompt box."
     },
     {
       "name": "tags-input",
       "type": "registry:block",
-      "title": "Campo de etiquetas",
-      "description": "Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado."
+      "title": "Tags input",
+      "description": "A field that turns typed text into tags and shakes on a duplicate."
     },
     {
       "name": "terminal",
       "type": "registry:block",
-      "title": "Terminal en vivo",
-      "description": "Ventana de terminal que escribe el comando y va soltando la salida línea a línea."
+      "title": "Live terminal",
+      "description": "A terminal window that types the command and releases the output line by line."
     },
     {
       "name": "timeline",
       "type": "registry:block",
-      "title": "Línea de tiempo",
-      "description": "Eventos que aparecen en orden mientras la línea que los une se dibuja."
+      "title": "Timeline",
+      "description": "Events that appear in order while the connecting line draws itself."
     },
     {
       "name": "tool-approval",
       "type": "registry:block",
-      "title": "Aprobación de herramienta",
-      "description": "Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados de espera, ejecución, completado y denegado."
+      "title": "Tool approval",
+      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states."
     },
     {
       "name": "tooltip",
       "type": "registry:block",
       "title": "Tooltip",
-      "description": "Tooltip con espera inicial que desaparece al pasar de un botón a otro."
+      "description": "A tooltip with initial delay that vanishes when moving between buttons."
     },
     {
       "name": "typing-dots",
       "type": "registry:block",
-      "title": "Burbuja escribiendo",
-      "description": "Burbuja de chat con tres puntos que se convierte en el mensaje al llegar."
+      "title": "Typing bubble",
+      "description": "A chat bubble with three dots that becomes the message when it arrives."
     },
     {
       "name": "voice-orb",
       "type": "registry:block",
-      "title": "Orbe de voz",
-      "description": "Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, pensando y hablando."
+      "title": "Voice orb",
+      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking."
     },
     {
       "name": "context-meter",
       "type": "registry:block",
-      "title": "Medidor de contexto",
-      "description": "La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.",
+      "title": "Context meter",
+      "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -382,8 +340,8 @@
     {
       "name": "generate",
       "type": "registry:block",
-      "title": "Generar imagen",
-      "description": "Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.",
+      "title": "Generate image",
+      "description": "Press Generate and an image resolves under the glass, big shapes first.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -392,8 +350,8 @@
     {
       "name": "voice-note",
       "type": "registry:block",
-      "title": "Nota de voz",
-      "description": "Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.",
+      "title": "Voice note",
+      "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -402,8 +360,8 @@
     {
       "name": "step-player",
       "type": "registry:block",
-      "title": "Reproductor de pasos",
-      "description": "Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.",
+      "title": "Step player",
+      "description": "Press play and each step fills like a bar before moving to the next point.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -412,8 +370,8 @@
     {
       "name": "action-node",
       "type": "registry:block",
-      "title": "Nodo de acción",
-      "description": "Tarjeta de un paso de automatización con sus controles plegados en la esquina.",
+      "title": "Action node",
+      "description": "A single automation step as a card with its controls tucked into the corner.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -422,8 +380,8 @@
     {
       "name": "one-time-code",
       "type": "registry:block",
-      "title": "Código de un solo uso",
-      "description": "Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.",
+      "title": "One-time code",
+      "description": "Six boxes that act as one field: paste, autofill and delete just work.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -432,8 +390,8 @@
     {
       "name": "label-input",
       "type": "registry:block",
-      "title": "Campo con etiqueta",
-      "description": "Un campo cuya etiqueta sube al borde superior cuando recibe el foco.",
+      "title": "Label input",
+      "description": "A field whose label floats up to the top border when focused.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -442,8 +400,8 @@
     {
       "name": "slide-confirm",
       "type": "registry:block",
-      "title": "Deslizar para confirmar",
-      "description": "Empuja el tirador; pasada la marca, termina el recorrido por sí solo.",
+      "title": "Slide to confirm",
+      "description": "Push the handle; past the mark it finishes the travel on its own.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -452,8 +410,8 @@
     {
       "name": "liq-toggle",
       "type": "registry:block",
-      "title": "Interruptor líquido",
-      "description": "Un interruptor cuya gota se estira mientras cruza la pista.",
+      "title": "Liquid toggle",
+      "description": "A toggle whose droplet stretches as it crosses the track.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -462,8 +420,8 @@
     {
       "name": "wake-slider",
       "type": "registry:block",
-      "title": "Deslizador con estela",
-      "description": "Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.",
+      "title": "Wake slider",
+      "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -472,8 +430,8 @@
     {
       "name": "rolling-counter",
       "type": "registry:block",
-      "title": "Contador rodante",
-      "description": "Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.",
+      "title": "Rolling counter",
+      "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -482,8 +440,8 @@
     {
       "name": "time-scrubber",
       "type": "registry:block",
-      "title": "Regla de tiempo",
-      "description": "Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.",
+      "title": "Time ruler",
+      "description": "Drag the ruler to set a time; fling it and it glides to the nearest step.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -492,8 +450,8 @@
     {
       "name": "magnet-select",
       "type": "registry:block",
-      "title": "Selector magnético",
-      "description": "Pulsa una opción y crece mientras empuja a las demás.",
+      "title": "Magnetic select",
+      "description": "Pick an option and it grows while pushing the others aside.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -502,8 +460,8 @@
     {
       "name": "picker",
       "type": "registry:block",
-      "title": "Asignar personas",
-      "description": "Asigna personas desde una lista y sus caras se apilan en la píldora.",
+      "title": "Assign people",
+      "description": "Assign people from a list and their faces stack into the pill.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -512,8 +470,8 @@
     {
       "name": "checklist",
       "type": "registry:block",
-      "title": "Lista de tareas",
-      "description": "Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.",
+      "title": "Checklist",
+      "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -522,8 +480,8 @@
     {
       "name": "signature",
       "type": "registry:block",
-      "title": "Firma",
-      "description": "Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.",
+      "title": "Signature",
+      "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -532,8 +490,8 @@
     {
       "name": "aspect",
       "type": "registry:block",
-      "title": "Proporción",
-      "description": "Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.",
+      "title": "Aspect ratio",
+      "description": "Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -542,8 +500,8 @@
     {
       "name": "like",
       "type": "registry:block",
-      "title": "Me gusta",
-      "description": "Pulsa el corazón y estalla mientras el contador sube un dígito.",
+      "title": "Like",
+      "description": "Press the heart and it bursts while the counter ticks up a digit.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -552,8 +510,8 @@
     {
       "name": "emoji-reactions",
       "type": "registry:block",
-      "title": "Reacciones",
-      "description": "El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.",
+      "title": "Emoji reactions",
+      "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -562,8 +520,8 @@
     {
       "name": "toast-stack",
       "type": "registry:block",
-      "title": "Pila de avisos",
-      "description": "Tres avisos apilados en el borde; al apuntarlos se separan en una lista.",
+      "title": "Toast stack",
+      "description": "Three toasts stacked at the edge; hover them and they fan out into a list.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -572,8 +530,8 @@
     {
       "name": "pull",
       "type": "registry:block",
-      "title": "Tirar para actualizar",
-      "description": "Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.",
+      "title": "Pull to refresh",
+      "description": "Pull the card down and it stretches; release past the line to refresh.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -582,8 +540,8 @@
     {
       "name": "huddle",
       "type": "registry:block",
-      "title": "Sala de voz",
-      "description": "Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.",
+      "title": "Voice room",
+      "description": "A voice room with two people. Join and your orb enters while the others make space.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -592,8 +550,8 @@
     {
       "name": "dock",
       "type": "registry:block",
-      "title": "Barra con lupa",
-      "description": "Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.",
+      "title": "Magnifying dock",
+      "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -602,8 +560,8 @@
     {
       "name": "seek",
       "type": "registry:block",
-      "title": "Búsqueda desplegable",
-      "description": "Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.",
+      "title": "Expanding search",
+      "description": "Press the search icon and it opens into the field as a single object.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -612,8 +570,8 @@
     {
       "name": "liq-create",
       "type": "registry:block",
-      "title": "Menú de crear",
-      "description": "Pulsa la píldora y se extiende en el menú de creación.",
+      "title": "Create menu",
+      "description": "Press the pill and it stretches into the create menu.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -622,8 +580,8 @@
     {
       "name": "sound",
       "type": "registry:block",
-      "title": "Reproduciendo ahora",
-      "description": "Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.",
+      "title": "Now playing",
+      "description": "A playback bar that opens into a full player and folds back down.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -632,8 +590,8 @@
     {
       "name": "carousel",
       "type": "registry:block",
-      "title": "Carrusel",
-      "description": "Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.",
+      "title": "Carousel",
+      "description": "Cards on a turntable that float, tilt under the cursor and spin when swiped.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -642,8 +600,8 @@
     {
       "name": "stacked-bars",
       "type": "registry:block",
-      "title": "Barras apiladas",
-      "description": "Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.",
+      "title": "Stacked bars",
+      "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -652,8 +610,8 @@
     {
       "name": "asset-swap",
       "type": "registry:block",
-      "title": "Intercambio de activos",
-      "description": "Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.",
+      "title": "Asset swap",
+      "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -662,8 +620,8 @@
     {
       "name": "todo-tower",
       "type": "registry:block",
-      "title": "Torre de tareas",
-      "description": "Una lista de tareas apilada como ladrillos; quita una y el resto cae.",
+      "title": "Task tower",
+      "description": "A task list stacked like bricks; remove one and the rest fall.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -672,8 +630,8 @@
     {
       "name": "palette",
       "type": "registry:block",
-      "title": "Paleta",
-      "description": "Un conjunto de colores que combinan; pulsa para una paleta nueva.",
+      "title": "Palette",
+      "description": "A set of colors that work together; press for a fresh palette.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -682,8 +640,8 @@
     {
       "name": "heat-word",
       "type": "registry:block",
-      "title": "Mapa de calor",
-      "description": "Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.",
+      "title": "Heat word",
+      "description": "Dots that melt into a heatmap under the cursor; press for the next shape.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -692,8 +650,8 @@
     {
       "name": "particles",
       "type": "registry:block",
-      "title": "Partículas",
-      "description": "Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.",
+      "title": "Particles",
+      "description": "Dots flee the cursor and spring back home; press for a shockwave.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -702,8 +660,8 @@
     {
       "name": "ascii-wake",
       "type": "registry:block",
-      "title": "Estela ASCII",
-      "description": "Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.",
+      "title": "ASCII wake",
+      "description": "A cube drawn in ink dots: the cursor drags a wake of characters across it.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -712,8 +670,8 @@
     {
       "name": "card-swap",
       "type": "registry:block",
-      "title": "Cambio de tarjetas",
-      "description": "Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.",
+      "title": "Card swap",
+      "description": "A stack of cards in depth: press or fling the front one and it dives to the back.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -722,8 +680,8 @@
     {
       "name": "image-compare",
       "type": "registry:block",
-      "title": "Comparar imágenes",
-      "description": "Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.",
+      "title": "Image compare",
+      "description": "Drag the line to compare two images; fling it and it glides to the edge.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -732,8 +690,8 @@
     {
       "name": "image-accordion",
       "type": "registry:block",
-      "title": "Acordeón de imágenes",
-      "description": "Apunta a una imagen y se abre mientras sus vecinas ceden espacio.",
+      "title": "Image accordion",
+      "description": "Point at an image and it opens while its neighbors give way.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -742,8 +700,8 @@
     {
       "name": "tilt",
       "type": "registry:block",
-      "title": "Tarjeta inclinable",
-      "description": "Una tarjeta que se hunde bajo el cursor en vez de levantarse.",
+      "title": "Tilt card",
+      "description": "A card that sinks under the cursor instead of lifting.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -752,8 +710,8 @@
     {
       "name": "glass-bubble",
       "type": "registry:block",
-      "title": "Burbuja de vidrio",
-      "description": "Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.",
+      "title": "Glass bubble",
+      "description": "Drag a glass ball over an image and watch it bend.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -762,8 +720,8 @@
     {
       "name": "eye-tracker",
       "type": "registry:block",
-      "title": "Ojos que siguen",
-      "description": "Dos ojos sobre un cubo suave que siguen el cursor por el bloque.",
+      "title": "Following eyes",
+      "description": "Two eyes on a soft cube that track the cursor across the block.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -772,8 +730,8 @@
     {
       "name": "drag-ball",
       "type": "registry:block",
-      "title": "Bola arrastrable",
-      "description": "Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.",
+      "title": "Draggable ball",
+      "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -782,8 +740,8 @@
     {
       "name": "slingshot",
       "type": "registry:block",
-      "title": "Honda",
-      "description": "Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.",
+      "title": "Slingshot",
+      "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -792,8 +750,8 @@
     {
       "name": "folding-bill",
       "type": "registry:block",
-      "title": "Billete plegable",
-      "description": "Un billete que puedes agarrar, arrastrar y doblar.",
+      "title": "Folding bill",
+      "description": "A bill you can grab, drag and fold.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -802,8 +760,8 @@
     {
       "name": "dynamic-island",
       "type": "registry:block",
-      "title": "Isla dinámica",
-      "description": "Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y música.",
+      "title": "Dynamic island",
+      "description": "A pill that spring-morphs between idle, call, timer and music.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -812,8 +770,8 @@
     {
       "name": "unlock-face-id",
       "type": "registry:block",
-      "title": "Desbloqueo Face ID",
-      "description": "Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un visto verde.",
+      "title": "Face ID unlock",
+      "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -822,8 +780,8 @@
     {
       "name": "wallet-card",
       "type": "registry:block",
-      "title": "Cartera de tarjetas",
-      "description": "Tres tarjetas apiladas; elige una y pasa al frente con un resorte.",
+      "title": "Card wallet",
+      "description": "Three stacked cards; pick one and it springs to the front.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -832,8 +790,8 @@
     {
       "name": "holographic-foil",
       "type": "registry:block",
-      "title": "Tarjeta holográfica",
-      "description": "Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.",
+      "title": "Holographic card",
+      "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -842,8 +800,8 @@
     {
       "name": "siri-orb",
       "type": "registry:block",
-      "title": "Orbe fluido IA",
-      "description": "Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.",
+      "title": "Fluid AI orb",
+      "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -852,8 +810,8 @@
     {
       "name": "figma-comment",
       "type": "registry:block",
-      "title": "Comentario contextual",
-      "description": "Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.",
+      "title": "Contextual comment",
+      "description": "An avatar pin that expands into a thread where you can write a reply.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -862,8 +820,8 @@
     {
       "name": "price-flow",
       "type": "registry:block",
-      "title": "Tarifa animada",
-      "description": "Interruptor mensual y anual con dígitos que ruedan en vertical.",
+      "title": "Animated pricing",
+      "description": "Monthly and yearly switch with digits that roll vertically.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -872,8 +830,8 @@
     {
       "name": "toolbar-dynamic",
       "type": "registry:block",
-      "title": "Barra elástica",
-      "description": "Barra flotante que se ensancha en un campo de búsqueda con un resorte y se pliega de nuevo.",
+      "title": "Elastic toolbar",
+      "description": "A floating bar that springs open into a search field and folds back.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -882,8 +840,8 @@
     {
       "name": "animated-beam",
       "type": "registry:block",
-      "title": "Flujo de agentes",
-      "description": "Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.",
+      "title": "Agent flow",
+      "description": "Four sources send beams of light into a central core that produces an interface.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -892,8 +850,8 @@
     {
       "name": "orbiting-circles",
       "type": "registry:block",
-      "title": "Órbitas de ecosistema",
-      "description": "Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.",
+      "title": "Ecosystem orbits",
+      "description": "Two rings of nodes orbiting in opposite directions around an emblem; press to pause.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -902,8 +860,8 @@
     {
       "name": "expandable-cards",
       "type": "registry:block",
-      "title": "Tarjetas expandibles",
-      "description": "Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.",
+      "title": "Expandable cards",
+      "description": "Four photo strips; the chosen one springs wider and shows its caption.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -912,8 +870,8 @@
     {
       "name": "lens-zoom",
       "type": "registry:block",
-      "title": "Lente óptico",
-      "description": "Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.",
+      "title": "Optical lens",
+      "description": "A circular lens follows the pointer and magnifies the photo 2.2 times.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -922,8 +880,8 @@
     {
       "name": "power-off-slide",
       "type": "registry:block",
-      "title": "Deslizar para apagar",
-      "description": "Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.",
+      "title": "Slide to power off",
+      "description": "A track with a knob you drag with resistance until power off confirms.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -932,8 +890,8 @@
     {
       "name": "scratch-to-reveal",
       "type": "registry:block",
-      "title": "Rascar para revelar",
-      "description": "Una capa metálica que se rasca con el puntero para revelar una insignia.",
+      "title": "Scratch to reveal",
+      "description": "A metallic layer you scratch with the pointer to reveal a badge.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -942,8 +900,8 @@
     {
       "name": "border-beam",
       "type": "registry:block",
-      "title": "Haz orbital en borde",
-      "description": "Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.",
+      "title": "Orbiting border beam",
+      "description": "A status card with a beam of light traveling its border; press to change speed.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -952,18 +910,8 @@
     {
       "name": "apple-invites",
       "type": "registry:block",
-      "title": "Invitaciones 3D",
-      "description": "Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.",
-      "meta": {
-        "license": "MIT",
-        "author": "Tacto"
-      }
-    },
-    {
-      "name": "glow-card",
-      "type": "registry:block",
-      "title": "Tarjetas con foco",
-      "description": "Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.",
+      "title": "3D invites",
+      "description": "Three fanned invites; pressing the front one springs it to the back.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -972,8 +920,8 @@
     {
       "name": "text-morph",
       "type": "registry:block",
-      "title": "Morfismo tipográfico",
-      "description": "Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.",
+      "title": "Text morph",
+      "description": "One phrase morphs into another: each letter springs to its new place.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"

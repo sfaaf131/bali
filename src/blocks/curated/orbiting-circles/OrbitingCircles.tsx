@@ -13,8 +13,8 @@ const Cpu = icon('M7 7h10v10H7ZM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 1
 const Database = icon('M5 6c0-1.5 3-3 7-3s7 1.5 7 3-3 3-7 3-7-1.5-7-3ZM5 6v12c0 1.5 3 3 7 3s7-1.5 7-3V6M5 12c0 1.5 3 3 7 3s7-1.5 7-3')
 const Terminal = icon('M4 5h16v14H4ZM7 9l3 3-3 3M12 15h5')
 
-const inner = [[Terminal, 'Terminal'], [Code2, 'Código'], [Cpu, 'Cálculo']] as const
-const outer = [[Bot, 'Agentes'], [Database, 'Datos'], [Cloud, 'Nube']] as const
+const inner = [[Terminal, 'Terminal'], [Code2, 'Code'], [Cpu, 'Compute']] as const
+const outer = [[Bot, 'Agents'], [Database, 'Data'], [Cloud, 'Cloud']] as const
 
 function Ring({ items, radius, reverse, duration }: { items: ReadonlyArray<readonly [(props: { size?: number; role?: string; 'aria-label'?: string }) => ReactNode, string]>; radius: number; reverse?: boolean; duration: number }) {
   return (
@@ -36,7 +36,7 @@ function Ring({ items, radius, reverse, duration }: { items: ReadonlyArray<reado
 export function OrbitingCircles() {
   const [paused, setPaused] = useState(false)
   return (
-    <button type="button" className="cur-orbit" data-paused={paused} aria-pressed={paused} aria-label={paused ? 'Reanudar órbitas' : 'Pausar órbitas'} onClick={() => setPaused(!paused)}>
+    <button type="button" className="cur-orbit" data-paused={paused} aria-pressed={paused} aria-label={paused ? 'Resume orbits' : 'Pause orbits'} onClick={() => setPaused(!paused)}>
       <span className="cur-orbit-guide" style={{ width: 140, height: 140 }} aria-hidden />
       <span className="cur-orbit-guide" style={{ width: 230, height: 230 }} aria-hidden />
       <span className="cur-orbit-core" aria-hidden><i /></span>
