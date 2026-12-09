@@ -30,9 +30,9 @@ export const REFERENCE_USAGE        = { inputTokens: 1000, cachedInputTokens: 30
 
 export function estimateCostUsd(modelId        , usage       )         {
   const model = MODEL_CATALOG.find((m) => m.id === modelId)
-  if (!model) throw new Error(`Modelo desconocido: ${modelId}`)
+  if (!model) throw new Error(`Unknown model: ${modelId}`)
   const tokens = [usage.inputTokens, usage.cachedInputTokens ?? 0, usage.outputTokens]
-  if (tokens.some((n) => !Number.isFinite(n) || n < 0)) throw new Error('Los tokens deben ser números no negativos.')
+  if (tokens.some((n) => !Number.isFinite(n) || n < 0)) throw new Error('Token counts must be non-negative numbers.')
   const [input, cached, output] = tokens
   return (input * model.inputUsd + cached * model.cachedInputUsd + output * model.outputUsd) / 1_000_000
 }

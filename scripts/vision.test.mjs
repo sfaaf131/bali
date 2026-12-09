@@ -38,7 +38,7 @@ test('the SSRF guard rejects unsafe targets before launching a browser', async (
   for (const bad of ['http://169.254.169.254/latest/meta-data/', 'file:///etc/passwd', 'https://evil.example/', 'http://10.0.0.5/', 'http://192.168.1.1/', 'http://172.16.0.1/', 'http://172.31.255.1/', 'ftp://127.0.0.1/', 'no es una url']) {
     assert.throws(() => assertAllowedTargetUrl(bad), Error, bad)
   }
-  assert.throws(() => assertAllowedTargetUrl('http://169.254.169.254/', ['169.254.169.254']), /enlace local/)
+  assert.throws(() => assertAllowedTargetUrl('http://169.254.169.254/', ['169.254.169.254']), /link-local/)
   assert.throws(() => assertAllowedTargetUrl('http://[::ffff:169.254.169.254]/'), Error)
   assert.throws(() => assertAllowedTargetUrl('http://[::ffff:10.0.0.1]/'), Error)
   assert.throws(() => assertAllowedTargetUrl('https://bali-evil.vercel.app/'), Error)
@@ -49,8 +49,8 @@ test('the SSRF guard rejects unsafe targets before launching a browser', async (
   assert.ok(assertAllowedTargetUrl('https://bali-six-ebon.vercel.app/'))
   assert.ok(assertAllowedTargetUrl('https://ejemplo.dev/', ['https://ejemplo.dev']))
   assert.ok(assertAllowedTargetUrl('http://10.0.0.5:3000/', ['http://10.0.0.5:3000']))
-  await assert.rejects(auditUrl({ url: 'http://169.254.169.254/latest/meta-data/' }), /bloqueado/)
-  await assert.rejects(auditUrl({ url: 'https://evil.example/' }), /no permitido/)
+  await assert.rejects(auditUrl({ url: 'http://169.254.169.254/latest/meta-data/' }), /Blocked host/)
+  await assert.rejects(auditUrl({ url: 'https://evil.example/' }), /Host not allowed/)
 })
 
 test('Tacto Vision fails the flawed page and passes the repaired one', { timeout: 120000 }, async () => {

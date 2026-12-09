@@ -58,7 +58,7 @@ if (vendorSlugs.size !== readdirSync(vendor, { withFileTypes: true }).filter((e)
 for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const name = f.replace('.tsx', '')
   const m = index.match(new RegExp(`slug:\\s*${STR},\\s*(?:flagship:\\s*true,\\s*)?file:\\s*['"]${name}['"],\\s*name:\\s*${STR}[^\\n]*\\n\\s*desc:\\s*${STR}`))
-  if (!m) continue
+  if (!m) throw new Error(`Block source src/blocks/${f} is missing a matching catalog entry.`)
   const slug = unquote(m[1], m[2])
   const title = unquote(m[3], m[4])
   const description = unquote(m[5], m[6])
@@ -105,6 +105,9 @@ for (const [slug, component, exportName, title, category, description] of vendor
 }
 
 const curatedRows = parseTupleRows(read('src/blocks/curated.ts'))
+if (curatedRows.length !== readdirSync('src/blocks/curated', { withFileTypes: true }).filter((e) => e.isDirectory()).length) {
+  throw new Error('Registry does not contain every curated block directory.')
+}
 for (const [slug, component, title, category, description, motion, a11y, use, avoid] of curatedRows) {
   const dir = `src/blocks/curated/${slug}`
   const path = `${dir}/${component}.tsx`

@@ -18,13 +18,13 @@ const isPrivate = (host) => /^10\./.test(host) || /^192\.168\./.test(host) || /^
 
 export function assertAllowedTargetUrl(urlStr, allowOrigins = []) {
   let url
-  try { url = new URL(urlStr) } catch { throw new Error(`URL no válida: ${urlStr}`) }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error(`Protocolo no permitido (${url.protocol}): solo http y https.`)
+  try { url = new URL(urlStr) } catch { throw new Error(`Invalid URL: ${urlStr}`) }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new Error(`Disallowed protocol (${url.protocol}): only http and https are allowed.`)
   const host = url.hostname.toLowerCase()
-  if (isLinkLocal(host)) throw new Error(`Host bloqueado (enlace local o metadatos de la nube): ${host}.`)
+  if (isLinkLocal(host)) throw new Error(`Blocked host (link-local or cloud metadata): ${host}.`)
   const explicit = allowOrigins.some((o) => o === url.origin || o === host)
-  if ((isPrivate(host) || isUnspecified(host)) && !explicit) throw new Error(`Host bloqueado (red privada): ${host}. Añádelo con --allow-origin si es intencional.`)
-  if (!(DEFAULT_HOSTS.includes(host) || host === vercelHost() || explicit)) throw new Error(`Host no permitido: ${host}. Permitidos: ${DEFAULT_HOSTS.join(', ')} o --allow-origin.`)
+  if ((isPrivate(host) || isUnspecified(host)) && !explicit) throw new Error(`Blocked host (private network): ${host}. Pass --allow-origin if intentional.`)
+  if (!(DEFAULT_HOSTS.includes(host) || host === vercelHost() || explicit)) throw new Error(`Host not allowed: ${host}. Allowed: ${DEFAULT_HOSTS.join(', ')} or --allow-origin.`)
   return url
 }
 

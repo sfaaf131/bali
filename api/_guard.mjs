@@ -45,7 +45,7 @@ export function createRateLimiter({ limit = 60, windowMs = 60_000, maxBuckets = 
 }
 
 const clientKey = (req) => {
-  const raw = req.headers['x-vercel-forwarded-for'] ?? req.headers['x-forwarded-for'] ?? ''
+  const raw = req.headers['x-vercel-forwarded-for'] ?? req.headers['x-real-ip'] ?? req.headers['x-forwarded-for'] ?? ''
   const first = String(raw).split(',')[0].trim() || String(req.socket?.remoteAddress ?? '')
   return first.replace(/[^0-9a-zA-Z.:_-]/g, '').slice(0, 64) || 'unknown'
 }

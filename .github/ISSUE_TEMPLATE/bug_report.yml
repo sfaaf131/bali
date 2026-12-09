@@ -1,36 +1,36 @@
-name: Reportar un error
-description: Algo no funciona como debería en el sitio o en un bloque.
+name: Report a bug
+description: Something is broken on the site or in a block.
 labels: ['bug']
 body:
   - type: textarea
-    id: resumen
+    id: summary
     attributes:
-      label: Resumen
-      description: Qué ocurre, en una o dos frases.
+      label: Summary
+      description: What happens, in one or two sentences.
     validations:
       required: true
   - type: textarea
-    id: pasos
+    id: steps
     attributes:
-      label: Pasos para reproducir
+      label: Steps to reproduce
       placeholder: |
-        1. Abre ...
-        2. Pulsa ...
+        1. Open ...
+        2. Click ...
     validations:
       required: true
   - type: input
-    id: afectado
+    id: affected
     attributes:
-      label: Bloque o ruta afectada
+      label: Affected block or route
       placeholder: /b/prompt-box
   - type: textarea
-    id: esperado
+    id: expected
     attributes:
-      label: Comportamiento esperado
+      label: Expected behavior
     validations:
       required: true
   - type: input
-    id: entorno
+    id: environment
     attributes:
-      label: Navegador y sistema operativo
-      placeholder: Firefox 130 en Windows 11
+      label: Browser and OS
+      placeholder: Chrome 135 on macOS 15

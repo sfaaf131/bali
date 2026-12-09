@@ -1,44 +1,44 @@
-name: Proponer un bloque
-description: Sugiere un bloque nuevo para el catálogo.
-labels: ['bloque']
+name: Propose a block
+description: Suggest a new interactive React block for the catalog.
+labels: ['block']
 body:
   - type: input
-    id: nombre
+    id: name
     attributes:
-      label: Nombre del bloque
+      label: Block name
     validations:
       required: true
   - type: dropdown
-    id: categoria
+    id: category
     attributes:
-      label: Categoría
+      label: Category
       options:
-        - Agentes
-        - Entradas
-        - Respuesta
-        - Navegación
-        - Datos
-        - Texto
-        - Fondos
-        - Efectos
-        - Secciones
+        - Agents
+        - Inputs
+        - Feedback
+        - Navigation
+        - Data
+        - Text
+        - Backgrounds
+        - Effects
+        - Sections
     validations:
       required: true
   - type: textarea
-    id: descripcion
+    id: description
     attributes:
-      label: Descripción
-      description: Qué hace y cómo se ve.
+      label: Description
+      description: What it does and how it looks.
     validations:
       required: true
   - type: textarea
-    id: uso
+    id: usage
     attributes:
-      label: Cuándo usarlo y cuándo no
+      label: When to use and when not to use
     validations:
       required: true
   - type: textarea
-    id: movimiento-a11y
+    id: motion-a11y
     attributes:
-      label: Movimiento y accesibilidad
-      description: Cómo se mueve, qué pasa con movimiento reducido y cómo se usa con teclado.
+      label: Motion and accessibility
+      description: How it animates, how it behaves with prefers-reduced-motion, and how keyboard users operate it.

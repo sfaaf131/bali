@@ -1,43 +1,39 @@
-# Código de conducta
+# Code of Conduct
 
-Adaptado del [Contributor Covenant](https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/), versión 2.1.
+Adapted from the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), version 2.1.
 
-## Nuestro compromiso
+## Our Pledge
 
-Como integrantes, colaboradores y responsables nos comprometemos a que participar en este proyecto sea una experiencia libre de acoso para todas las personas, sin importar edad, tamaño corporal, discapacidad visible o invisible, etnia, características sexuales, identidad y expresión de género, nivel de experiencia, educación, nivel socioeconómico, nacionalidad, apariencia personal, raza, religión u orientación sexual.
+We as members, contributors, and maintainers pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
-Nos comprometemos a actuar de forma que contribuya a una comunidad abierta, acogedora, diversa, inclusiva y saludable.
+## Our Standards
 
-## Comportamiento esperado
+Examples of behavior that contributes to a positive environment:
 
-- Mostrar empatía y amabilidad hacia las demás personas.
-- Respetar opiniones, puntos de vista y experiencias distintas.
-- Dar y recibir comentarios constructivos con buen ánimo.
-- Asumir la responsabilidad de los errores, disculparse con quienes se vieron afectadas y aprender de ellos.
-- Priorizar lo que es mejor para la comunidad, no solo para cada persona.
+- Demonstrating empathy and kindness toward other people.
+- Being respectful of differing opinions, viewpoints, and experiences.
+- Giving and gracefully accepting constructive feedback.
+- Accepting responsibility, apologizing to those affected by mistakes, and learning from them.
+- Focusing on what is best for the overall community.
 
-## Comportamiento inaceptable
+Examples of unacceptable behavior:
 
-- Lenguaje o imágenes sexualizadas, y atención o avances sexuales de cualquier tipo.
-- Trolling, comentarios insultantes o despectivos, y ataques personales o políticos.
-- Acoso público o privado.
-- Publicar información privada de otras personas, como su dirección, sin permiso explícito.
-- Cualquier otra conducta que pueda considerarse razonablemente inapropiada en un entorno profesional.
+- Sexualized language or imagery, and sexual attention or advances of any kind.
+- Trolling, insulting or derogatory comments, and personal or political attacks.
+- Public or private harassment.
+- Publishing others' private information without explicit permission.
+- Other conduct which could reasonably be considered inappropriate in a professional setting.
 
-## Responsabilidades de quienes mantienen el proyecto
+## Enforcement Responsibilities
 
-Quienes mantienen el proyecto aclaran los estándares de conducta y tomarán medidas correctivas apropiadas y justas ante cualquier comportamiento que consideren inapropiado, amenazante, ofensivo o dañino. Tienen derecho y responsabilidad de eliminar, editar o rechazar comentarios, commits, código, ediciones de wiki, issues y otras contribuciones que no se ajusten a este código, y comunicarán los motivos cuando corresponda.
+Maintainers are responsible for clarifying and enforcing standards of acceptable behavior and will take appropriate and fair corrective action in response to any behavior they deem inappropriate, threatening, offensive, or harmful.
 
-## Alcance
+## Scope & Enforcement
 
-Este código aplica en todos los espacios del proyecto y también cuando alguien representa públicamente a la comunidad.
+This Code of Conduct applies within all project spaces and public community representation. Instances of unacceptable behavior may be reported privately to the repository maintainers via GitHub. All complaints will be reviewed promptly and fairly while respecting reporter privacy.
 
-## Aplicación
+Maintainers follow four enforcement steps: 1) correction, 2) warning, 3) temporary ban, and 4) permanent ban.
 
-Los casos de conducta inaceptable pueden reportarse de forma privada a quienes mantienen el repositorio a través de su perfil de GitHub. Todos los reportes se revisarán con prontitud y justicia, y se respetará la privacidad de quien reporta.
+## Attribution
 
-Quienes mantienen el proyecto seguirán estas pautas de impacto comunitario: 1) corrección (aviso privado y aclaración), 2) advertencia (con consecuencias por reincidencia), 3) suspensión temporal de la participación y 4) expulsión permanente.
-
-## Atribución
-
-Este texto es una adaptación del Contributor Covenant, versión 2.1, disponible en <https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/>.
+Adapted from Contributor Covenant, version 2.1, available at <https://www.contributor-covenant.org/version/2/1/code_of_conduct/>.

@@ -26,9 +26,15 @@ jobs:
       - name: Check generated files are in sync
         run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs public/llms.txt public/llms-full.txt public/robots.txt public/sitemap.xml
       - run: npm test
+      - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
       - run: npm audit --audit-level=moderate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-build
+          path: dist
+          retention-days: 1
 
   browser-qa:
     runs-on: ubuntu-latest
@@ -40,8 +46,23 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-build
+          path: dist
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install-deps chromium
+          fi
       - run: npm run test:vision
       - name: Serve and verify
         run: |

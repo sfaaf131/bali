@@ -17,6 +17,7 @@ import { DEFERRED_BILLING_PROVIDER, entitlementsForPlan } from '../src/platform/
 import { PLAN_HYPOTHESES, createCreditLedger, simulateUnitEconomics } from '../src/platform/billing.ts'
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, runBoundedRepairLoop, selectModel } from '../src/platform/ai-engine.ts'
 import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from '../src/lib/sound.ts'
+import { fold } from '../src/lib/site.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const roundTrip = (src) => tokenize(src).map((t) => t.text).join('')
@@ -198,12 +199,13 @@ test('DNA exporters produce complete output', () => {
   assert.equal(json['$extensions']['dev.tacto'].id, 'lima')
   const css = toCssTokens(dna)
   assert.match(css, /:root \{[\s\S]*--accent-text: #466600;[\s\S]*\}/)
-  assert.match(css, /\[data-theme='oscuro'\] \{[\s\S]*--bg: #0b0c08;/)
+  assert.match(css, /\[data-theme='oscuro'\], \[data-theme='dark'\] \{[\s\S]*--bg: #0b0c08;/)
   const tailwind = toTailwindTheme(dna)
   assert.match(tailwind, /@theme \{[\s\S]*--color-accent: #7aa800;[\s\S]*--radius-lg: 14px;/)
-  const brief = toAgentContext(dna, { origin: 'https://ejemplo.dev', recipeId: 'agent-console', blocks: [{ slug: 'huddle', name: 'Huddle', use: 'Estado del agente', avoid: 'Procesos sin pasos' }] })
-  for (const part of ['# Identidad de diseño: Lima', '## Tokens', '## Movimiento', '## Disposición: Consola de agente', 'Huddle', 'npx shadcn@latest add https://ejemplo.dev/r/huddle.json', '## Evita']) assert.ok(brief.includes(part), part)
+  const brief = toAgentContext(dna, { origin: 'https://ejemplo.dev', recipeId: 'agent-console', blocks: [{ slug: 'huddle', name: 'Huddle', use: 'Agent state', avoid: 'Single-step flows' }] })
+  for (const part of ['# Design identity: Lima', '## Tokens', '## Motion', '## Layout:', 'Huddle', 'npx shadcn@latest add https://ejemplo.dev/r/huddle.json', 'components/tacto/blocks.css', 'muted by default', '## Avoid']) assert.ok(brief.includes(part), part)
   assert.ok(!/\n## [^\n]+\n\n(?=##)/.test(brief))
+  for (const preset of Object.values(DNA_PRESETS)) assert.equal(preset.audio.enabledByDefault, false, preset.id)
 })
 
 test('layout recipes only reference real blocks', () => {
@@ -234,8 +236,8 @@ test('estimateCostUsd computes exact USD', () => {
   assert.ok(Math.abs(estimateCostUsd('gemini-4-neon', { inputTokens: 1000, outputTokens: 2000 }) - 0.033) < 1e-9)
   const reference = MODEL_CATALOG.map((m) => estimateCostUsd(m.id, REFERENCE_USAGE))
   assert.ok(Math.min(...reference) > 0.001 && Math.max(...reference) < 0.05)
-  assert.throws(() => estimateCostUsd('no-existe', { inputTokens: 1, outputTokens: 1 }), /desconocido/)
-  assert.throws(() => estimateCostUsd('gemini-4-neon', { inputTokens: -1, outputTokens: 1 }), /no negativos/)
+  assert.throws(() => estimateCostUsd('no-existe', { inputTokens: 1, outputTokens: 1 }), /Unknown model/)
+  assert.throws(() => estimateCostUsd('gemini-4-neon', { inputTokens: -1, outputTokens: 1 }), /non-negative/)
 })
 
 test('runBoundedRepairLoop is honest and bounded', async () => {
@@ -509,7 +511,7 @@ test('auditProjectDir reads a project without executing it', () => {
     assert.ok(report.findings.find((f) => f.code === 'MISSING_IMG_ALT').path.endsWith('App.tsx'))
     assert.equal(report.summary.errors, report.findings.filter((f) => f.severity === 'error').length)
     assert.match(report.upgradeBrief, /Tacto Upgrade/)
-    assert.throws(() => auditProjectDir({ dir: root, skin: 'neon' }), /desconocida/)
+    assert.throws(() => auditProjectDir({ dir: root, skin: 'neon' }), /Unknown preset/)
     assert.throws(() => auditProjectDir({ dir: join(root, 'no-existe') }))
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -541,16 +543,25 @@ test('billing provider boundary keeps payments deferred', async () => {
   assert.equal(pro.monthlyCredits, PLAN_HYPOTHESES.pro.monthlyCredits)
   assert.equal(pro.dailyCreditCap, PLAN_HYPOTHESES.pro.dailyCreditCap)
   assert.equal(pro.maxRequestBudgetUsd, PLAN_HYPOTHESES.pro.maxRequestBudgetUsd)
-  assert.ok(pro.openSourceFeatures.includes('122 bloques MIT'))
+  assert.ok(pro.openSourceFeatures.includes('111 MIT blocks'))
   assert.deepEqual(entitlementsForPlan('community').cloudFeatures, [])
   assert.ok(entitlementsForPlan('studio').cloudFeatures.length > pro.cloudFeatures.length)
   assert.ok(entitlementsForPlan('creator').openSourceFeatures.every((f) => entitlementsForPlan('studio').openSourceFeatures.includes(f)))
-  assert.throws(() => entitlementsForPlan('nada'), /desconocido/)
+  assert.throws(() => entitlementsForPlan('nada'), /Unknown plan/)
   for (const result of [await DEFERRED_BILLING_PROVIDER.createCheckoutSession({ email: 'a@b.c', planId: 'pro' }), await DEFERRED_BILLING_PROVIDER.createPortalSession('cus_1'), await DEFERRED_BILLING_PROVIDER.handleWebhook('{}', 'firma')]) {
     assert.equal(result.ok, false)
     assert.equal(result.status, 'deferred')
-    assert.match(result.message, /diferidos hasta aprobación explícita del propietario/)
+    assert.match(result.message, /deferred until explicit owner approval/)
   }
+})
+
+test('shared utilities, motion parity, mode aliases, and Confetti cleanup hold', () => {
+  assert.equal(fold('Código de Energía'), 'codigo de energia')
+  const pkg = JSON.parse(read('package.json'))
+  assert.equal(pkg.dependencies.motion, pkg.dependencies['framer-motion'], 'motion and framer-motion versions must stay in lockstep')
+  assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'dark', createdAt: stamp }).dna.defaultMode, 'oscuro')
+  assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'light', createdAt: stamp }).dna.defaultMode, 'claro')
+  assert.match(read('src/blocks/Confetti.tsx'), /useEffect\(\(\) => \(\) => \{\s*cancelAnimationFrame\(raf\.current\)/)
 })
 
 test('Spanish auto-naming keeps connectors lowercase', () => {

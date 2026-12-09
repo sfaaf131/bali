@@ -122,7 +122,7 @@ export const TOOLS = [
     name: { type: 'string', maxLength: 80 },
     archetype: { type: 'string', enum: ['dashboard', 'agent-console', 'landing', 'storefront'] },
     skin: { type: 'string', enum: SKINS },
-    mode: { type: 'string', enum: ['claro', 'oscuro'] },
+    mode: { type: 'string', enum: ['light', 'dark', 'claro', 'oscuro'] },
     includeFiles: { type: 'boolean', default: false },
   }, ['prompt']),
   tool('validate_design_spec', 'Validate design spec', 'Validates a TactoSpec v1 for structure, real catalog blocks, WCAG contrast, and spring stability.', {
@@ -236,7 +236,7 @@ handlers.compile_design_spec = (args, ctx) => {
   const name = str(args, 'name', { max: 80 })
   const archetype = str(args, 'archetype', { values: ['dashboard', 'agent-console', 'landing', 'storefront'] })
   const skin = str(args, 'skin', { values: SKINS })
-  const mode = str(args, 'mode', { values: ['claro', 'oscuro'] })
+  const mode = str(args, 'mode', { values: ['light', 'dark', 'claro', 'oscuro'] })
   const includeFiles = bool(args, 'includeFiles', false)
   const spec = compileIntentToSpec({ prompt, name, archetype, skin, mode })
   const validation = validateSpec(spec, catalogSlugs())

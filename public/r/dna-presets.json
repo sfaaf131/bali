@@ -57,17 +57,17 @@
       "mass": 1,
       "reducedMotion": "opacity-only",
       "rules": [
-        "Lee el resorte con useFeel().spring; no escribas resortes propios.",
-        "Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.",
-        "Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).",
-        "Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad."
+        "Read the spring from useFeel().spring; do not define incompatible custom springs.",
+        "Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.",
+        "Entrances travel 8–18 px; exits are faster than entrances (~180 ms).",
+        "With prefers-reduced-motion, remove translations and scales and keep opacity fades only."
       ]
     },
     "audio": {
-      "enabledByDefault": true,
+      "enabledByDefault": false,
       "maxGain": 0.22,
       "pitch": 1,
-      "rule": "Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática."
+      "rule": "Optional audio muted by default; at most one sound per direct user action, never on mount or in loops."
     },
     "accessibility": {
       "target": "WCAG 2.2 AA",
@@ -83,12 +83,12 @@
       "tool-approval"
     ],
     "avoidPatterns": [
-      "Degradados morados o neón genéricos y tarjetas con brillo.",
-      "Bloques grises sin borde ni jerarquía, con radios exagerados.",
-      "Audio que se reproduce solo, al cargar la página o en bucle.",
-      "Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.",
-      "Colores fijos en el código: usa las variables CSS del tema.",
-      "Texto pequeño en color de acento: usa accentText, que supera 4.5:1."
+      "Generic purple/neon gradients and glowing cards.",
+      "Borderless grey blocks without hierarchy or oversized bubble radii.",
+      "Auto-playing or looping UI audio.",
+      "Arbitrary spring durations: use the global spring or preset physics.",
+      "Hardcoded hex colors in component code: use CSS theme variables.",
+      "Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast."
     ]
   },
   "cobalto": {
@@ -149,17 +149,17 @@
       "mass": 1,
       "reducedMotion": "opacity-only",
       "rules": [
-        "Lee el resorte con useFeel().spring; no escribas resortes propios.",
-        "Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.",
-        "Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).",
-        "Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad."
+        "Read the spring from useFeel().spring; do not define incompatible custom springs.",
+        "Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.",
+        "Entrances travel 8–18 px; exits are faster than entrances (~180 ms).",
+        "With prefers-reduced-motion, remove translations and scales and keep opacity fades only."
       ]
     },
     "audio": {
-      "enabledByDefault": true,
+      "enabledByDefault": false,
       "maxGain": 0.22,
       "pitch": 1,
-      "rule": "Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática."
+      "rule": "Optional audio muted by default; at most one sound per direct user action, never on mount or in loops."
     },
     "accessibility": {
       "target": "WCAG 2.2 AA",
@@ -175,12 +175,12 @@
       "elastic-slider"
     ],
     "avoidPatterns": [
-      "Degradados morados o neón genéricos y tarjetas con brillo.",
-      "Bloques grises sin borde ni jerarquía, con radios exagerados.",
-      "Audio que se reproduce solo, al cargar la página o en bucle.",
-      "Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.",
-      "Colores fijos en el código: usa las variables CSS del tema.",
-      "Texto pequeño en color de acento: usa accentText, que supera 4.5:1."
+      "Generic purple/neon gradients and glowing cards.",
+      "Borderless grey blocks without hierarchy or oversized bubble radii.",
+      "Auto-playing or looping UI audio.",
+      "Arbitrary spring durations: use the global spring or preset physics.",
+      "Hardcoded hex colors in component code: use CSS theme variables.",
+      "Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast."
     ]
   },
   "bosque": {
@@ -241,17 +241,17 @@
       "mass": 1,
       "reducedMotion": "opacity-only",
       "rules": [
-        "Lee el resorte con useFeel().spring; no escribas resortes propios.",
-        "Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.",
-        "Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).",
-        "Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad."
+        "Read the spring from useFeel().spring; do not define incompatible custom springs.",
+        "Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.",
+        "Entrances travel 8–18 px; exits are faster than entrances (~180 ms).",
+        "With prefers-reduced-motion, remove translations and scales and keep opacity fades only."
       ]
     },
     "audio": {
-      "enabledByDefault": true,
+      "enabledByDefault": false,
       "maxGain": 0.22,
       "pitch": 1,
-      "rule": "Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática."
+      "rule": "Optional audio muted by default; at most one sound per direct user action, never on mount or in loops."
     },
     "accessibility": {
       "target": "WCAG 2.2 AA",
@@ -267,12 +267,12 @@
       "sort-list"
     ],
     "avoidPatterns": [
-      "Degradados morados o neón genéricos y tarjetas con brillo.",
-      "Bloques grises sin borde ni jerarquía, con radios exagerados.",
-      "Audio que se reproduce solo, al cargar la página o en bucle.",
-      "Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.",
-      "Colores fijos en el código: usa las variables CSS del tema.",
-      "Texto pequeño en color de acento: usa accentText, que supera 4.5:1."
+      "Generic purple/neon gradients and glowing cards.",
+      "Borderless grey blocks without hierarchy or oversized bubble radii.",
+      "Auto-playing or looping UI audio.",
+      "Arbitrary spring durations: use the global spring or preset physics.",
+      "Hardcoded hex colors in component code: use CSS theme variables.",
+      "Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast."
     ]
   },
   "chicle": {
@@ -333,17 +333,17 @@
       "mass": 1,
       "reducedMotion": "opacity-only",
       "rules": [
-        "Lee el resorte con useFeel().spring; no escribas resortes propios.",
-        "Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.",
-        "Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).",
-        "Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad."
+        "Read the spring from useFeel().spring; do not define incompatible custom springs.",
+        "Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.",
+        "Entrances travel 8–18 px; exits are faster than entrances (~180 ms).",
+        "With prefers-reduced-motion, remove translations and scales and keep opacity fades only."
       ]
     },
     "audio": {
-      "enabledByDefault": true,
+      "enabledByDefault": false,
       "maxGain": 0.22,
       "pitch": 1,
-      "rule": "Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática."
+      "rule": "Optional audio muted by default; at most one sound per direct user action, never on mount or in loops."
     },
     "accessibility": {
       "target": "WCAG 2.2 AA",
@@ -359,12 +359,12 @@
       "asset-swap"
     ],
     "avoidPatterns": [
-      "Degradados morados o neón genéricos y tarjetas con brillo.",
-      "Bloques grises sin borde ni jerarquía, con radios exagerados.",
-      "Audio que se reproduce solo, al cargar la página o en bucle.",
-      "Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.",
-      "Colores fijos en el código: usa las variables CSS del tema.",
-      "Texto pequeño en color de acento: usa accentText, que supera 4.5:1."
+      "Generic purple/neon gradients and glowing cards.",
+      "Borderless grey blocks without hierarchy or oversized bubble radii.",
+      "Auto-playing or looping UI audio.",
+      "Arbitrary spring durations: use the global spring or preset physics.",
+      "Hardcoded hex colors in component code: use CSS theme variables.",
+      "Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast."
     ]
   },
   "lima": {
@@ -425,17 +425,17 @@
       "mass": 1,
       "reducedMotion": "opacity-only",
       "rules": [
-        "Lee el resorte con useFeel().spring; no escribas resortes propios.",
-        "Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.",
-        "Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).",
-        "Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad."
+        "Read the spring from useFeel().spring; do not define incompatible custom springs.",
+        "Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.",
+        "Entrances travel 8–18 px; exits are faster than entrances (~180 ms).",
+        "With prefers-reduced-motion, remove translations and scales and keep opacity fades only."
       ]
     },
     "audio": {
-      "enabledByDefault": true,
+      "enabledByDefault": false,
       "maxGain": 0.22,
       "pitch": 1,
-      "rule": "Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática."
+      "rule": "Optional audio muted by default; at most one sound per direct user action, never on mount or in loops."
     },
     "accessibility": {
       "target": "WCAG 2.2 AA",
@@ -451,12 +451,12 @@
       "data-table"
     ],
     "avoidPatterns": [
-      "Degradados morados o neón genéricos y tarjetas con brillo.",
-      "Bloques grises sin borde ni jerarquía, con radios exagerados.",
-      "Audio que se reproduce solo, al cargar la página o en bucle.",
-      "Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.",
-      "Colores fijos en el código: usa las variables CSS del tema.",
-      "Texto pequeño en color de acento: usa accentText, que supera 4.5:1."
+      "Generic purple/neon gradients and glowing cards.",
+      "Borderless grey blocks without hierarchy or oversized bubble radii.",
+      "Auto-playing or looping UI audio.",
+      "Arbitrary spring durations: use the global spring or preset physics.",
+      "Hardcoded hex colors in component code: use CSS theme variables.",
+      "Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast."
     ]
   }
 }

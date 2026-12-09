@@ -6,6 +6,7 @@
   "scripts": {
     "registry": "node scripts/build-registry.mjs",
     "dev": "vite",
+    "typecheck": "tsc -b",
     "build": "tsc -b && vite build",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",

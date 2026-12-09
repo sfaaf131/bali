@@ -10,6 +10,10 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
+  const ownCount = readdirSync('src/blocks').filter((f) => f.endsWith('.tsx')).length
+  const vendorCount = readdirSync('src/vendor/bencho', { withFileTypes: true }).filter((e) => e.isDirectory()).length
+  const curatedCount = readdirSync('src/blocks/curated', { withFileTypes: true }).filter((e) => e.isDirectory()).length
+  assert.equal(slugs.length, ownCount + vendorCount + curatedCount, 'every source block must map 1:1 to the registry')
   assert.equal(slugs.length, 111)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features', 'glow-card', 'rating', 'count-ticker', 'skeleton', 'stepper', 'flow-lines', 'aurora', 'section-footer', 'dynamic-island', 'animated-beam', 'orbiting-circles']) {

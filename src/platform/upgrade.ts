@@ -78,47 +78,47 @@ export function auditCssAndMarkup({ css = '', tsx = '', skin = 'tacto' }: { css?
     }
     if (m[1].toLowerCase() === 'border-radius') for (const px of m[2].matchAll(/(-?[\d.]+)px/g)) radii.add(Number(px[1]))
   }
-  for (const [color, { count, index }] of seenColors) add({ code: 'HARDCODED_COLOR', severity: 'warning', file: 'css', line: lineOf(css, index), snippet: color, message: `El color ${color} está escrito a mano (${count} ${count === 1 ? 'vez' : 'veces'}).`, fix: 'Usa una variable del tema, como var(--ink), var(--surface) o var(--accent).' })
-  if (radii.size > 3) add({ code: 'INCONSISTENT_RADII', severity: 'warning', file: 'css', message: `Hay ${radii.size} radios de esquina distintos (${[...radii].sort((a, b) => a - b).join(', ')} px).`, fix: `Reduce a ${preset.geometry.radius}, ${preset.geometry.radiusSm} y un radio pequeño con var(--r), var(--r-sm) y var(--r-xs).` })
+  for (const [color, { count, index }] of seenColors) add({ code: 'HARDCODED_COLOR', severity: 'warning', file: 'css', line: lineOf(css, index), snippet: color, message: `Color ${color} is hardcoded (${count} ${count === 1 ? 'time' : 'times'}).`, fix: 'Use a theme CSS variable such as var(--ink), var(--surface), or var(--accent).' })
+  if (radii.size > 3) add({ code: 'INCONSISTENT_RADII', severity: 'warning', file: 'css', message: `Found ${radii.size} distinct border-radius values (${[...radii].sort((a, b) => a - b).join(', ')} px).`, fix: `Consolidate to ${preset.geometry.radius}, ${preset.geometry.radiusSm}, and a small radius via var(--r), var(--r-sm), and var(--r-xs).` })
   const big = [...radii].filter((r) => r >= 24)
-  if (big.length) add({ code: 'OVERSIZED_RADIUS', severity: 'warning', file: 'css', message: `Radios de ${big.sort((a, b) => a - b).join(', ')} px dan formas de burbuja genéricas.`, fix: `Usa radios de ${preset.geometry.radius} px o menos con var(--r).` })
+  if (big.length) add({ code: 'OVERSIZED_RADIUS', severity: 'warning', file: 'css', message: `Border radii of ${big.sort((a, b) => a - b).join(', ')} px produce generic bubble shapes.`, fix: `Use radii of ${preset.geometry.radius} px or smaller via var(--r).` })
 
   for (const g of style.matchAll(/[a-z-]*gradient\([^;{}]*/gi)) {
     const text = g[0]
     const named = /purple|violet|indigo|fuchsia|magenta/i.test(text)
     const tinted = [...text.matchAll(COLOR)].some((c) => { const h = hueOf(c[0]); return h !== null && h.sat > 0.25 && h.hue >= 250 && h.hue <= 310 })
-    if (named || tinted) { add({ code: 'PURPLE_GRADIENT_SLOP', severity: 'warning', file: 'css', line: lineOf(css, g.index ?? 0), snippet: clip(text), message: 'Degradado morado o violeta, un recurso genérico y sin identidad.', fix: 'Sustitúyelo por un fondo plano de var(--bg) o var(--surface) con un borde de 1 px.' }); break }
+    if (named || tinted) { add({ code: 'PURPLE_GRADIENT_SLOP', severity: 'warning', file: 'css', line: lineOf(css, g.index ?? 0), snippet: clip(text), message: 'Generic purple/violet gradient detected.', fix: 'Replace with a flat var(--bg) or var(--surface) fill and a crisp 1px border.' }); break }
   }
   const blurs = [...style.matchAll(/(?<![-\w])backdrop-filter\s*:[^;{}]*blur\(/gi)].length
-  if (blurs > 2) add({ code: 'GLASSMORPHISM_OVERUSE', severity: 'warning', file: 'css', message: `backdrop-filter con blur aparece ${blurs} veces.`, fix: 'Reserva el desenfoque para una sola barra superior y usa superficies opacas en el resto.' })
+  if (blurs > 2) add({ code: 'GLASSMORPHISM_OVERUSE', severity: 'warning', file: 'css', message: `backdrop-filter blur appears ${blurs} times.`, fix: 'Reserve backdrop blur for a single sticky header and use solid surfaces elsewhere.' })
   const animated = /(?<![-\w])animation(?:-name)?\s*:\s*(?!none)/i.test(style) || /@keyframes/i.test(style)
-  if (animated && !/@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(style)) add({ code: 'MISSING_REDUCED_MOTION', severity: 'error', file: 'css', message: 'Hay animaciones sin una regla @media (prefers-reduced-motion: reduce).', fix: '@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }' })
+  if (animated && !/@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(style)) add({ code: 'MISSING_REDUCED_MOTION', severity: 'error', file: 'css', message: 'CSS animations defined without a @media (prefers-reduced-motion: reduce) rule.', fix: '@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }' })
 
   for (const m of tsx.matchAll(/<img\b/g)) {
     const tag = tagAt(tsx, m.index ?? 0)
-    if (!/\balt\s*=/.test(tag)) add({ code: 'MISSING_IMG_ALT', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(tag), message: 'Imagen sin atributo alt.', fix: 'Añade alt con una descripción, o alt="" si es decorativa.' })
+    if (!/\balt\s*=/.test(tag)) add({ code: 'MISSING_IMG_ALT', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(tag), message: 'Image missing alt attribute.', fix: 'Add descriptive alt text, or alt="" if decorative.' })
   }
   for (const m of tsx.matchAll(/<(div|span)\b/g)) {
     const tag = tagAt(tsx, m.index ?? 0)
-    if (/\bonClick\s*=/.test(tag) && !/role\s*=\s*\{?\s*["']button["']/.test(tag)) add({ code: 'NON_SEMANTIC_CLICK', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(tag), message: `<${m[1]}> con onClick no es accesible con teclado ni lector de pantalla.`, fix: 'Usa un <button type="button"> (o role="button" con tabIndex y manejo de Enter y Espacio).' })
+    if (/\bonClick\s*=/.test(tag) && !/role\s*=\s*\{?\s*["']button["']/.test(tag)) add({ code: 'NON_SEMANTIC_CLICK', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(tag), message: `<${m[1]}> with onClick is not keyboard or screen-reader accessible.`, fix: 'Use a native <button type="button"> (or role="button" with tabIndex and Enter/Space handling).' })
   }
-  for (const m of tsx.matchAll(/dangerouslySetInnerHTML/g)) add({ code: 'UNSAFE_HTML_SINK', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), message: 'dangerouslySetInnerHTML inserta HTML sin escapar.', fix: 'Renderiza el contenido como elementos de React; si no hay alternativa, sanea el HTML en el servidor.' })
+  for (const m of tsx.matchAll(/dangerouslySetInnerHTML/g)) add({ code: 'UNSAFE_HTML_SINK', severity: 'error', file: 'tsx', line: lineOf(tsx, m.index ?? 0), message: 'dangerouslySetInnerHTML injects unescaped HTML.', fix: 'Render content as React elements; if HTML is unavoidable, sanitize it server-side.' })
   for (const m of tsx.matchAll(/style=\{\{/g)) {
     const block = braceBlock(tsx, (m.index ?? 0) + 'style='.length)
     const hex = block.match(/["']#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})["']/)
-    if (hex) add({ code: 'INLINE_HARDCODED_COLOR', severity: 'warning', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(block), message: `Color ${hex[0]} escrito en un style en línea.`, fix: "Usa una variable del tema: style={{ color: 'var(--ink)' }}." })
+    if (hex) add({ code: 'INLINE_HARDCODED_COLOR', severity: 'warning', file: 'tsx', line: lineOf(tsx, m.index ?? 0), snippet: clip(block), message: `Hardcoded color ${hex[0]} in inline style.`, fix: "Use a theme variable: style={{ color: 'var(--ink)' }}." })
   }
   const spring = tsx.match(/\bstiffness\s*:/)
-  if (spring && !/useFeel/.test(tsx)) add({ code: 'UNUNIFIED_SPRING', severity: 'warning', file: 'tsx', line: lineOf(tsx, spring.index ?? 0), message: 'Resorte con stiffness fijo sin useFeel().', fix: 'Lee useFeel().spring para que todo el producto se mueva con el mismo resorte.' })
+  if (spring && !/useFeel/.test(tsx)) add({ code: 'UNUNIFIED_SPRING', severity: 'warning', file: 'tsx', line: lineOf(tsx, spring.index ?? 0), message: 'Hardcoded spring stiffness without useFeel().', fix: 'Read useFeel().spring so the whole UI shares one motion curve.' })
 
   const errors = findings.filter((f) => f.severity === 'error').length
   const summary = { totalFindings: findings.length, errors, warnings: findings.length - errors, hardcodedColorsCount, distinctRadiiCount: radii.size }
   const order = [...findings].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'error' ? -1 : 1))
   const upgradeBrief = [
-    `# Informe de Tacto Upgrade (piel ${safeSkin})`, '',
-    `${summary.errors} errores, ${summary.warnings} avisos, ${hardcodedColorsCount} colores escritos a mano y ${radii.size} radios distintos.`, '',
-    ...(order.length ? order.slice(0, 40).map((f) => `- [${f.severity}] ${f.code}${f.line ? ` (línea ${f.line})` : ''}: ${f.message} Arreglo: ${f.fix}`) : ['No se encontraron problemas.']), '',
-    'Aplica primero los errores. Sustituye los colores por las variables de la identidad y reemplaza tokens.css por los tokens sugeridos.',
+    `# Tacto Upgrade Report (preset ${safeSkin})`, '',
+    `${summary.errors} errors, ${summary.warnings} warnings, ${hardcodedColorsCount} hardcoded colors, and ${radii.size} distinct radii.`, '',
+    ...(order.length ? order.slice(0, 40).map((f) => `- [${f.severity}] ${f.code}${f.line ? ` (line ${f.line})` : ''}: ${f.message} Fix: ${f.fix}`) : ['No issues found.']), '',
+    'Fix errors first. Replace hardcoded colors with theme variables and adopt the suggested tokens.css.',
   ].join('\n')
   return { skin: safeSkin, summary, findings, suggestedTokensCss: toCssTokens(preset), upgradeBrief }
 }

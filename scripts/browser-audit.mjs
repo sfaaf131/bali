@@ -3,7 +3,7 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
-const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:5173'
+const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173'
 const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto-mission/browser-audit'
 const routes = ['/', '/blocks', '/b/context-meter', '/b/prompt-box', '/docs', '/changelog', '/missing-route']
 const viewports = [
@@ -12,7 +12,7 @@ const viewports = [
 ]
 
 const slug = (route) => route === '/' ? 'home' : route.replaceAll('/', '-').replace(/^-/, '')
-const browser = await chromium.launch({ headless: true, channel: 'chrome' })
+const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const report = { baseURL, startedAt: new Date().toISOString(), routes: [] }
 await mkdir(outDir, { recursive: true })
 

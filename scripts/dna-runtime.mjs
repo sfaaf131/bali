@@ -27,20 +27,20 @@
 const SANS = "'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
 const MONO = "'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace"
 const MOTION_RULES = [
-  'Lee el resorte con useFeel().spring; no escribas resortes propios.',
-  'Pulsar es inmediato: la escala baja a 0.96-0.97 sin retardo y el rebote ocurre al soltar.',
-  'Lo que entra viaja entre 8 y 18 px; salir es más rápido que entrar (alrededor de 180 ms).',
-  'Con prefers-reduced-motion se quitan desplazamientos y escalas y quedan solo cambios de opacidad.',
+  'Read the spring from useFeel().spring; do not define incompatible custom springs.',
+  'Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.',
+  'Entrances travel 8–18 px; exits are faster than entrances (~180 ms).',
+  'With prefers-reduced-motion, remove translations and scales and keep opacity fades only.',
 ]
-const AUDIO_RULE = 'Un sonido por interacción, solo como respuesta a una acción directa del usuario; nunca al montar, en bucle ni con reproducción automática.'
+const AUDIO_RULE = 'Optional audio muted by default; at most one sound per direct user action, never on mount or in loops.'
 const ACCESSIBILITY = { target: 'WCAG 2.2 AA', minTextContrast: 4.5, minLargeContrast: 3.0, minTouchTargetPx: 36 }         
 const AVOID = [
-  'Degradados morados o neón genéricos y tarjetas con brillo.',
-  'Bloques grises sin borde ni jerarquía, con radios exagerados.',
-  'Audio que se reproduce solo, al cargar la página o en bucle.',
-  'Duraciones de resorte inventadas: usa el resorte global o la física del preajuste.',
-  'Colores fijos en el código: usa las variables CSS del tema.',
-  'Texto pequeño en color de acento: usa accentText, que supera 4.5:1.',
+  'Generic purple/neon gradients and glowing cards.',
+  'Borderless grey blocks without hierarchy or oversized bubble radii.',
+  'Auto-playing or looping UI audio.',
+  'Arbitrary spring durations: use the global spring or preset physics.',
+  'Hardcoded hex colors in component code: use CSS theme variables.',
+  'Small body text in brand accent: use accentText, which exceeds 4.5:1 contrast.',
 ]
 
 export const DNA_PRESETS                             = {
@@ -53,7 +53,7 @@ export const DNA_PRESETS                             = {
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 16, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
-    audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
+    audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['context-meter', 'huddle', 'prompt-box', 'diff-view', 'tool-approval'],
     avoidPatterns: AVOID,
@@ -67,7 +67,7 @@ export const DNA_PRESETS                             = {
     typography: { display: "'Geist Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'seco', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
-    audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
+    audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['kpi-card', 'bar-chart', 'line-chart', 'data-table', 'elastic-slider'],
     avoidPatterns: AVOID,
@@ -81,7 +81,7 @@ export const DNA_PRESETS                             = {
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'calma', stiffness: 190, damping: 28, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
-    audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
+    audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['agent-steps', 'tool-approval', 'prompt-box', 'stacked-bars', 'sort-list'],
     avoidPatterns: AVOID,
@@ -95,7 +95,7 @@ export const DNA_PRESETS                             = {
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
-    audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
+    audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['hold-button', 'magnetic-button', 'like', 'card-swap', 'asset-swap'],
     avoidPatterns: AVOID,
@@ -109,7 +109,7 @@ export const DNA_PRESETS                             = {
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
     geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
     motion: { preset: 'seco', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
-    audio: { enabledByDefault: true, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
+    audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['huddle', 'diff-view', 'tool-approval', 'agent-steps', 'data-table'],
     avoidPatterns: AVOID,
@@ -328,26 +328,26 @@ export function validateDna(dna           )                {
       if (pass) passed++
       else issues.push({
         severity: 'error', code: `CONTRAST_${fg.toUpperCase()}_${bg.toUpperCase()}`,
-        message: Number.isFinite(ratio) ? `Tema ${mode}: ${fg} (${colors[fg]}) sobre ${bg} (${colors[bg]}) tiene contraste ${ratio.toFixed(2)}:1; se requiere ${required}:1.` : `Tema ${mode}: ${fg} o ${bg} no son colores hexadecimales de 6 dígitos.`,
-        fix: `Oscurece o aclara ${fg} (o ${bg}) hasta alcanzar al menos ${required}:1 con la fórmula de luminancia de WCAG.`,
+        message: Number.isFinite(ratio) ? `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ${fg} (${colors[fg]}) on ${bg} (${colors[bg]}) has contrast ${ratio.toFixed(2)}:1; requires ${required}:1.` : `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ${fg} or ${bg} is not a 6-digit hex color.`,
+        fix: `Adjust ${fg} (or ${bg}) to reach at least ${required}:1 under WCAG relative luminance.`,
       })
     }
     const lead = contrastRatio(colors.ink, colors.bg)
-    if (lead >= 4.5 && lead < 7) issues.push({ severity: 'warning', code: 'CONTRAST_INK_BG_IDEAL', message: `Tema ${mode}: ink sobre bg tiene ${lead.toFixed(2)}:1; lo ideal para el texto principal es 7:1.`, fix: 'Acerca ink al extremo opuesto de bg para llegar a 7:1.' })
+    if (lead >= 4.5 && lead < 7) issues.push({ severity: 'warning', code: 'CONTRAST_INK_BG_IDEAL', message: `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ink on bg is ${lead.toFixed(2)}:1; 7:1 is ideal for primary text.`, fix: 'Move ink further from bg to reach 7:1.' })
   }
 
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)
   const springOk = [true, true, true]
-  if (spring.zeta < 0.25) { springOk[0] = false; issues.push({ severity: 'warning', code: 'SPRING_UNDERDAMPED', message: `El resorte oscila demasiado (razón de amortiguación ${spring.zeta.toFixed(2)}, rebote de ${spring.overshootPct} %).`, fix: 'Sube la amortiguación o baja la rigidez hasta una razón de al menos 0.25.' }) }
-  if (spring.zeta > 1.8) { springOk[1] = false; issues.push({ severity: 'warning', code: 'SPRING_OVERDAMPED', message: `El resorte es demasiado pesado (razón de amortiguación ${spring.zeta.toFixed(2)}): se siente lento.`, fix: 'Baja la amortiguación o sube la rigidez hasta una razón menor de 1.8.' }) }
-  if (spring.settleMs > 1200) { springOk[2] = false; issues.push({ severity: 'warning', code: 'SPRING_SLOW', message: `El resorte tarda ${spring.settleMs} ms en asentarse (límite recomendado: 1200 ms).`, fix: 'Sube la rigidez o ajusta la amortiguación para que se asiente en menos de 1200 ms.' }) }
+  if (spring.zeta < 0.25) { springOk[0] = false; issues.push({ severity: 'warning', code: 'SPRING_UNDERDAMPED', message: `Spring oscillates too much (damping ratio ${spring.zeta.toFixed(2)}, overshoot ${spring.overshootPct}%).`, fix: 'Increase damping or lower stiffness until damping ratio is at least 0.25.' }) }
+  if (spring.zeta > 1.8) { springOk[1] = false; issues.push({ severity: 'warning', code: 'SPRING_OVERDAMPED', message: `Spring feels sluggish (damping ratio ${spring.zeta.toFixed(2)}).`, fix: 'Lower damping or raise stiffness below a damping ratio of 1.8.' }) }
+  if (spring.settleMs > 1200) { springOk[2] = false; issues.push({ severity: 'warning', code: 'SPRING_SLOW', message: `Spring takes ${spring.settleMs} ms to settle (recommended limit: 1200 ms).`, fix: 'Raise stiffness or tune damping to settle under 1200 ms.' }) }
   passed += springOk.filter(Boolean).length
 
   const g = dna.geometry
   const geometry                        = [
-    [g.radius >= g.radiusSm, { severity: 'error', code: 'GEOMETRY_RADII', message: `El radio principal (${g.radius} px) es menor que el secundario (${g.radiusSm} px).`, fix: 'Haz que radius sea mayor o igual que radiusSm.' }],
-    [g.borderWidth >= 0 && g.borderWidth <= 3, { severity: 'error', code: 'GEOMETRY_BORDER', message: `El grosor de borde (${g.borderWidth} px) está fuera del rango 0-3 px.`, fix: 'Usa un borde de entre 0 y 3 px; 1 px es lo habitual.' }],
-    [dna.accessibility.minTouchTargetPx >= 36, { severity: 'error', code: 'TOUCH_TARGET', message: `El objetivo táctil mínimo (${dna.accessibility.minTouchTargetPx} px) es menor que 36 px.`, fix: 'Define un objetivo táctil mínimo de al menos 36 px.' }],
+    [g.radius >= g.radiusSm, { severity: 'error', code: 'GEOMETRY_RADII', message: `Primary radius (${g.radius} px) is smaller than secondary radius (${g.radiusSm} px).`, fix: 'Set radius >= radiusSm.' }],
+    [g.borderWidth >= 0 && g.borderWidth <= 3, { severity: 'error', code: 'GEOMETRY_BORDER', message: `Border width (${g.borderWidth} px) is outside 0–3 px.`, fix: 'Use a border width between 0 and 3 px (typically 1 px).' }],
+    [dna.accessibility.minTouchTargetPx >= 36, { severity: 'error', code: 'TOUCH_TARGET', message: `Minimum touch target (${dna.accessibility.minTouchTargetPx} px) is below 36 px.`, fix: 'Set minimum touch target to at least 36 px.' }],
   ]
   for (const [ok, issue] of geometry) { if (ok) passed++; else issues.push(issue) }
 
@@ -379,7 +379,7 @@ ${cssVars(dna.light)}
   color-scheme: light;
 }
 
-[data-theme='oscuro'] {
+[data-theme='oscuro'], [data-theme='dark'] {
 ${cssVars(dna.dark)}
   color-scheme: dark;
 }
@@ -411,34 +411,34 @@ ${block(dna.dark, '  ')}
                                                                                                                  
 
 export function toAgentContext(dna           , options                                                                = {})         {
-  const origin = (options.origin ?? '<origen del sitio>').replace(/\/$/, '')
+  const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)
   const blocks = options.blocks ?? []
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)
   const names                              = [['bg', 'bg'], ['surface', 'surface'], ['panel', 'panel'], ['sunken', 'sunken'], ['ink', 'ink'], ['muted', 'muted'], ['line', 'line'], ['line-strong', 'lineStrong'], ['accent', 'accent'], ['accent-text', 'accentText'], ['accent-ink', 'accentInk'], ['ok', 'ok'], ['bad', 'bad']]
   const lines           = [
-    `# Identidad de diseño: ${note(dna.name)}`, '', `> ${note(dna.tagline)}. ${note(dna.personality)}.`, '',
-    '## Tokens', '', '| Variable | Claro | Oscuro |', '| --- | --- | --- |',
+    `# Design identity: ${note(dna.name)}`, '', `> ${note(dna.tagline)}. ${note(dna.personality)}.`, '',
+    '## Tokens', '', '| Variable | Light | Dark |', '| --- | --- | --- |',
     ...names.map(([n, k]) => `| \`--${n}\` | \`${dna.light[k]}\` | \`${dna.dark[k]}\` |`), '',
-    `Tipografía: titulares ${dna.typography.display.split(',')[0]}, texto ${dna.typography.sans.split(',')[0]}, datos ${dna.typography.mono.split(',')[0]}. Radios ${dna.geometry.radius}/${dna.geometry.radiusSm} px, borde de ${dna.geometry.borderWidth} px, densidad ${dna.geometry.density}, ancho máximo ${dna.geometry.maxWidth} px.`, '',
-    '## Movimiento', '',
-    `Resorte ${dna.motion.preset}: rigidez ${dna.motion.stiffness}, amortiguación ${dna.motion.damping}, masa ${dna.motion.mass} (razón de amortiguación ${spring.zeta.toFixed(2)}, se asienta en ${spring.settleMs} ms).`,
+    `Typography: display ${dna.typography.display.split(',')[0]}, body ${dna.typography.sans.split(',')[0]}, mono ${dna.typography.mono.split(',')[0]}. Radii ${dna.geometry.radius}/${dna.geometry.radiusSm} px, border ${dna.geometry.borderWidth} px, density ${dna.geometry.density}, max width ${dna.geometry.maxWidth} px.`, '',
+    '## Motion', '',
+    `Spring ${dna.motion.preset}: stiffness ${dna.motion.stiffness}, damping ${dna.motion.damping}, mass ${dna.motion.mass} (damping ratio ${spring.zeta.toFixed(2)}, settles in ${spring.settleMs} ms).`,
     ...dna.motion.rules.map((r) => `- ${r}`), '',
-    '## Sonido', '', `- ${dna.audio.rule}`, `- Ganancia máxima ${dna.audio.maxGain}; tono ×${dna.audio.pitch}; ${dna.audio.enabledByDefault ? 'activado' : 'desactivado'} por defecto.`, '',
-    '## Accesibilidad', '', `- Objetivo ${dna.accessibility.target}: texto ≥ ${dna.accessibility.minTextContrast}:1, texto grande ≥ ${dna.accessibility.minLargeContrast}:1, objetivos táctiles ≥ ${dna.accessibility.minTouchTargetPx} px.`, '- Usa accentText para texto pequeño en color de acento.', '',
+    '## Audio', '', `- ${dna.audio.rule}`, `- Max gain ${dna.audio.maxGain}; pitch ×${dna.audio.pitch}; ${dna.audio.enabledByDefault ? 'enabled' : 'muted'} by default.`, '',
+    '## Accessibility', '', `- Target ${dna.accessibility.target}: body text ≥ ${dna.accessibility.minTextContrast}:1, large text ≥ ${dna.accessibility.minLargeContrast}:1, touch targets ≥ ${dna.accessibility.minTouchTargetPx} px.`, '- Use accentText for small accent-colored text.', '',
   ]
   if (recipe) {
-    lines.push(`## Disposición: ${recipe.name}`, '', recipe.summary, '', `- Rejilla: \`${recipe.gridSpec}\``, ...recipe.breakpoints.map((b) => `- \`${b.query}\`: ${b.layout}`), ...recipe.compositionRules.map((r) => `- ${r}`), '', 'Evita:', ...recipe.antiPatterns.map((r) => `- ${r}`), '')
+    lines.push(`## Layout: ${recipe.name}`, '', recipe.summary, '', `- Grid: \`${recipe.gridSpec}\``, ...recipe.breakpoints.map((b) => `- \`${b.query}\`: ${b.layout}`), ...recipe.compositionRules.map((r) => `- ${r}`), '', 'Avoid:', ...recipe.antiPatterns.map((r) => `- ${r}`), '')
   }
   const slugs = blocks.length ? blocks.map((b) => b.slug) : recipe?.recommendedBlocks ?? dna.recommendedBlocks
   if (blocks.length) {
-    lines.push('## Bloques elegidos', '')
+    lines.push('## Selected blocks', '')
     for (const b of blocks) {
-      lines.push(`- **${b.name}** (\`${b.slug}\`)`, ...([['Cuándo usarlo', b.use], ['Cuándo no', b.avoid], ['Accesibilidad', b.a11y], ['Notas para el agente', b.ai]]         ).filter(([, v]) => v).map(([k, v]) => `  - ${k}: ${v}`))
+      lines.push(`- **${b.name}** (\`${b.slug}\`)`, ...([['When to use', b.use], ['When not to use', b.avoid], ['Accessibility', b.a11y], ['Notes for agents', b.ai]]         ).filter(([, v]) => v).map(([k, v]) => `  - ${k}: ${v}`))
     }
     lines.push('')
   }
-  lines.push('## Instalación', '', '```bash', `npx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}`, '```', '', 'Envuelve la aplicación una vez en `<FeelProvider>` e importa `src/blocks/blocks.css`.', '',
-    '## Evita', '', ...dna.avoidPatterns.map((p) => `- ${p}`), '')
+  lines.push('## Installation', '', '```bash', `npx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}`, '```', '', 'Wrap your app once in `<FeelProvider>` (`components/tacto/lib/feel.tsx`) and import `components/tacto/blocks.css`.', '',
+    '## Avoid', '', ...dna.avoidPatterns.map((p) => `- ${p}`), '')
   return lines.join('\n')
 }

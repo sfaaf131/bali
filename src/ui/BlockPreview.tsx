@@ -38,8 +38,8 @@ const previews = new WeakMap<Block, ReturnType<typeof loadPreview>>()
 let retries = 0
 
 function retryUrl(error: unknown) {
-  // El navegador puede guardar el fallo de importación para esa URL.
-  const href = error instanceof TypeError && error.message.match(/^(?:Failed to fetch dynamically imported module|error loading dynamically imported module): (\S+)$/i)?.[1]
+  // Browsers may cache failed dynamic imports; bust same-origin URLs when exposed in the error message.
+  const href = error instanceof TypeError && error.message.match(/(?:Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed)(?::\s*(\S+))?/i)?.[1]
   if (!href || !URL.canParse(href)) return
   const url = new URL(href)
   if (url.origin !== window.location.origin) return
@@ -48,15 +48,19 @@ function retryUrl(error: unknown) {
 }
 
 export default function BlockPreview({ block, children }: { block: Block; children: (Demo: BlockModule[string]) => ReactNode }) {
+  const [attempt, setAttempt] = useState(0)
   const [Demo, setDemo] = useState(() => {
     const preview = previews.get(block) ?? loadPreview(block)
     previews.set(block, preview)
     return preview
   })
   const retry = (error: unknown) => {
-    const preview = loadPreview(block, retryUrl(error))
+    const url = retryUrl(error)
+    if (!url) previews.delete(block)
+    const preview = loadPreview(block, url)
     previews.set(block, preview)
     setDemo(preview)
+    setAttempt((n) => n + 1)
   }
-  return <PreviewBoundary onRetry={retry}><Suspense fallback={<span className="preview-wait" role="status" aria-label="Loading block" />}>{children(Demo)}</Suspense></PreviewBoundary>
+  return <PreviewBoundary key={attempt} onRetry={retry}><Suspense fallback={<span className="preview-wait" role="status" aria-label="Loading block" />}>{children(Demo)}</Suspense></PreviewBoundary>
 }

@@ -100,13 +100,15 @@ const nameFromPrompt = (prompt        ) => {
   return words.length ? words.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : CONNECTORS.has(fold(w)) ? w.toLowerCase() : w)).join(' ') : 'Proyecto Tacto'
 }
 
-export function compileIntentToSpec(input                                                                                                                                                                             )            {
+const normalizeMode = (m                                        )                                 => m === 'light' ? 'claro' : m === 'dark' ? 'oscuro' : m
+
+export function compileIntentToSpec(input                                                                                                                                                                                                )            {
   const prompt = (input.prompt ?? '').trim().slice(0, 600)
   const archetype = input.archetype ?? inferArchetype(prompt)
   const plan = PLANS[archetype]
   const name = (input.name?.trim() || nameFromPrompt(prompt)).slice(0, 60)
   const skin = input.skin ?? plan.skin
-  const dna = parseDnaOverride({ base: skin, name, defaultMode: input.mode ?? DNA_PRESETS[skin].defaultMode, geometry: input.density ? { density: input.density } : undefined })
+  const dna = parseDnaOverride({ base: skin, name, defaultMode: normalizeMode(input.mode) ?? DNA_PRESETS[skin].defaultMode, geometry: input.density ? { density: input.density } : undefined })
   const sections                = plan.sections.map((s, i) => ({ id: `${s.kind}-${i + 1}`, kind: s.kind, title: s.title, subtitle: s.subtitle, columns: s.columns, blocks: [...s.blocks], visible: true, ...(s.badge ? { badge: s.badge } : {}) }))
   return {
     schemaVersion: '1.0.0', id: slugify(name), name, prompt, archetype, recipeId: plan.recipeId, dna,
@@ -211,20 +213,20 @@ export function validateSpec(spec           , knownSlugs              )         
   const issues              = []
   let passed = 0
   const check = (ok         , issue           ) => { if (ok) passed++; else issues.push(issue) }
-  check(spec.schemaVersion === '1.0.0', { severity: 'error', code: 'SCHEMA_VERSION', message: `schemaVersion «${String(spec.schemaVersion)}» no es compatible.`, fix: "Usa schemaVersion '1.0.0'." })
+  check(spec.schemaVersion === '1.0.0', { severity: 'error', code: 'SCHEMA_VERSION', message: `Unsupported schemaVersion "${String(spec.schemaVersion)}".`, fix: "Use schemaVersion '1.0.0'." })
   for (const page of spec.pages) {
-    check(typeof page.h1 === 'string' && page.h1.trim().length > 0, { severity: 'error', code: 'PAGE_NO_H1', message: `La página ${page.path} no tiene h1.`, fix: 'Define un h1 descriptivo.' })
+    check(typeof page.h1 === 'string' && page.h1.trim().length > 0, { severity: 'error', code: 'PAGE_NO_H1', message: `Page ${page.path} is missing an h1.`, fix: 'Provide a descriptive h1.' })
     const visible = page.sections.filter((s) => s.visible)
-    check(visible.length > 0, { severity: 'error', code: 'PAGE_NO_VISIBLE_SECTION', message: `La página ${page.path} no tiene secciones visibles.`, fix: 'Haz visible al menos una sección.' })
-    check(page.sections.length <= spec.constraints.maxSectionsPerPage, { severity: 'warning', code: 'TOO_MANY_SECTIONS', message: `La página ${page.path} tiene ${page.sections.length} secciones (máximo recomendado ${spec.constraints.maxSectionsPerPage}).`, fix: 'Quita o fusiona secciones.' })
+    check(visible.length > 0, { severity: 'error', code: 'PAGE_NO_VISIBLE_SECTION', message: `Page ${page.path} has no visible sections.`, fix: 'Make at least one section visible.' })
+    check(page.sections.length <= spec.constraints.maxSectionsPerPage, { severity: 'warning', code: 'TOO_MANY_SECTIONS', message: `Page ${page.path} has ${page.sections.length} sections (recommended max ${spec.constraints.maxSectionsPerPage}).`, fix: 'Remove or merge sections.' })
     const ids = new Set        ()
     for (const s of page.sections) {
-      check(!ids.has(s.id), { severity: 'error', code: 'DUPLICATE_SECTION_ID', message: `El id de sección «${s.id}» está repetido en ${page.path}.`, fix: 'Usa ids únicos por página.' })
+      check(!ids.has(s.id), { severity: 'error', code: 'DUPLICATE_SECTION_ID', message: `Duplicate section id "${s.id}" on ${page.path}.`, fix: 'Use unique section ids per page.' })
       ids.add(s.id)
-      if (s.visible) check(s.blocks.length > 0, { severity: 'error', code: 'EMPTY_SECTION', message: `La sección «${s.id}» es visible pero no tiene bloques.`, fix: 'Añade al menos un bloque o escóndela.' })
+      if (s.visible) check(s.blocks.length > 0, { severity: 'error', code: 'EMPTY_SECTION', message: `Visible section "${s.id}" has no blocks.`, fix: 'Add at least one block or hide the section.' })
       for (const slug of s.blocks) {
-        check(/^[a-z0-9-]+$/.test(slug), { severity: 'error', code: 'INVALID_SLUG', message: `«${slug}» (sección ${s.id}) no es un slug válido.`, fix: 'Usa solo minúsculas, números y guiones.' })
-        if (knownSlugs) check(knownSlugs.has(slug), { severity: 'error', code: 'UNKNOWN_BLOCK', message: `El bloque «${slug}» (sección ${s.id}) no existe en el catálogo.`, fix: 'Elige un slug de /r/catalog.json.' })
+        check(/^[a-z0-9-]+$/.test(slug), { severity: 'error', code: 'INVALID_SLUG', message: `"${slug}" (section ${s.id}) is not a valid slug.`, fix: 'Use lowercase letters, digits, and hyphens only.' })
+        if (knownSlugs) check(knownSlugs.has(slug), { severity: 'error', code: 'UNKNOWN_BLOCK', message: `Block "${slug}" (section ${s.id}) does not exist in the catalog.`, fix: 'Pick a slug from /r/catalog.json.' })
       }
     }
   }

@@ -38,9 +38,9 @@ function detectFrameworks(root) {
 }
 
 export function auditProjectDir({ dir, skin = 'tacto' }) {
-  if (!SKINS.includes(skin)) throw new Error(`Piel desconocida: ${skin}. Usa ${SKINS.join(', ')}.`)
+  if (!SKINS.includes(skin)) throw new Error(`Unknown preset: ${skin}. Use ${SKINS.join(', ')}.`)
   const root = resolve(dir)
-  if (!lstatSync(root).isDirectory()) throw new Error(`${root} no es una carpeta.`)
+  if (!lstatSync(root).isDirectory()) throw new Error(`${root} is not a directory.`)
   const { files, skipped } = walk(root)
   const findings = []
   const css = []

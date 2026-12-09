@@ -1,20 +1,21 @@
-## Resumen
+## Summary
 
-Qué cambia y por qué.
+Describe what changed and why.
 
-## Tipo de cambio
+## Type of change
 
-- [ ] Corrección de error
-- [ ] Bloque nuevo o modificado
-- [ ] Documentación
-- [ ] Otro:
+- [ ] Bug fix
+- [ ] New or updated block
+- [ ] Documentation
+- [ ] Other:
 
-## Verificación
+## Verification
 
-- [ ] `npm run registry` (y los archivos generados están incluidos)
+- [ ] `npm run registry` (generated files committed)
 - [ ] `npm test`
+- [ ] `npm run typecheck`
 - [ ] `npm run lint`
 - [ ] `npm run build`
-- [ ] Contraste revisado en tema claro y oscuro
-- [ ] Se respeta `prefers-reduced-motion`
-- [ ] Se conservan las licencias y avisos de terceros
+- [ ] Contrast verified in both light and dark themes
+- [ ] `prefers-reduced-motion` respected
+- [ ] Third-party licenses and notices preserved

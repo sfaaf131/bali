@@ -1,4 +1,4 @@
-// Frontera del proveedor de pagos. Stripe y los pagos en vivo están diferidos hasta una aprobación expresa de la persona propietaria.
+// Payment provider boundary. Stripe and live billing remain deferred until explicit owner approval.
 import { PLAN_HYPOTHESES } from './billing.ts'
 import type { PlanId } from './billing.ts'
 
@@ -20,21 +20,21 @@ export type BillingProvider = {
   handleWebhook(rawBody: string, signature: string): Promise<{ ok: true; event: BillingWebhookEvent } | DeferredResult>
 }
 
-const OPEN_SOURCE = ['122 bloques MIT', 'Tacto Create local', 'Tacto Lab', 'Tacto DNA', 'Tacto Vision', 'Tacto Upgrade', 'Servidor MCP de solo lectura']
+const OPEN_SOURCE = ['111 MIT blocks', 'Tacto DNA', 'Tacto Vision', 'Tacto Upgrade', 'Read-only MCP server']
 const CLOUD: Record<PlanId, string[]> = {
   community: [],
-  creator: ['Inferencia gestionada', 'Sincronización de proyectos'],
-  pro: ['Inferencia gestionada', 'Sincronización de proyectos', 'Auditoría visual alojada'],
-  studio: ['Inferencia gestionada', 'Sincronización de proyectos', 'Auditoría visual alojada', 'Espacios de equipo'],
+  creator: ['Managed inference', 'Project sync'],
+  pro: ['Managed inference', 'Project sync', 'Hosted visual QA'],
+  studio: ['Managed inference', 'Project sync', 'Hosted visual QA', 'Team workspaces'],
 }
 
 export function entitlementsForPlan(planId: PlanId): PlanEntitlements {
   const plan = PLAN_HYPOTHESES[planId]
-  if (!plan) throw new Error(`Plan desconocido: ${String(planId)}`)
+  if (!plan) throw new Error(`Unknown plan: ${String(planId)}`)
   return { planId, openSourceFeatures: [...OPEN_SOURCE], cloudFeatures: [...CLOUD[planId]], monthlyCredits: plan.monthlyCredits, dailyCreditCap: plan.dailyCreditCap, maxRequestBudgetUsd: plan.maxRequestBudgetUsd }
 }
 
-const deferred = (): DeferredResult => ({ ok: false, status: 'deferred', message: 'Stripe y pagos en vivo están diferidos hasta aprobación explícita del propietario.' })
+const deferred = (): DeferredResult => ({ ok: false, status: 'deferred', message: 'Stripe and live payments are deferred until explicit owner approval.' })
 
 export const DEFERRED_BILLING_PROVIDER: BillingProvider = {
   createCheckoutSession: async () => deferred(),

@@ -3,9 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoReturn as CornerDownLeft, IcoSearch as Search } from './icons'
 import { blocks } from '../blocks'
+import { fold } from '../lib/site'
 import { play } from '../lib/sound'
-
-const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 const pages = [
   { to: '/blocks', name: 'All blocks', hint: 'Page' },

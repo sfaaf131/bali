@@ -4,10 +4,9 @@ import { motion } from 'motion/react'
 import { IcoSearch as Search, IcoClose as X } from '../ui/icons'
 import { blocks, categories, type Category } from '../blocks'
 import { play } from '../lib/sound'
+import { fold } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
-
-const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 function useShown(cat: Category | 'All', q: string) {
   return useMemo(() => {

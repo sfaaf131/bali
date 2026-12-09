@@ -467,18 +467,24 @@ A canvas confetti burst with gravity, spin and fade.
 - Notes for agents: Fire once per achievement; colors come from the theme variables.
 
 ```tsx
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { PartyPopper } from 'lucide-react'
 import { play } from './lib/sound'
 
 type Props = { pieces?: number; power?: number }
 type Bit = { x: number; y: number; vx: number; vy: number; r: number; vr: number; w: number; h: number; c: string; life: number }
+const MAX_BITS = 360
 
 export default function Confetti({ pieces = 70, power = 9 }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const bits = useRef<Bit[]>([])
   const raf = useRef(0)
+
+  useEffect(() => () => {
+    cancelAnimationFrame(raf.current)
+    bits.current = []
+  }, [])
 
   const fire = () => {
     const el = canvas.current
@@ -495,6 +501,7 @@ export default function Confetti({ pieces = 70, power = 9 }: Props) {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.9, s = power * (0.45 + Math.random() * 0.75)
       return { x: w / 2, y: h / 2, vx: Math.cos(a) * s, vy: Math.sin(a) * s, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.5, w: 4 + Math.random() * 5, h: 3 + Math.random() * 3, c: colors[Math.floor(Math.random() * colors.length)], life: 1 }
     }))
+    if (bits.current.length > MAX_BITS) bits.current = bits.current.slice(-MAX_BITS)
     cancelAnimationFrame(raf.current)
     const tick = () => {
       ctx.clearRect(0, 0, w, h)

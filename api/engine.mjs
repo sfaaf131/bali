@@ -51,7 +51,7 @@ function run(body) {
     }
     case 'compile-spec': {
       if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 600) bad('"prompt" is required and may be up to 600 characters.')
-      const spec = compileIntentToSpec({ prompt: body.prompt, name: optional(body, 'name', { max: 80 }), archetype: optional(body, 'archetype', { values: ARCHETYPES }), skin: optional(body, 'skin', { values: SKINS }), mode: optional(body, 'mode', { values: ['claro', 'oscuro'] }) })
+      const spec = compileIntentToSpec({ prompt: body.prompt, name: optional(body, 'name', { max: 80 }), archetype: optional(body, 'archetype', { values: ARCHETYPES }), skin: optional(body, 'skin', { values: SKINS }), mode: optional(body, 'mode', { values: ['light', 'dark', 'claro', 'oscuro'] }) })
       return [200, { costUsd: 0, spec, validation: validateSpec(spec, slugs()) }]
     }
     case 'generate':
