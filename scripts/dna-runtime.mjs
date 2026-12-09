@@ -364,9 +364,11 @@ const cssVars = (c           , indent = '  ') => [
 ].map(([k, v]) => `${indent}${k}: ${v};`).join('\n')
 const radiusXs = (dna           ) => Math.max(2, Math.round(dna.geometry.radiusSm * 0.6))
 
+const note = (text        ) => text.replace(/\*\/|[<>]|[\r\n]+/g, ' ')
+
 export function toCssTokens(dna           )         {
   const { typography: t, geometry: g } = dna
-  return `/* Tacto · ${dna.name} · ${dna.tagline} */
+  return `/* Tacto · ${note(dna.name)} · ${note(dna.tagline)} */
 :root {
 ${cssVars(dna.light)}
   --display: ${t.display};
@@ -415,7 +417,7 @@ export function toAgentContext(dna           , options                          
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)
   const names                              = [['bg', 'bg'], ['surface', 'surface'], ['panel', 'panel'], ['sunken', 'sunken'], ['ink', 'ink'], ['muted', 'muted'], ['line', 'line'], ['line-strong', 'lineStrong'], ['accent', 'accent'], ['accent-text', 'accentText'], ['accent-ink', 'accentInk'], ['ok', 'ok'], ['bad', 'bad']]
   const lines           = [
-    `# Identidad de diseño: ${dna.name}`, '', `> ${dna.tagline}. ${dna.personality}.`, '',
+    `# Identidad de diseño: ${note(dna.name)}`, '', `> ${note(dna.tagline)}. ${note(dna.personality)}.`, '',
     '## Tokens', '', '| Variable | Claro | Oscuro |', '| --- | --- | --- |',
     ...names.map(([n, k]) => `| \`--${n}\` | \`${dna.light[k]}\` | \`${dna.dark[k]}\` |`), '',
     `Tipografía: titulares ${dna.typography.display.split(',')[0]}, texto ${dna.typography.sans.split(',')[0]}, datos ${dna.typography.mono.split(',')[0]}. Radios ${dna.geometry.radius}/${dna.geometry.radiusSm} px, borde de ${dna.geometry.borderWidth} px, densidad ${dna.geometry.density}, ancho máximo ${dna.geometry.maxWidth} px.`, '',

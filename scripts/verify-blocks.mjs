@@ -44,6 +44,7 @@ for (let i = 0; i < slugs.length; i += 20) {
     check(where, !dom.overflow, 'horizontal overflow')
     await page.close()
   }
+  check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
 }
 console.log(`blocks: ${slugs.length} pages checked`)
@@ -54,6 +55,7 @@ async function scenario(name, run, { viewport = { width: 1440, height: 900 }, in
   const [page, seen] = await newPage(context)
   try { await run(page) } catch (e) { fail(name, e.message) }
   report(name, { pageErrors: seen.pageErrors, consoleErrors: seen.consoleErrors })
+  check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
   console.log(`scenario: ${name}`)
 }

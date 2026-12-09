@@ -238,6 +238,7 @@ export function validateSpec(spec           , knownSlugs              )         
 
 export function compileSpecToFiles(spec           , options                                                             = {})                         {
   const meta = options.blockMeta ?? {}
+  const lit = (value         ) => JSON.stringify(value).replace(/</g, '\\u003c')
   const page = spec.pages[0]
   const sections = page.sections.filter((s) => s.visible)
   const slugs = [...new Set(sections.flatMap((s) => s.blocks))]
@@ -246,12 +247,12 @@ export function compileSpecToFiles(spec           , options                     
     const m = meta[slug]
     return m?.dir ? `import { ${tag(slug)} } from '@/vendor/bencho/${m.dir}/${m.file}'` : `import ${tag(slug)} from '@/blocks/${m?.file ?? pascal(slug)}'`
   })
-  const body = sections.map((s) => `        <section className="tacto-section" aria-labelledby="${s.id}">
+  const body = sections.map((s) => `        <section className="tacto-section" aria-labelledby={${lit(s.id)}}>
           <header>
-            ${s.badge ? `<span className="tacto-badge">{${JSON.stringify(s.badge)}}</span>\n            ` : ''}<h2 id="${s.id}">{${JSON.stringify(s.title)}}</h2>
-            ${s.subtitle ? `<p>{${JSON.stringify(s.subtitle)}}</p>` : ''}
+            ${s.badge ? `<span className="tacto-badge">{${lit(s.badge)}}</span>\n            ` : ''}<h2 id={${lit(s.id)}}>{${lit(s.title)}}</h2>
+            ${s.subtitle ? `<p>{${lit(s.subtitle)}}</p>` : ''}
           </header>
-          <div className="tacto-grid" data-columns={${s.columns}}>
+          <div className="tacto-grid" data-columns={${Math.min(3, Math.max(1, Math.trunc(Number(s.columns)) || 1))}}>
 ${s.blocks.map((slug) => `            <div><${tag(slug)} /></div>`).join('\n')}
           </div>
         </section>`).join('\n')
@@ -264,7 +265,7 @@ export default function App() {
   return (
     <FeelProvider>
       <main className="tacto-app">
-        <h1>{${JSON.stringify(page.h1)}}</h1>
+        <h1>{${lit(page.h1)}}</h1>
 ${body}
       </main>
     </FeelProvider>
@@ -290,7 +291,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 `
   const origin = options.origin ?? 'https://bali-six-ebon.vercel.app'
   const brief = toAgentContext(spec.dna, { origin, recipeId: spec.recipeId, blocks: slugs.map((slug) => ({ slug, name: meta[slug]?.name ?? slug, use: meta[slug]?.use, avoid: meta[slug]?.avoid, a11y: meta[slug]?.a11y, ai: meta[slug]?.ai })) })
-  const agents = `# ${spec.name}\n\n> Generado por el compilador de Tacto (spec v${spec.schemaVersion}, revisión ${spec.revision}). Intención original: ${spec.prompt || '(sin descripción)'}\n\nArchivos: \`src/App.tsx\`, \`src/tokens.css\`, \`tacto.spec.json\`, \`tacto.dna.json\`.\n\n## Instala los bloques\n\n\`\`\`bash\nnpx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}\n\`\`\`\n\n${brief}`
+  const agents = `# ${spec.name.replace(/[<>\r\n]+/g, ' ')}\n\n> Generado por el compilador de Tacto (spec v${spec.schemaVersion}, revisión ${spec.revision}). Intención original: ${spec.prompt ? lit(spec.prompt) : '(sin descripción)'}\n\nArchivos: \`src/App.tsx\`, \`src/tokens.css\`, \`tacto.spec.json\`, \`tacto.dna.json\`.\n\n## Instala los bloques\n\n\`\`\`bash\nnpx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}\n\`\`\`\n\n${brief}`
   return {
     'src/App.tsx': app,
     'src/tokens.css': css,

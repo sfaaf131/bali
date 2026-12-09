@@ -422,3 +422,6 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease); }
 .btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: none; } .btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: none; } }
+
+/* Los bloques importados usan la tipografía que ya cargamos, sin descargar otra. */
+:root:root { --bencho-font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --bencho-font-sans: var(--bencho-font-ui); }

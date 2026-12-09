@@ -191,3 +191,19 @@ test('dna.json is a W3C DTCG token file and recipes.json lists curated layouts',
   assert.match(read('public/llms.txt'), /\/r\/dna\.json/)
   assert.match(read('public/llms.txt'), /\/r\/recipes\.json/)
 })
+
+test('privacy and security hardening is in place', () => {
+  const config = JSON.parse(read('vercel.json'))
+  const global = Object.fromEntries(config.headers.find((h) => h.source === '/(.*)').headers.map(({ key, value }) => [key, value]))
+  assert.equal(global['Referrer-Policy'], 'no-referrer')
+  assert.ok(config.rewrites[0].source.includes('\\.well-known/'))
+  const txt = read('public/.well-known/security.txt')
+  assert.match(txt, /^Contact: https:\/\//m)
+  assert.match(txt, /^Expires: \d{4}-\d{2}-\d{2}T/m)
+  const cacheOf = (source) => config.headers.find((h) => h.source === source)?.headers.find((h) => h.key === 'Cache-Control')?.value
+  for (const source of ['/crowd/(.*)', '/lab/(.*)', '/blocks/(.*)']) assert.match(cacheOf(source), /max-age=604800, stale-while-revalidate=86400/, source)
+  assert.match(cacheOf('/r/(.*)'), /stale-while-revalidate=600/)
+  assert.match(cacheOf('/.well-known/security.txt'), /max-age=86400/)
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`])
+  for (const file of walk('src').filter((f) => /\.(tsx?|css)$/.test(f))) assert.ok(!read(file).includes('@fontsource/inter'), file)
+})

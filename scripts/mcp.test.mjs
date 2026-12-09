@@ -4,7 +4,8 @@ import { createServer } from 'node:http'
 import { after, before, test } from 'node:test'
 import { DNA_PRESETS, toAgentContext, toCssTokens, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import * as runtime from './dna-runtime.mjs'
-import { hasForbiddenKeys } from '../api/_guard.mjs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { createRateLimiter as createLimiter, hasForbiddenKeys, inspectPayload } from '../api/_guard.mjs'
 import engine from '../api/engine.mjs'
 import handler, { createRateLimiter } from '../api/mcp.mjs'
 
@@ -28,6 +29,7 @@ function startStdio() {
   })
   let n = 0
   return {
+    kill: () => child.kill(),
     lines,
     send: (method, params) => new Promise((resolve) => { const id = ++n; waiting.set(id, resolve); child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id, method, params })}\n`) }),
     notify: (method) => child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method })}\n`),
@@ -49,6 +51,7 @@ const body = (r) => r.content[0].text
 
 test('stdio server runs a real MCP session', async () => {
   const s = startStdio()
+  try {
   const init = await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
   assert.equal(init.result.protocolVersion, '2025-03-26')
   assert.deepEqual(init.result.serverInfo, { name: 'tacto-connect', version: '2.0.0-rc.1' })
@@ -148,6 +151,9 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await parse).id, null)
   assert.ok(s.lines.every((line) => JSON.parse(line).jsonrpc === '2.0'), 'stdout solo contiene JSON-RPC')
   await s.close()
+  } finally {
+    s.kill()
+  }
 })
 
 test('the generated runtime matches src/lib/dna.ts', () => {
@@ -389,4 +395,67 @@ test('both endpoints reject simple-request CSRF and prototype pollution', async 
   assert.equal(options.headers.get('x-frame-options'), 'DENY')
   assert.equal(hasForbiddenKeys(JSON.parse('{"a":{"__proto__":{}}}')), true)
   assert.equal(hasForbiddenKeys({ a: [1, { b: 'constructor' }] }), false)
+})
+
+test('both endpoints reject JSON nesting bombs and node floods', async () => {
+  let deep = { a: 1 }
+  for (let i = 0; i < 20; i++) deep = { n: deep }
+  const flood = { items: Array.from({ length: 300 }, (_, i) => i) }
+  const keys = Object.fromEntries(Array.from({ length: 300 }, (_, i) => [`k${i}`, i]))
+  for (const [name, send] of [['mcp', post], ['engine', ask]]) {
+    for (const payload of [deep, flood, keys]) assert.equal((await send(null, {}, JSON.stringify(payload))).status, 400, name)
+  }
+  assert.equal(inspectPayload({ a: [1, 2, { b: 3 }] }).ok, true)
+  assert.equal(inspectPayload(deep).reason, 'depth')
+  assert.equal(inspectPayload(flood).reason, 'nodes')
+  assert.equal(inspectPayload(JSON.parse('{"x":{"__proto__":{}}}')).reason, 'keys')
+})
+
+test('the rate limiter keeps bounded memory and reports its headroom', () => {
+  let t = 0
+  const limiter = createLimiter({ limit: 3, windowMs: 60_000, maxBuckets: 8, now: () => t })
+  for (let i = 0; i < 60; i++) { t += 1; limiter(`ip-${i}`); assert.ok(limiter.size() <= 8) }
+  assert.equal(limiter.size(), 8)
+  const first = limiter('same')
+  assert.deepEqual([first.ok, first.remaining, first.limit], [true, 2, 3])
+  limiter('same'); limiter('same')
+  const blocked = limiter('same')
+  assert.equal(blocked.ok, false)
+  assert.equal(blocked.remaining, 0)
+  assert.ok(blocked.retryAfter >= 1)
+})
+
+test('MCP validates and echoes MCP-Protocol-Version and exposes rate-limit headers', async () => {
+  const ping = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })
+  const bad = await post(null, { 'mcp-protocol-version': 'latest' }, ping)
+  assert.equal(bad.status, 400)
+  assert.equal((await bad.json()).error.code, -32600)
+  const ok = await post(null, { 'mcp-protocol-version': '2025-03-26' }, ping)
+  assert.equal(ok.status, 200)
+  assert.equal(ok.headers.get('mcp-protocol-version'), '2025-03-26')
+  assert.ok(Number(ok.headers.get('x-ratelimit-limit')) > 0)
+  assert.ok(Number(ok.headers.get('x-ratelimit-remaining')) >= 0)
+  const none = await post({ jsonrpc: '2.0', id: 2, method: 'ping' })
+  assert.equal(none.headers.get('mcp-protocol-version'), '2025-11-25')
+  const preflight = await fetch(url, { method: 'OPTIONS', headers: { origin: 'http://127.0.0.1:1', 'access-control-request-method': 'POST' } })
+  assert.match(preflight.headers.get('access-control-expose-headers') ?? '', /MCP-Protocol-Version/)
+})
+
+test('hostile prompts never become raw markup in the compiled files', async () => {
+  const prompt = '<script>alert(1)</script> `${1+1}` "comillas" </h1>'
+  const res = await post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'compile_design_spec', arguments: { prompt, name: '<img src=x onerror=alert(1)>', includeFiles: true } } })
+  const payload = JSON.parse((await res.json()).result.content[0].text)
+  for (const [file, content] of Object.entries(payload.files)) {
+    if (file === 'tacto.spec.json' || file === 'tacto.dna.json') continue
+    assert.doesNotMatch(content, /<script|<\/script|<img src=x/i, file)
+  }
+  assert.doesNotMatch(payload.files['src/App.tsx'], /\$\{1\+1\}\s*[^"\\]*<\//)
+})
+
+test('the API never logs or sets cookies', () => {
+  for (const file of readdirSync(new URL('../api/', import.meta.url)).filter((f) => f.endsWith('.mjs'))) {
+    const code = readFileSync(new URL(`../api/${file}`, import.meta.url), 'utf8')
+    assert.doesNotMatch(code, /console\.(log|info|warn|error|debug)/, file)
+    assert.doesNotMatch(code, /set-cookie/i, file)
+  }
 })

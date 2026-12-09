@@ -22,7 +22,8 @@ const optional = (body, key, { max = 200, values } = {}) => {
   if (values && !values.includes(v)) bad(`«${key}» debe ser uno de: ${values.join(', ')}.`)
   return v
 }
-const slugs = () => new Set(JSON.parse(readFileSync(fileURLToPath(new URL('../public/r/catalog.json', import.meta.url)), 'utf8')).items.map((i) => i.slug))
+let catalogSlugs
+const slugs = () => (catalogSlugs ??= new Set(JSON.parse(readFileSync(fileURLToPath(new URL('../public/r/catalog.json', import.meta.url)), 'utf8')).items.map((i) => i.slug)))
 const number = (v, label, fallback, min = 0, max = 1e9) => {
   if (v === undefined) return fallback
   if (typeof v !== 'number' || !Number.isFinite(v) || v < min || v > max) bad(`«${label}» debe ser un número entre ${min} y ${max}.`)
