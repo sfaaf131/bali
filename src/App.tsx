@@ -11,7 +11,6 @@ const BlockPage = lazy(() => import('./pages/BlockPage'))
 const Docs = lazy(() => import('./pages/Docs'))
 const OpenSource = lazy(() => import('./pages/OpenSource'))
 const Changelog = lazy(() => import('./pages/Changelog'))
-const Lab = lazy(() => import('./pages/Lab'))
 
 class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
   state = { error: false }
@@ -34,7 +33,6 @@ class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean 
 const pageTitles: [RegExp, string][] = [
   [/^\/$/, 'Tacto — bloques React open source para agentes de código'],
   [/^\/bloques/, 'Bloques — Tacto'],
-  [/^\/lab/, 'Tacto Lab — Tacto'],
   [/^\/docs/, 'Documentación — Tacto'],
   [/^\/open-source/, 'Open source — Tacto'],
   [/^\/novedades/, 'Novedades — Tacto'],
@@ -62,7 +60,7 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/bloques" element={<Catalog />} />
               <Route path="/b/:slug" element={<BlockPage />} />
-              <Route path="/lab" element={<Lab />} />
+              <Route path="/lab" element={<Navigate to="/bloques" replace />} />
               <Route path="/sonidos" element={<Navigate to="/bloques" replace />} />
               <Route path="/docs" element={<Docs />} />
               <Route path="/open-source" element={<OpenSource />} />

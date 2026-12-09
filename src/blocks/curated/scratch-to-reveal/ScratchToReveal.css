@@ -1,0 +1,8 @@
+.cur-scratch { display: grid; justify-items: center; gap: 12px; }
+.cur-scratch-card { position: relative; width: 240px; height: 170px; overflow: hidden; border-radius: 22px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong), 0 14px 30px -16px rgb(0 0 0 / 0.4); }
+.cur-scratch-badge { position: absolute; inset: 0; display: grid; place-items: center; font: 700 20px var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.cur-scratch-card canvas { position: absolute; inset: 0; width: 240px; height: 170px; touch-action: none; cursor: crosshair; transition: opacity 0.4s var(--ease); }
+.cur-scratch-card canvas[data-revealed='true'] { opacity: 0; pointer-events: none; }
+.cur-scratch-actions { display: flex; gap: 14px; }
+.cur-scratch-actions button { min-height: 28px; font: 500 13px var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cur-scratch-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

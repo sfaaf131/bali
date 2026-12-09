@@ -10,7 +10,7 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
-  assert.equal(slugs.length, 124)
+  assert.equal(slugs.length, 134)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']) {
     assert.ok(!slugs.includes(slug))
@@ -48,7 +48,8 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
 })
 
 test('curated MIT blocks ship self-contained with a unified target and the license', () => {
-  const slugs = ['dynamic-island', 'unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic']
+  const slugs = ['dynamic-island', 'unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic', 'animated-beam', 'orbiting-circles', 'expandable-cards', 'lens-zoom', 'power-off-slide', 'scratch-to-reveal', 'border-beam', 'apple-invites', 'glow-card', 'text-morph']
+  assert.equal(slugs.length, 18)
   for (const slug of slugs) {
     const item = registry(slug)
     const targets = item.files.map(({ target }) => target)
@@ -76,7 +77,7 @@ test('own blocks include the core and do not depend on localhost or another orig
 
 test('every registry item is valid, self-contained and free of local URLs', () => {
   const names = ['core', ...items.map(({ name }) => name)]
-  assert.equal(names.length, 125)
+  assert.equal(names.length, 135)
   for (const name of names) {
     const item = registry(name)
     assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
@@ -94,7 +95,7 @@ test('robots.txt and sitemap.xml cover every public route', () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/)
   const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.equal(xml.split('<url>').length - 1, urls.length)
-  for (const route of ['/', '/bloques', '/lab', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
+  for (const route of ['/', '/bloques', '/docs', '/open-source', '/novedades', '/llms.txt']) assert.ok(urls.includes(route), route)
   const blockRoutes = urls.filter((route) => route.startsWith('/b/')).map((route) => route.slice(3))
   assert.deepEqual(blockRoutes.toSorted(), items.map(({ name }) => name).toSorted())
   assert.equal(new Set(urls).size, urls.length)
@@ -143,7 +144,7 @@ test('MIT and font licenses ship with the site', () => {
 test('catalog.json is a structured manifest of the whole registry', () => {
   const catalog = registry('catalog')
   assert.equal(catalog.name, 'tacto')
-  assert.equal(catalog.total, 124)
+  assert.equal(catalog.total, 134)
   assert.equal(catalog.items.length, catalog.total)
   assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
   for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'dynamic-island']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)

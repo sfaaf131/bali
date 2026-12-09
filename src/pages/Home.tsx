@@ -5,11 +5,27 @@ import { ChevronDown } from 'lucide-react'
 import { blocks, bySlug, featured, type Block } from '../blocks'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
+import { CopyButton } from '../ui/bits'
+
+const quick = [['cli', 'CLI'], ['mcp', 'MCP HTTP'], ['llms', 'llms.txt']] as const
+
+function Quickstart() {
+  const [tab, setTab] = useState<(typeof quick)[number][0]>('cli')
+  const origin = window.location.origin
+  const text = { cli: `npx shadcn@latest add ${origin}/r/huddle.json`, mcp: `${origin}/api/mcp`, llms: `${origin}/llms.txt` }[tab]
+  return (
+    <div className="quickstart">
+      <div className="quickstart-tabs" role="radiogroup" aria-label="Conectar un agente">
+        {quick.map(([key, label]) => <button key={key} type="button" role="radio" aria-checked={tab === key} onClick={() => setTab(key)}>{label}</button>)}
+      </div>
+      <div className="command">{tab === 'cli' && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
+    </div>
+  )
+}
 
 const faqs = [
   ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos, y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
-  ['¿Cómo lo usa mi agente de código?', 'Cada bloque trae un botón "Copiar para agente" con el código, las dependencias y las reglas de uso. El sitio publica llms.txt, un manifiesto estructurado en /r/catalog.json y un registro compatible con shadcn. Hay además un servidor MCP de solo lectura con nueve herramientas (scripts/mcp-server.mjs por stdio y /api/mcp por HTTP) y la guía AGENTS.md. Solo la skill instalable para editores sigue en desarrollo.'],
-  ['¿Qué es Tacto Lab?', 'Un banco de pruebas en /lab donde combinas bloques reales, ajustas el resorte y el tema en vivo, y exportas JSX, tokens CSS o contexto para tu agente.'],
+  ['¿Cómo instalo un bloque o conecto mi agente?', 'Cada bloque se instala con un comando de shadcn (`npx shadcn@latest add <origen>/r/<bloque>.json`) y trae su botón "Copiar para agente". Tu agente puede leer /llms.txt y /r/catalog.json, o conectarse al servidor MCP de solo lectura en /api/mcp (9 herramientas, también por stdio con scripts/mcp-server.mjs). Solo la skill instalable para editores sigue en desarrollo.'],
   ['¿Qué necesito instalar?', 'React 19 y la librería motion. Los iconos usan lucide-react.'],
   ['¿Puedo usarlo en proyectos comerciales?', 'Sí. Tacto se publica bajo licencia MIT: puedes usarlo en proyectos propios, comerciales y de clientes. Los bloques importados de Bencho conservan su atribución MIT.'],
   ['¿Respeta las preferencias de movimiento reducido?', 'Sí. Todo pasa por una sola configuración que desactiva los desplazamientos y escalas cuando el sistema pide reducir movimiento.'],
@@ -38,6 +54,7 @@ export default function Home() {
           {shown.map((b, i) => <BlockCard key={b.slug} block={b} index={i} />)}
         </Masonry>
         <div className="more"><Link to="/bloques" className="btn">Todos los bloques</Link></div>
+        <Quickstart />
       </section>
 
       <section className="faq">

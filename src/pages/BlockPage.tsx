@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, Check, CircleCheck, FlaskConical, Monitor, Moon, Plus, RotateCcw, Smartphone, Sun, Tablet, Waves } from 'lucide-react'
+import { Accessibility, ArrowLeft, ArrowRight, Ban, Bot, CircleCheck, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet, Waves } from 'lucide-react'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
@@ -10,7 +10,6 @@ import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import BlockPreview from '../ui/BlockPreview'
 import { useFeel, type SpringConfig } from '../lib/feel'
-import { useLabSlugs } from '../lib/lab'
 import benchoLicense from '../vendor/bencho/LICENSE?raw'
 
 const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
@@ -88,8 +87,6 @@ export default function BlockPage() {
 
 function BlockBench({ block }: { block: Block }) {
   const { theme, springConfig, customSpring, setCustomSpring } = useFeel()
-  const [labSlugs, lab] = useLabSlugs()
-  const go = useNavigate()
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('vista')
   const [size, setSize] = useState<(typeof sizes)[number][0]>('todo')
   const [dark, setDark] = useState(false)
@@ -110,7 +107,6 @@ function BlockBench({ block }: { block: Block }) {
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
-  const inLab = labSlugs.includes(block.slug)
   const agentText = withSettings(prompt(block, src), block, changed ? props : null, customSpring)
   const setSpring = (patch: Partial<SpringConfig>) => setCustomSpring({ ...springConfig, ...patch })
 
@@ -130,9 +126,6 @@ function BlockBench({ block }: { block: Block }) {
             <span className="bench-count">{String(i + 1).padStart(2, '0')} / {blocks.length}</span>
             <Link to={`/b/${prev.slug}`} className="round" aria-label={`Anterior: ${prev.name}`}><ArrowLeft size={16} /></Link>
             <Link to={`/b/${next.slug}`} className="round" aria-label={`Siguiente: ${next.name}`}><ArrowRight size={16} /></Link>
-            <button type="button" className="bench-lab" aria-pressed={inLab} onClick={() => { lab.toggle(block.slug) }}>
-              {inLab ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}{inLab ? 'En Lab' : 'Lab'}
-            </button>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
@@ -191,7 +184,7 @@ function BlockBench({ block }: { block: Block }) {
           {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1) }}>Restablecer ajustes</button>}
           <div className="inspector-actions">
             <CopyButton text={agentText} label="Copiar para agente" className="btn btn-solid full inspector-cta" disabled={!ready} />
-            <button type="button" className="btn full" onClick={() => { lab.add(block.slug); go('/lab') }}><FlaskConical size={15} aria-hidden /> Abrir en Lab</button>
+            <CopyButton text={install(block)} label="Copiar comando CLI" className="btn full" />
           </div>
         </aside>
       </div>

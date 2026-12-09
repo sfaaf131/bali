@@ -33,9 +33,9 @@ h1{margin-top:62px;width:640px;font:750 58px/1.02 Jakarta;letter-spacing:-.048em
 .chips{display:flex;gap:8px;margin-top:16px}.chips i{font:500 12.5px Geist;font-style:normal;background:#222226;border-radius:999px;padding:6px 12px;color:#d4d4d8}
 </style></head><body><canvas id="w" width="2400" height="340"></canvas><div class="wrap"><div class="brand"><span class="mark"><i></i></span>tacto</div><div class="badge">Open source · MIT · MCP</div>
 <h1>Bloques de interfaz vivos para agentes de código</h1>
-<p class="lead"><b>124 bloques React interactivos</b>, tema claro/oscuro, Lab y servidor MCP. 0 cookies.</p>
+<p class="lead"><b>134 bloques React interactivos</b>, CLI 1-clic, tema claro/oscuro y servidor MCP. 0 cookies.</p>
 <div class="command"><span>$</span>npx shadcn@latest add bali-six-ebon.vercel.app/r/huddle.json</div>
-<div class="facts"><i>124 bloques</i><i>MIT</i><i>MCP</i><i>0 cookies</i></div>
+<div class="facts"><i>134 bloques</i><i>MIT</i><i>MCP</i><i>0 cookies</i></div>
 <div class="card island"><div class="pill"><img src="${cover}" alt=""><div><b>Altos nevados</b><small>Álbum de montaña</small></div><span class="eq"><i style="height:9px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:22px"></i></span><span class="play"></span></div></div>
 <div class="card ctx"><h3>Context</h3><div class="n">175.6K<small>of 200K</small></div><div class="bar"><i style="flex:46;background:#3b7bff"></i><i style="flex:20;background:#d77bf0"></i><i style="flex:5;background:#ff8a1f"></i><i style="flex:2;background:#ffc21a"></i><i style="flex:2;background:#2fd36b"></i><i style="flex:14;background:#2a2a2e"></i></div><div class="chips"><i>Chat</i><i>Files</i><i>Tools</i><i>Memory</i></div></div></div>
 <script>

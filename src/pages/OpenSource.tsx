@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookOpen, Bug, FlaskConical, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
+import { BookOpen, Bug, GitBranch, Scale, ShieldCheck, Terminal } from 'lucide-react'
 import { blocks } from '../blocks'
 import { useFeel } from '../lib/feel'
-import { useLabSlugs } from '../lib/lab'
 import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
-const storageKeys = ['tacto-theme', 'tacto-feel', 'tacto-muted', 'tacto-lab-blocks']
+const storageKeys = ['tacto-theme', 'tacto-feel', 'tacto-muted']
 
 function clearTactoStorage() {
   try {
@@ -17,7 +16,7 @@ function clearTactoStorage() {
 
 const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
-  [FlaskConical, 'Tacto Lab', `Compón los ${blocks.length} bloques (MIT) en /lab, ajusta la física y el tema en vivo y exporta el resultado.`],
+  [Terminal, 'CLI y MCP directo', `Instala cualquiera de los ${blocks.length} bloques con un solo comando de shadcn y conecta tu agente al servidor MCP de solo lectura (9 herramientas) en /api/mcp.`],
   [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
   [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt, el manifiesto en /r/catalog.json, la identidad de diseño en /r/dna.json y hay un servidor MCP de solo lectura en /api/mcp.'],
   [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
@@ -25,14 +24,12 @@ const pillars = [
 
 export default function OpenSource() {
   const { feel, setFeel, skin, setSkin, theme, toggleTheme, customSpring, setCustomSpring } = useFeel()
-  const [, lab] = useLabSlugs()
   const [cleared, setCleared] = useState('')
   const clearData = () => {
     if (feel !== 'elastico') setFeel('elastico')
     if (skin !== 'tacto') setSkin('tacto')
     if (theme !== 'claro') toggleTheme()
     if (customSpring) setCustomSpring(null)
-    lab.reset()
     clearTactoStorage()
     setTimeout(clearTactoStorage, 120)
     setCleared('Datos locales borrados')
@@ -71,8 +68,8 @@ export default function OpenSource() {
           <div className="sheet-col">
             <h2 className="h3" id="hoy-futuro">Open source hoy</h2>
             <ul className="muted">
-              <li>Los 124 bloques con licencia MIT, para siempre y sin coste.</li>
-              <li>Tacto Lab, el compilador de diseño, Tacto DNA, Tacto Vision y Tacto Upgrade, que funcionan en tu equipo o en tu navegador.</li>
+              <li>Los 134 bloques con licencia MIT, para siempre y sin coste.</li>
+              <li>El compilador de diseño, Tacto DNA, Tacto Vision y Tacto Upgrade, que funcionan en tu equipo o en tu navegador.</li>
               <li>El servidor MCP de solo lectura y el registro compatible con shadcn.</li>
             </ul>
           </div>
@@ -93,7 +90,7 @@ export default function OpenSource() {
           </div>
           <div className="sheet-col">
             <h2 className="h3">Control de tus datos</h2>
-            <p className="muted">Borra estas claves y vuelve al tema, el resorte y el Lab por defecto.</p>
+            <p className="muted">Borra estas claves y vuelve al tema y al resorte por defecto.</p>
             <button type="button" className="btn btn-sm" onClick={clearData}>Borrar datos locales</button>
             <p className="muted" role="status">{cleared}</p>
           </div>

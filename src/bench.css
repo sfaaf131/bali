@@ -427,3 +427,10 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 :root:root { --bencho-font-ui: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --bencho-font-sans: var(--bencho-font-ui); }
 
 .card { contain: layout style; }
+
+.quickstart { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 8px auto 0; }
+.quickstart-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--card); }
+.quickstart-tabs button { height: 30px; padding: 0 14px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.quickstart-tabs button[aria-checked='true'] { background: var(--ink); color: var(--bg); }
+.quickstart .command { margin: 0; max-width: 100%; }
+.quickstart .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

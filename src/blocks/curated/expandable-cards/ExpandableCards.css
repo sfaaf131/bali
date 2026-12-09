@@ -1,0 +1,8 @@
+.cur-xc { display: flex; gap: 8px; width: 420px; max-width: 100%; height: 300px; }
+.cur-xc-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 20px; background: var(--sunken); cursor: pointer; }
+.cur-xc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cur-xc-scrim { position: absolute; inset: auto 0 0 0; display: grid; gap: 1px; padding: 34px 14px 12px; text-align: left; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / 0.78)); opacity: 0; transition: opacity 0.25s var(--ease); }
+.cur-xc-scrim b { font: 600 14px var(--sans); white-space: nowrap; }
+.cur-xc-scrim small { font: 400 12px var(--sans); white-space: nowrap; }
+.cur-xc-card[aria-expanded='true'] .cur-xc-scrim { opacity: 1; }
+.cur-xc-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

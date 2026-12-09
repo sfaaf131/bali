@@ -1,0 +1,13 @@
+.cur-power { display: grid; justify-items: center; gap: 14px; }
+.cur-power-track { position: relative; display: flex; align-items: center; width: 300px; height: 64px; padding: 6px; overflow: hidden; border-radius: 999px; background: var(--surface); box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.18), 0 0 0 1px var(--line); }
+.cur-power-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, rgb(229 72 77 / 0.1), rgb(229 72 77 / 0.5)); }
+.cur-power-label { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 40px; font: 500 16px var(--sans); color: var(--muted); background: linear-gradient(110deg, var(--muted) 35%, var(--ink) 50%, var(--muted) 65%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: cur-power-shimmer 2.4s linear infinite; }
+@keyframes cur-power-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.cur-power-done { position: absolute; inset: 0; display: grid; place-items: center; padding-right: 40px; font: 600 16px var(--sans); color: var(--ink); }
+.cur-power-knob { position: relative; z-index: 1; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); cursor: grab; touch-action: none; }
+.cur-power-knob:active { cursor: grabbing; }
+.cur-power-knob:focus-visible, .cur-power-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cur-power-track[data-off='true'] .cur-power-knob { background: #e5484d; color: #fff; }
+.cur-power-reset { font: 500 13px var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }
+.cur-power-reset:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .cur-power-label { animation: none; } }

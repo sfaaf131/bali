@@ -31,6 +31,7 @@
 - [Reproduciendo ahora](/b/sound) (MIT): Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.
 - [Carrusel](/b/carousel) (MIT): Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.
 - [Barra elástica](/b/toolbar-dynamic) (MIT): Barra flotante que se ensancha en un campo de búsqueda con un resorte y se pliega de nuevo.
+- [Tarjetas expandibles](/b/expandable-cards) (MIT): Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.
 
 ### Agentes
 - [Pasos del agente](/b/agent-steps) (MIT): Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a completado con un check que se dibuja.
@@ -57,6 +58,7 @@
 - [Isla dinámica](/b/dynamic-island) (MIT): Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y música.
 - [Orbe fluido IA](/b/siri-orb) (MIT): Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.
 - [Comentario contextual](/b/figma-comment) (MIT): Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.
+- [Flujo de agentes](/b/animated-beam) (MIT): Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.
 
 ### Respuesta
 - [Aviso en línea](/b/alert-banner) (MIT): Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
@@ -74,6 +76,7 @@
 - [Tirar para actualizar](/b/pull) (MIT): Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.
 - [Sala de voz](/b/huddle) (MIT): Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.
 - [Desbloqueo Face ID](/b/unlock-face-id) (MIT): Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un visto verde.
+- [Tarjetas con foco](/b/glow-card) (MIT): Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.
 
 ### Fondos
 - [Aurora](/b/aurora) (MIT): Tres manchas de color desenfocadas que derivan lentamente, hechas solo con CSS.
@@ -83,6 +86,7 @@
 - [Mapa de calor](/b/heat-word) (MIT): Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
 - [Partículas](/b/particles) (MIT): Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
 - [Estela ASCII](/b/ascii-wake) (MIT): Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
+- [Invitaciones 3D](/b/apple-invites) (MIT): Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.
 
 ### Datos
 - [Barras animadas](/b/bar-chart) (MIT): Gráfico de barras que crece con resorte, resalta la barra activa y cambia de datos.
@@ -125,6 +129,7 @@
 - [Lista de tareas](/b/checklist) (MIT): Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.
 - [Firma](/b/signature) (MIT): Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.
 - [Proporción](/b/aspect) (MIT): Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
+- [Deslizar para apagar](/b/power-off-slide) (MIT): Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.
 
 ### Efectos
 - [Botón magnético](/b/magnetic-button) (MIT): Botón que se deja atraer por el cursor cuando está cerca.
@@ -140,12 +145,17 @@
 - [Honda](/b/slingshot) (MIT): Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.
 - [Billete plegable](/b/folding-bill) (MIT): Un billete que puedes agarrar, arrastrar y doblar.
 - [Tarjeta holográfica](/b/holographic-foil) (MIT): Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.
+- [Órbitas de ecosistema](/b/orbiting-circles) (MIT): Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.
+- [Lente óptico](/b/lens-zoom) (MIT): Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.
+- [Rascar para revelar](/b/scratch-to-reveal) (MIT): Una capa metálica que se rasca con el puntero para revelar una insignia.
+- [Haz orbital en borde](/b/border-beam) (MIT): Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.
 
 ### Texto
 - [Texto descifrado](/b/scramble-text) (MIT): Línea que se revela carácter a carácter pasando por glifos aleatorios.
 - [Estado pensando](/b/shimmer-text) (MIT): Línea de estado con brillo que recorre el texto y cambia de frase con desenfoque.
 - [Entrada por letras](/b/split-reveal) (MIT): Titular donde cada letra sube con un resorte y un retraso escalonado.
 - [Palabra rotativa](/b/word-rotate) (MIT): Frase donde una palabra gira en su propio hueco y el resto se reacomoda.
+- [Morfismo tipográfico](/b/text-morph) (MIT): Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.
 
 ### Secciones
 - [Llamado final](/b/section-cta) (MIT): Cierre oscuro con brillos que se mueven, campo de correo con validación y confirmación.

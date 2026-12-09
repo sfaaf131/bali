@@ -1,0 +1,32 @@
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { Power } from 'lucide-react'
+import './PowerOffSlide.css'
+
+const TRACK = 300, KNOB = 52, MAX = TRACK - KNOB - 12
+
+export function PowerOffSlide() {
+  const x = useMotionValue(0)
+  const [off, setOff] = useState(false)
+  const reduce = useReducedMotion()
+  const labelOpacity = useTransform(x, [0, MAX * 0.5], [1, 0])
+  const fill = useTransform(x, [0, MAX], [KNOB + 12, TRACK])
+  const knob = useRef<HTMLButtonElement>(null)
+  const lock = () => { animate(x, MAX, reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }); setOff(true) }
+  const reset = () => { animate(x, 0, reduce ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 28 }); setOff(false); knob.current?.focus() }
+  const key = (e: KeyboardEvent) => { if (!off && (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lock() } }
+  return (
+    <div className="cur-power">
+      <div className="cur-power-track" data-off={off}>
+        <motion.span className="cur-power-fill" style={{ width: fill }} aria-hidden />
+        <motion.span className="cur-power-label" style={{ opacity: labelOpacity }} aria-hidden>Deslizar para apagar</motion.span>
+        {off && <span className="cur-power-done" role="status">Apagado</span>}
+        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Dispositivo apagado' : 'Deslizar para apagar. Pulsa Intro o flecha derecha para confirmar'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
+          <Power size={20} aria-hidden />
+        </motion.button>
+      </div>
+      <button type="button" className="cur-power-reset" onClick={reset} disabled={!off}>Reiniciar</button>
+    </div>
+  )
+}

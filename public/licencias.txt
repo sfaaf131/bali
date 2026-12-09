@@ -49,4 +49,12 @@ MIT License
 
 Copyright (c) 2024 ibelick
 
+Animated Beam, Orbiting Circles, Lens Zoom, Scratch to Reveal y Border Beam se adaptan de Magic UI (https://github.com/magicuidesign/magicui):
+
+MIT License
+
+Copyright (c) Magic UI
+
+Expandable Cards, Power Off Slide y Apple Invites se adaptan de SmoothUI; Glow Card, Text Morph y Border Beam también toman ideas de Motion Primitives (arriba).
+
 Se concede permiso, sin cargo, para usar, copiar, modificar y distribuir estos bloques conforme a los términos de la licencia MIT reproducida arriba, siempre que se conserve este aviso.

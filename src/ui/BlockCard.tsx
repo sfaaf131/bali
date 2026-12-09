@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
-import { ArrowUpRight, Check, Plus } from 'lucide-react'
+import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import { defaults, type Block } from '../blocks'
-import { play, quiet } from '../lib/sound'
-import { useLabSlugs } from '../lib/lab'
+import { quiet } from '../lib/sound'
 import BlockPreview from './BlockPreview'
 
 const heights = [370, 440, 380, 420, 390, 450]
@@ -71,18 +70,23 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   // Los bloques que solo muestran un botón se abren una vez al entrar en pantalla, sin sonido ni foco.
   const shown = useInView(ref, { once: true, amount: 0.6 })
   const opened = useRef(false)
-  const [labSlugs, lab] = useLabSlugs()
-  const inLab = labSlugs.includes(block.slug)
+  const [copied, setCopied] = useState(false)
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(copyTimer.current), [])
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(`npx shadcn@latest add ${window.location.origin}/r/${block.slug}.json`) } catch { return }
+    setCopied(true)
+    clearTimeout(copyTimer.current)
+    copyTimer.current = setTimeout(() => setCopied(false), 1600)
+  }
   return (
     <article className="card" data-slug={block.slug} data-own={!block.dir} data-wide={block.wide} ref={ref} style={{ minHeight: seen ? (block.wide ? undefined : heights[index % heights.length]) : (block.wide ? 320 : heights[index % heights.length]) }}>
       <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} fixA11y={block.slug === 'stacked-bars' || block.slug === 'asset-swap'}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
-        <button
-          type="button" className="card-lab" aria-pressed={inLab}
-          aria-label={inLab ? `Quitar ${block.name} del Lab` : `Añadir ${block.name} al Lab`} title={inLab ? 'Quitar del Lab' : 'Añadir al Lab'}
-          onClick={() => { lab.toggle(block.slug); play(inLab ? 'off' : 'pop') }}
-        >{inLab ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}</button>
+        <button type="button" className="card-lab" aria-label={`Copiar comando CLI de ${block.name}`} title="Copiar comando CLI" onClick={copy}>
+          {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+        </button>
         <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>
       </div>
     </article>

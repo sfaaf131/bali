@@ -83,7 +83,7 @@ const tool = (name, title, description, properties, required = []) => ({
 const hexProps = Object.fromEntries(COLOR_KEYS.map((k) => [k, { type: 'string', pattern: '^#[0-9a-fA-F]{6}$' }]))
 
 export const TOOLS = [
-  tool('search_components', 'Buscar componentes', 'Busca entre los 124 bloques de Tacto por texto, categoría u origen. La búsqueda ignora acentos.', {
+  tool('search_components', 'Buscar componentes', 'Busca entre los 134 bloques de Tacto por texto, categoría u origen. La búsqueda ignora acentos.', {
     query: { type: 'string', maxLength: 100 },
     category: { type: 'string', maxLength: 40 },
     origin: { type: 'string', enum: ['Tacto'] },
@@ -260,7 +260,7 @@ const json = (value) => text(JSON.stringify(value, null, 2))
 const failure = (message) => ({ content: [{ type: 'text', text: message }], isError: true })
 
 const RESOURCES = [
-  { uri: 'tacto://catalog', name: 'Catálogo de bloques', description: 'Manifiesto estructurado de los 124 bloques.', mimeType: 'application/json', path: 'r/catalog.json' },
+  { uri: 'tacto://catalog', name: 'Catálogo de bloques', description: 'Manifiesto estructurado de los 134 bloques.', mimeType: 'application/json', path: 'r/catalog.json' },
   { uri: 'tacto://recipes', name: 'Recetas de disposición', description: 'Las cinco recetas de disposición de Tacto.', mimeType: 'application/json', path: 'r/recipes.json' },
   { uri: 'tacto://llms', name: 'Índice llms.txt', description: 'Índice legible del sitio para agentes.', mimeType: 'text/markdown', path: 'llms.txt' },
   ...SKINS.map((skin) => ({ uri: `tacto://dna/${skin}`, name: `Identidad ${skin}`, description: `Identidad de diseño «${skin}» en W3C DTCG 2025.10.`, mimeType: 'application/json', skin })),
@@ -287,7 +287,7 @@ export async function handleMcpMessage(msg, options = {}) {
           protocolVersion: SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0],
           capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } },
           serverInfo: SERVER_INFO,
-          instructions: 'Tacto Connect: catálogo de 124 bloques React, identidad de diseño en W3C DTCG y recetas de disposición. Todas las herramientas son de solo lectura.',
+          instructions: 'Tacto Connect: catálogo de 134 bloques React, identidad de diseño en W3C DTCG y recetas de disposición. Todas las herramientas son de solo lectura.',
         })
       }
       case 'ping': return result(id, {})

@@ -23095,3 +23095,419 @@ export function ToolbarDynamic() {
   )
 }
 ```
+
+## Flujo de agentes (animated-beam)
+Categoría: Agentes · Licencia: MIT
+Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [animated-beam.json](/r/animated-beam.json)
+- Uso: `import { AnimatedBeam } from '@/components/tacto/animated-beam/AnimatedBeam'`
+- Dependencias aparte de React: lucide-react
+
+```tsx
+// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+import { useId } from 'react'
+import { Bot, FileText, Plug, Terminal } from 'lucide-react'
+import './AnimatedBeam.css'
+
+const sources = [[FileText, 'Prompt', 36], [Bot, 'Docs', 96], [Plug, 'MCP', 156], [Terminal, 'Código', 216]] as const
+
+export function AnimatedBeam() {
+  const id = useId()
+  return (
+    <div className="cur-beam" role="img" aria-label="Cuatro fuentes (Prompt, Docs, MCP y Código) fluyen hacia un núcleo y producen una interfaz">
+      <svg viewBox="0 0 380 252" aria-hidden>
+        <defs>
+          <linearGradient id={`${id}-g`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#ff6a35" stopOpacity="0" /><stop offset="0.5" stopColor="#ff6a35" /><stop offset="1" stopColor="#ffd2b8" />
+          </linearGradient>
+        </defs>
+        {sources.map(([, , y], i) => <path key={`b${i}`} d={`M 92 ${y + 18} C 140 ${y + 18}, 150 126, 190 126`} className="cur-beam-base" />)}
+        <path d="M 214 126 L 270 126" className="cur-beam-base" />
+        {sources.map(([, , y], i) => <path key={`l${i}`} d={`M 92 ${y + 18} C 140 ${y + 18}, 150 126, 190 126`} className="cur-beam-light" stroke={`url(#${id}-g)`} style={{ animationDelay: `${i * -0.45}s` }} />)}
+        <path d="M 214 126 L 270 126" className="cur-beam-light" stroke={`url(#${id}-g)`} />
+      </svg>
+      {sources.map(([Icon, label, y]) => <span key={label} className="cur-beam-pill" style={{ top: y }}><Icon size={14} aria-hidden />{label}</span>)}
+      <span className="cur-beam-core" aria-hidden><i /></span>
+      <span className="cur-beam-out">UI</span>
+    </div>
+  )
+}
+```
+
+## Órbitas de ecosistema (orbiting-circles)
+Categoría: Efectos · Licencia: MIT
+Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [orbiting-circles.json](/r/orbiting-circles.json)
+- Uso: `import { OrbitingCircles } from '@/components/tacto/orbiting-circles/OrbitingCircles'`
+- Dependencias aparte de React: lucide-react
+
+```tsx
+// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+import { useState } from 'react'
+import { Bot, Cloud, Code2, Cpu, Database, Terminal, type LucideIcon } from 'lucide-react'
+import './OrbitingCircles.css'
+
+const inner = [[Terminal, 'Terminal'], [Code2, 'Código'], [Cpu, 'Cálculo']] as const
+const outer = [[Bot, 'Agentes'], [Database, 'Datos'], [Cloud, 'Nube']] as const
+
+function Ring({ items, radius, reverse, duration }: { items: ReadonlyArray<readonly [LucideIcon, string]>; radius: number; reverse?: boolean; duration: number }) {
+  return (
+    <div className="cur-orbit-ring" data-reverse={reverse} style={{ width: radius * 2, height: radius * 2, animationDuration: `${duration}s` }}>
+      {items.map(([Icon, label], i) => {
+        const angle = (360 / items.length) * i
+        return (
+          <span key={label} className="cur-orbit-slot" style={{ transform: `rotate(${angle}deg) translateY(-${radius}px)` }}>
+            <span className="cur-orbit-un" style={{ transform: `rotate(${-angle}deg)` }}>
+              <span className="cur-orbit-node" style={{ animationDuration: `${duration}s` }} data-reverse={reverse} title={label}><Icon size={17} aria-label={label} role="img" /></span>
+            </span>
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
+export function OrbitingCircles() {
+  const [paused, setPaused] = useState(false)
+  return (
+    <button type="button" className="cur-orbit" data-paused={paused} aria-pressed={paused} aria-label={paused ? 'Reanudar órbitas' : 'Pausar órbitas'} onClick={() => setPaused(!paused)}>
+      <span className="cur-orbit-guide" style={{ width: 140, height: 140 }} aria-hidden />
+      <span className="cur-orbit-guide" style={{ width: 230, height: 230 }} aria-hidden />
+      <span className="cur-orbit-core" aria-hidden><i /></span>
+      <Ring items={inner} radius={70} duration={22} />
+      <Ring items={outer} radius={115} reverse duration={34} />
+    </button>
+  )
+}
+```
+
+## Tarjetas expandibles (expandable-cards)
+Categoría: Navegación · Licencia: MIT
+Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [expandable-cards.json](/r/expandable-cards.json)
+- Uso: `import { ExpandableCards } from '@/components/tacto/expandable-cards/ExpandableCards'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import './ExpandableCards.css'
+
+const cards = [
+  { src: '/lab/mount.jpg', title: 'Cumbres', caption: 'Alpes, al amanecer' },
+  { src: '/lab/flower.jpg', title: 'Floración', caption: 'Gotas sobre pétalos' },
+  { src: '/lab/scratch-mountain.jpg', title: 'Paso nevado', caption: 'Nubes sobre el puerto' },
+  { src: '/lab/butterfly.jpg', title: 'Monarca', caption: 'Alas blancas, vuelo corto' },
+]
+
+export function ExpandableCards() {
+  const [open, setOpen] = useState(0)
+  const reduce = useReducedMotion()
+  return (
+    <div className="cur-xc" role="group" aria-label="Galería expandible">
+      {cards.map((c, i) => (
+        <motion.button key={c.title} type="button" className="cur-xc-card" aria-expanded={open === i} onClick={() => setOpen(i)} animate={{ flexGrow: open === i ? 4 : 1 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 30 }}>
+          <img src={c.src} alt="" width="320" height="390" />
+          <span className="cur-xc-scrim"><b>{c.title}</b><small>{c.caption}</small></span>
+        </motion.button>
+      ))}
+    </div>
+  )
+}
+```
+
+## Lente óptico (lens-zoom)
+Categoría: Efectos · Licencia: MIT
+Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [lens-zoom.json](/r/lens-zoom.json)
+- Uso: `import { LensZoom } from '@/components/tacto/lens-zoom/LensZoom'`
+- Dependencias aparte de React: ninguna
+
+```tsx
+// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+import { useRef, useState, type PointerEvent } from 'react'
+import './LensZoom.css'
+
+const W = 260, H = 320, LENS = 112, ZOOM = 2.2
+
+export function LensZoom() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ x: W * 0.62, y: H * 0.42 })
+  const move = (e: PointerEvent) => {
+    const r = ref.current?.getBoundingClientRect()
+    if (!r) return
+    setPos({ x: Math.min(W, Math.max(0, e.clientX - r.left)), y: Math.min(H, Math.max(0, e.clientY - r.top)) })
+  }
+  return (
+    <div className="cur-lens" ref={ref} onPointerMove={move} role="img" aria-label="Fotografía de montaña con una lente óptica que amplía 2,2 veces">
+      <img src="/lab/mount.jpg" alt="" width={W} height={H} draggable={false} />
+      <span className="cur-lens-glass" aria-hidden style={{ backgroundImage: "url('/lab/mount.jpg')", left: pos.x - LENS / 2, top: pos.y - LENS / 2, backgroundSize: `${W * ZOOM}px ${H * ZOOM}px`, backgroundPosition: `${LENS / 2 - pos.x * ZOOM}px ${LENS / 2 - pos.y * ZOOM}px` }} />
+    </div>
+  )
+}
+```
+
+## Deslizar para apagar (power-off-slide)
+Categoría: Entradas · Licencia: MIT
+Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [power-off-slide.json](/r/power-off-slide.json)
+- Uso: `import { PowerOffSlide } from '@/components/tacto/power-off-slide/PowerOffSlide'`
+- Dependencias aparte de React: lucide-react, motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { Power } from 'lucide-react'
+import './PowerOffSlide.css'
+
+const TRACK = 300, KNOB = 52, MAX = TRACK - KNOB - 12
+
+export function PowerOffSlide() {
+  const x = useMotionValue(0)
+  const [off, setOff] = useState(false)
+  const reduce = useReducedMotion()
+  const labelOpacity = useTransform(x, [0, MAX * 0.5], [1, 0])
+  const fill = useTransform(x, [0, MAX], [KNOB + 12, TRACK])
+  const knob = useRef<HTMLButtonElement>(null)
+  const lock = () => { animate(x, MAX, reduce ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 32 }); setOff(true) }
+  const reset = () => { animate(x, 0, reduce ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 28 }); setOff(false); knob.current?.focus() }
+  const key = (e: KeyboardEvent) => { if (!off && (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lock() } }
+  return (
+    <div className="cur-power">
+      <div className="cur-power-track" data-off={off}>
+        <motion.span className="cur-power-fill" style={{ width: fill }} aria-hidden />
+        <motion.span className="cur-power-label" style={{ opacity: labelOpacity }} aria-hidden>Deslizar para apagar</motion.span>
+        {off && <span className="cur-power-done" role="status">Apagado</span>}
+        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Dispositivo apagado' : 'Deslizar para apagar. Pulsa Intro o flecha derecha para confirmar'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
+          <Power size={20} aria-hidden />
+        </motion.button>
+      </div>
+      <button type="button" className="cur-power-reset" onClick={reset} disabled={!off}>Reiniciar</button>
+    </div>
+  )
+}
+```
+
+## Rascar para revelar (scratch-to-reveal)
+Categoría: Efectos · Licencia: MIT
+Una capa metálica que se rasca con el puntero para revelar una insignia.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [scratch-to-reveal.json](/r/scratch-to-reveal.json)
+- Uso: `import { ScratchToReveal } from '@/components/tacto/scratch-to-reveal/ScratchToReveal'`
+- Dependencias aparte de React: ninguna
+
+```tsx
+// Adaptado de Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import './ScratchToReveal.css'
+
+const W = 240, H = 170
+
+export function ScratchToReveal() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const drawing = useRef(false)
+  const [revealed, setRevealed] = useState(false)
+  const paint = useCallback(() => {
+    const c = canvas.current
+    const ctx = c?.getContext('2d')
+    if (!c || !ctx) return
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    c.width = W * dpr; c.height = H * dpr
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.globalCompositeOperation = 'source-over'
+    const g = ctx.createLinearGradient(0, 0, W, H)
+    g.addColorStop(0, '#9a9ca3'); g.addColorStop(0.35, '#d9dade'); g.addColorStop(0.55, '#8d8f96'); g.addColorStop(1, '#c4c6cb')
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = 'rgba(0,0,0,0.08)'
+    for (let i = 0; i < H; i += 3) ctx.fillRect(0, i, W, 1)
+    ctx.fillStyle = '#44464c'; ctx.font = '600 14px system-ui, sans-serif'; ctx.textAlign = 'center'
+    ctx.fillText('Rasca aquí', W / 2, H / 2 + 5)
+  }, [])
+  useEffect(() => { paint() }, [paint])
+  const scratch = (e: PointerEvent) => {
+    const c = canvas.current, ctx = c?.getContext('2d')
+    if (!c || !ctx || !drawing.current) return
+    const r = c.getBoundingClientRect()
+    ctx.globalCompositeOperation = 'destination-out'
+    ctx.beginPath(); ctx.arc(e.clientX - r.left, e.clientY - r.top, 17, 0, Math.PI * 2); ctx.fill()
+  }
+  const check = () => {
+    const c = canvas.current, ctx = c?.getContext('2d')
+    if (!c || !ctx) return
+    const data = ctx.getImageData(0, 0, c.width, c.height).data
+    let clear = 0, total = 0
+    for (let i = 3; i < data.length; i += 32) { total++; if (data[i] === 0) clear++ }
+    if (clear / total > 0.45) setRevealed(true)
+  }
+  return (
+    <div className="cur-scratch">
+      <div className="cur-scratch-card">
+        <span className="cur-scratch-badge">MIT · 100% LIBRE</span>
+        <canvas ref={canvas} data-revealed={revealed} aria-hidden onPointerDown={(e) => { drawing.current = true; e.currentTarget.setPointerCapture(e.pointerId); scratch(e) }} onPointerMove={scratch} onPointerUp={() => { drawing.current = false; check() }} onPointerCancel={() => { drawing.current = false }} />
+      </div>
+      <div className="cur-scratch-actions">
+        {!revealed && <button type="button" onClick={() => setRevealed(true)}>Revelar</button>}
+        <button type="button" onClick={() => { setRevealed(false); paint() }}>Reiniciar</button>
+      </div>
+    </div>
+  )
+}
+```
+
+## Haz orbital en borde (border-beam)
+Categoría: Efectos · Licencia: MIT
+Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [border-beam.json](/r/border-beam.json)
+- Uso: `import { BorderBeam } from '@/components/tacto/border-beam/BorderBeam'`
+- Dependencias aparte de React: lucide-react
+
+```tsx
+// Adaptado de Magic UI y Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
+import { useState } from 'react'
+import { Plug } from 'lucide-react'
+import './BorderBeam.css'
+
+export function BorderBeam() {
+  const [fast, setFast] = useState(false)
+  return (
+    <button type="button" className="cur-bb" data-fast={fast} aria-pressed={fast} aria-label={`Tacto MCP, 9 herramientas, 0 ms. Haz orbital ${fast ? 'rápido' : 'lento'}: pulsa para cambiar`} onClick={() => setFast(!fast)}>
+      <span className="cur-bb-beam" aria-hidden />
+      <span className="cur-bb-body">
+        <span className="cur-bb-icon" aria-hidden><Plug size={18} /></span>
+        <span className="cur-bb-text"><b>Tacto MCP</b><small>9 herramientas · 0 ms</small></span>
+        <span className="cur-bb-live"><i aria-hidden />En línea</span>
+      </span>
+    </button>
+  )
+}
+```
+
+## Invitaciones 3D (apple-invites)
+Categoría: Fondos · Licencia: MIT
+Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [apple-invites.json](/r/apple-invites.json)
+- Uso: `import { AppleInvites } from '@/components/tacto/apple-invites/AppleInvites'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import './AppleInvites.css'
+
+const cards = [
+  { src: '/lab/scratch-mountain.jpg', title: 'Lanzamiento 2.0', when: 'Vie 12 · 18:00' },
+  { src: '/lab/mount.jpg', title: 'Sesión de diseño', when: 'Sáb 13 · 11:30' },
+  { src: '/lab/flower.jpg', title: 'Demo en vivo', when: 'Dom 14 · 17:00' },
+]
+
+export function AppleInvites() {
+  const [order, setOrder] = useState([0, 1, 2])
+  const reduce = useReducedMotion()
+  const cycle = () => setOrder(([first, ...rest]) => [...rest, first])
+  return (
+    <div className="cur-inv">
+      {cards.map((c, i) => {
+        const depth = order.indexOf(i)
+        const front = depth === 0
+        const fan = [0, 1, 2][depth]
+        return (
+          <motion.button key={c.title} type="button" className="cur-inv-card" tabIndex={front ? 0 : -1} aria-hidden={!front || undefined} aria-label={front ? `${c.title}, ${c.when}. Pulsa para ver la siguiente invitación` : undefined} onClick={front ? cycle : undefined}
+            animate={{ rotate: [0, -7, 7][fan], x: [0, -26, 26][fan], y: fan * -6, scale: 1 - fan * 0.04, zIndex: 3 - fan }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 26 }}>
+            <img src={c.src} alt="" width="320" height="390" />
+            <span className="cur-inv-glass"><b>{c.title}</b><small>{c.when}</small></span>
+          </motion.button>
+        )
+      })}
+    </div>
+  )
+}
+```
+
+## Tarjetas con foco (glow-card)
+Categoría: Respuesta · Licencia: MIT
+Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [glow-card.json](/r/glow-card.json)
+- Uso: `import { GlowCard } from '@/components/tacto/glow-card/GlowCard'`
+- Dependencias aparte de React: lucide-react
+
+```tsx
+// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+import { useRef, type PointerEvent } from 'react'
+import { Cpu, Scale, Terminal, Zap } from 'lucide-react'
+import './GlowCard.css'
+
+const tiles = [[Terminal, 'CLI', 'Un comando por bloque'], [Cpu, 'MCP', '9 herramientas de lectura'], [Scale, 'MIT', 'Código tuyo, sin cuotas'], [Zap, '0 ms', 'Sin llamadas a terceros']] as const
+
+export function GlowCard() {
+  const grid = useRef<HTMLDivElement>(null)
+  const move = (e: PointerEvent) => {
+    grid.current?.querySelectorAll<HTMLElement>('.cur-glow-tile').forEach((tile) => {
+      const r = tile.getBoundingClientRect()
+      tile.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      tile.style.setProperty('--my', `${e.clientY - r.top}px`)
+    })
+  }
+  return (
+    <div className="cur-glow" ref={grid} onPointerMove={move} role="list" aria-label="Características">
+      {tiles.map(([Icon, title, text]) => (
+        <div key={title} className="cur-glow-tile" role="listitem">
+          <Icon size={18} aria-hidden />
+          <b>{title}</b>
+          <small>{text}</small>
+        </div>
+      ))}
+    </div>
+  )
+}
+```
+
+## Morfismo tipográfico (text-morph)
+Categoría: Texto · Licencia: MIT
+Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [text-morph.json](/r/text-morph.json)
+- Uso: `import { TextMorph } from '@/components/tacto/text-morph/TextMorph'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+import { useState } from 'react'
+import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
+import './TextMorph.css'
+
+const phrases = ['Instalar bloque', 'Listo en tu repo', 'Sin dependencias']
+
+function chars(text: string) {
+  const seen: Record<string, number> = {}
+  return text.split('').map((ch) => { seen[ch] = (seen[ch] ?? 0) + 1; return { ch, id: `${ch}-${seen[ch]}` } })
+}
+
+export function TextMorph() {
+  const [i, setI] = useState(0)
+  const reduce = useReducedMotion()
+  const text = phrases[i]
+  return (
+    <button type="button" className="cur-morph" onClick={() => setI((i + 1) % phrases.length)} aria-label={`${text}. Pulsa para cambiar la frase`}>
+      <LayoutGroup>
+        <span className="cur-morph-text" aria-hidden>
+          {chars(text).map(({ ch, id }) => (
+            <motion.span key={id} layout="position" layoutId={`cur-morph-${id}`} className="cur-morph-ch" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 360, damping: 30 }}>{ch === ' ' ? '\u00a0' : ch}</motion.span>
+          ))}
+        </span>
+      </LayoutGroup>
+      <span className="cur-morph-dots" aria-hidden>{phrases.map((p, k) => <i key={p} data-on={k === i} />)}</span>
+    </button>
+  )
+}
+```

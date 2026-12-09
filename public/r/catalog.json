@@ -2,7 +2,7 @@
   "name": "tacto",
   "version": "2.0.0-rc.1",
   "homepage": "https://bali-six-ebon.vercel.app",
-  "total": 124,
+  "total": 134,
   "items": [
     {
       "slug": "accordion",
@@ -3571,6 +3571,193 @@
       "avoid": "Navegación principal con muchas secciones.",
       "motion": "El ancho y la posición de los botones se animan con layout y un resorte.",
       "a11y": "Es un toolbar con botones con nombre; Escape pliega la búsqueda.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "animated-beam",
+      "name": "Flujo de agentes",
+      "description": "Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.",
+      "category": "Agentes",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/animated-beam.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/animated-beam",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "use": "Explicar cómo varias entradas se combinan en un resultado.",
+      "avoid": "Diagramas con muchos nodos.",
+      "motion": "Los haces recorren las curvas con un desplazamiento de trazo en bucle y el núcleo late; con movimiento reducido quedan estáticos.",
+      "a11y": "El conjunto es una imagen con nombre; el texto de las fuentes mantiene contraste AA.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "orbiting-circles",
+      "name": "Órbitas de ecosistema",
+      "description": "Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.",
+      "category": "Efectos",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/orbiting-circles.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/orbiting-circles",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "use": "Mostrar un ecosistema de integraciones.",
+      "avoid": "Listas que el usuario debe leer.",
+      "motion": "Cada anillo gira con una animación CSS lineal y los nodos giran al revés para mantenerse derechos.",
+      "a11y": "Es un botón con aria-pressed que pausa o reanuda; los iconos tienen nombre.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "expandable-cards",
+      "name": "Tarjetas expandibles",
+      "description": "Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.",
+      "category": "Navegación",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/expandable-cards.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/expandable-cards",
+      "dependencies": [
+        "motion"
+      ],
+      "use": "Galerías editoriales y selectores de imagen.",
+      "avoid": "Más de seis elementos.",
+      "motion": "El crecimiento flex de cada tira sigue un resorte y el pie aparece con un fundido.",
+      "a11y": "Cada tira es un botón con aria-expanded; el foco es visible.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "lens-zoom",
+      "name": "Lente óptico",
+      "description": "Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.",
+      "category": "Efectos",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/lens-zoom.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/lens-zoom",
+      "dependencies": [],
+      "use": "Fotografía de producto y detalle de imágenes.",
+      "avoid": "Imágenes que deben consultarse con teclado.",
+      "motion": "La lente sigue el puntero sin retraso y recorta la misma imagen ampliada con background-position.",
+      "a11y": "Es una imagen descriptiva; el efecto es decorativo y la foto se ve completa sin él.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "power-off-slide",
+      "name": "Deslizar para apagar",
+      "description": "Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.",
+      "category": "Entradas",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/power-off-slide.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/power-off-slide",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "use": "Acciones destructivas que requieren intención.",
+      "avoid": "Acciones frecuentes o reversibles.",
+      "motion": "El tirador sigue el arrastre con un resorte y vuelve al inicio si no llega al 80 %.",
+      "a11y": "El tirador es un botón: Intro o flecha derecha confirman; el estado se anuncia y Reiniciar lo restablece.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "scratch-to-reveal",
+      "name": "Rascar para revelar",
+      "description": "Una capa metálica que se rasca con el puntero para revelar una insignia.",
+      "category": "Efectos",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/scratch-to-reveal",
+      "dependencies": [],
+      "use": "Promociones y sorpresas.",
+      "avoid": "Información imprescindible.",
+      "motion": "El lienzo borra con destination-out al arrastrar y se desvanece al superar el 45 % rascado.",
+      "a11y": "La insignia está siempre en el DOM; hay botones Revelar y Reiniciar para teclado.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "border-beam",
+      "name": "Haz orbital en borde",
+      "description": "Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.",
+      "category": "Efectos",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/border-beam.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/border-beam",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "use": "Estados en vivo y tarjetas destacadas.",
+      "avoid": "Varias tarjetas a la vez.",
+      "motion": "Un conic-gradient enmascarado gira con una propiedad CSS registrada; la velocidad cambia al pulsar.",
+      "a11y": "Es un botón con aria-pressed y nombre completo; sin movimiento el haz queda fijo.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "apple-invites",
+      "name": "Invitaciones 3D",
+      "description": "Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.",
+      "category": "Fondos",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/apple-invites.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/apple-invites",
+      "dependencies": [
+        "motion"
+      ],
+      "use": "Eventos, entradas y novedades.",
+      "avoid": "Listas largas.",
+      "motion": "Rotación, posición y escala de cada tarjeta siguen un resorte según su profundidad.",
+      "a11y": "Solo la tarjeta del frente es accesible y anuncia cómo avanzar.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "glow-card",
+      "name": "Tarjetas con foco",
+      "description": "Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.",
+      "category": "Respuesta",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/glow-card.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/glow-card",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "use": "Resumir características en una rejilla compacta.",
+      "avoid": "Contenido largo dentro de cada tesela.",
+      "motion": "Un degradado radial sigue el puntero mediante variables CSS por tesela.",
+      "a11y": "Es una lista con texto visible; el efecto es decorativo.",
+      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+    },
+    {
+      "slug": "text-morph",
+      "name": "Morfismo tipográfico",
+      "description": "Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.",
+      "category": "Texto",
+      "origin": "Tacto",
+      "license": "MIT",
+      "flagship": false,
+      "registryUrl": "https://bali-six-ebon.vercel.app/r/text-morph.json",
+      "pageUrl": "https://bali-six-ebon.vercel.app/b/text-morph",
+      "dependencies": [
+        "motion"
+      ],
+      "use": "Titulares que cambian de mensaje.",
+      "avoid": "Frases largas o que se leen de seguido.",
+      "motion": "Cada carácter tiene un layoutId y se recoloca con un resorte.",
+      "a11y": "Es un botón con la frase actual como nombre; los puntos son decorativos.",
       "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
     }
   ]

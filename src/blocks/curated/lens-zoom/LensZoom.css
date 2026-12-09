@@ -1,0 +1,4 @@
+.cur-lens { position: relative; width: 260px; height: 320px; overflow: hidden; border-radius: 22px; cursor: none; touch-action: none; box-shadow: 0 0 0 1px var(--line); }
+.cur-lens img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.cur-lens-glass { position: absolute; width: 112px; height: 112px; border-radius: 50%; background-repeat: no-repeat; pointer-events: none; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85), inset 0 0 14px rgb(255 255 255 / 0.35), 0 10px 24px rgb(0 0 0 / 0.45); }
+.cur-lens-glass::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.5), transparent 32%); }

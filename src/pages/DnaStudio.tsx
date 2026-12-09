@@ -16,7 +16,7 @@ const colorFields: [keyof DnaColors, string][] = [['accent', 'Acento'], ['accent
 const shownPairs = ['ink/bg', 'muted/bg', 'muted/sunken', 'accentText/bg', 'ok/surface', 'bad/surface']
 const tabs = [['json', 'tacto.dna.json'], ['css', 'tokens.css'], ['tailwind', 'tailwind.css'], ['agents', 'AGENTS.md'], ['mcp', 'MCP Connect']] as const
 const tools = [
-  ['search_components', 'Busca entre los 124 bloques por texto, categoría u origen.'],
+  ['search_components', 'Busca entre los 134 bloques por texto, categoría u origen.'],
   ['get_component', 'Ficha completa de un bloque, con su código y comando de instalación.'],
   ['get_design_system', 'Identidad de una piel en DTCG, CSS, Tailwind o resumen.'],
   ['get_layout_recipe', 'Recetas de disposición con rejilla, reglas y antipatrones.'],

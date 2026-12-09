@@ -6,8 +6,7 @@ Todos los cambios relevantes de Tacto. El formato sigue [Keep a Changelog](https
 
 ### Añadido
 - Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y radios de 14 px, con contraste WCAG AA en las cinco pieles.
-- El catálogo suma 124 bloques MIT: 73 propios, 43 importados y 8 adaptados de SmoothUI y Motion Primitives.
-- **Tacto Lab** (`/lab`): banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.
+- El catálogo suma 134 bloques MIT: 73 propios, 43 importados y 8 adaptados de SmoothUI y Motion Primitives.
 - **Catálogo 2.0**: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo `/` para buscar.
 - Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.
 - **Tacto DNA**: identidad de diseño portable en W3C DTCG 2025.10, con validador de contraste WCAG y de resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.

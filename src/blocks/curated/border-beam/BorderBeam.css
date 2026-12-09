@@ -1,0 +1,15 @@
+@property --cur-bb-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.cur-bb { position: relative; display: block; width: 300px; border-radius: 22px; background: var(--surface); text-align: left; box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.4); }
+.cur-bb-beam { position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--cur-bb-angle), transparent 0 62%, rgb(255 106 53 / 0.2) 74%, #ff6a35 90%, #fff 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude; animation: cur-bb-spin 5s linear infinite; }
+.cur-bb[data-fast='true'] .cur-bb-beam { animation-duration: 1.6s; }
+@keyframes cur-bb-spin { to { --cur-bb-angle: 360deg; } }
+.cur-bb::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+.cur-bb-body { display: flex; align-items: center; gap: 12px; padding: 22px 20px; }
+.cur-bb-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ink); color: var(--bg); flex: none; }
+.cur-bb-text { display: grid; flex: 1; line-height: 1.25; }
+.cur-bb-text b { font: 600 15px var(--sans); color: var(--ink); }
+.cur-bb-text small { font: 400 12.5px var(--sans); color: var(--muted); }
+.cur-bb-live { display: inline-flex; align-items: center; gap: 6px; font: 500 12px var(--sans); color: var(--ok); }
+.cur-bb-live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.cur-bb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cur-bb-beam { animation: none; --cur-bb-angle: 200deg; } }

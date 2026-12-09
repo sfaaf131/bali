@@ -950,6 +950,106 @@
         "license": "MIT",
         "author": "Tacto"
       }
+    },
+    {
+      "name": "animated-beam",
+      "type": "registry:block",
+      "title": "Flujo de agentes",
+      "description": "Cuatro fuentes envían haces de luz a un núcleo central que produce una interfaz.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "orbiting-circles",
+      "type": "registry:block",
+      "title": "Órbitas de ecosistema",
+      "description": "Dos anillos con nodos que orbitan en sentidos opuestos alrededor de un emblema; pulsa para pausar.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "expandable-cards",
+      "type": "registry:block",
+      "title": "Tarjetas expandibles",
+      "description": "Cuatro tiras de fotografía; la elegida se ensancha con un resorte y muestra su título.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "lens-zoom",
+      "type": "registry:block",
+      "title": "Lente óptico",
+      "description": "Una lente circular sigue al puntero y amplía 2,2 veces la fotografía.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "power-off-slide",
+      "type": "registry:block",
+      "title": "Deslizar para apagar",
+      "description": "Pista con un tirador que se arrastra con resistencia hasta confirmar el apagado.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "scratch-to-reveal",
+      "type": "registry:block",
+      "title": "Rascar para revelar",
+      "description": "Una capa metálica que se rasca con el puntero para revelar una insignia.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:block",
+      "title": "Haz orbital en borde",
+      "description": "Tarjeta de estado con un haz de luz que recorre su borde; pulsa para cambiar la velocidad.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "apple-invites",
+      "type": "registry:block",
+      "title": "Invitaciones 3D",
+      "description": "Tres invitaciones en abanico; al pulsar la primera pasa al fondo con un resorte.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "glow-card",
+      "type": "registry:block",
+      "title": "Tarjetas con foco",
+      "description": "Cuatro teselas cuyo borde y brillo se iluminan siguiendo al puntero.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:block",
+      "title": "Morfismo tipográfico",
+      "description": "Una frase se transforma en otra: cada letra se desplaza con un resorte a su nuevo lugar.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     }
   ]
 }

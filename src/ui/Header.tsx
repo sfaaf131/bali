@@ -6,7 +6,7 @@ import { useFeel } from '../lib/feel'
 import { site } from '../lib/site'
 import Palette from './Palette'
 
-const nav = [['/bloques', 'Bloques'], ['/lab', 'Lab'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
+const nav = [['/bloques', 'Bloques'], ['/docs', 'Docs'], ['/open-source', 'Open source']]
 
 function Logo() {
   return (

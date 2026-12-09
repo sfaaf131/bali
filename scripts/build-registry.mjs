@@ -157,7 +157,7 @@ ${i.meta ? `- Licencia: [MIT](${base}/licencias.txt)
 ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
-const routes = ['/', '/bloques', '/lab', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
+const routes = ['/', '/bloques', '/docs', '/open-source', '/novedades', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
 
