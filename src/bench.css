@@ -80,14 +80,14 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .faq-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* pie */
 .footer { margin-top: 130px; border: 0; padding: 0 14px 18px; background: none; }
-.footer-grid { grid-template-columns: 1.9fr repeat(3, 1fr); width: auto; }
+.footer-grid { width: min(1400px, 100% - 28px); margin: 0 auto; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); padding: 64px 0 36px; border-top: 1px solid var(--line); }
 .wordmark { font: 600 34px var(--display); letter-spacing: -0.035em; }
 .wordmark span { color: var(--muted); }
 .footer p { font-size: 14.5px; max-width: 30ch; margin-top: 8px; }
 .footer h2 { font: 500 14.5px var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
 .footer-grid a:not(.wordmark) { color: var(--muted); font-size: 14.5px; padding: 3px 0; }
 .footer-grid a:not(.wordmark):hover { color: var(--ink); transform: none; }
-.pulse { display: block; width: calc(100% + 28px); margin: 30px -14px 0; height: clamp(120px, 17vw, 250px); fill: var(--line-strong); mask-image: linear-gradient(#000 40%, transparent); }
+.footer-wave { display: block; width: 100%; height: 164px; color: var(--ink); }
 .footer-end { width: auto; border: 0; margin-top: 12px; padding: 0; font: 13.5px var(--sans); }
 /* catálogo */
 .toolbar { margin-bottom: 14px; }
@@ -417,3 +417,8 @@ html.dark, html[data-theme='oscuro'], .stage.dark-scope { --bencho-ink-4: #95959
 /* Contraste AA en textos secundarios de bloques importados. */
 .card .stb-tab:not([aria-selected='true']), .card .stb-unit, .card .stb-axis > span, .card .tst-text > span, .card .swp-label, .card .swp-fiat { color: #5c5f66; }
 [data-theme='oscuro'] .card .stb-tab:not([aria-selected='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
+
+/* Transiciones unificadas y pulsación táctil. */
+.btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease); }
+.btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: none; } .btn:active, .tool:active, .chip:active, .seg-item:active, .card-open:active, .card-lab:active, .card-name:active, .search:active, .faq-item button:active, .nav a:active { transform: none; } }

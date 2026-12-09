@@ -1,31 +1,67 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { blocks } from '../blocks'
 import { site } from '../lib/site'
 
-// Trama de puntos con forma de onda: el radio de cada punto sigue una señal, como un sonido dibujado.
-const pulseDots = (() => {
-  const cols = 150, rows = 16
-  const dots: [number, number, number][] = []
-  for (let x = 0; x < cols; x++) {
-    const t = x / cols
-    const env = Math.sin(t * Math.PI) ** 0.6
-    const h = env * (0.34 + 0.3 * Math.abs(Math.sin(t * 21)) + 0.36 * Math.abs(Math.sin(t * 7.3 + 1)))
-    for (let y = 0; y < rows; y++) {
-      const d = (rows - y) / rows
-      if (d > h + 0.04) continue
-      dots.push([x, y, 0.42 * (1 - d / (h + 0.05)) ** 0.5 * (0.35 + (0.65 * y) / rows)])
+// Onda de puntos viva: deriva sola y reacciona al puntero. Solo se anima mientras el pie es visible.
+function FooterWave() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, level: 0, target: 0 }
+    let width = 0, height = 0, t = 0, last = 0, raf = 0, visible = false
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1)
+      width = canvas.clientWidth; height = canvas.clientHeight
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-  }
-  return { cols, rows, dots }
-})()
-
-function Pulse() {
-  const { cols, rows, dots } = pulseDots
-  return (
-    <svg className="pulse" viewBox={`0 0 ${cols} ${rows}`} preserveAspectRatio="none" aria-hidden>
-      {dots.map(([x, y, r]) => <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={r} />)}
-    </svg>
-  )
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height)
+      const color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? ['23', '24', '26']
+      const step = 9, cols = Math.max(2, Math.floor(width / step)), rows = Math.floor(height / step)
+      for (let i = 0; i < cols; i++) {
+        const u = i / (cols - 1)
+        const env = Math.sin(u * Math.PI) ** 0.6
+        const bump = Math.exp(-(((u - pointer.x) * 7) ** 2)) * pointer.level
+        const h = Math.min(1, env * (0.3 + 0.28 * Math.abs(Math.sin(u * 21 + t * 0.9)) + 0.32 * Math.abs(Math.sin(u * 7.3 + 1 + t * 0.5))) + bump * 0.45)
+        for (let j = 0; j < rows; j++) {
+          const d = (rows - j) / rows
+          if (d > h + 0.04) continue
+          const lift = bump * Math.exp(-(((j / rows - pointer.y) * 3) ** 2))
+          const a = Math.min(0.9, 0.42 * (1 - d / (h + 0.05)) ** 0.5 * (0.35 + (0.65 * j) / rows) + lift * 0.4)
+          ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${a.toFixed(3)})`
+          ctx.beginPath(); ctx.arc(i * step + step / 2, j * step + step / 2, 1.1 + a * 1.9, 0, Math.PI * 2); ctx.fill()
+        }
+      }
+    }
+    const frame = (now: number) => {
+      raf = 0
+      if (!visible) return
+      const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now
+      t += dt
+      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 7); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 7)
+      pointer.level += (pointer.target - pointer.level) * Math.min(1, dt * 4)
+      draw()
+      raf = requestAnimationFrame(frame)
+    }
+    const start = () => { if (!raf && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame) } }
+    const still = () => { resize(); draw() }
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { still(); start() } else if (raf) { cancelAnimationFrame(raf); raf = 0 } })
+    const theme = new MutationObserver(() => { if (visible) draw() })
+    const move = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); pointer.tx = (e.clientX - r.left) / r.width; pointer.ty = (e.clientY - r.top) / r.height; pointer.target = 1 }
+    const leave = () => { pointer.target = 0 }
+    const footer = canvas.closest('footer') ?? canvas
+    io.observe(canvas); theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] })
+    footer.addEventListener('pointermove', move as EventListener); footer.addEventListener('pointerleave', leave)
+    window.addEventListener('resize', still)
+    reduce.addEventListener('change', still)
+    return () => { cancelAnimationFrame(raf); io.disconnect(); theme.disconnect(); footer.removeEventListener('pointermove', move as EventListener); footer.removeEventListener('pointerleave', leave); window.removeEventListener('resize', still); reduce.removeEventListener('change', still) }
+  }, [])
+  return <canvas ref={ref} className="footer-wave" aria-hidden />
 }
 
 export default function Footer() {
@@ -49,7 +85,7 @@ export default function Footer() {
           <Link to="/docs">Primeros pasos</Link><Link to="/docs#movimiento">Movimiento</Link><Link to="/docs#agentes">Uso con agentes</Link><a href="/llms.txt">llms.txt</a><a href="/r/catalog.json">catalog.json</a><a href={site.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <Pulse />
+      <FooterWave />
       <div className="footer-end"><span>© 2026 Tacto</span><span>Código abierto bajo licencia MIT.</span></div>
     </footer>
   )

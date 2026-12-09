@@ -1,0 +1,18 @@
+.cur-fc { position: relative; width: 300px; height: 250px; }
+.cur-fc-canvas { position: absolute; inset: 0; display: grid; gap: 10px; align-content: center; padding: 30px; border-radius: 22px; background: var(--surface); }
+.cur-fc-canvas span { height: 34px; border-radius: 10px; background: var(--sunken); }
+.cur-fc-canvas span:nth-child(2) { width: 70%; } .cur-fc-canvas span:nth-child(3) { width: 45%; }
+.cur-fc-pin { position: absolute; left: 22px; top: 18px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.cur-fc-avatar { width: 40px; height: 40px; padding: 3px; border-radius: 50% 50% 50% 8px; background: var(--accent); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5); transition: transform 0.2s var(--ease); }
+.cur-fc-avatar:active { transform: scale(0.95); }
+.cur-fc-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.cur-fc-card { width: 250px; padding: 12px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 36px -16px rgb(0 0 0 / 0.5); }
+.cur-fc-card ul { display: grid; gap: 10px; max-height: 120px; overflow-y: auto; margin: 0 0 10px; padding: 0; list-style: none; }
+.cur-fc-card li b { font: 600 13px var(--sans); color: var(--ink); margin-right: 6px; }
+.cur-fc-card li small { font: 400 11.5px var(--sans); color: var(--muted); }
+.cur-fc-card li p { margin: 2px 0 0; font: 400 13px/1.4 var(--sans); color: var(--ink); }
+.cur-fc-card form { display: flex; gap: 6px; }
+.cur-fc-card input { flex: 1; min-width: 0; height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--sunken); color: var(--ink); font: 400 13px var(--sans); }
+.cur-fc-card form button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg); transition: opacity 0.2s var(--ease); }
+.cur-fc-card form button:disabled { opacity: 0.35; cursor: not-allowed; }
+.cur-fc button:focus-visible, .cur-fc input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

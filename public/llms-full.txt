@@ -1,11 +1,11 @@
 # Tacto
 
-> Bloques React interactivos: bloques propios de Tacto y 43 bloques de Bencho bajo licencia MIT.
+> Biblioteca de bloques React interactivos bajo licencia MIT. Los avisos de licencia de terceros están en /licencias.txt.
 
 ## Instalación
 - Con el registro: `npx shadcn@latest add <origen del sitio>/r/<bloque>.json`. Cada instalador incluye sus archivos compartidos.
 - Bloques propios: importa `src/blocks/blocks.css` y envuelve la app en `<FeelProvider>` de `src/lib/feel.tsx`. Sus estilos usan variables CSS de Tacto y clases con prefijo `tb-`.
-- Bloques de Bencho: el instalador incluye las dependencias, los estilos, el aviso MIT y las imágenes de ejemplo cuando corresponden. Usa las variables `--bencho-*` y `class="dark"` o `data-theme="dark"` para el tema oscuro.
+- Bloques con estilos propios: el instalador los deja en `components/tacto/<bloque>/` con sus dependencias, estilos, el aviso MIT (`components/tacto/LICENSES.txt`) y las imágenes de ejemplo. Usa `class="dark"` o `data-theme="dark"` para el tema oscuro.
 
 ## Reglas para agentes (bloques propios)
 - Usa `useFeel().spring` para toda transición con resorte; no escribas resortes propios.
@@ -26,7 +26,7 @@ Lista de preguntas donde solo una está abierta y el contenido sube al aparecer.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { rise?: number }
 const items = [
@@ -71,7 +71,7 @@ Píldora que se transforma entre reposo, trabajo en curso y terminado.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Sparkle } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { workMs?: number }
 type State = 'idle' | 'working' | 'done'
@@ -122,7 +122,7 @@ Plan de trabajo que avanza solo: cada paso pasa de pendiente a en curso y a comp
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { stepMs?: number }
 const steps = ['Leer el repositorio', 'Planear los cambios', 'Editar 4 archivos', 'Correr las pruebas', 'Abrir el pull request']
@@ -189,8 +189,8 @@ Aviso con tres tonos que se reemplaza en el mismo lugar y se puede cerrar.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { rise?: number }
 const tones = {
@@ -265,7 +265,7 @@ Gráfico de barras que crece con resorte, resalta la barra activa y cambia de da
 import { useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { Shuffle } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { bars?: number; round?: number }
 const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D', 'L', 'M', 'X', 'J', 'V']
@@ -310,8 +310,8 @@ Conversación completa: escribe, envía y la respuesta llega palabra por palabra
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUp } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { thinkMs?: number; wordMs?: number }
 type Msg = { id: number; from: 'yo' | 'agente'; text: string }
@@ -379,7 +379,7 @@ Código con pestañas por archivo, líneas destacadas y botón de copiar.
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { holdMs?: number }
 const files = [
@@ -437,8 +437,8 @@ Campo que filtra una lista mientras escribes, con teclado y estado sin resultado
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Search } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { rows?: number }
 const repos = ['tienda-web', 'tienda-api', 'pagos', 'panel-interno', 'docs', 'infra', 'app-movil', 'analitica']
@@ -494,7 +494,7 @@ Ráfaga de confeti en canvas con gravedad, giro y desvanecimiento.
 import { useRef } from 'react'
 import { motion } from 'motion/react'
 import { PartyPopper } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { pieces?: number; power?: number }
 type Bit = { x: number; y: number; vx: number; vy: number; r: number; vr: number; w: number; h: number; c: string; life: number }
@@ -555,7 +555,7 @@ Comando con botón de copiar que confirma con un check y una etiqueta flotante.
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { holdMs?: number }
 const command = 'npx tacto add copy-field'
@@ -599,7 +599,7 @@ Número donde cada dígito rueda en su propia columna hasta el nuevo valor.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Minus, Plus } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { start?: number; step?: number }
 
@@ -651,7 +651,7 @@ Tabla cuyas filas se deslizan a su nueva posición al cambiar el orden.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUp } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { rows?: number }
 type Row = { model: string; calls: number; cost: number; ms: number }
@@ -707,8 +707,8 @@ Calendario mensual con meses que entran de lado y selección que viaja entre dí
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { travel?: number }
 const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
@@ -764,8 +764,8 @@ Diálogo modal con fondo desenfocado, foco atrapado y cierre con Escape.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { TriangleAlert } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { scale?: number; blur?: number }
 
@@ -825,7 +825,7 @@ Cambios del agente por archivo, con aceptar o rechazar cada bloque.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, RotateCcw, X } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { collapseMs?: number }
 const hunks = [
@@ -872,8 +872,8 @@ Anillo por segmentos que se dibuja al entrar y destaca el segmento bajo el curso
 ```tsx
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { thickness?: number; gap?: number }
 const parts = [{ name: 'Entrada', value: 46 }, { name: 'Salida', value: 31 }, { name: 'Caché', value: 15 }, { name: 'Herramientas', value: 8 }]
@@ -925,7 +925,7 @@ Rejilla de puntos en canvas que respira y se aparta del cursor.
 - Notas para el agente: El bucle se pausa fuera de pantalla. Lee los colores de las variables CSS, no los fijes.
 
 ```tsx
-import { useCanvas } from '../lib/canvas'
+import { useCanvas } from './lib/canvas'
 
 type Props = { gap?: number; reach?: number }
 
@@ -964,8 +964,8 @@ Hoja que sube desde abajo y se cierra arrastrando, con la velocidad del gesto.
 import { useState } from 'react'
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { GitBranch, Share2, Star } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { closeAt?: number }
 const actions = [{ Icon: Share2, text: 'Compartir sesión' }, { Icon: GitBranch, text: 'Crear rama' }, { Icon: Star, text: 'Guardar como favorita' }]
@@ -1014,8 +1014,8 @@ Menú contextual con atajos, entrada escalonada y acción destructiva separada.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Archive, Copy, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { stagger?: number }
 const items = [
@@ -1079,7 +1079,7 @@ Categoría: Entradas · Licencia: MIT
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, FileText, UploadCloud } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { uploadMs?: number }
 const samples = ['informe-q3.pdf', 'logs-agente.txt', 'captura.png', 'esquema.sql']
@@ -1136,8 +1136,8 @@ Deslizador sin perilla que engorda al tocarlo y se estira cuando arrastras más 
 import { useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Volume1, Volume2 } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { stretch?: number; initial?: number }
 
@@ -1208,8 +1208,8 @@ Estado vacío con ilustración que flota y que da paso a la lista al crear el pr
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FileText, Plus, Trash2 } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { float?: number; seconds?: number }
 
@@ -1264,8 +1264,8 @@ Copiar, valorar y regenerar bajo una respuesta, con motivos al votar en contra.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { lift?: number }
 const reasons = ['Incorrecta', 'Muy larga', 'No siguió la instrucción']
@@ -1315,7 +1315,7 @@ Categoría: Agentes · Licencia: MIT
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronRight, FileCode, Folder } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { indent?: number }
 type Node = { name: string; mark?: 'M' | 'N'; children?: Node[] }
@@ -1366,7 +1366,7 @@ Ondas horizontales en canvas que se curvan hacia el cursor.
 - Notas para el agente: No subas de 30 líneas: el costo crece con el ancho del lienzo.
 
 ```tsx
-import { useCanvas } from '../lib/canvas'
+import { useCanvas } from './lib/canvas'
 
 type Props = { lines?: number; amplitude?: number }
 
@@ -1404,7 +1404,7 @@ Medio círculo con arco, marcas y aguja que oscila hasta el valor.
 ```tsx
 import { useEffect } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
-import { useFeel } from '../lib/feel'
+import { useFeel } from './lib/feel'
 
 type Props = { value?: number; ticks?: number }
 const R = 70, C = Math.PI * R
@@ -1512,8 +1512,8 @@ Botón para acciones destructivas que se confirma manteniéndolo pulsado mientra
 import { useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Check, Trash2 } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { duration?: number; label?: string; doneLabel?: string }
 
@@ -1584,7 +1584,7 @@ Dial que se gira arrastrando en vertical, con marcas que se encienden.
 ```tsx
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { steps?: number; sweep?: number }
 
@@ -1624,8 +1624,8 @@ Cifra principal que cuenta hasta su valor, con variación y una minigráfica por
 import { useEffect, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { TrendingDown, TrendingUp } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { value?: number; delta?: number }
 const ranges = ['7 d', '30 d', '90 d']
@@ -1721,8 +1721,8 @@ Botón que se deja atraer por el cursor cuando está cerca.
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { strength?: number; reach?: number }
 
@@ -1796,8 +1796,8 @@ Lista desplegable de modelos con descripción, resaltado que viaja y teclado com
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Brain, Check, ChevronsUpDown, Gauge, Zap } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { rise?: number }
 const models = [
@@ -1864,8 +1864,8 @@ Paginación compacta con indicador que se desliza y puntos suspensivos.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { pages?: number }
 
@@ -1907,8 +1907,8 @@ Campo de contraseña con ojo, medidor de fuerza y reglas que se marcan al cumpli
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Eye, EyeOff } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { min?: number }
 const names = ['Muy débil', 'Débil', 'Aceptable', 'Fuerte', 'Muy fuerte']
@@ -1962,8 +1962,8 @@ Botón que pasa de reposo a trabajando y a terminado sin cambiar de lugar.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Rocket } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { workMs?: number; restMs?: number }
 type State = 'idle' | 'busy' | 'done'
@@ -2011,7 +2011,7 @@ Entrada de chat que crece con el texto, con selector de modelo, adjuntos y un bo
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUp, ChevronDown, Paperclip, Square, X } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { replyMs?: number; placeholder?: string }
 const models = ['Rápido', 'Equilibrado', 'Profundo']
@@ -2107,8 +2107,8 @@ Deslizador con dos extremos que no se cruzan, para elegir un intervalo.
 ```tsx
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { max?: number; gap?: number }
 
@@ -2159,7 +2159,7 @@ Barras horizontales que cambian de valor y se reordenan solas.
 ```tsx
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
+import { useFeel } from './lib/feel'
 
 type Props = { everyMs?: number; rows?: number }
 const names = ['agente-web', 'agente-api', 'revisor', 'migrador', 'documentador', 'probador']
@@ -2206,7 +2206,7 @@ Estrellas que se llenan escalonadas y describen la nota con una palabra.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Star } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { stars?: number; stagger?: number }
 const words = ['Sin calificar', 'Mala', 'Regular', 'Buena', 'Muy buena', 'Excelente']
@@ -2248,8 +2248,8 @@ Bloque "Pensando…" que muestra los pasos mientras llegan y se pliega solo al t
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Brain, ChevronDown } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { stepMs?: number }
 const thoughts = ['El error aparece solo con sesiones de más de una hora.', 'El token se renueva, pero el cliente guarda el anterior.', 'Falta invalidar la caché después de renovar.', 'Propongo limpiar la caché dentro de renovar().']
@@ -2301,8 +2301,8 @@ Navegación entre respuestas regeneradas, con contador y puntos.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { travel?: number }
 const versions = [
@@ -2345,7 +2345,7 @@ Línea que se revela carácter a carácter pasando por glifos aleatorios.
 
 ```tsx
 import { useEffect, useState } from 'react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { speed?: number; trail?: number }
 const lines = ['Desplegando a producción', 'Compilando 214 módulos', 'Todas las pruebas en verde']
@@ -2389,8 +2389,8 @@ Cierre oscuro con brillos que se mueven, campo de correo con validación y confi
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, Check } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { seconds?: number }
 
@@ -2438,7 +2438,7 @@ Mosaico de tres funciones con ilustraciones que se dibujan al entrar en pantalla
 ```tsx
 import { motion } from 'motion/react'
 import { GitBranch, ShieldCheck, Zap } from 'lucide-react'
-import { useFeel } from '../lib/feel'
+import { useFeel } from './lib/feel'
 
 type Props = { lift?: number }
 
@@ -2484,8 +2484,8 @@ Pie con columnas de enlaces y la marca en gran tamaño que reacciona al cursor.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { shift?: number }
 const cols = [
@@ -2533,8 +2533,8 @@ Portada completa con píldora, titular por palabras, acciones y cifras de respal
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowRight, Play } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { stagger?: number; rise?: number }
 
@@ -2604,7 +2604,7 @@ Cuatro cifras que cuentan desde cero al entrar en pantalla.
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView } from 'motion/react'
 import { RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { seconds?: number }
 const stats = [
@@ -2651,8 +2651,8 @@ Testimonios que rotan solos con barra de tiempo y se detienen al pasar el cursor
 ```tsx
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { everyMs?: number }
 const quotes = [
@@ -2739,8 +2739,8 @@ Barra lateral que se contrae a iconos, con indicador activo y contadores.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bot, FolderGit2, History, PanelLeft, Settings } from 'lucide-react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { wide?: number; narrow?: number }
 const links = [{ Icon: Bot, text: 'Agentes', n: 3 }, { Icon: FolderGit2, text: 'Repositorios' }, { Icon: History, text: 'Historial', n: 12 }, { Icon: Settings, text: 'Ajustes' }]
@@ -2782,7 +2782,7 @@ Marcador de carga con brillo que cede su lugar al contenido real sin salto de di
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { loadMs?: number; seconds?: number }
 
@@ -2830,8 +2830,8 @@ Pestañas con indicador que viaja entre opciones y contenido que entra desde el 
 ```tsx
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { travel?: number }
 const tabs = [
@@ -2890,7 +2890,7 @@ Lista que se reordena arrastrando desde el asa; la fila se levanta y las demás 
 import { useState } from 'react'
 import { Reorder, useDragControls } from 'motion/react'
 import { GripVertical } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { lift?: number }
 const initial = ['Escribir la migración', 'Actualizar el esquema', 'Correr las pruebas', 'Abrir el pull request']
@@ -2936,7 +2936,7 @@ Píldora con las fuentes apiladas que se abre en una lista numerada.
 ```tsx
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { overlap?: number }
 const sources = [
@@ -2984,7 +2984,7 @@ Titular donde cada letra sube con un resorte y un retraso escalonado.
 ```tsx
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { stagger?: number; rise?: number }
 const text = 'Cada letra llega a su tiempo'
@@ -3062,7 +3062,7 @@ Interruptor cuya perilla se ensancha al pulsarla y viaja al otro lado con un res
 ```tsx
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { squash?: number }
 const rows = ['Aprobar comandos automáticamente', 'Sonidos de interfaz', 'Reducir movimiento']
@@ -3111,7 +3111,7 @@ Asistente con riel de progreso y contenido que entra del lado hacia el que avanz
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { travel?: number }
 const steps = [
@@ -3166,7 +3166,7 @@ Respuesta que aparece palabra por palabra con desenfoque, precedida por un estad
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronRight, RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { wordsPerSecond?: number; thinkMs?: number }
 const answer = 'Revisé el flujo de pago y encontré la causa: la sesión expira antes de que el banco confirme. Subí el tiempo de espera a 90 segundos y agregué un reintento con respaldo. Las 86 pruebas pasan.'.split(' ')
@@ -3240,7 +3240,7 @@ Sugerencias que entran escalonadas; la elegida vuela a la caja de envío.
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { CornerDownLeft, X } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { stagger?: number }
 const ideas = ['Explica este error', 'Escribe las pruebas', 'Resume el pull request', 'Busca código duplicado', 'Mejora los nombres']
@@ -3284,7 +3284,7 @@ Campo que convierte lo escrito en etiquetas y se sacude si hay un duplicado.
 import { useState } from 'react'
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
 import { X } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { max?: number }
 
@@ -3330,7 +3330,7 @@ Ventana de terminal que escribe el comando y va soltando la salida línea a lín
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { typeMs?: number; lineMs?: number }
 const command = 'npm run pruebas'
@@ -3386,7 +3386,7 @@ Eventos que aparecen en orden mientras la línea que los une se dibuja.
 import { useState } from 'react'
 import { motion } from 'motion/react'
 import { Check, GitCommitHorizontal, GitPullRequest, Rocket, RotateCcw } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { stagger?: number }
 const events = [
@@ -3429,7 +3429,7 @@ Tarjeta donde el agente pide permiso antes de ejecutar un comando, con estados d
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, ShieldAlert, Terminal, X } from 'lucide-react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { runMs?: number; command?: string }
 type State = 'ask' | 'running' | 'done' | 'denied'
@@ -3487,7 +3487,7 @@ Tooltip con espera inicial que desaparece al pasar de un botón a otro.
 import { useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bold, Italic, Link2, Sparkles } from 'lucide-react'
-import { useFeel } from '../lib/feel'
+import { useFeel } from './lib/feel'
 
 type Props = { delayMs?: number; offset?: number }
 const tools = [
@@ -3535,8 +3535,8 @@ Burbuja de chat con tres puntos que se convierte en el mensaje al llegar.
 ```tsx
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
+import { useFeel } from './lib/feel'
+import { play } from './lib/sound'
 
 type Props = { bounce?: number; typeMs?: number }
 const replies = ['Listo, ya corrí las pruebas.', 'Encontré dos archivos sin usar.', 'Abrí el pull request.']
@@ -3577,7 +3577,7 @@ Avatar abstracto para agentes de voz con cuatro estados: en espera, escuchando, 
 ```tsx
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { play } from '../lib/sound'
+import { play } from './lib/sound'
 
 type Props = { hue?: number; size?: number }
 const states = ['En espera', 'Escuchando', 'Pensando', 'Hablando'] as const
@@ -3651,9 +3651,9 @@ export default function WordRotate({ holdMs = 1800, rise = 26 }: Props) {
 ## Medidor de contexto (context-meter)
 Categoría: Agentes · Licencia: MIT
 La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [context-meter.json](/r/context-meter.json)
-- Uso: `import { ContextMeter } from './src/vendor/bencho/context-meter/ContextMeter'`
+- Uso: `import { ContextMeter } from '@/components/tacto/context-meter/ContextMeter'`
 - Dependencias aparte de React: framer-motion
 
 ```tsx
@@ -3932,9 +3932,9 @@ export function ContextMeter({
 ## Generar imagen (generate)
 Categoría: Agentes · Licencia: MIT
 Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [generate.json](/r/generate.json)
-- Uso: `import { Generate } from './src/vendor/bencho/generate/Generate'`
+- Uso: `import { Generate } from '@/components/tacto/generate/Generate'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -4212,9 +4212,9 @@ export function Generate({
 ## Nota de voz (voice-note)
 Categoría: Agentes · Licencia: MIT
 Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [voice-note.json](/r/voice-note.json)
-- Uso: `import { VoiceNote } from './src/vendor/bencho/voice-note/VoiceNote'`
+- Uso: `import { VoiceNote } from '@/components/tacto/voice-note/VoiceNote'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -4638,9 +4638,9 @@ export function VoiceNote({
 ## Reproductor de pasos (step-player)
 Categoría: Agentes · Licencia: MIT
 Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [step-player.json](/r/step-player.json)
-- Uso: `import { StepPlayer } from './src/vendor/bencho/step-player/StepPlayer'`
+- Uso: `import { StepPlayer } from '@/components/tacto/step-player/StepPlayer'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -5183,9 +5183,9 @@ export function StepPlayer({
 ## Nodo de acción (action-node)
 Categoría: Agentes · Licencia: MIT
 Tarjeta de un paso de automatización con sus controles plegados en la esquina.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [action-node.json](/r/action-node.json)
-- Uso: `import { ActionNode } from './src/vendor/bencho/action-node/ActionNode'`
+- Uso: `import { ActionNode } from '@/components/tacto/action-node/ActionNode'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -5999,9 +5999,9 @@ export function ActionNode({
 ## Código de un solo uso (one-time-code)
 Categoría: Entradas · Licencia: MIT
 Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [one-time-code.json](/r/one-time-code.json)
-- Uso: `import { Otp } from './src/vendor/bencho/one-time-code/Otp'`
+- Uso: `import { Otp } from '@/components/tacto/one-time-code/Otp'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -6445,9 +6445,9 @@ export function Otp({
 ## Campo con etiqueta (label-input)
 Categoría: Entradas · Licencia: MIT
 Un campo cuya etiqueta sube al borde superior cuando recibe el foco.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [label-input.json](/r/label-input.json)
-- Uso: `import { LabelInput } from './src/vendor/bencho/label-input/LabelInput'`
+- Uso: `import { LabelInput } from '@/components/tacto/label-input/LabelInput'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -6642,9 +6642,9 @@ export function LabelInput({
 ## Deslizar para confirmar (slide-confirm)
 Categoría: Entradas · Licencia: MIT
 Empuja el tirador; pasada la marca, termina el recorrido por sí solo.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [slide-confirm.json](/r/slide-confirm.json)
-- Uso: `import { SlideConfirm } from './src/vendor/bencho/slide-confirm/SlideConfirm'`
+- Uso: `import { SlideConfirm } from '@/components/tacto/slide-confirm/SlideConfirm'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -7131,9 +7131,9 @@ export function SlideConfirm({
 ## Interruptor líquido (liq-toggle)
 Categoría: Entradas · Licencia: MIT
 Un interruptor cuya gota se estira mientras cruza la pista.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [liq-toggle.json](/r/liq-toggle.json)
-- Uso: `import { Toggle } from './src/vendor/bencho/liq-toggle/Toggle'`
+- Uso: `import { Toggle } from '@/components/tacto/liq-toggle/Toggle'`
 - Dependencias aparte de React: framer-motion
 
 ```tsx
@@ -7487,9 +7487,9 @@ export function Toggle({
 ## Deslizador con estela (wake-slider)
 Categoría: Entradas · Licencia: MIT
 Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [wake-slider.json](/r/wake-slider.json)
-- Uso: `import { WakeSlider } from './src/vendor/bencho/wake-slider/WakeSlider'`
+- Uso: `import { WakeSlider } from '@/components/tacto/wake-slider/WakeSlider'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -7676,9 +7676,9 @@ export function WakeSlider({
 ## Contador rodante (rolling-counter)
 Categoría: Entradas · Licencia: MIT
 Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [rolling-counter.json](/r/rolling-counter.json)
-- Uso: `import { Counter } from './src/vendor/bencho/rolling-counter/Counter'`
+- Uso: `import { Counter } from '@/components/tacto/rolling-counter/Counter'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -8046,9 +8046,9 @@ export function Counter({
 ## Regla de tiempo (time-scrubber)
 Categoría: Entradas · Licencia: MIT
 Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [time-scrubber.json](/r/time-scrubber.json)
-- Uso: `import { Scrub } from './src/vendor/bencho/time-scrubber/Scrub'`
+- Uso: `import { Scrub } from '@/components/tacto/time-scrubber/Scrub'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -8373,9 +8373,9 @@ export function Scrub({
 ## Selector magnético (magnet-select)
 Categoría: Entradas · Licencia: MIT
 Pulsa una opción y crece mientras empuja a las demás.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [magnet-select.json](/r/magnet-select.json)
-- Uso: `import { MagneticSelect } from './src/vendor/bencho/magnet-select/MagneticSelect'`
+- Uso: `import { MagneticSelect } from '@/components/tacto/magnet-select/MagneticSelect'`
 - Dependencias aparte de React: framer-motion
 
 ```tsx
@@ -8961,9 +8961,9 @@ export function MagneticSelect({
 ## Asignar personas (picker)
 Categoría: Entradas · Licencia: MIT
 Asigna personas desde una lista y sus caras se apilan en la píldora.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [picker.json](/r/picker.json)
-- Uso: `import { Picker } from './src/vendor/bencho/picker/Picker'`
+- Uso: `import { Picker } from '@/components/tacto/picker/Picker'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -9408,9 +9408,9 @@ export function Picker({
 ## Lista de tareas (checklist)
 Categoría: Entradas · Licencia: MIT
 Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [checklist.json](/r/checklist.json)
-- Uso: `import { Checklist } from './src/vendor/bencho/checklist/Checklist'`
+- Uso: `import { Checklist } from '@/components/tacto/checklist/Checklist'`
 - Dependencias aparte de React: framer-motion
 
 ```tsx
@@ -10222,9 +10222,9 @@ function Row({
 ## Firma (signature)
 Categoría: Entradas · Licencia: MIT
 Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [signature.json](/r/signature.json)
-- Uso: `import { Signature } from './src/vendor/bencho/signature/Signature'`
+- Uso: `import { Signature } from '@/components/tacto/signature/Signature'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -10540,9 +10540,9 @@ export function Signature({
 ## Proporción (aspect)
 Categoría: Entradas · Licencia: MIT
 Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [aspect.json](/r/aspect.json)
-- Uso: `import { Aspect } from './src/vendor/bencho/aspect/Aspect'`
+- Uso: `import { Aspect } from '@/components/tacto/aspect/Aspect'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -10757,9 +10757,9 @@ export function Aspect({
 ## Me gusta (like)
 Categoría: Respuesta · Licencia: MIT
 Pulsa el corazón y estalla mientras el contador sube un dígito.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [like.json](/r/like.json)
-- Uso: `import { Like } from './src/vendor/bencho/like/Like'`
+- Uso: `import { Like } from '@/components/tacto/like/Like'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -10946,9 +10946,9 @@ export function Like({
 ## Reacciones (emoji-reactions)
 Categoría: Respuesta · Licencia: MIT
 El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [emoji-reactions.json](/r/emoji-reactions.json)
-- Uso: `import { Reactions } from './src/vendor/bencho/emoji-reactions/Reactions'`
+- Uso: `import { Reactions } from '@/components/tacto/emoji-reactions/Reactions'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -11422,9 +11422,9 @@ export function Reactions({
 ## Pila de avisos (toast-stack)
 Categoría: Respuesta · Licencia: MIT
 Tres avisos apilados en el borde; al apuntarlos se separan en una lista.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [toast-stack.json](/r/toast-stack.json)
-- Uso: `import { ToastStack } from './src/vendor/bencho/toast-stack/ToastStack'`
+- Uso: `import { ToastStack } from '@/components/tacto/toast-stack/ToastStack'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -11611,9 +11611,9 @@ export function ToastStack({
 ## Tirar para actualizar (pull)
 Categoría: Respuesta · Licencia: MIT
 Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [pull.json](/r/pull.json)
-- Uso: `import { Balance } from './src/vendor/bencho/pull/Balance'`
+- Uso: `import { Balance } from '@/components/tacto/pull/Balance'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -12680,9 +12680,9 @@ export function Balance({
 ## Sala de voz (huddle)
 Categoría: Respuesta · Licencia: MIT
 Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [huddle.json](/r/huddle.json)
-- Uso: `import { Huddle } from './src/vendor/bencho/huddle/Huddle'`
+- Uso: `import { Huddle } from '@/components/tacto/huddle/Huddle'`
 - Dependencias aparte de React: @outpacelabs/avatars, @phosphor-icons/react, framer-motion
 
 ```tsx
@@ -12827,9 +12827,9 @@ export function Huddle() {
 ## Barra con lupa (dock)
 Categoría: Navegación · Licencia: MIT
 Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [dock.json](/r/dock.json)
-- Uso: `import { GlassDock } from './src/vendor/bencho/dock/GlassDock'`
+- Uso: `import { GlassDock } from '@/components/tacto/dock/GlassDock'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -13091,9 +13091,9 @@ function DockTip({ bar, at }: { bar: React.RefObject<HTMLElement | null>; at: nu
 ## Búsqueda desplegable (seek)
 Categoría: Navegación · Licencia: MIT
 Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [seek.json](/r/seek.json)
-- Uso: `import { Seek } from './src/vendor/bencho/seek/Seek'`
+- Uso: `import { Seek } from '@/components/tacto/seek/Seek'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -13617,9 +13617,9 @@ export function Seek({
 ## Menú de crear (liq-create)
 Categoría: Navegación · Licencia: MIT
 Pulsa la píldora y se extiende en el menú de creación.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [liq-create.json](/r/liq-create.json)
-- Uso: `import { Create } from './src/vendor/bencho/liq-create/Create'`
+- Uso: `import { Create } from '@/components/tacto/liq-create/Create'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -13934,9 +13934,9 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
 ## Reproduciendo ahora (sound)
 Categoría: Navegación · Licencia: MIT
 Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [sound.json](/r/sound.json)
-- Uso: `import { Sound } from './src/vendor/bencho/sound/Sound'`
+- Uso: `import { Sound } from '@/components/tacto/sound/Sound'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -14771,9 +14771,9 @@ export function Sound({
 ## Carrusel (carousel)
 Categoría: Navegación · Licencia: MIT
 Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [carousel.json](/r/carousel.json)
-- Uso: `import { Carousel } from './src/vendor/bencho/carousel/Carousel'`
+- Uso: `import { Carousel } from '@/components/tacto/carousel/Carousel'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -15530,9 +15530,9 @@ function Card({
 ## Barras apiladas (stacked-bars)
 Categoría: Datos · Licencia: MIT
 Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [stacked-bars.json](/r/stacked-bars.json)
-- Uso: `import { StackedBars } from './src/vendor/bencho/stacked-bars/StackedBars'`
+- Uso: `import { StackedBars } from '@/components/tacto/stacked-bars/StackedBars'`
 - Dependencias aparte de React: framer-motion
 
 ```tsx
@@ -15858,9 +15858,9 @@ export function StackedBars({
 ## Intercambio de activos (asset-swap)
 Categoría: Datos · Licencia: MIT
 Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [asset-swap.json](/r/asset-swap.json)
-- Uso: `import { Swap } from './src/vendor/bencho/asset-swap/Swap'`
+- Uso: `import { Swap } from '@/components/tacto/asset-swap/Swap'`
 - Dependencias aparte de React: framer-motion, lucide-react
 
 ```tsx
@@ -16245,9 +16245,9 @@ export function Swap({
 ## Torre de tareas (todo-tower)
 Categoría: Datos · Licencia: MIT
 Una lista de tareas apilada como ladrillos; quita una y el resto cae.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [todo-tower.json](/r/todo-tower.json)
-- Uso: `import { Tower } from './src/vendor/bencho/todo-tower/Tower'`
+- Uso: `import { Tower } from '@/components/tacto/todo-tower/Tower'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -17508,9 +17508,9 @@ export function Tower({
 ## Paleta (palette)
 Categoría: Datos · Licencia: MIT
 Un conjunto de colores que combinan; pulsa para una paleta nueva.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [palette.json](/r/palette.json)
-- Uso: `import { Palette } from './src/vendor/bencho/palette/Palette'`
+- Uso: `import { Palette } from '@/components/tacto/palette/Palette'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -18136,9 +18136,9 @@ export function Palette({
 ## Mapa de calor (heat-word)
 Categoría: Fondos · Licencia: MIT
 Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [heat-word.json](/r/heat-word.json)
-- Uso: `import { HeatWord } from './src/vendor/bencho/heat-word/HeatWord'`
+- Uso: `import { HeatWord } from '@/components/tacto/heat-word/HeatWord'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -18598,9 +18598,9 @@ export function HeatWord({
 ## Partículas (particles)
 Categoría: Fondos · Licencia: MIT
 Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [particles.json](/r/particles.json)
-- Uso: `import { Particles } from './src/vendor/bencho/particles/Particles'`
+- Uso: `import { Particles } from '@/components/tacto/particles/Particles'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -18902,9 +18902,9 @@ export function Particles({
 ## Estela ASCII (ascii-wake)
 Categoría: Fondos · Licencia: MIT
 Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [ascii-wake.json](/r/ascii-wake.json)
-- Uso: `import { AsciiWake } from './src/vendor/bencho/ascii-wake/AsciiWake'`
+- Uso: `import { AsciiWake } from '@/components/tacto/ascii-wake/AsciiWake'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -19297,9 +19297,9 @@ function hash(k: number, n: number) {
 ## Cambio de tarjetas (card-swap)
 Categoría: Efectos · Licencia: MIT
 Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [card-swap.json](/r/card-swap.json)
-- Uso: `import { CardSwap } from './src/vendor/bencho/card-swap/CardSwap'`
+- Uso: `import { CardSwap } from '@/components/tacto/card-swap/CardSwap'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -19471,9 +19471,9 @@ export function CardSwap({
 ## Comparar imágenes (image-compare)
 Categoría: Efectos · Licencia: MIT
 Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [image-compare.json](/r/image-compare.json)
-- Uso: `import { Compare } from './src/vendor/bencho/image-compare/Compare'`
+- Uso: `import { Compare } from '@/components/tacto/image-compare/Compare'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -19674,9 +19674,9 @@ export function Compare({
 ## Acordeón de imágenes (image-accordion)
 Categoría: Efectos · Licencia: MIT
 Apunta a una imagen y se abre mientras sus vecinas ceden espacio.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [image-accordion.json](/r/image-accordion.json)
-- Uso: `import { Accordion } from './src/vendor/bencho/image-accordion/Accordion'`
+- Uso: `import { Accordion } from '@/components/tacto/image-accordion/Accordion'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -20095,9 +20095,9 @@ export function Accordion({
 ## Tarjeta inclinable (tilt)
 Categoría: Efectos · Licencia: MIT
 Una tarjeta que se hunde bajo el cursor en vez de levantarse.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [tilt.json](/r/tilt.json)
-- Uso: `import { Tilt } from './src/vendor/bencho/tilt/Tilt'`
+- Uso: `import { Tilt } from '@/components/tacto/tilt/Tilt'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -20443,9 +20443,9 @@ export function Tilt({
 ## Burbuja de vidrio (glass-bubble)
 Categoría: Efectos · Licencia: MIT
 Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [glass-bubble.json](/r/glass-bubble.json)
-- Uso: `import { LiquidGlass } from './src/vendor/bencho/glass-bubble/LiquidGlass'`
+- Uso: `import { LiquidGlass } from '@/components/tacto/glass-bubble/LiquidGlass'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -20854,9 +20854,9 @@ export function LiquidGlass({
 ## Ojos que siguen (eye-tracker)
 Categoría: Efectos · Licencia: MIT
 Dos ojos sobre un cubo suave que siguen el cursor por el bloque.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [eye-tracker.json](/r/eye-tracker.json)
-- Uso: `import { Watcher } from './src/vendor/bencho/eye-tracker/Watcher'`
+- Uso: `import { Watcher } from '@/components/tacto/eye-tracker/Watcher'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -21382,9 +21382,9 @@ export function Watcher({
 ## Bola arrastrable (drag-ball)
 Categoría: Efectos · Licencia: MIT
 Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [drag-ball.json](/r/drag-ball.json)
-- Uso: `import { Ball } from './src/vendor/bencho/drag-ball/Ball'`
+- Uso: `import { Ball } from '@/components/tacto/drag-ball/Ball'`
 - Dependencias aparte de React: framer-motion, liquid-gooey
 
 ```tsx
@@ -21706,9 +21706,9 @@ export function Ball({
 ## Honda (slingshot)
 Categoría: Efectos · Licencia: MIT
 Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [slingshot.json](/r/slingshot.json)
-- Uso: `import { Slingshot } from './src/vendor/bencho/slingshot/Slingshot'`
+- Uso: `import { Slingshot } from '@/components/tacto/slingshot/Slingshot'`
 - Dependencias aparte de React: lucide-react
 
 ```tsx
@@ -22102,9 +22102,9 @@ export function Slingshot({
 ## Billete plegable (folding-bill)
 Categoría: Efectos · Licencia: MIT
 Un billete que puedes agarrar, arrastrar y doblar.
-- Origen: [Bencho](https://bencho.dev) · [MIT](/licencias.txt)
+- Licencia: [MIT](/licencias.txt)
 - Instalador con estilos y recursos: [folding-bill.json](/r/folding-bill.json)
-- Uso: `import { FoldingBill } from './src/vendor/bencho/folding-bill/FoldingBill'`
+- Uso: `import { FoldingBill } from '@/components/tacto/folding-bill/FoldingBill'`
 - Dependencias aparte de React: ninguna
 
 ```tsx
@@ -22680,5 +22680,418 @@ export function FoldingBill({
   }
 
   return <div ref={host} className="fbill" style={{ width: spec.fw, height: spec.fh }} />;
+}
+```
+
+## Isla dinámica (dynamic-island)
+Categoría: Agentes · Licencia: MIT
+Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y música.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [dynamic-island.json](/r/dynamic-island.json)
+- Uso: `import { DynamicIsland } from '@/components/tacto/dynamic-island/DynamicIsland'`
+- Dependencias aparte de React: lucide-react, motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import { Music2, Pause, Phone, PhoneOff, Play, Timer } from 'lucide-react'
+import './DynamicIsland.css'
+
+const modes = [['idle', 'Reposo'], ['call', 'Llamada'], ['timer', 'Temporizador'], ['music', 'Música']] as const
+type Mode = (typeof modes)[number][0]
+const size: Record<Mode, { w: number; h: number }> = { idle: { w: 132, h: 38 }, call: { w: 290, h: 64 }, timer: { w: 220, h: 56 }, music: { w: 330, h: 72 } }
+const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+
+export function DynamicIsland() {
+  const [mode, setMode] = useState<Mode>('music')
+  const [seconds, setSeconds] = useState(12)
+  const [playing, setPlaying] = useState(true)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (mode !== 'call' && mode !== 'timer') return
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000)
+    return () => clearInterval(id)
+  }, [mode])
+  const pick = (m: Mode) => { setMode(m); setSeconds(m === 'timer' ? 272 : 12) }
+  return (
+    <div className="cur-island">
+      <div className="cur-island-stage">
+        <motion.div className="cur-island-pill" animate={size[mode]} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }} data-mode={mode}>
+          <motion.div key={mode} className="cur-island-body" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : 0.22, delay: reduce ? 0 : 0.08 }}>
+            {mode === 'idle' && <span className="cur-island-dot" aria-hidden />}
+            {mode === 'call' && (<>
+              <img src="/crowd/four.jpg" alt="" width="36" height="36" className="cur-island-avatar" />
+              <span className="cur-island-text"><b>Ines</b><small>Llamada · {clock(seconds)}</small></span>
+              <button type="button" className="cur-island-end" aria-label="Colgar" onClick={() => pick('idle')}><PhoneOff size={15} aria-hidden /></button>
+            </>)}
+            {mode === 'timer' && (<>
+              <Timer size={18} aria-hidden className="cur-island-accent" />
+              <span className="cur-island-text"><b>{clock(seconds)}</b><small>Temporizador</small></span>
+            </>)}
+            {mode === 'music' && (<>
+              <img src="/lab/mount.jpg" alt="" width="44" height="44" className="cur-island-cover" />
+              <span className="cur-island-text"><b>Altos nevados</b><small>Álbum de montaña</small></span>
+              <span className="cur-island-eq" data-paused={!playing} aria-hidden><i /><i /><i /><i /></span>
+              <button type="button" className="cur-island-play" aria-label={playing ? 'Pausar' : 'Reproducir'} aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}</button>
+            </>)}
+          </motion.div>
+        </motion.div>
+      </div>
+      <div className="cur-island-modes" role="radiogroup" aria-label="Modo de la isla">
+        {modes.map(([m, label]) => (
+          <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => pick(m)}>
+            {m === 'call' && <Phone size={13} aria-hidden />}{m === 'timer' && <Timer size={13} aria-hidden />}{m === 'music' && <Music2 size={13} aria-hidden />}{label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+```
+
+## Desbloqueo Face ID (unlock-face-id)
+Categoría: Respuesta · Licencia: MIT
+Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un visto verde.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [unlock-face-id.json](/r/unlock-face-id.json)
+- Uso: `import { UnlockFaceId } from '@/components/tacto/unlock-face-id/UnlockFaceId'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import './UnlockFaceId.css'
+
+type State = 'idle' | 'scanning' | 'ok'
+const label: Record<State, string> = { idle: 'Toca para desbloquear con Face ID', scanning: 'Escaneando rostro…', ok: 'Identidad verificada' }
+
+export function UnlockFaceId() {
+  const [state, setState] = useState<State>('idle')
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const reduce = useReducedMotion()
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const scan = () => {
+    if (state !== 'idle') return
+    setState('scanning')
+    timer.current = setTimeout(() => setState('ok'), reduce ? 400 : 1700)
+  }
+  return (
+    <div className="cur-fid">
+      <button type="button" className="cur-fid-btn" data-state={state} onClick={scan} aria-label={state === 'ok' ? 'Identidad verificada' : 'Desbloquear con Face ID'} disabled={state === 'scanning'}>
+        <svg viewBox="0 0 100 100" width="104" height="104" aria-hidden>
+          <motion.g animate={{ opacity: state === 'ok' ? 0 : 1, scale: state === 'ok' ? 0.8 : 1 }} style={{ originX: '50px', originY: '50px' }} transition={{ duration: 0.25 }}>
+            <path d="M24 38V26a2 2 0 0 1 2-2h12M62 24h12a2 2 0 0 1 2 2v12M76 62v12a2 2 0 0 1-2 2H62M38 76H26a2 2 0 0 1-2-2V62" className="cur-fid-frame" />
+            <path d="M39 42v6M61 42v6M50 42v10a3 3 0 0 1-3 3M40 63q10 8 20 0" className="cur-fid-face" />
+          </motion.g>
+          <motion.path d="M30 52l14 14 28-30" className="cur-fid-check" initial={false} animate={{ pathLength: state === 'ok' ? 1 : 0, opacity: state === 'ok' ? 1 : 0 }} transition={{ duration: 0.4, delay: state === 'ok' ? 0.1 : 0 }} />
+          {state === 'scanning' && <motion.circle cx="50" cy="50" r="46" className="cur-fid-arc" strokeDasharray="70 220" animate={{ rotate: 360 }} style={{ originX: '50px', originY: '50px' }} transition={{ duration: 0.9, ease: 'linear', repeat: Infinity }} />}
+        </svg>
+      </button>
+      <p className="cur-fid-label" role="status">{label[state]}</p>
+      {state === 'ok' && <button type="button" className="cur-fid-reset" onClick={() => setState('idle')}>Repetir</button>}
+    </div>
+  )
+}
+```
+
+## Cartera de tarjetas (wallet-card)
+Categoría: Datos · Licencia: MIT
+Tres tarjetas apiladas; elige una y pasa al frente con un resorte.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [wallet-card.json](/r/wallet-card.json)
+- Uso: `import { WalletCard } from '@/components/tacto/wallet-card/WalletCard'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import './WalletCard.css'
+
+const cards = [
+  { id: 'obsidiana', name: 'Obsidiana', number: '•••• 4821', holder: 'Ines Vidal', tone: 'obsidian' },
+  { id: 'zafiro', name: 'Zafiro', number: '•••• 9034', holder: 'Ines Vidal', tone: 'sapphire' },
+  { id: 'titanio', name: 'Titanio', number: '•••• 1176', holder: 'Ines Vidal', tone: 'titanium' },
+] as const
+
+export function WalletCard() {
+  const [order, setOrder] = useState<string[]>(cards.map((c) => c.id))
+  const reduce = useReducedMotion()
+  const front = order[order.length - 1]
+  const bring = (id: string) => setOrder((o) => [...o.filter((x) => x !== id), id])
+  return (
+    <div className="cur-wallet" role="group" aria-label="Tarjetas de la cartera">
+      {cards.map((c) => {
+        const depth = order.length - 1 - order.indexOf(c.id)
+        return (
+          <motion.button
+            key={c.id} type="button" className="cur-wallet-card" data-tone={c.tone} aria-pressed={front === c.id}
+            onClick={() => bring(c.id)}
+            animate={{ y: depth * -42, scale: 1 - depth * 0.04, zIndex: 10 - depth }}
+            transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+          >
+            <span className="cur-wallet-top"><b>{c.name}</b><i aria-hidden /></span>
+            <span className="cur-wallet-chip" aria-hidden />
+            <span className="cur-wallet-bottom"><span>{c.number}</span><small>{c.holder}</small></span>
+          </motion.button>
+        )
+      })}
+    </div>
+  )
+}
+```
+
+## Tarjeta holográfica (holographic-foil)
+Categoría: Efectos · Licencia: MIT
+Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [holographic-foil.json](/r/holographic-foil.json)
+- Uso: `import { HolographicFoil } from '@/components/tacto/holographic-foil/HolographicFoil'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useRef, useState, type PointerEvent } from 'react'
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
+import './HolographicFoil.css'
+
+export function HolographicFoil() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const [active, setActive] = useState(false)
+  const px = useMotionValue(0.5)
+  const py = useMotionValue(0.5)
+  const sx = useSpring(px, { stiffness: 200, damping: 24 })
+  const sy = useSpring(py, { stiffness: 200, damping: 24 })
+  const rotateY = useTransform(sx, [0, 1], [-13, 13])
+  const rotateX = useTransform(sy, [0, 1], [11, -11])
+  const gx = useTransform(sx, (v) => `${v * 100}%`)
+  const gy = useTransform(sy, (v) => `${v * 100}%`)
+  const shift = useTransform(sx, [0, 1], [-30, 30])
+  const foil = useMotionTemplate`linear-gradient(115deg, transparent calc(30% + ${shift}%), rgb(120 200 255 / 0.65) calc(42% + ${shift}%), rgb(255 255 255 / 0.9) calc(50% + ${shift}%), rgb(255 150 220 / 0.6) calc(58% + ${shift}%), transparent calc(70% + ${shift}%))`
+  const spot = useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, rgb(255 255 255 / 0.6), transparent 42%)`
+  const move = (e: PointerEvent) => {
+    if (reduce) return
+    const r = ref.current?.getBoundingClientRect()
+    if (!r) return
+    px.set((e.clientX - r.left) / r.width)
+    py.set((e.clientY - r.top) / r.height)
+    setActive(true)
+  }
+  const leave = () => { px.set(0.5); py.set(0.5); setActive(false) }
+  return (
+    <div className="cur-foil-scene" onPointerMove={move} onPointerLeave={leave}>
+      <motion.div ref={ref} className="cur-foil" role="img" aria-label="Tarjeta de colección con foil iridiscente que sigue al puntero" style={{ rotateX, rotateY }}>
+        <img src="/lab/mount.jpg" alt="" className="cur-foil-photo" width="230" height="310" />
+        <motion.span className="cur-foil-sheen" style={{ backgroundImage: foil }} animate={{ opacity: active ? 0.48 : 0.22 }} transition={{ duration: 0.3 }} aria-hidden />
+        <motion.span className="cur-foil-spot" style={{ backgroundImage: spot }} animate={{ opacity: active ? 0.4 : 0 }} transition={{ duration: 0.3 }} aria-hidden />
+        <span className="cur-foil-meta"><small>EDICIÓN 01 / ALPES</small></span>
+      </motion.div>
+    </div>
+  )
+}
+```
+
+## Orbe fluido IA (siri-orb)
+Categoría: Agentes · Licencia: MIT
+Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [siri-orb.json](/r/siri-orb.json)
+- Uso: `import { SiriOrb } from '@/components/tacto/siri-orb/SiriOrb'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import './SiriOrb.css'
+
+const modes = [['idle', 'Reposo'], ['listening', 'Escuchando'], ['thinking', 'Pensando']] as const
+type Mode = (typeof modes)[number][0]
+const tune: Record<Mode, { spin: number; scale: number; glow: number }> = { idle: { spin: 24, scale: 1, glow: 0.4 }, listening: { spin: 10, scale: 1.08, glow: 0.75 }, thinking: { spin: 3.6, scale: 0.97, glow: 1 } }
+
+export function SiriOrb() {
+  const [mode, setMode] = useState<Mode>('idle')
+  const reduce = useReducedMotion()
+  const t = tune[mode]
+  const spin = (_k: number, dir: 1 | -1) => (reduce ? undefined : { rotate: 360 * dir })
+  const loop = (k: number) => ({ duration: t.spin * k, ease: 'linear' as const, repeat: Infinity })
+  return (
+    <div className="cur-orb">
+      <motion.div className="cur-orb-wrap" animate={{ scale: t.scale }} transition={{ type: 'spring', stiffness: 160, damping: 18 }} role="img" aria-label={`Orbe de IA: ${modes.find(([m]) => m === mode)?.[1]}`}>
+        <motion.span className="cur-orb-glow" animate={{ opacity: t.glow }} transition={{ duration: 0.5 }} aria-hidden />
+        <span className="cur-orb-sphere" aria-hidden>
+          <motion.span className="cur-orb-lobes" animate={spin(1, 1)} transition={loop(1)}>
+            <i className="l1" /><i className="l2" /><i className="l3" /><i className="l4" />
+          </motion.span>
+          <motion.span className="cur-orb-lobes inner" animate={spin(1.7, -1)} transition={loop(1.7)}>
+            <i className="l1" /><i className="l3" />
+          </motion.span>
+          <span className="cur-orb-sheen" />
+        </span>
+      </motion.div>
+      <div className="cur-orb-modes" role="radiogroup" aria-label="Estado del orbe">
+        {modes.map(([m, label]) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{label}</button>)}
+      </div>
+    </div>
+  )
+}
+```
+
+## Comentario contextual (figma-comment)
+Categoría: Agentes · Licencia: MIT
+Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [figma-comment.json](/r/figma-comment.json)
+- Uso: `import { FigmaComment } from '@/components/tacto/figma-comment/FigmaComment'`
+- Dependencias aparte de React: lucide-react, motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { SendHorizontal } from 'lucide-react'
+import './FigmaComment.css'
+
+type Message = { who: string; text: string; time: string }
+
+export function FigmaComment() {
+  const [open, setOpen] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [thread, setThread] = useState<Message[]>([{ who: 'Tom', text: 'Ajusta el espaciado de este bloque antes de publicar.', time: 'hace 2 min' }])
+  const root = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    if (!open) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const down = (e: PointerEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(false) }
+    window.addEventListener('keydown', key)
+    window.addEventListener('pointerdown', down)
+    return () => { window.removeEventListener('keydown', key); window.removeEventListener('pointerdown', down) }
+  }, [open])
+  const send = (e: FormEvent) => {
+    e.preventDefault()
+    const text = draft.trim()
+    if (!text) return
+    setThread((t) => [...t, { who: 'Tú', text, time: 'ahora' }])
+    setDraft('')
+  }
+  return (
+    <div className="cur-fc" ref={root}>
+      <div className="cur-fc-canvas" aria-hidden><span /><span /><span /></div>
+      <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }} data-open={open}>
+        <button type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Cerrar comentarios' : `Abrir comentarios (${thread.length})`} onClick={() => setOpen(!open)}>
+          <img src="/crowd/one.jpg" alt="" width="34" height="34" />
+        </button>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div id={id} className="cur-fc-card" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92 }} transition={{ duration: reduce ? 0 : 0.18 }}>
+              <ul>{thread.map((m, i) => <li key={i}><b>{m.who}</b><small>{m.time}</small><p>{m.text}</p></li>)}</ul>
+              <form onSubmit={send}>
+                <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Responder…" aria-label="Escribe una respuesta" maxLength={140} />
+                <button type="submit" aria-label="Enviar respuesta" disabled={!draft.trim()}><SendHorizontal size={15} aria-hidden /></button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  )
+}
+```
+
+## Tarifa animada (price-flow)
+Categoría: Datos · Licencia: MIT
+Interruptor mensual y anual con dígitos que ruedan en vertical.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [price-flow.json](/r/price-flow.json)
+- Uso: `import { PriceFlow } from '@/components/tacto/price-flow/PriceFlow'`
+- Dependencias aparte de React: motion
+
+```tsx
+// Adaptado de SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import './PriceFlow.css'
+
+function Digit({ value, direction }: { value: string; direction: number }) {
+  const reduce = useReducedMotion()
+  return (
+    <span className="cur-pf-digit" aria-hidden>
+      <AnimatePresence initial={false}>
+        <motion.span key={value} initial={{ y: reduce ? 0 : direction * 100 + '%', opacity: reduce ? 0 : 1 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: reduce ? 0 : direction * -100 + '%', opacity: reduce ? 0 : 1, position: 'absolute' }} transition={{ type: 'spring', stiffness: 360, damping: 32 }}>{value}</motion.span>
+      </AnimatePresence>
+    </span>
+  )
+}
+
+export function PriceFlow() {
+  const [yearly, setYearly] = useState(false)
+  const [dir, setDir] = useState(1)
+  const price = yearly ? 24 : 29
+  const text = String(price).padStart(2, '0')
+  const toggle = () => { setDir(yearly ? 1 : -1); setYearly(!yearly) }
+  return (
+    <div className="cur-pf">
+      <div className="cur-pf-switch">
+        <span data-on={!yearly}>Mensual</span>
+        <button type="button" role="switch" aria-checked={yearly} aria-label="Facturación anual" onClick={toggle}><i /></button>
+        <span data-on={yearly}>Anual</span>
+      </div>
+      <p className="cur-pf-price" aria-live="polite"><span className="cur-pf-cur" aria-hidden>$</span><Digit value={text[0]} direction={dir} /><Digit value={text[1]} direction={dir} /><small>/mes</small><span className="cur-pf-sr">{`${price} dólares al mes`}</span></p>
+      <span className="cur-pf-badge" data-show={yearly}>Ahorras 17 %</span>
+    </div>
+  )
+}
+```
+
+## Barra elástica (toolbar-dynamic)
+Categoría: Navegación · Licencia: MIT
+Barra flotante que se ensancha en un campo de búsqueda con un resorte y se pliega de nuevo.
+- Licencia: [MIT](/licencias.txt)
+- Instalador con estilos y recursos: [toolbar-dynamic.json](/r/toolbar-dynamic.json)
+- Uso: `import { ToolbarDynamic } from '@/components/tacto/toolbar-dynamic/ToolbarDynamic'`
+- Dependencias aparte de React: lucide-react, motion
+
+```tsx
+// Adaptado de Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import { MessageCircle, Search, Settings, User } from 'lucide-react'
+import './ToolbarDynamic.css'
+
+const items = [[User, 'Usuario'], [MessageCircle, 'Mensajes'], [Search, 'Buscar'], [Settings, 'Ajustes']] as const
+
+export function ToolbarDynamic() {
+  const [active, setActive] = useState<string | null>(null)
+  const input = useRef<HTMLInputElement>(null)
+  const reduce = useReducedMotion()
+  const searching = active === 'Buscar'
+  useEffect(() => { if (searching) input.current?.focus() }, [searching])
+  return (
+    <div className="cur-tb" role="toolbar" aria-label="Barra de herramientas" onKeyDown={(e) => { if (e.key === 'Escape') setActive(null) }}>
+      <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+        {items.map(([Icon, label]) => {
+          if (label === 'Buscar' && searching) {
+            return (
+              <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}>
+                <Search size={17} aria-hidden />
+                <input ref={input} placeholder="Buscar…" aria-label="Buscar" onBlur={() => setActive(null)} />
+              </motion.label>
+            )
+          }
+          return (
+            <motion.button key={label} type="button" layout className="cur-tb-btn" aria-label={label} aria-pressed={active === label} onClick={() => setActive(active === label ? null : label)}>
+              <Icon size={18} aria-hidden />
+            </motion.button>
+          )
+        })}
+      </motion.div>
+      <p className="cur-tb-note" role="status">{active && !searching ? `${active} activo` : 'Pulsa Buscar para expandir'}</p>
+    </div>
+  )
 }
 ```

@@ -67,7 +67,6 @@ export default function Lab() {
   const [runs, setRuns] = useState<Record<string, number>>({})
   const [picking, setPicking] = useState(false)
   const [query, setQuery] = useState('')
-  const [pickOrigin, setPickOrigin] = useState<'todos' | 'tacto' | 'bencho'>('todos')
   const [tab, setTab] = useState<Tab>('install')
   const [copied, setCopied] = useState(false)
   const [deps, setDeps] = useState<Record<string, string[]>>({})
@@ -108,7 +107,6 @@ export default function Lab() {
 
   const active = slugs.map((s) => bySlug(s)).filter((b): b is Block => !!b)
   const columns = Number(cols)
-  const ownCount = active.filter((b) => !b.dir).length
   const packages = [...new Set(active.flatMap((b) => deps[b.slug] ?? (b.dir ? ['motion'] : ['motion', 'lucide-react'])))].sort()
   const install = active.length ? `npx shadcn@latest add ${active.map((b) => `${origin()}/r/${b.slug}.json`).join(' ')}` : '# Añade bloques al lienzo para generar el comando.'
   const springNote = `{ stiffness: ${Math.round(springConfig.stiffness)}, damping: ${Math.round(springConfig.damping)}, mass: ${+springConfig.mass.toFixed(1)} }`
@@ -119,7 +117,7 @@ export default function Lab() {
     'Instalación:', '```bash', install, '```', '',
     `Bloques (${active.length}):`,
     ...active.flatMap((b, i) => [
-      `${i + 1}. ${b.name} (${b.slug}) · ${b.origin ?? 'Tacto'} · MIT`,
+      `${i + 1}. ${b.name} (${b.slug}) · MIT`,
       `   - Qué es: ${b.desc}`,
       ...([['Cuándo usarlo', b.use], ['Cuándo no', b.avoid], ['Accesibilidad', b.a11y], ['Notas para el agente', b.ai]] as const).filter(([, v]) => v).map(([k, v]) => `   - ${k}: ${v}`),
     ]), '',
@@ -128,7 +126,7 @@ export default function Lab() {
   const exportText = { install, jsx: jsxFor(active, columns, wide, springConfig, !!customSpring), tokens: tokenCss, agent }[tab]
   const exportName = { install: 'Terminal', jsx: 'TactoComposition.tsx', tokens: 'tacto-tokens.css', agent: 'contexto-agente.md' }[tab]
 
-  const results = blocks.filter((b) => (pickOrigin === 'todos' || (pickOrigin === 'bencho') === !!b.origin) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(fold(query.trim())))
+  const results = blocks.filter((b) => fold(`${b.name} ${b.desc} ${b.slug} ${b.category} tacto`).includes(fold(query.trim())))
   const move = (i: number, d: number) => {
     const next = [...slugs]
     const j = i + d
@@ -175,8 +173,7 @@ export default function Lab() {
       {picking && (
         <div id="lab-picker" className="lab-picker" role="dialog" aria-label="Añadir bloque" onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closePicker() } }}>
           <div className="lab-picker-bar">
-            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 116 bloques…" aria-label="Buscar bloque para añadir" />
-            <Segmented label="Origen" id="lab-origin" value={pickOrigin} options={[['todos', 'Todos'], ['tacto', 'Tacto'], ['bencho', 'Bencho']] as const} onChange={setPickOrigin} />
+            <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar entre los 124 bloques…" aria-label="Buscar bloque para añadir" />
             <button type="button" className="tool" aria-label="Cerrar selector" onClick={closePicker}><X size={16} aria-hidden /></button>
           </div>
           <p className="lab-picker-note" aria-live="polite">{results.length} bloques{slugs.length >= MAX ? ` · límite de ${MAX} alcanzado` : ` · ${slugs.length} de ${MAX} en el lienzo`}</p>
@@ -187,7 +184,7 @@ export default function Lab() {
                 <li key={b.slug}>
                   <span className="lab-pick-name">{b.name}</span>
                   <span className="tag">{b.category}</span>
-                  <span className="card-origin" data-origin={b.origin ? 'bencho' : 'tacto'}>{b.origin ?? 'Tacto'}</span>
+                  <span className="card-origin" data-origin="tacto">MIT</span>
                   <button type="button" className="card-lab" aria-pressed={on} disabled={!on && slugs.length >= MAX} aria-label={on ? `Quitar ${b.name} del lienzo` : `Añadir ${b.name} al lienzo`} onClick={() => toggle(b)}>
                     {on ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}<span>{on ? 'En Lab' : 'Añadir'}</span>
                   </button>
@@ -256,7 +253,7 @@ export default function Lab() {
           </section>
           <section>
             <h2>Resumen de composición</h2>
-            <p className="lab-summary">{active.length} bloque{active.length === 1 ? '' : 's'}: {ownCount} de Tacto y {active.length - ownCount} de Bencho (MIT).</p>
+            <p className="lab-summary">{active.length} bloque{active.length === 1 ? '' : 's'} (MIT).</p>
             <p className="lab-summary-label">Paquetes necesarios</p>
             <ul className="spec-links">{packages.length ? packages.map((p) => <li key={p}><code>{p}</code></li>) : <li><code>ninguno</code></li>}</ul>
           </section>

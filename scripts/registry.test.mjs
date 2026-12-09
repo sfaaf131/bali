@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { posix } from 'node:path'
 import { test } from 'node:test'
 
@@ -10,7 +10,7 @@ const { items } = registry('registry')
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
-  assert.equal(slugs.length, 116)
+  assert.equal(slugs.length, 124)
   assert.equal(new Set(slugs).size, slugs.length)
   for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']) {
     assert.ok(!slugs.includes(slug))
@@ -22,7 +22,8 @@ test('registry and agent indexes publish the same catalog without retired or dup
 })
 
 test('Bencho bundles ship the correct component, CSS imports, packages, and MIT notice', () => {
-  const bencho = items.filter(({ meta }) => meta?.origin === 'Bencho')
+  const vendored = new Set(readdirSync('src/vendor/bencho', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name))
+  const bencho = items.filter(({ name }) => vendored.has(name))
   assert.equal(bencho.length, 43)
   for (const slug of ['context-meter', 'dock', 'slide-confirm', 'toast-stack', 'checklist']) {
     assert.ok(bencho.some(({ name }) => name === slug))
@@ -31,9 +32,10 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
     const item = registry(name)
     const files = new Map(item.files.map(({ target, content }) => [target, content]))
     const [component] = files.keys()
-    assert.ok(component.startsWith(`src/vendor/bencho/${name}/`))
-    assert.equal(files.get('src/vendor/bencho/LICENSE'), read('src/vendor/bencho/LICENSE'))
-    assert.equal(files.get('src/vendor/bencho/bencho-tokens.css'), read('src/vendor/bencho/bencho-tokens.css'))
+    assert.ok(component.startsWith(`components/tacto/${name}/`), component)
+    assert.equal(files.get('components/tacto/LICENSES.txt'), read('public/licencias.txt'))
+    assert.equal(files.get('components/tacto/tokens.css'), read('src/vendor/bencho/bencho-tokens.css').replaceAll('bencho-tokens.css', 'tokens.css'))
+    assert.ok(![...files.keys()].some((t) => /vendor|bencho/i.test(t)), name)
     const code = files.get(component)
     assert.doesNotMatch(code, /["']\/(blocks|crowd|lab)\/[^"']+\.jpg/)
     for (const [, css] of code.matchAll(/^import "(\.{1,2}\/[^"]+\.css)"/gm)) {
@@ -43,6 +45,20 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
     assert.deepEqual(item.dependencies, [...new Set(packageNames)].sort())
   }
   assert.match(registry('image-compare').files[0].content, /data:image\/jpeg;base64,/)
+})
+
+test('curated MIT blocks ship self-contained with a unified target and the license', () => {
+  const slugs = ['dynamic-island', 'unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic']
+  for (const slug of slugs) {
+    const item = registry(slug)
+    const targets = item.files.map(({ target }) => target)
+    assert.ok(targets[0].startsWith(`components/tacto/${slug}/`), slug)
+    assert.ok(targets.includes('components/tacto/LICENSES.txt'), slug)
+    assert.ok(item.files.some(({ target }) => target.endsWith('.css')), slug)
+    assert.doesNotMatch(item.files[0].content, /(?:src|href)=["']https?:/)
+    assert.match(item.files[0].content, /\(MIT\)/)
+  }
+  assert.match(read('public/licencias.txt'), /Eduardo Calvo/)
 })
 
 test('own blocks include the core and do not depend on localhost or another origin', () => {
@@ -60,7 +76,7 @@ test('own blocks include the core and do not depend on localhost or another orig
 
 test('every registry item is valid, self-contained and free of local URLs', () => {
   const names = ['core', ...items.map(({ name }) => name)]
-  assert.equal(names.length, 117)
+  assert.equal(names.length, 125)
   for (const name of names) {
     const item = registry(name)
     assert.equal(item.$schema, 'https://ui.shadcn.com/schema/registry-item.json', name)
@@ -127,10 +143,10 @@ test('MIT and font licenses ship with the site', () => {
 test('catalog.json is a structured manifest of the whole registry', () => {
   const catalog = registry('catalog')
   assert.equal(catalog.name, 'tacto')
-  assert.equal(catalog.total, 116)
+  assert.equal(catalog.total, 124)
   assert.equal(catalog.items.length, catalog.total)
   assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
-  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Bencho', slug)
+  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'dynamic-island']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)
   for (const slug of ['prompt-box']) {
     const item = catalog.items.find((i) => i.slug === slug)
     assert.ok(item, slug)

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guía para agentes de código que usan o modifican Tacto 2.0: 116 bloques React (73 propios y 43 de Bencho, MIT).
+Guía para agentes de código que usan o modifican Tacto 2.0: 124 bloques React (MIT).
 
 ## Descubrimiento
 
@@ -21,7 +21,7 @@ npx shadcn@latest add <origen>/r/<slug>.json
 ```
 
 - Los bloques propios de Tacto comparten un núcleo. Envuelve la aplicación una sola vez en `<FeelProvider>` (`src/lib/feel.tsx`) e importa `src/blocks/blocks.css`.
-- Los bloques de Bencho (MIT) son autocontenidos. Conserva `src/vendor/bencho/LICENSE` junto al código.
+- Los bloques instalados en `components/tacto/<bloque>/` (MIT) son autocontenidos. Conserva `components/tacto/LICENSES.txt` junto al código.
 
 ## Restricciones de movimiento, sonido y estilo
 

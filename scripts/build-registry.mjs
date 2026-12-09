@@ -6,7 +6,8 @@ import { DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8')
-const file = (path, content = read(path)) => ({ path, type: 'registry:file', target: path, content })
+const file = (path, content = read(path), target = path) => ({ path, type: 'registry:file', target, content })
+const tacto = (path) => posix.join('components/tacto', path)
 const deployment = (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) || process.env.VERCEL_URL
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
 const publicSite = base || 'https://bali-six-ebon.vercel.app'
@@ -16,7 +17,7 @@ const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[
 const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
 const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort()
 
-const coreFiles = ['src/lib/feel.tsx', 'src/lib/sound.ts', 'src/lib/canvas.ts', 'src/blocks/blocks.css'].map((path) => file(path))
+const coreFiles = [['src/lib/feel.tsx', 'lib/feel.tsx'], ['src/lib/sound.ts', 'lib/sound.ts'], ['src/lib/canvas.ts', 'lib/canvas.ts'], ['src/blocks/blocks.css', 'blocks.css']].map(([path, target]) => file(path, read(path), tacto(target)))
 write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: núcleo',
   description: 'Resorte global, sonidos sintetizados y estilos base de los bloques.',
@@ -47,11 +48,13 @@ for (const f of readdirSync('src/blocks').filter((f) => f.endsWith('.tsx'))) {
   const flagship = /flagship: true/.test(m[0])
   const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
   const info = { category: meta('category'), tier: meta('tier'), motion: meta('motion'), a11y: meta('a11y'), ai: meta('ai'), use: meta('use'), avoid: meta('avoid') }
-  const own = file(`src/blocks/${f}`)
+  const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
   if (!replaced.has(slug)) items.push({ name: slug, type: 'registry:block', title, description, ...info, flagship, controls, sounds, dependencies, code: own.content })
 }
-const license = file(`${vendor}/LICENSE`)
+const license = file('public/licencias.txt', read('public/licencias.txt'), tacto('LICENSES.txt'))
+const targetOf = (path, root) => tacto(posix.relative(root, path).replace('bencho-tokens.css', 'tokens.css'))
+const retarget = (code) => code.replaceAll('bencho-tokens.css', 'tokens.css')
 for (const [, slug, component, exportName, title, category, description] of vendorRows) {
   const path = `${vendor}/${slug}/${component}.tsx`
   const code = read(path)
@@ -59,13 +62,25 @@ for (const [, slug, component, exportName, title, category, description] of vend
   const dependencies = dependenciesOf([code])
   const styles = imports.filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => {
     const target = posix.join(posix.dirname(path), name)
-    return file(target)
+    return file(target, retarget(read(target)), targetOf(target, vendor))
   })
   const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) =>
     `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
-  const meta = { origin: 'Bencho', license: 'MIT' }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode), ...styles, license], meta })
+  const meta = { license: 'MIT', author: 'Tacto' }
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', flagship: false, code, path, exportName, dependencies, meta })
+}
+const curatedRows = [...read('src/blocks/curated.ts').matchAll(/^\s*\['([^']+)', '([^']+)', '([^']+)', '([^']+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)'\],$/gm)]
+for (const [, slug, component, title, category, description, motion, a11y, use, avoid] of curatedRows) {
+  const dir = `src/blocks/curated/${slug}`
+  const path = `${dir}/${component}.tsx`
+  const code = read(path)
+  const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) => `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
+  const dependencies = dependenciesOf([code])
+  const styles = importNames(code).filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => file(posix.join(dir, name), read(posix.join(dir, name)), targetOf(posix.join(dir, name), 'src/blocks/curated')))
+  const meta = { license: 'MIT', author: 'Tacto' }
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, license], meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'gratis', flagship: false, exportName: component, motion, a11y, use, avoid, ai: 'Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema.', code, path, dependencies, meta })
 }
 writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
 
@@ -73,7 +88,7 @@ writeFileSync(`${out}/catalog.json`, JSON.stringify({
   name: 'tacto', version: '2.0.0-rc.1', homepage: publicSite, total: items.length,
   items: items.map((i) => ({
     slug: i.name, name: i.title, description: i.description, category: i.category,
-    origin: i.meta ? 'Bencho' : 'Tacto', license: 'MIT', flagship: i.flagship,
+    origin: 'Tacto', license: 'MIT', flagship: i.flagship,
     registryUrl: `${publicSite}/r/${i.name}.json`, pageUrl: `${publicSite}/b/${i.name}`, dependencies: i.dependencies,
     ...(i.controls ? { controls: i.controls, sounds: i.sounds } : {}),
     ...Object.fromEntries(['use', 'avoid', 'motion', 'a11y', 'ai'].filter((k) => i[k]).map((k) => [k, i[k]])),
@@ -96,12 +111,12 @@ writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipe
 
 const head = `# Tacto
 
-> Bloques React interactivos: bloques propios de Tacto y 43 bloques de Bencho bajo licencia MIT.
+> Biblioteca de bloques React interactivos bajo licencia MIT. Los avisos de licencia de terceros están en /licencias.txt.
 
 ## Instalación
 - Con el registro: \`npx shadcn@latest add ${base || '<origen del sitio>'}/r/<bloque>.json\`. Cada instalador incluye sus archivos compartidos.
 - Bloques propios: importa \`src/blocks/blocks.css\` y envuelve la app en \`<FeelProvider>\` de \`src/lib/feel.tsx\`. Sus estilos usan variables CSS de Tacto y clases con prefijo \`tb-\`.
-- Bloques de Bencho: el instalador incluye las dependencias, los estilos, el aviso MIT y las imágenes de ejemplo cuando corresponden. Usa las variables \`--bencho-*\` y \`class="dark"\` o \`data-theme="dark"\` para el tema oscuro.
+- Bloques con estilos propios: el instalador los deja en \`components/tacto/<bloque>/\` con sus dependencias, estilos, el aviso MIT (\`components/tacto/LICENSES.txt\`) y las imágenes de ejemplo. Usa \`class="dark"\` o \`data-theme="dark"\` para el tema oscuro.
 
 ## Reglas para agentes (bloques propios)
 - Usa \`useFeel().spring\` para toda transición con resorte; no escribas resortes propios.
@@ -112,7 +127,7 @@ const head = `# Tacto
 const cats = [...new Set(items.map((i) => i.category))]
 writeFileSync('public/llms.txt', `${head}
 ## Bloques
-${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (${i.meta ? 'Bencho, MIT' : 'MIT'}): ${i.description}`).join('\n')}`).join('\n\n')}
+${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => `- [${i.title}](${base}/b/${i.name}) (MIT): ${i.description}`).join('\n')}`).join('\n\n')}
 
 ## Más
 - [Ficha completa de todos los bloques, con código](${base}/llms-full.txt)
@@ -129,9 +144,9 @@ writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
 Categoría: ${i.category} · Licencia: MIT
 ${i.description}
-${i.meta ? `- Origen: [Bencho](https://bencho.dev) · [MIT](${base}/licencias.txt)
+${i.meta ? `- Licencia: [MIT](${base}/licencias.txt)
 - Instalador con estilos y recursos: [${i.name}.json](${base}/r/${i.name}.json)
-- Uso: \`import { ${i.exportName} } from './${i.path.replace(/\.tsx$/, '')}'\`
+- Uso: \`import { ${i.exportName} } from '@/components/tacto/${i.name}/${i.path.split('/').pop().replace(/\.tsx$/, '')}'\`
 - Dependencias aparte de React: ${i.dependencies.join(', ') || 'ninguna'}` : `- Cuándo usarlo: ${i.use}
 - Cuándo no: ${i.avoid}
 - Movimiento: ${i.motion}

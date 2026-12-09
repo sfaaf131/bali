@@ -30,14 +30,14 @@ const ownDependencies = (code: string) => {
 const prompt = (b: Block, src: Source) => b.dir ? `Agrega el bloque "${b.name}" a este proyecto.
 
 Qué es: ${b.desc}
-Origen: ${b.origin}, licencia MIT. Conserva el aviso de licencia junto al código.
+Licencia MIT. Conserva el aviso de licencia junto al código.
 
 Instalación (incluye las dependencias y los recursos): ${install(b)}
-Si copias a mano, guarda el .tsx y el .css en src/vendor/bencho/${b.dir}/ junto con bencho-tokens.css en la carpeta superior. Conserva este aviso en src/vendor/bencho/LICENSE:
+Si copias a mano, guarda el .tsx y el .css en components/tacto/${b.dir}/. Conserva este aviso de licencia en components/tacto/LICENSES.txt:
 
 ${benchoLicense.trim()}
 
-Uso: import { ${b.exportName} } from '@/vendor/bencho/${b.dir}/${b.file}'
+Uso: import { ${b.exportName} } from '@/components/tacto/${b.dir}/${b.file}'
 
 \`\`\`tsx
 ${src.code.trim()}
@@ -169,8 +169,7 @@ function BlockBench({ block }: { block: Block }) {
           )}
         </div>
         <aside className="inspector">
-          <div className="inspector-head">{block.name}<span className="tag" data-tier="gratis">{block.origin ?? 'Tacto'} · MIT</span></div>
-          {block.dir && <p className="inspector-note">Bloque de {block.origin} (MIT). Sus opciones se pasan como propiedades; están en el código.</p>}
+          <div className="inspector-head">{block.name}<span className="tag" data-tier="gratis">MIT</span></div>
           {!block.dir && block.controls.map((c) => (
             <label key={c.key} className="knob-row" style={{ '--p': `${(((props[c.key] ?? c.value) - c.min) / (c.max - c.min)) * 100}%` } as React.CSSProperties}>
               <span>{c.label}</span><output>{props[c.key] ?? c.value}{c.unit ? ` ${c.unit}` : ''}</output>
@@ -200,7 +199,7 @@ function BlockBench({ block }: { block: Block }) {
       <div className="panel">
         <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/bloques?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">{block.origin} · MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} líneas` : 'Cargando…'}</span></div>
+        <div className="meta"><Link to={`/bloques?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} líneas` : 'Cargando…'}</span></div>
         <div className="facts-grid">
           {([['Cuándo usarlo', block.use, CircleCheck, 'ok'], ['Cuándo no', block.avoid, Ban, 'bad'], ['Movimiento', block.motion, Waves, ''], ['Accesibilidad', block.a11y, Accessibility, ''], ['Notas para el agente', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>
@@ -213,7 +212,7 @@ function BlockBench({ block }: { block: Block }) {
         <div className="sheet-col">
           <h2 className="h3">Instalación</h2>
           <Command>{install(block)}</Command>
-          <p className="muted">{block.dir ? 'Incluye las dependencias, los estilos y el aviso MIT de Bencho.' : 'Incluye los archivos del núcleo. Importa blocks.css y envuelve la app en FeelProvider.'}</p>
+          <p className="muted">{block.dir ? 'Incluye las dependencias, los estilos y el aviso de licencia MIT.' : 'Incluye los archivos del núcleo. Importa blocks.css y envuelve la app en FeelProvider.'}</p>
         </div>
         <div className="sheet-col">
           <h2 className="h3">Uso</h2>

@@ -34,7 +34,7 @@
 | `/create` | Tacto Create — Tacto | 0 | 0 | 0 | Verified |
 | `/lab` | Tacto Lab — Tacto | 0 | 0 | 0 | Verified |
 | `/dna` | Tacto DNA y MCP — Tacto | 0 | 0 | 0 | Verified |
-| `/b/context-meter` (+ all 116 `/b/:slug`) | `<Block> — Tacto` | 0 | 0 | 0 | Verified (116/116) |
+| `/b/context-meter` (+ all 124 `/b/:slug`) | `<Block> — Tacto` | 0 | 0 | 0 | Verified (124/124) |
 | `/sonidos` | Sonidos — Tacto | 0 | 0 | 0 | Verified |
 | `/docs` | Documentación — Tacto | 0 | 0 | 0 | Verified |
 | `/open-source` | Open source — Tacto | 0 | 0 | 0 | Verified |
@@ -54,8 +54,8 @@
 | Visual design | 9.5/10 | Alabaster/Obsidian precision hardware identity verified via screenshots across all routes | Subjective polish can always evolve |
 | Brand identity | 9.5/10 | Distinct from Bencho & generic AI templates; fresh 1200×630 `public/og.png` | Trademark check for "Tacto" pending owner |
 | Product cohesion | 9.5/10 | Unified `/create` ↔ `/dna` ↔ `/lab` ↔ `/bloques` ↔ `/sonidos` workflows | Legacy unused `Studio.tsx`/`Versus.tsx` remain on disk |
-| Core functionality | 9.5/10 | 116 interactive blocks, Undo/Redo compiler, Lab URL export, 9 MCP tools | Multi-page spec export emits first page only |
-| Component quality | 9.5/10 | 116/116 blocks verified in Chromium; clean `tsc` portability | Retired `ContextMeter.tsx` kept protected |
+| Core functionality | 9.5/10 | 124 interactive blocks, Undo/Redo compiler, Lab URL export, 9 MCP tools | Multi-page spec export emits first page only |
+| Component quality | 9.5/10 | 124/124 blocks verified in Chromium; clean `tsc` portability | Retired `ContextMeter.tsx` kept protected |
 | AI generation | 7.5/10 | Real `TactoSpec v1` compiler ($0), `ai-engine.ts` router & bounded loop tested | Live LLM provider adapter awaits `TACTO_AI_API_KEY` |
 | Design intelligence | 9.5/10 | Strict W3C DTCG 2025.10 DNA, 5 presets, 5 recipes, real WCAG/spring validator | Multimodal VLM critique awaits live API key |
 | External AI interoperability | 9.5/10 | Stdio + live Vercel Streamable HTTP `/api/mcp` (9 tools), `AGENTS.md`, `catalog.json`, `llms.txt` | Editor skill package still in development |
@@ -66,7 +66,7 @@
 | Security | 9.5/10 | Strict CSP (0 violations), COOP/HSTS/XFO, Origin allowlist, rate limit, SSRF guard, 0 `npm audit` vulns | In-memory rate limit resets per serverless cold start |
 | Privacy | 10/10 | 0 third-party requests, self-hosted fonts, 0 telemetry, 0 cookies, local-only storage | Legal Privacy/Terms review needed if Cloud launches |
 | Architecture | 9.5/10 | Single-source DNA/compiler/upgrade runtimes with parity tests; clean module boundaries | No database/auth yet (intentional for local-first OSS) |
-| Testing | 9.5/10 | 60/60 `npm test`, 2/2 `test:vision`, 24/24 `audit:browser`, 116/116 `audit:blocks`, 80-render matrix | Automated browser tests ran in Chromium only (no FF/WebKit locally) |
+| Testing | 9.5/10 | 60/60 `npm test`, 2/2 `test:vision`, 24/24 `audit:browser`, 124/124 `audit:blocks`, 80-render matrix | Automated browser tests ran in Chromium only (no FF/WebKit locally) |
 | Reliability | 9.5/10 | `RouteBoundary`, `PreviewBoundary`, SSR/storage guards, malformed hash & corrupted storage tests | No remote error aggregation (privacy tradeoff) |
 | Open-source readiness | 9.5/10 | MIT `LICENSE`, `README`, `CONTRIBUTING`, `SECURITY`, `CODE_OF_CONDUCT`, `CHANGELOG`, `ROADMAP`, CI | Repo `sfaaf131/bali` still private until owner flips visibility |
 | Documentation | 9.5/10 | Accurate docs, `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/STRIPE_CHECKLIST.md` | Screenshots in README can be embedded once repo is public |
@@ -89,7 +89,7 @@ npm run build                 # exit 0, 0 data:font/ in dist/assets/*.css, 0 sou
 npm ci --dry-run              # exit 0, 0 lockfile drift
 npm audit                     # 0 vulnerabilities (13 prod deps: MIT / ISC / OFL-1.1)
 npm run audit:browser         # 24/24 captures, 0 errors, 0 axe, 0 external reqs, 12 titles
-npm run audit:blocks          # 116/116 blocks + scenarios + light/dark axe under exact vercel.json CSP
+npm run audit:blocks          # 124/124 blocks + scenarios + light/dark axe under exact vercel.json CSP
 ```
 
 ---

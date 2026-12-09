@@ -1,0 +1,13 @@
+.cur-fid { display: grid; justify-items: center; gap: 12px; }
+.cur-fid-btn { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 14px 32px -16px rgb(0 0 0 / 0.3); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.cur-fid-btn:not(:disabled):hover { transform: scale(1.03); }
+.cur-fid-btn:active:not(:disabled) { transform: scale(0.97); }
+.cur-fid-btn:focus-visible, .cur-fid-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cur-fid-btn:disabled { cursor: progress; }
+.cur-fid svg { overflow: visible; }
+.cur-fid-frame, .cur-fid-face { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.cur-fid-check { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.cur-fid-arc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.cur-fid-label { font: 500 13.5px var(--sans); color: var(--muted); min-height: 1.4em; }
+.cur-fid-btn[data-state='ok'] ~ .cur-fid-label { color: var(--ok); }
+.cur-fid-reset { font: 500 13px var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 28px; }

@@ -25,7 +25,7 @@ export default function Docs() {
           <Command>{`npx shadcn@latest add ${window.location.origin}/r/prompt-box.json`}</Command>
           <p>Para los bloques propios, importa los estilos y envuelve tu aplicación una vez:</p>
           <Code>{`import { FeelProvider } from '@/lib/feel'\nimport '@/blocks/blocks.css'\n\n<FeelProvider>\n  <App />\n</FeelProvider>`}</Code>
-          <p>Los bloques importados de Bencho no necesitan <code>FeelProvider</code>: cada instalador trae sus propios estilos y el aviso MIT.</p>
+          <p>Los bloques con estilos propios no necesitan <code>FeelProvider</code>: cada instalador trae sus propios estilos y el aviso MIT.</p>
 
           <h2 id="tema" className="h3">Tema y colores</h2>
           <p>Los bloques propios leen variables CSS. Cámbialas para adaptar los estilos a tus temas claro y oscuro.</p>
@@ -52,12 +52,12 @@ export default function Docs() {
           <h2 id="agentes" className="h3">Uso con agentes</h2>
           <p>Cada ficha tiene un botón <b>Copiar para agente</b> que entrega al agente el código, las dependencias y las reglas del bloque. El índice completo está en <a href="/llms.txt">/llms.txt</a> y la ficha completa de cada bloque en <a href="/llms-full.txt">/llms-full.txt</a>.</p>
           <Code>{`Lee ${window.location.origin}/llms.txt y agrega una caja de prompt\ncon aprobación de comandos usando los bloques de Tacto.`}</Code>
-          <p>Para máquinas hay además un manifiesto estructurado en <a href="/r/catalog.json">/r/catalog.json</a> con los 116 bloques, sus dependencias y sus reglas de uso, una guía en <a href="https://github.com/sfaaf131/bali/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> y un banco de composición en <a href="/lab">/lab</a> que exporta el contexto de lo que armes.</p>
+          <p>Para máquinas hay además un manifiesto estructurado en <a href="/r/catalog.json">/r/catalog.json</a> con los 124 bloques, sus dependencias y sus reglas de uso, una guía en <a href="https://github.com/sfaaf131/bali/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> y un banco de composición en <a href="/lab">/lab</a> que exporta el contexto de lo que armes.</p>
           <p>Tacto Connect es un servidor MCP de solo lectura con nueve herramientas (<code>search_components</code>, <code>get_component</code>, <code>get_design_system</code>, <code>get_layout_recipe</code>, <code>inspect_design_consistency</code> y <code>export_design_context</code>, <code>compile_design_spec</code>, <code>validate_design_spec</code> y <code>audit_existing_css</code>). Se usa en local con <code>node scripts/mcp-server.mjs</code> (stdio) o en remoto con <code>POST /api/mcp</code>; la configuración para tu cliente se describe en <a href="/docs#agentes">esta sección</a>. Tacto DNA exporta la identidad en W3C DTCG 2025.10, CSS y Tailwind v4, y <code>npm run vision -- --url &lt;url&gt;</code> audita una página con navegador real. El compilador de diseño (<code>TactoSpec v1</code>) y la identidad Tacto DNA están disponibles en <code>src/platform</code> y por el servidor MCP; <code>npm run upgrade-audit -- --dir &lt;carpeta&gt;</code> analiza de forma estática CSS y TSX existentes, y <code>POST /api/engine</code> expone la compilación determinista y la estimación de costes (la generación con modelo de lenguaje requiere <code>TACTO_AI_API_KEY</code> en el servidor). La skill instalable para editores sigue en desarrollo.</p>
 
           <h2 id="licencia" className="h3">Licencia</h2>
           <p>Tacto se publica bajo licencia MIT. Puedes usarlo en proyectos propios, comerciales y de clientes, copiarlo y modificarlo. Conserva los avisos de copyright cuando redistribuyas el código.</p>
-          <p>Los 43 bloques de Bencho conservan su <a href="/licencias.txt">aviso de licencia MIT</a>.</p>
+          <p>Los bloques adaptados o importados conservan su <a href="/licencias.txt">aviso de licencia MIT</a>.</p>
         </div>
       </div>
     </section>

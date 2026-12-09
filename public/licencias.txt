@@ -32,3 +32,21 @@ Unsplash License (https://unsplash.com/license), obtenidas de images.unsplash.co
 - public/crowd/one.jpg: photo-1507003211169-0a1dd7228f2d.
 
 La Unsplash License permite usar, copiar, modificar y distribuir las fotografías sin permiso ni atribución, pero no permite venderlas sin transformarlas ni crear con ellas un servicio que compita con Unsplash. No son parte de la licencia MIT del código.
+
+----------------------------------------------------------------------
+
+Bloques MIT adicionales (src/blocks/curated)
+
+Dynamic Island, Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment y Price Flow se adaptan de SmoothUI (https://github.com/educlopez/smoothui):
+
+MIT License
+
+Copyright (c) 2024 Eduardo Calvo
+
+Toolbar Dynamic se adapta de Motion Primitives (https://github.com/ibelick/motion-primitives):
+
+MIT License
+
+Copyright (c) 2024 ibelick
+
+Se concede permiso, sin cargo, para usar, copiar, modificar y distribuir estos bloques conforme a los términos de la licencia MIT reproducida arriba, siempre que se conserve este aviso.

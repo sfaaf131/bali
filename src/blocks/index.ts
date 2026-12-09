@@ -3,6 +3,7 @@ import type { SoundName } from '../lib/sound'
 import { more } from './more'
 import { more2 } from './more2'
 import { bencho } from './bencho'
+import { curated } from './curated'
 
 
 export type Control = { key: string; label: string; min: number; max: number; step: number; value: number; unit?: string }
@@ -158,11 +159,11 @@ const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.i
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],
 }))
-const showcase = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'ascii-wake']
+const showcase = ['huddle', 'dynamic-island', 'card-swap', 'context-meter', 'wallet-card', 'holographic-foil', 'stacked-bars', 'unlock-face-id', 'asset-swap', 'siri-orb', 'wake-slider', 'figma-comment', 'toast-stack', 'price-flow', 'toolbar-dynamic', 'image-compare', 'heat-word', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'ascii-wake']
 const rank = (b: Block) => { const n = showcase.indexOf(b.slug); return n < 0 ? showcase.length : n }
-export const blocks = [...bencho, ...builtins].sort((a, b) => (a.origin ? 0 : 1) - (b.origin ? 0 : 1) || rank(a) - rank(b) || order.indexOf(a.category) - order.indexOf(b.category))
+export const blocks = [...bencho, ...curated, ...builtins].sort((a, b) => (a.origin ? 0 : 1) - (b.origin ? 0 : 1) || rank(a) - rank(b) || order.indexOf(a.category) - order.indexOf(b.category))
 export const categories: Category[] = order
-export const featured = ['huddle', 'card-swap', 'context-meter', 'stacked-bars', 'wake-slider', 'asset-swap', 'toast-stack', 'heat-word', 'tool-approval', 'image-compare', 'eye-tracker', 'rolling-counter', 'emoji-reactions', 'like', 'voice-note', 'slingshot', 'signature', 'chat-thread', 'one-time-code', 'liq-toggle', 'dock', 'checklist', 'diff-view', 'ascii-wake']
+export const featured = [...showcase.slice(0, 24), 'tool-approval']
 export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'gratis').length

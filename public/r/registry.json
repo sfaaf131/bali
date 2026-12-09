@@ -447,8 +447,8 @@
       "title": "Medidor de contexto",
       "description": "La ventana de contexto como una barra apilada o un campo de puntos. Apunta a un tipo para resaltarlo; Compactar reduce el chat.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -457,8 +457,8 @@
       "title": "Generar imagen",
       "description": "Pulsa Generar y una imagen se resuelve bajo el vidrio, primero las formas grandes.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -467,8 +467,8 @@
       "title": "Nota de voz",
       "description": "Mantén para grabar una onda, desliza a la izquierda para descartarla y suelta para reproducirla.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -477,8 +477,8 @@
       "title": "Reproductor de pasos",
       "description": "Pulsa reproducir y cada paso se llena como una barra antes de pasar al siguiente punto.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -487,8 +487,8 @@
       "title": "Nodo de acción",
       "description": "Tarjeta de un paso de automatización con sus controles plegados en la esquina.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -497,8 +497,8 @@
       "title": "Código de un solo uso",
       "description": "Seis casillas que son un solo campo: pegar, autocompletar y borrar funcionan sin más.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -507,8 +507,8 @@
       "title": "Campo con etiqueta",
       "description": "Un campo cuya etiqueta sube al borde superior cuando recibe el foco.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -517,8 +517,8 @@
       "title": "Deslizar para confirmar",
       "description": "Empuja el tirador; pasada la marca, termina el recorrido por sí solo.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -527,8 +527,8 @@
       "title": "Interruptor líquido",
       "description": "Un interruptor cuya gota se estira mientras cruza la pista.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -537,8 +537,8 @@
       "title": "Deslizador con estela",
       "description": "Un rango hecho de barras finas, sin tirador; al arrastrar rápido, las barras saltan en una estela tras la mano.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -547,8 +547,8 @@
       "title": "Contador rodante",
       "description": "Un número entre menos y más cuyos dígitos ruedan como un odómetro: toca, mantén para acelerar o arrastra y lanza.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -557,8 +557,8 @@
       "title": "Regla de tiempo",
       "description": "Arrastra la regla para fijar una hora; lánzala y se desliza hasta el paso más cercano.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -567,8 +567,8 @@
       "title": "Selector magnético",
       "description": "Pulsa una opción y crece mientras empuja a las demás.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -577,8 +577,8 @@
       "title": "Asignar personas",
       "description": "Asigna personas desde una lista y sus caras se apilan en la píldora.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -587,8 +587,8 @@
       "title": "Lista de tareas",
       "description": "Marca una tarea: la casilla se llena, el visto se dibuja y el texto se tacha.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -597,8 +597,8 @@
       "title": "Firma",
       "description": "Firma con el cursor; la tinta se afina con la velocidad y Borrar la rebobina trazo a trazo.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -607,8 +607,8 @@
       "title": "Proporción",
       "description": "Cambia el recorte entre 4:3, 1:1 y 3:4 conservando la misma área.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -617,8 +617,8 @@
       "title": "Me gusta",
       "description": "Pulsa el corazón y estalla mientras el contador sube un dígito.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -627,8 +627,8 @@
       "title": "Reacciones",
       "description": "El mensaje se convierte en una píldora de emojis; elige uno y vuela hasta su ficha mientras el contador sube.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -637,8 +637,8 @@
       "title": "Pila de avisos",
       "description": "Tres avisos apilados en el borde; al apuntarlos se separan en una lista.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -647,8 +647,8 @@
       "title": "Tirar para actualizar",
       "description": "Tira de la tarjeta hacia abajo y se estira; suelta pasada la línea para actualizar.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -657,8 +657,8 @@
       "title": "Sala de voz",
       "description": "Una sala de voz con dos personas. Únete y tu orbe entra mientras los demás hacen espacio.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -667,8 +667,8 @@
       "title": "Barra con lupa",
       "description": "Una barra cuyos iconos crecen hacia el cursor; el más cercano crece más.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -677,8 +677,8 @@
       "title": "Búsqueda desplegable",
       "description": "Pulsa el icono de búsqueda y se abre en el campo como un solo objeto.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -687,8 +687,8 @@
       "title": "Menú de crear",
       "description": "Pulsa la píldora y se extiende en el menú de creación.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -697,8 +697,8 @@
       "title": "Reproduciendo ahora",
       "description": "Una barra de reproducción que se abre en un reproductor completo y vuelve a plegarse.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -707,8 +707,8 @@
       "title": "Carrusel",
       "description": "Tarjetas en una plataforma giratoria que flotan, se inclinan bajo el cursor y giran al deslizar.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -717,8 +717,8 @@
       "title": "Barras apiladas",
       "description": "Un mes de visitas en barras apiladas; recórrelas y un día queda marcado con su detalle al lado.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -727,8 +727,8 @@
       "title": "Intercambio de activos",
       "description": "Gira la flecha para invertir el intercambio; toca una moneda para elegir otra.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -737,8 +737,8 @@
       "title": "Torre de tareas",
       "description": "Una lista de tareas apilada como ladrillos; quita una y el resto cae.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -747,8 +747,8 @@
       "title": "Paleta",
       "description": "Un conjunto de colores que combinan; pulsa para una paleta nueva.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -757,8 +757,8 @@
       "title": "Mapa de calor",
       "description": "Puntos que se funden en un mapa de calor bajo el cursor; pulsa para la siguiente forma.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -767,8 +767,8 @@
       "title": "Partículas",
       "description": "Los puntos huyen del cursor y vuelven a su sitio; pulsa para una onda de choque.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -777,8 +777,8 @@
       "title": "Estela ASCII",
       "description": "Un cubo dibujado con puntos de tinta: el cursor arrastra una estela de caracteres a través de él.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -787,8 +787,8 @@
       "title": "Cambio de tarjetas",
       "description": "Una pila de tarjetas en profundidad: pulsa o lanza la primera y pasa al fondo.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -797,8 +797,8 @@
       "title": "Comparar imágenes",
       "description": "Arrastra la línea para comparar dos imágenes; lánzala y se desliza hasta el borde.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -807,8 +807,8 @@
       "title": "Acordeón de imágenes",
       "description": "Apunta a una imagen y se abre mientras sus vecinas ceden espacio.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -817,8 +817,8 @@
       "title": "Tarjeta inclinable",
       "description": "Una tarjeta que se hunde bajo el cursor en vez de levantarse.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -827,8 +827,8 @@
       "title": "Burbuja de vidrio",
       "description": "Arrastra una bola de vidrio sobre una imagen y mira cómo la curva.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -837,8 +837,8 @@
       "title": "Ojos que siguen",
       "description": "Dos ojos sobre un cubo suave que siguen el cursor por el bloque.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -847,8 +847,8 @@
       "title": "Bola arrastrable",
       "description": "Una bola que agarras: crece bajo el cursor y se aprieta mientras la sostienes.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -857,8 +857,8 @@
       "title": "Honda",
       "description": "Tira de la bola y la banda se estira; suelta y vuela, rebota en las paredes y vuelve.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
       }
     },
     {
@@ -867,8 +867,88 @@
       "title": "Billete plegable",
       "description": "Un billete que puedes agarrar, arrastrar y doblar.",
       "meta": {
-        "origin": "Bencho",
-        "license": "MIT"
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "dynamic-island",
+      "type": "registry:block",
+      "title": "Isla dinámica",
+      "description": "Píldora que cambia de forma con resorte entre reposo, llamada, temporizador y música.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "unlock-face-id",
+      "type": "registry:block",
+      "title": "Desbloqueo Face ID",
+      "description": "Botón biométrico: escanea con un arco giratorio y el rostro se convierte en un visto verde.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "wallet-card",
+      "type": "registry:block",
+      "title": "Cartera de tarjetas",
+      "description": "Tres tarjetas apiladas; elige una y pasa al frente con un resorte.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "holographic-foil",
+      "type": "registry:block",
+      "title": "Tarjeta holográfica",
+      "description": "Tarjeta con inclinación 3D y un brillo prismático que sigue al puntero.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "siri-orb",
+      "type": "registry:block",
+      "title": "Orbe fluido IA",
+      "description": "Orbe de capas cromáticas cuyo giro, brillo y escala cambian con el estado.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "figma-comment",
+      "type": "registry:block",
+      "title": "Comentario contextual",
+      "description": "Pin con avatar que se despliega en un hilo donde puedes escribir una respuesta.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "price-flow",
+      "type": "registry:block",
+      "title": "Tarifa animada",
+      "description": "Interruptor mensual y anual con dígitos que ruedan en vertical.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
+    },
+    {
+      "name": "toolbar-dynamic",
+      "type": "registry:block",
+      "title": "Barra elástica",
+      "description": "Barra flotante que se ensancha en un campo de búsqueda con un resorte y se pliega de nuevo.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
       }
     }
   ]

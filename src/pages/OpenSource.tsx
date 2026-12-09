@@ -7,7 +7,6 @@ import { useLabSlugs } from '../lib/lab'
 import { site } from '../lib/site'
 import { Command } from '../ui/bits'
 
-const own = blocks.filter((b) => !b.origin).length
 const storageKeys = ['tacto-theme', 'tacto-feel', 'tacto-muted', 'tacto-lab-blocks']
 
 function clearTactoStorage() {
@@ -18,7 +17,7 @@ function clearTactoStorage() {
 
 const pillars = [
   [Scale, 'Licencia MIT', 'Puedes usar, copiar, modificar y redistribuir el código en proyectos propios, comerciales y de clientes. Los 43 bloques de Bencho conservan su atribución MIT.'],
-  [FlaskConical, 'Tacto Lab', `Compón los ${blocks.length} bloques (${own} propios y ${blocks.length - own} de Bencho, MIT) en /lab, ajusta la física y el tema en vivo y exporta el resultado.`],
+  [FlaskConical, 'Tacto Lab', `Compón los ${blocks.length} bloques (MIT) en /lab, ajusta la física y el tema en vivo y exporta el resultado.`],
   [ShieldCheck, 'Sin cuenta ni telemetría', 'El catálogo no tiene login, paywall, analítica propia ni seguimiento de usuarios. La preferencia de tema y sonido se guarda solo en tu navegador.'],
   [Terminal, 'Hecho para agentes', 'Cada bloque publica prompt, código, registro shadcn y metadatos de uso. El índice está en llms.txt, el manifiesto en /r/catalog.json, la identidad de diseño en /r/dna.json y hay un servidor MCP de solo lectura en /api/mcp.'],
   [Bug, 'Seguridad responsable', 'No abras un issue público para una vulnerabilidad. Usa los avisos de seguridad privados de GitHub cuando el repositorio sea público.'],
@@ -72,7 +71,7 @@ export default function OpenSource() {
           <div className="sheet-col">
             <h2 className="h3" id="hoy-futuro">Open source hoy</h2>
             <ul className="muted">
-              <li>Los 116 bloques con licencia MIT, para siempre y sin coste.</li>
+              <li>Los 124 bloques con licencia MIT, para siempre y sin coste.</li>
               <li>Tacto Lab, el compilador de diseño, Tacto DNA, Tacto Vision y Tacto Upgrade, que funcionan en tu equipo o en tu navegador.</li>
               <li>El servidor MCP de solo lectura y el registro compatible con shadcn.</li>
             </ul>

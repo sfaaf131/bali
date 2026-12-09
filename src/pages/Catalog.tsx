@@ -1,35 +1,29 @@
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Search, X } from 'lucide-react'
-import { blocks, categories, type Block, type Category } from '../blocks'
+import { blocks, categories, type Category } from '../blocks'
 import { play } from '../lib/sound'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-type Origin = 'tacto' | 'bencho' | null
-const origins: [Origin, string][] = [[null, 'Todos'], ['tacto', 'Tacto'], ['bencho', 'Bencho']]
-const isOrigin = (b: Block, origin: Origin) => origin === null || (origin === 'bencho') === !!b.origin
-
 export default function Catalog() {
   const [params, setParams] = useSearchParams()
   const cat = (categories.find((c) => c === params.get('cat')) ?? 'Todos') as Category | 'Todos'
   const q = params.get('q') ?? ''
-  const origin: Origin = params.get('origen') === 'tacto' || params.get('origen') === 'bencho' ? (params.get('origen') as Origin) : null
-  const update = (next: { cat?: Category | 'Todos'; q?: string; origen?: Origin }) => {
-    const c = next.cat ?? cat, query = next.q ?? q, o = next.origen === undefined ? origin : next.origen
+  const update = (next: { cat?: Category | 'Todos'; q?: string }) => {
+    const c = next.cat ?? cat, query = next.q ?? q
     const out: Record<string, string> = {}
     if (c !== 'Todos') out.cat = c
     if (query) out.q = query
-    if (o) out.origen = o
     setParams(out, { replace: true, preventScrollReset: true })
   }
   const setCat = (c: Category | 'Todos') => update({ cat: c })
   const setQ = (v: string) => update({ q: v })
-  const filtered = cat !== 'Todos' || q.trim() !== '' || origin !== null
+  const filtered = cat !== 'Todos' || q.trim() !== ''
   const needle = fold(q.trim())
-  const shown = blocks.filter((b) => isOrigin(b, origin) && (cat === 'Todos' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
+  const shown = blocks.filter((b) => (cat === 'Todos' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
   return (
     <>
       <section className="hero hero-sm">
@@ -47,13 +41,6 @@ export default function Catalog() {
             ))}
           </div>
           <div className="toolbar-end">
-            <div className="seg" role="group" aria-label="Filtrar por origen">
-              {origins.map(([o, label]) => (
-                <button type="button" key={label} className="seg-item" aria-pressed={origin === o} onClick={() => { update({ origen: o }); play('tick') }}>
-                  {origin === o && <motion.span layoutId="origin-on" className="seg-pill" />}<span>{label}</span>
-                </button>
-              ))}
-            </div>
             <label className="field"><Search size={14} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrar…" aria-label="Filtrar bloques" />{q && <button type="button" className="field-clear" aria-label="Limpiar búsqueda" onClick={() => setQ('')}><X size={13} /></button>}</label>
           </div>
         </div>
