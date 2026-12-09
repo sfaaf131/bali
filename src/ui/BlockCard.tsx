@@ -48,14 +48,13 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
   // Al alejarse se desmonta, para que sus animaciones no sigan corriendo fuera de pantalla.
   const seen = useInView(ref, { margin: '600px' })
   const isHeavy = heavyBlocks.has(block.slug)
-  const [settled, setSettled] = useState(!isHeavy)
+  const [settled, setSettled] = useState(false)
   useEffect(() => {
     if (!isHeavy) return
-    if (!seen) { setSettled(false); return }
-    const t = setTimeout(() => setSettled(true), 220)
+    const t = setTimeout(() => setSettled(seen), seen ? 220 : 0)
     return () => clearTimeout(t)
   }, [isHeavy, seen])
-  const mountDemo = seen && settled
+  const mountDemo = seen && (!isHeavy || settled)
   const measuredRef = useRef(0)
   const wasSeen = useRef(false)
   useEffect(() => {
