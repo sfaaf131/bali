@@ -14,7 +14,7 @@ export function LensZoom() {
   }
   return (
     <div className="cur-lens" ref={ref} onPointerMove={move} role="img" aria-label="Fotografía de montaña con una lente óptica que amplía 2,2 veces">
-      <img src="/lab/mount.jpg" alt="" width={W} height={H} draggable={false} />
+      <img decoding="async" src="/lab/mount.jpg" alt="" width={W} height={H} draggable={false} />
       <span className="cur-lens-glass" aria-hidden style={{ backgroundImage: "url('/lab/mount.jpg')", left: pos.x - LENS / 2, top: pos.y - LENS / 2, backgroundSize: `${W * ZOOM}px ${H * ZOOM}px`, backgroundPosition: `${LENS / 2 - pos.x * ZOOM}px ${LENS / 2 - pos.y * ZOOM}px` }} />
     </div>
   )

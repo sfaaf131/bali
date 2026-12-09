@@ -84,7 +84,7 @@ export default function BlockCard({ block, index = 0 }: { block: Block; index?: 
       <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} fixA11y={block.slug === 'stacked-bars' || block.slug === 'asset-swap'}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
-        <button type="button" className="card-lab" aria-label={`Copiar comando CLI de ${block.name}`} title="Copiar comando CLI" onClick={copy}>
+        <button type="button" className="card-lab" aria-label={copied ? `Comando CLI de ${block.name} copiado` : `Copiar comando CLI de ${block.name}`} title={copied ? "Copiado" : "Copiar comando CLI"} onClick={copy}>
           {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
         </button>
         <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Abrir ${block.name}`} title="Abrir y ajustar"><ArrowUpRight size={16} /></Link>

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoCheck as Check, IcoAlert as CircleAlert, IcoCopy as Copy } from './icons'
-import { FEELS, SKINS, useFeel, type FeelName, type SkinName } from '../lib/feel'
+import { FEELS, useFeel, type FeelName } from '../lib/feel'
+import { onRovingKey } from './roving'
 import { play } from '../lib/sound'
 
 export function CopyButton({ text, label = 'Copiar', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
@@ -50,7 +51,7 @@ export function FeelPicker({ id = 'feel' }: { id?: string }) {
   return (
     <div className="seg" role="radiogroup" aria-label="Estilo de movimiento">
       {(Object.keys(FEELS) as FeelName[]).map((f) => (
-        <button type="button" key={f} role="radio" aria-checked={!customSpring && feel === f} className="seg-item" onClick={() => { setFeel(f); play('tick') }}>
+        <button type="button" key={f} role="radio" aria-checked={!customSpring && feel === f} tabIndex={feel === f ? 0 : -1} className="seg-item" onClick={() => { setFeel(f); play('tick') }} onKeyDown={(e) => onRovingKey(e, Object.keys(FEELS) as FeelName[], feel, (next) => { setFeel(next); play('tick') })}>
           {!customSpring && feel === f && <motion.span layoutId={`${id}-seg`} className="seg-pill" />}
           <span>{FEELS[f].label}</span>
         </button>
@@ -59,26 +60,3 @@ export function FeelPicker({ id = 'feel' }: { id?: string }) {
   )
 }
 
-export function SkinPicker({ labels = false, id = 'skin' }: { labels?: boolean; id?: string }) {
-  const { skin, setSkin } = useFeel()
-  return (
-    <div className="skins" data-labels={labels} role="radiogroup" aria-label="Piel del sitio">
-      {(Object.keys(SKINS) as SkinName[]).map((s) => (
-        <button type="button" key={s} role="radio" aria-checked={skin === s} aria-label={SKINS[s].label} title={SKINS[s].label} onClick={() => { setSkin(s); play('pop') }}>
-          <i style={{ background: SKINS[s].swatch }}>{skin === s && <motion.b layoutId={`${id}-ring`} />}</i>
-          {labels && <span>{SKINS[s].label}</span>}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.5, delay, ease: [0.2, 0.7, 0.2, 1] }}>
-      {children}
-    </motion.div>
-  )
-}
-
-export const Eyebrow = ({ children }: { children: ReactNode }) => <span className="eyebrow">{children}</span>

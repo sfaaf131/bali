@@ -1,16 +1,22 @@
 import { soundNames } from '../lib/sound'
 
 const entries = [
-  { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: identidad de diseño, servidor MCP y Tacto Lab', items: [
+  { v: '2.0.0', iso: '2026-12-09', date: '9 de diciembre de 2026', title: 'Tacto 2.0: 122 bloques MIT de alta calidad', items: [
+    'El catálogo queda en 122 bloques MIT pulidos uno a uno: propios, importados de Bencho y adaptados de SmoothUI, Motion Primitives y Magic UI, todos con licencia y atribución en /licencias.txt.',
+    'Tipografía editorial Bricolage Grotesque para titulares y Geist para el texto, con héroe asimétrico alineado a la izquierda y una jerarquía de radios intencional.',
+    'Desplazamiento suave con Lenis, View Transitions al alternar tema claro y oscuro e iconos geométricos propios en la interfaz del sitio.',
+    '/docs rediseñado con índice adhesivo y sección #privacidad: 0 cookies, 0 telemetría y borrado de datos locales con un botón.',
+    'Escáner automático de seguridad del registro en las pruebas: sin eval, sin código ofuscado, sin llamadas de red y sin rutas de escape en los 123 paquetes instalables.',
+    'MCP blindado por HTTP y stdio: límite de 32 KB, defensa contra contaminación de prototipos y bombas de anidamiento, orígenes restringidos y CSP en las respuestas de la API.',
+    'Verificación continua en navegador real de los 122 bloques: accesibilidad WCAG, desbordes, errores de consola, CSP estricta y ausencia de cookies.',
+  ] },
+  { v: '2.0.0-rc.1', iso: '2026-12-08', date: '8 de diciembre de 2026', title: 'Tacto 2.0: identidad de diseño y servidor MCP', items: [
     'Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y radios de 14 px, con contraste WCAG AA en las cinco pieles.',
-    'El catálogo suma 134 bloques MIT: 73 propios, 43 importados y 8 adaptados de SmoothUI y Motion Primitives.',
-    'Tacto Lab en /lab: banco de composición con física y tema en vivo, enlaces compartibles y exportación a comando de instalación, JSX, tokens CSS y contexto para agentes.',
-    'Catálogo 2.0: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo / para buscar.',
-    'Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.',
+    'El catálogo crece con bloques propios, 43 importados de Bencho y adaptaciones de SmoothUI y Motion Primitives, todo bajo licencia MIT.',
     'Manifiesto estructurado en /r/catalog.json y una guía para agentes en AGENTS.md.',
     'Tacto DNA: identidad de diseño portable en W3C DTCG 2025.10, con validador de contraste WCAG y de resorte, recetas de disposición y exportación a CSS, Tailwind v4 y AGENTS.md.',
     'Tacto Connect: servidor MCP de solo lectura con nueve herramientas, por stdio (scripts/mcp-server.mjs) y por HTTP (/api/mcp).',
-    'Compilador de diseño (TactoSpec v1): de la intención a cinco archivos reales, con tres direcciones, edición con deshacer y rehacer y proyectos locales, disponible por MCP y en src/platform.',
+    'Compilador de diseño (TactoSpec v1): de la intención a archivos reales, disponible por MCP y en src/platform.',
     'Tacto Upgrade (npm run upgrade-audit), api/engine.mjs con compilación determinista y estimación de costes, y billing.ts con la economía por unidad modelada (sin procesador de pagos activo).',
     'Tacto Vision: auditor determinista de calidad visual con navegador real (npm run vision).',
     'Tema y piel aplicados antes del primer pintado con un script externo (public/theme-init.js), sin JavaScript en línea y compatible con la CSP estricta.',

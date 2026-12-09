@@ -6,13 +6,14 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { chromium } from 'playwright'
 
 const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', 'bali-six-ebon.vercel.app']
-const DEFAULT_PATTERN = /^bali-[a-z0-9-]+\.vercel\.app$/
+const vercelHost = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? process.env.VERCEL_URL.toLowerCase() : null)
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, isMobile: false, hasTouch: false },
   mobile: { width: 390, height: 844, isMobile: true, hasTouch: true },
 }
 
-const isLinkLocal = (host) => /^169\.254\./.test(host) || host === 'metadata.google.internal' || /^\[?fe80:/i.test(host) || host === '[fd00:ec2::254]'
+const isLinkLocal = (host) => /^169\.254\./.test(host) || host === 'metadata.google.internal' || /^\[?fe80:/i.test(host) || host === '[fd00:ec2::254]' || /^\[?::ffff:/i.test(host)
+const isUnspecified = (host) => /^\[?(?:0*:){1,7}0?\]?$/.test(host)
 const isPrivate = (host) => /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || /^0\./.test(host) || /^127\./.test(host) && host !== '127.0.0.1' || /^\[?f[cd][0-9a-f]{2}:/i.test(host)
 
 export function assertAllowedTargetUrl(urlStr, allowOrigins = []) {
@@ -22,8 +23,8 @@ export function assertAllowedTargetUrl(urlStr, allowOrigins = []) {
   const host = url.hostname.toLowerCase()
   if (isLinkLocal(host)) throw new Error(`Host bloqueado (enlace local o metadatos de la nube): ${host}.`)
   const explicit = allowOrigins.some((o) => o === url.origin || o === host)
-  if (isPrivate(host) && !explicit) throw new Error(`Host bloqueado (red privada): ${host}. Añádelo con --allow-origin si es intencional.`)
-  if (!(DEFAULT_HOSTS.includes(host) || DEFAULT_PATTERN.test(host) || explicit)) throw new Error(`Host no permitido: ${host}. Permitidos: ${DEFAULT_HOSTS.join(', ')} o --allow-origin.`)
+  if ((isPrivate(host) || isUnspecified(host)) && !explicit) throw new Error(`Host bloqueado (red privada): ${host}. Añádelo con --allow-origin si es intencional.`)
+  if (!(DEFAULT_HOSTS.includes(host) || host === vercelHost() || explicit)) throw new Error(`Host no permitido: ${host}. Permitidos: ${DEFAULT_HOSTS.join(', ')} o --allow-origin.`)
   return url
 }
 
@@ -163,7 +164,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
           const u = new URL(request.url())
           if (u.protocol === 'http:' || u.protocol === 'https:') {
             if (request.isNavigationRequest() && request.frame() === page.mainFrame()) assertAllowedTargetUrl(u.href, allowOrigins)
-            else if (isLinkLocal(u.hostname) || (isPrivate(u.hostname) && !allowOrigins.some((o) => o === u.origin || o === u.hostname))) throw new Error('interno')
+            else if (isLinkLocal(u.hostname) || ((isPrivate(u.hostname) || isUnspecified(u.hostname)) && !allowOrigins.some((o) => o === u.origin || o === u.hostname))) throw new Error('interno')
           }
         } catch { return route.abort('blockedbyclient') }
         return route.continue()

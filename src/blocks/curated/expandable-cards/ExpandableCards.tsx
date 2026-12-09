@@ -17,7 +17,7 @@ export function ExpandableCards() {
     <div className="cur-xc" role="group" aria-label="Galería expandible">
       {cards.map((c, i) => (
         <motion.button key={c.title} type="button" className="cur-xc-card" aria-expanded={open === i} onClick={() => setOpen(i)} animate={{ flexGrow: open === i ? 4 : 1 }} transition={reduce ? { duration: 0 } : undefined}>
-          <img src={c.src} alt="" width="320" height="390" />
+          <img decoding="async" src={c.src} alt="" width="320" height="390" />
           <span className="cur-xc-scrim"><b>{c.title}</b><small>{c.caption}</small></span>
         </motion.button>
       ))}

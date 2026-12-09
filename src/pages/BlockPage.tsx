@@ -6,6 +6,7 @@ import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
+import { onRovingKey } from '../ui/roving'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import BlockPreview from '../ui/BlockPreview'
@@ -77,7 +78,7 @@ export default function BlockPage() {
     <section className="wrap page not-found">
       <h1 className="h1">Ese bloque no existe</h1>
       <p className="muted">El enlace puede estar mal escrito o el bloque cambió de nombre. Explora el catálogo completo o vuelve al inicio.</p>
-      <div className="open-actions"><Link to="/bloques" className="btn btn-solid">Ver todos los bloques</Link><Link to="/" className="btn">Ir al inicio</Link></div>
+      <div className="hero-actions"><Link to="/bloques" className="btn btn-solid">Ver todos los bloques</Link><Link to="/" className="btn">Ir al inicio</Link></div>
     </section>
   )
   return <BlockBench key={block.slug} block={block} />
@@ -91,11 +92,13 @@ function BlockBench({ block }: { block: Block }) {
   const [props, setProps] = useState<Record<string, number>>(() => defaults(block))
   const [run, setRun] = useState(0)
   const [src, setSrc] = useState<Source>({ code: '' })
+  const [srcError, setSrcError] = useState(false)
+  const [srcRun, setSrcRun] = useState(0)
   useEffect(() => {
     let live = true
-    loadSource(block).then((r) => { if (live) setSrc(r) })
+    loadSource(block).then((r) => { if (live) setSrc(r) }, () => { if (live) setSrcError(true) })
     return () => { live = false }
-  }, [block])
+  }, [block, srcRun])
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
@@ -116,7 +119,7 @@ function BlockBench({ block }: { block: Block }) {
             <Link to="/bloques" className="round" aria-label="Volver a los bloques"><ArrowLeft size={16} /></Link>
             <div className="seg" role="tablist" aria-label="Vista del bloque">
               {tabs.map(([t, label]) => (
-                <button type="button" key={t} role="tab" aria-selected={tab === t} className="seg-item" onClick={() => { setTab(t) }}>
+                <button type="button" key={t} role="tab" id={`bench-tab-${t}`} aria-controls={`bench-panel-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="seg-item" onClick={() => { setTab(t) }} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>
                   {tab === t && <motion.span layoutId="bench-seg" className="seg-pill" />}<span>{label}</span>
                 </button>
               ))}
@@ -127,21 +130,26 @@ function BlockBench({ block }: { block: Block }) {
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {tab === 'vista' ? (
-              <motion.div key="vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <motion.div key="vista" role="tabpanel" id="bench-panel-vista" aria-labelledby="bench-tab-vista" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
                   <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
                 </motion.div>
                 {width > 0 && <span className="stage-size">{width} px</span>}
               </motion.div>
             ) : (
-              <motion.div key={tab} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
+              <motion.div key={tab} role="tabpanel" id={`bench-panel-${tab}`} aria-labelledby={`bench-tab-${tab}`} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <div className="bench-file">
-                  <span>{tab === 'codigo' ? block.dir ? `${block.dir}/${block.file}.tsx` : `components/tacto/${block.file}.tsx` : 'prompt.md'}</span>
+                  <span>{tab === 'codigo' ? block.dir ? `components/tacto/${block.dir}/${block.file}.tsx` : `components/tacto/${block.file}.tsx` : 'prompt.md'}</span>
                   <small>{tab === 'codigo' ? 'Un archivo. Es tuyo: cámbialo.' : 'Lo mismo que copia el botón "Copiar para agente".'}</small>
-                  <CopyButton text={tab === 'codigo' ? block.dir ? licensed(source) : source : agentText} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
+                  <CopyButton text={tab === 'codigo' ? block.origin === 'Bencho' ? licensed(source) : source : agentText} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} />
                 </div>
-                <Code max={520} lines>{tab === 'codigo' ? source : agentText}</Code>
-                {tab === 'codigo' && src.css && <><div className="bench-file"><span>{block.dir}/{block.file}.css</span><CopyButton text={licensed(src.css)} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
+                {srcError ? (
+                  <div className="bench-error" role="alert">
+                    <p>No se pudo cargar el código fuente.</p>
+                    <button type="button" className="btn btn-sm" onClick={() => { setSrc({ code: '' }); setSrcError(false); setSrcRun((r) => r + 1) }}>Reintentar</button>
+                  </div>
+                ) : <Code max={520} lines>{tab === 'codigo' ? source : agentText}</Code>}
+                {tab === 'codigo' && src.css && <><div className="bench-file"><span>components/tacto/{block.dir}/{block.file}.css</span><CopyButton text={block.origin === 'Bencho' ? licensed(src.css) : src.css} label="Copiar" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -149,7 +157,7 @@ function BlockBench({ block }: { block: Block }) {
             <div className="bench-tools">
               <div className="seg bench-sizes" role="radiogroup" aria-label="Ancho de la vista previa">
                 {sizes.map(([z, , Icon, label]) => (
-                  <button type="button" key={z} className="seg-item" role="radio" aria-checked={size === z} aria-label={label} title={label} onClick={() => { setSize(z) }}>
+                  <button type="button" key={z} className="seg-item" role="radio" aria-checked={size === z} tabIndex={size === z ? 0 : -1} aria-label={label} title={label} onClick={() => { setSize(z) }} onKeyDown={(e) => onRovingKey(e, sizes.map(([k]) => k), size, setSize)}>
                     {size === z && <motion.span layoutId="bench-size" className="seg-pill" />}<span><Icon size={14} /></span>
                   </button>
                 ))}
@@ -207,7 +215,7 @@ function BlockBench({ block }: { block: Block }) {
         </div>
         <div className="sheet-col">
           <h2 className="h3">Uso</h2>
-          <Code>{block.dir ? `import { ${block.exportName} } from '@/vendor/bencho/${block.dir}/${block.file}'\n\n${usage}` : `import ${block.file} from '@/blocks/${block.file}'\n\n${usage}`}</Code>
+          <Code>{block.dir ? `import { ${block.exportName} } from '@/components/tacto/${block.dir}/${block.file}'\n\n${usage}` : `import ${block.file} from '@/components/tacto/${block.file}'\n\n${usage}`}</Code>
         </div>
       </div>
       {block.controls.length > 0 && (

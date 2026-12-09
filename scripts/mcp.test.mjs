@@ -54,7 +54,7 @@ test('stdio server runs a real MCP session', async () => {
   try {
   const init = await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
   assert.equal(init.result.protocolVersion, '2025-03-26')
-  assert.deepEqual(init.result.serverInfo, { name: 'tacto-connect', version: '2.0.0-rc.1' })
+  assert.deepEqual(init.result.serverInfo, { name: 'tacto-connect', version: '2.0.0' })
   assert.deepEqual(init.result.capabilities.tools, { listChanged: false })
   assert.equal((await s.send('initialize', { protocolVersion: '1999-01-01' })).result.protocolVersion, '2025-11-25')
   const before = s.lines.length
@@ -156,6 +156,48 @@ test('stdio server runs a real MCP session', async () => {
   }
 })
 
+test('stdio server rejects hostile or oversized lines without crashing', async () => {
+  const s = startStdio()
+  try {
+    const init = await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    assert.equal(init.result.protocolVersion, '2025-03-26')
+    s.raw('{"jsonrpc":"2.0","id":90,"method":"ping","__proto__":{}}')
+    s.raw('{"jsonrpc":"2.0","id":91,"method":"ping","params":' + '{"a":'.repeat(20) + '1' + '}'.repeat(20) + '}')
+    s.raw('{"jsonrpc":"2.0","id":92,"method":"ping","params":{"pad":"' + 'x'.repeat(33000) + '"}}')
+    s.raw('[1,2,3]')
+    const waitFor = (id) => new Promise((resolve, reject) => {
+      const started = Date.now()
+      const tick = () => {
+        const line = s.lines.map((l) => { try { return JSON.parse(l) } catch { return null } }).find((m) => m?.id === id)
+        if (line) return resolve(line)
+        if (Date.now() - started > 5000) return reject(new Error(`sin respuesta para id ${id}`))
+        setTimeout(tick, 10)
+      }
+      tick()
+    })
+    for (const id of [90, 91]) {
+      const msg = await waitFor(id)
+      assert.equal(msg.error.code, -32600, `id ${id}`)
+    }
+    const oversized = await new Promise((resolve, reject) => {
+      const started = Date.now()
+      const tick = () => {
+        const line = s.lines.map((l) => { try { return JSON.parse(l) } catch { return null } }).find((m) => m?.error?.message === 'El mensaje supera los 32 KB.')
+        if (line) return resolve(line)
+        if (Date.now() - started > 5000) return reject(new Error('sin respuesta para la línea grande'))
+        setTimeout(tick, 10)
+      }
+      tick()
+    })
+    assert.equal(oversized.error.code, -32600)
+    assert.equal(oversized.id, null)
+    const pong = await s.send('ping')
+    assert.deepEqual(pong.result, {}, 'el servidor sigue vivo tras los mensajes hostiles')
+  } finally {
+    s.kill()
+  }
+})
+
 test('the generated runtime matches src/lib/dna.ts', () => {
   for (const [skin, dna] of Object.entries(DNA_PRESETS)) {
     assert.equal(runtime.toCssTokens(dna), toCssTokens(dna), skin)
@@ -182,6 +224,7 @@ test('http endpoint answers JSON-RPC over POST', async () => {
   assert.equal(init.status, 200)
   assert.match(init.headers.get('content-type'), /^application\/json; charset=utf-8$/)
   assert.equal(init.headers.get('cache-control'), 'no-store')
+  assert.equal(init.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'")
   assert.equal((await init.json()).result.serverInfo.name, 'tacto-connect')
   const tool = await post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_layout_recipe', arguments: { recipeId: 'instrument-hero' } } })
   assert.equal(tool.status, 200)
@@ -211,11 +254,22 @@ test('http endpoint validates the Origin header', async () => {
   const allowed = await post(ping, { origin: 'https://bali-six-ebon.vercel.app' })
   assert.equal(allowed.status, 200)
   assert.equal(allowed.headers.get('access-control-allow-origin'), 'https://bali-six-ebon.vercel.app')
-  assert.equal((await post(ping, { origin: 'https://bali-git-tacto-platform.vercel.app' })).status, 200)
+  assert.equal((await post(ping, { origin: 'https://bali-evil.vercel.app' })).status, 403)
+  assert.equal((await post(ping, { origin: 'https://bali-git-tacto-platform.vercel.app' })).status, 403)
   assert.equal((await post(ping, { origin: 'https://other-tenant.vercel.app' })).status, 403)
   assert.equal((await post(ping, { origin: 'http://localhost:5173' })).status, 200)
   assert.equal((await post(ping, { origin: 'http://127.0.0.1:4173' })).status, 200)
   assert.equal((await fetch(url, { method: 'OPTIONS', headers: { origin: 'https://evil.example' } })).status, 403)
+  const previous = process.env.VERCEL_URL
+  try {
+    process.env.VERCEL_URL = 'bali-git-tacto-platform.vercel.app'
+    assert.equal((await post(ping, { origin: 'https://bali-git-tacto-platform.vercel.app' })).status, 200)
+    assert.equal((await post(ping, { origin: 'https://bali-evil.vercel.app' })).status, 403)
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_URL
+    else process.env.VERCEL_URL = previous
+  }
+  assert.equal((await post(ping, { origin: 'https://bali-git-tacto-platform.vercel.app' })).status, 403)
 })
 
 test('http endpoint supports pre-parsed req.body like Vercel serverless runtime', async () => {

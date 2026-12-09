@@ -5,7 +5,7 @@ Esta hoja de ruta separa lo que existe hoy de lo que está en desarrollo o es so
 ## Disponible hoy (MIT, código abierto)
 
 - 122 bloques React (MIT) con registro compatible con shadcn.
-- Compilador de diseño (`src/platform/compiler.ts`): compilador de intención a `TactoSpec v1` y cinco archivos, en el navegador y a coste $0.
+- Compilador de diseño (`src/platform/compiler.ts`): compilador de intención a `TactoSpec v1` y cinco archivos, con validación incluida.
 - Tacto Connect: servidor MCP de solo lectura con nueve herramientas, por stdio y en `/api/mcp`.
 - Tacto Vision (`npm run vision`) y Tacto Upgrade (`npm run upgrade-audit`).
 - `/api/engine`: compilación determinista y estimación de costes.

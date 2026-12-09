@@ -58,5 +58,5 @@ export default function BlockPreview({ block, children }: { block: Block; childr
     previews.set(block, preview)
     setDemo(preview)
   }
-  return <PreviewBoundary onRetry={retry}><Suspense fallback={null}>{children(Demo)}</Suspense></PreviewBoundary>
+  return <PreviewBoundary onRetry={retry}><Suspense fallback={<span className="preview-wait" role="status" aria-label="Cargando bloque" />}>{children(Demo)}</Suspense></PreviewBoundary>
 }

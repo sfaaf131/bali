@@ -8,10 +8,10 @@ Este documento separa lo que existe y se puede comprobar hoy de lo que está pre
 | --- | --- | --- | --- |
 | Catálogo | 122 bloques React: MIT, con créditos en /licencias.txt | `src/blocks/`, `src/vendor/bencho/` | `npm run audit:blocks` carga las 122 fichas |
 | Registro | Paquetes compatibles con shadcn y manifiesto `/r/catalog.json` | `public/r/`, `scripts/build-registry.mjs` | `npm run registry` y `npm test` |
-| Tacto DNA | Identidad de diseño en W3C DTCG 2025.10, cinco pieles, recetas de disposición, validador de contraste y resorte | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` (contraste WCAG y física calculados, sin puntuaciones inventadas) |
+| Tacto DNA | Identidad de diseño en W3C DTCG 2025.10, recetas de disposición, validador de contraste y resorte | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` (contraste WCAG y física calculados, sin puntuaciones inventadas) |
 | Tacto Connect | Servidor MCP de solo lectura con nueve herramientas por stdio y por HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` ejecuta una sesión real |
 | Tacto Vision | Auditor determinista de calidad visual en un navegador real | `scripts/tacto-vision.mjs` | `npm run test:vision`: una página con defectos falla y la reparada pasa |
-| Compilador de diseño | Compilador de diseño: intención → `TactoSpec v1` → cinco archivos, con tres direcciones, validación y proyectos locales | `src/platform/compiler.ts`, `src/lib/projects.ts` | `scripts/unit.test.mjs` y `scripts/unit.test.mjs` |
+| Compilador de diseño | Compilador de diseño: intención → `TactoSpec v1` → cinco archivos, con tres direcciones y validación | `src/platform/compiler.ts` | `scripts/unit.test.mjs` |
 | Tacto Upgrade | Análisis estático y de solo lectura de CSS y TSX | `src/platform/upgrade.ts`, `scripts/tacto-upgrade.mjs` | `npm run upgrade-audit` y `scripts/unit.test.mjs` |
 | API del motor | Compilación determinista y estimación de costes; `generate` responde 503 sin clave | `api/engine.mjs` | `scripts/mcp.test.mjs` |
 | Economía por unidad | Libro de créditos idempotente y simulador de márgenes; solo modelado, sin procesador de pagos | `src/platform/billing.ts` | `scripts/unit.test.mjs` |

@@ -38,7 +38,7 @@ export function FigmaComment() {
       <div className="cur-fc-canvas" aria-hidden><span /><span /><span /></div>
       <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : undefined} data-open={open}>
         <button type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Cerrar comentarios' : `Abrir comentarios (${thread.length})`} onClick={() => setOpen(!open)}>
-          <img src="/crowd/one.jpg" alt="" width="34" height="34" />
+          <img decoding="async" src="/crowd/one.jpg" alt="" width="34" height="34" />
         </button>
         <AnimatePresence initial={false}>
           {open && (

@@ -37,7 +37,7 @@ export function DynamicIsland() {
           <motion.div key={mode} className="cur-island-body" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduce ? 0 : 0.22, delay: reduce ? 0 : 0.08 }}>
             {mode === 'idle' && <span className="cur-island-dot" aria-hidden />}
             {mode === 'call' && (<>
-              <img src="/crowd/four.jpg" alt="" width="36" height="36" className="cur-island-avatar" />
+              <img decoding="async" src="/crowd/four.jpg" alt="" width="36" height="36" className="cur-island-avatar" />
               <span className="cur-island-text"><b>Ines</b><small>Llamada · {clock(seconds)}</small></span>
               <button type="button" className="cur-island-end" aria-label="Colgar" onClick={() => pick('idle')}><PhoneOff size={15} aria-hidden /></button>
             </>)}
@@ -46,7 +46,7 @@ export function DynamicIsland() {
               <span className="cur-island-text"><b>{clock(seconds)}</b><small>Temporizador</small></span>
             </>)}
             {mode === 'music' && (<>
-              <img src="/lab/mount.jpg" alt="" width="44" height="44" className="cur-island-cover" />
+              <img decoding="async" src="/lab/mount.jpg" alt="" width="44" height="44" className="cur-island-cover" />
               <span className="cur-island-text"><b>Altos nevados</b><small>Álbum de montaña</small></span>
               <span className="cur-island-eq" data-paused={!playing} aria-hidden><i /><i /><i /><i /></span>
               <button type="button" className="cur-island-play" aria-label={playing ? 'Pausar' : 'Reproducir'} aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}</button>

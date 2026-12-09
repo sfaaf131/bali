@@ -28,5 +28,5 @@ const rows: [slug: string, name: string, title: string, category: Block['categor
 export const curated: Block[] = rows.map(([slug, name, title, category, desc, motion, a11y, use, avoid]) => ({
   slug, file: name, name: title, category, desc, tier: 'gratis', origin: 'MIT', dir: slug, exportName: name,
   load: mods[`./curated/${slug}/${name}.tsx`],
-  controls: [], sounds: [], motion, a11y, ai: 'Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema.', use, avoid,
+  controls: [], sounds: [], motion, a11y, ai: 'Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema.', use, avoid,
 }))

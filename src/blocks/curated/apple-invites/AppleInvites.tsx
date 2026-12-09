@@ -22,7 +22,7 @@ export function AppleInvites() {
         return (
           <motion.button key={c.title} type="button" className="cur-inv-card" tabIndex={front ? 0 : -1} aria-hidden={!front || undefined} aria-label={front ? `${c.title}, ${c.when}. Pulsa para ver la siguiente invitación` : undefined} onClick={front ? cycle : undefined}
             animate={{ rotate: [0, -7, 7][fan], x: [0, -26, 26][fan], y: fan * -6, scale: 1 - fan * 0.04, zIndex: 3 - fan }} transition={reduce ? { duration: 0 } : undefined}>
-            <img src={c.src} alt="" width="320" height="390" />
+            <img decoding="async" src={c.src} alt="" width="320" height="390" />
             <span className="cur-inv-glass"><b>{c.title}</b><small>{c.when}</small></span>
           </motion.button>
         )

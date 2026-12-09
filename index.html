@@ -6,6 +6,9 @@
     <title>Tacto — bloques React open source para agentes de código</title>
     <meta name="description" content="122 bloques React open source y un sistema de movimiento que tu agente de código puede instalar." />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Tacto" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <script src="/theme-init.js" integrity="sha384-Bmvz+H9JDmO5lk+gVhwFNcqoq9hpL5Icklj29XBHNeC1sksmkOQmuLFvQhPq92Nj" crossorigin="anonymous"></script>
     <meta name="robots" content="index,follow" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
@@ -24,7 +27,30 @@
     <meta name="twitter:title" content="Tacto — bloques React open source para agentes de código" />
     <meta name="twitter:description" content="122 bloques React interactivos y un sistema de movimiento listo para copiar en tu proyecto." />
     <meta name="twitter:image" content="https://bali-six-ebon.vercel.app/og.png" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2317160F'/><circle cx='16' cy='16' r='6' fill='%23FF5B22'/></svg>" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Tacto",
+            "url": "https://bali-six-ebon.vercel.app/",
+            "inLanguage": "es",
+            "description": "122 bloques React open source y un sistema de movimiento que tu agente de código puede instalar."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Tacto",
+            "url": "https://bali-six-ebon.vercel.app/",
+            "codeRepository": "https://github.com/sfaaf131/bali",
+            "programmingLanguage": ["TypeScript", "React"],
+            "license": "https://opensource.org/licenses/MIT",
+            "description": "122 bloques React open source, un sistema de movimiento con resorte unificado y un servidor MCP para agentes de código."
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2317181a'/><circle cx='16' cy='16' r='6' fill='%23FF5B22'/></svg>" />
   </head>
   <body>
     <div id="root"></div>

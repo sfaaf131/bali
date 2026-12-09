@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ['main', 'mission/*']
+    branches: ['main']
   pull_request:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run build
-      - run: npm audit --audit-level=high
+      - run: npm audit --audit-level=moderate
 
   browser-qa:
     runs-on: ubuntu-latest

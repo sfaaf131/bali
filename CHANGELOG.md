@@ -2,16 +2,31 @@
 
 Todos los cambios relevantes de Tacto. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/). La versión publicada en el sitio está en `/novedades`.
 
+## [2.0.0] - 2026-12-09
+
+### Añadido
+- El catálogo queda en 122 bloques MIT pulidos uno a uno: propios, importados de Bencho y adaptados de SmoothUI, Motion Primitives y Magic UI, todos con licencia y atribución en `/licencias.txt`.
+- Tipografía editorial Bricolage Grotesque para titulares y Geist para el texto, con héroe asimétrico alineado a la izquierda y una jerarquía de radios intencional.
+- Desplazamiento suave con Lenis, View Transitions al alternar tema claro y oscuro e iconos geométricos propios en la interfaz del sitio.
+- `/docs` rediseñado con índice adhesivo y sección `#privacidad`: 0 cookies, 0 telemetría y borrado de datos locales con un botón.
+- Escáner automático de seguridad del registro en las pruebas: sin `eval`, sin código ofuscado, sin llamadas de red y sin rutas de escape en los 123 paquetes instalables.
+- MCP blindado por HTTP y stdio: límite de 32 KB, defensa contra contaminación de prototipos y bombas de anidamiento, orígenes restringidos y CSP en las respuestas de la API.
+- Verificación continua en navegador real de los 122 bloques: accesibilidad WCAG, desbordes, errores de consola, CSP estricta y ausencia de cookies.
+- Metadatos por ruta (título, descripción, canonical y Open Graph), `manifest.webmanifest` y precarga de las tipografías críticas.
+
+### Retirado
+- Doce bloques de menor calidad (`rank-bars`, `gauge`, `heatmap`, `donut-chart`, `dot-field`, `grid-beams`, `word-rotate`, `split-reveal`, `spotlight-cards`, `section-hero`, `section-cta`, `section-features`) y las páginas internas sin uso (estudio de sonidos, laboratorio y `Open source` como página propia, ahora integrada en `/docs#privacidad`).
+- Las pieles visuales del sitio y la dependencia de `@fontsource/inter` y Plus Jakarta Sans.
+
 ## [2.0.0-rc.1] - 2026-12-08
 
 ### Añadido
-- Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y radios de 14 px, con contraste WCAG AA en las cinco pieles.
-- El catálogo suma 134 bloques MIT: 73 propios, 43 importados y 8 adaptados de SmoothUI y Motion Primitives.
-- **Catálogo 2.0**: filtro por origen, conteos en vivo, vistas Galería, Compacto e Índice, y atajo `/` para buscar.
-- Estudio de sonidos: osciloscopio, control de tono y pads con las teclas 1 a 0.
+- Sistema de diseño de precisión: paleta alabastro y obsidiana, bordes de 1 px y contraste WCAG AA.
+- El catálogo crece con bloques propios, 43 importados de Bencho y adaptaciones de SmoothUI y Motion Primitives, todo bajo licencia MIT.
+- Catálogo con filtro por origen, conteos en vivo y atajo `/` para buscar.
 - **Tacto DNA**: identidad de diseño portable en W3C DTCG 2025.10, con validador de contraste WCAG y de resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
 - **Tacto Connect**: servidor MCP de solo lectura con nueve herramientas, por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
-- **Compilador de diseño**: compilador de diseño de intención a `TactoSpec v1` y cinco archivos reales, con tres direcciones, deshacer y rehacer y proyectos locales.
+- **Compilador de diseño**: compilador de diseño de intención a `TactoSpec v1` y cinco archivos reales, con tres direcciones y validación.
 - **Tacto Upgrade** (`npm run upgrade-audit`): análisis estático y de solo lectura de CSS y TSX.
 - **Tacto Vision** (`npm run vision`): auditor determinista de calidad visual con navegador real.
 - `api/engine.mjs`: compilación determinista y estimación de costes. La generación con modelo de lenguaje responde 503 mientras no haya `TACTO_AI_API_KEY` en el servidor.

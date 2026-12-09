@@ -20,7 +20,7 @@ Guía para agentes de código que usan o modifican Tacto 2.0: 122 bloques React 
 npx shadcn@latest add <origen>/r/<slug>.json
 ```
 
-- Los bloques propios de Tacto comparten un núcleo. Envuelve la aplicación una sola vez en `<FeelProvider>` (`src/lib/feel.tsx`) e importa `src/blocks/blocks.css`.
+- Los bloques propios de Tacto comparten un núcleo. Envuelve la aplicación una sola vez en `<FeelProvider>` (`components/tacto/lib/feel.tsx`) e importa `components/tacto/blocks.css`.
 - Los bloques instalados en `components/tacto/<bloque>/` (MIT) son autocontenidos. Conserva `components/tacto/LICENSES.txt` junto al código.
 
 ## Restricciones de movimiento, sonido y estilo

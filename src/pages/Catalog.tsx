@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { IcoSearch as Search, IcoClose as X } from '../ui/icons'
@@ -7,6 +8,13 @@ import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+function useShown(cat: Category | 'Todos', q: string) {
+  return useMemo(() => {
+    const needle = fold(q.trim())
+    return blocks.filter((b) => (cat === 'Todos' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
+  }, [cat, q])
+}
 
 export default function Catalog() {
   const [params, setParams] = useSearchParams()
@@ -22,8 +30,19 @@ export default function Catalog() {
   const setCat = (c: Category | 'Todos') => update({ cat: c })
   const setQ = (v: string) => update({ q: v })
   const filtered = cat !== 'Todos' || q.trim() !== ''
-  const needle = fold(q.trim())
-  const shown = blocks.filter((b) => (cat === 'Todos' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
+  const shown = useShown(cat, q)
+  const inputRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+      const el = document.activeElement
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || (el instanceof HTMLElement && el.isContentEditable)) return
+      e.preventDefault()
+      inputRef.current?.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   return (
     <>
       <section className="hero hero-sm">
@@ -40,7 +59,7 @@ export default function Catalog() {
             ))}
           </div>
           <div className="toolbar-end">
-            <label className="field"><Search size={14} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrar…" aria-label="Filtrar bloques" />{q && <button type="button" className="field-clear" aria-label="Limpiar búsqueda" onClick={() => setQ('')}><X size={13} /></button>}</label>
+            <label className="field"><Search size={14} /><input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") { if (q) setQ(""); e.currentTarget.blur() } }} placeholder="Filtrar…" aria-label="Filtrar bloques" />{q && <button type="button" className="field-clear" aria-label="Limpiar búsqueda" onClick={() => setQ('')}><X size={13} /></button>}</label>
           </div>
         </div>
         {filtered && <p className="catalog-status" aria-live="polite">Mostrando {shown.length} de {blocks.length} bloques</p>}

@@ -8,16 +8,16 @@ const mono = font('node_modules/@fontsource-variable/geist-mono/files/geist-mono
 const cover = `data:image/jpeg;base64,${readFileSync('public/lab/mount.jpg').toString('base64')}`
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${display}) format('woff2');font-weight:200 800}
+@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${display}) format('woff2');font-weight:200 800}
 @font-face{font-family:Geist;src:url(data:font/woff2;base64,${geist}) format('woff2');font-weight:100 900}
 @font-face{font-family:Mono;src:url(data:font/woff2;base64,${mono}) format('woff2');font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:#000;color:#fff;font-family:Geist,system-ui;position:relative}
 canvas{position:absolute;left:0;bottom:0;width:1200px;height:170px}
 .wrap{position:relative;z-index:1;height:100%;padding:46px 58px}
-.brand{display:flex;align-items:center;gap:12px;font:750 30px Jakarta;letter-spacing:-.03em}
+.brand{display:flex;align-items:center;gap:12px;font:750 30px Bricolage;letter-spacing:-.03em}
 .mark{width:34px;height:34px;border-radius:11px 11px 11px 4px;background:#fff;display:grid;place-items:center}.mark i{width:12px;height:12px;border-radius:50%;background:#ff6a35;transform:translate(4px,-4px)}
 .badge{position:absolute;right:58px;top:46px;background:#121213;border:1px solid rgba(255,255,255,.12);color:#b8b8be;border-radius:999px;padding:10px 18px;font:600 16px Geist}
-h1{margin-top:62px;width:640px;font:750 58px/1.02 Jakarta;letter-spacing:-.048em}
+h1{margin-top:62px;width:640px;font:750 58px/1.02 Bricolage;letter-spacing:-.048em}
 .lead{margin-top:22px;width:600px;font:450 23px/1.38 Geist;color:#98989f}.lead b{color:#fff;font-weight:600}
 .command{margin-top:26px;display:inline-flex;align-items:center;gap:12px;background:#121213;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:14px 22px;font:500 15px Mono;color:#d4d4d8}.command span{color:#ff6a35}
 .facts{display:flex;gap:10px;margin-top:18px}.facts i{font:600 14px Geist;font-style:normal;border-radius:999px;background:#121213;border:1px solid rgba(255,255,255,.08);padding:8px 14px;color:#98989f}
@@ -28,7 +28,7 @@ h1{margin-top:62px;width:640px;font:750 58px/1.02 Jakarta;letter-spacing:-.048em
 .eq{display:flex;align-items:flex-end;gap:3px;height:22px}.eq i{width:3px;border-radius:2px;background:#ff6a35}
 .play{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}.play::before{content:'';width:3px;height:12px;background:#000;box-shadow:6px 0 0 #000;transform:translateX(-3px)}
 .ctx{right:58px;top:318px;width:420px;height:210px;padding:24px 26px}
-.ctx h3{font:500 16px Geist;color:#fff}.ctx .n{margin-top:6px;font:650 40px Jakarta;letter-spacing:-.03em}.ctx .n small{font:400 15px Geist;color:#98989f;letter-spacing:0;margin-left:8px}
+.ctx h3{font:500 16px Geist;color:#fff}.ctx .n{margin-top:6px;font:650 40px Bricolage;letter-spacing:-.03em}.ctx .n small{font:400 15px Geist;color:#98989f;letter-spacing:0;margin-left:8px}
 .bar{display:flex;gap:3px;height:34px;margin-top:14px}.bar i{border-radius:6px}
 .chips{display:flex;gap:8px;margin-top:16px}.chips i{font:500 12.5px Geist;font-style:normal;background:#222226;border-radius:999px;padding:6px 12px;color:#d4d4d8}
 </style></head><body><canvas id="w" width="2400" height="340"></canvas><div class="wrap"><div class="brand"><span class="mark"><i></i></span>tacto</div><div class="badge">Open source · MIT · MCP</div>

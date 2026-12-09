@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|r/|assets/|\\.well-known/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|theme-init\\.js).*)",
+      "source": "/((?!api/|r/|assets/|\\.well-known/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|theme-init\\.js).*)",
       "destination": "/index.html"
     }
   ],
@@ -60,6 +60,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
         }
       ]
     },

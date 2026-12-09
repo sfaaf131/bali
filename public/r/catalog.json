@@ -1,6 +1,6 @@
 {
   "name": "tacto",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0",
   "homepage": "https://bali-six-ebon.vercel.app",
   "total": 122,
   "items": [
@@ -2963,7 +2963,7 @@
       "avoid": "Información que el usuario debe leer con calma.",
       "motion": "El ancho y el alto de la píldora siguen un resorte; el contenido entra con un fundido corto y el ecualizador late en bucle.",
       "a11y": "Los modos son un grupo de radio con teclado; el botón de colgar tiene nombre. Con movimiento reducido no hay ecualizador animado.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "unlock-face-id",
@@ -2982,7 +2982,7 @@
       "avoid": "Autenticación real: solo muestra el patrón visual.",
       "motion": "Un arco gira mientras escanea y el visto se dibuja con pathLength al verificar.",
       "a11y": "El estado se anuncia en una región de estado y el botón se desactiva mientras escanea.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "wallet-card",
@@ -3001,7 +3001,7 @@
       "avoid": "Listas largas de tarjetas.",
       "motion": "Cada tarjeta se desplaza en vertical y escala según su profundidad con un resorte.",
       "a11y": "Cada tarjeta es un botón con nombre y aria-pressed para la que está al frente.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "holographic-foil",
@@ -3020,7 +3020,7 @@
       "avoid": "Contenido que debe ser interactivo con teclado.",
       "motion": "La inclinación y el brillo siguen al puntero con resortes amortiguados y vuelven al centro al salir.",
       "a11y": "Es decorativa (role img con nombre); el texto de la tarjeta mantiene contraste AA.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "siri-orb",
@@ -3039,7 +3039,7 @@
       "avoid": "Pantallas con mucho texto.",
       "motion": "Las capas giran en bucle más rápido o más lento según el modo y la escala usa un resorte.",
       "a11y": "Los estados son un grupo de radio y el orbe tiene un nombre con el estado actual.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "figma-comment",
@@ -3058,7 +3058,7 @@
       "avoid": "Conversaciones largas.",
       "motion": "El pin y la tarjeta cambian de tamaño con un resorte y un fundido corto.",
       "a11y": "El botón expone aria-expanded; Escape y clic fuera cierran; el campo tiene etiqueta.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "price-flow",
@@ -3077,7 +3077,7 @@
       "avoid": "Cifras que cambian varias veces por segundo.",
       "motion": "Cada dígito sale y entra en vertical con un resorte según la dirección del cambio.",
       "a11y": "El interruptor tiene role switch y el precio se anuncia en texto accesible.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "toolbar-dynamic",
@@ -3096,7 +3096,7 @@
       "avoid": "Navegación principal con muchas secciones.",
       "motion": "El ancho y la posición de los botones se animan con layout y un resorte.",
       "a11y": "Es un toolbar con botones con nombre; Escape pliega la búsqueda.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "animated-beam",
@@ -3113,7 +3113,7 @@
       "avoid": "Diagramas con muchos nodos.",
       "motion": "Los haces recorren las curvas con un desplazamiento de trazo en bucle y el núcleo late; con movimiento reducido quedan estáticos.",
       "a11y": "El conjunto es una imagen con nombre; el texto de las fuentes mantiene contraste AA.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "orbiting-circles",
@@ -3130,7 +3130,7 @@
       "avoid": "Listas que el usuario debe leer.",
       "motion": "Cada anillo gira con una animación CSS lineal y los nodos giran al revés para mantenerse derechos.",
       "a11y": "Es un botón con aria-pressed que pausa o reanuda; los iconos tienen nombre.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "expandable-cards",
@@ -3149,7 +3149,7 @@
       "avoid": "Más de seis elementos.",
       "motion": "El crecimiento flex de cada tira sigue un resorte y el pie aparece con un fundido.",
       "a11y": "Cada tira es un botón con aria-expanded; el foco es visible.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "lens-zoom",
@@ -3166,7 +3166,7 @@
       "avoid": "Imágenes que deben consultarse con teclado.",
       "motion": "La lente sigue el puntero sin retraso y recorta la misma imagen ampliada con background-position.",
       "a11y": "Es una imagen descriptiva; el efecto es decorativo y la foto se ve completa sin él.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "power-off-slide",
@@ -3185,7 +3185,7 @@
       "avoid": "Acciones frecuentes o reversibles.",
       "motion": "El tirador sigue el arrastre con un resorte y vuelve al inicio si no llega al 80 %.",
       "a11y": "El tirador es un botón: Intro o flecha derecha confirman; el estado se anuncia y Reiniciar lo restablece.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "scratch-to-reveal",
@@ -3202,7 +3202,7 @@
       "avoid": "Información imprescindible.",
       "motion": "El lienzo borra con destination-out al arrastrar y se desvanece al superar el 45 % rascado.",
       "a11y": "La insignia está siempre en el DOM; hay botones Revelar y Reiniciar para teclado.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "border-beam",
@@ -3219,7 +3219,7 @@
       "avoid": "Varias tarjetas a la vez.",
       "motion": "Un conic-gradient enmascarado gira con una propiedad CSS registrada; la velocidad cambia al pulsar.",
       "a11y": "Es un botón con aria-pressed y nombre completo; sin movimiento el haz queda fijo.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "apple-invites",
@@ -3238,7 +3238,7 @@
       "avoid": "Listas largas.",
       "motion": "Rotación, posición y escala de cada tarjeta siguen un resorte según su profundidad.",
       "a11y": "Solo la tarjeta del frente es accesible y anuncia cómo avanzar.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     },
     {
       "slug": "glow-card",
@@ -3255,7 +3255,7 @@
       "avoid": "Contenido largo dentro de cada tesela.",
       "motion": "Un degradado radial sigue el puntero mediante variables CSS por tesela.",
       "a11y": "Es una lista con texto visible; el efecto es decorativo.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, no requiere dependencias extra."
     },
     {
       "slug": "text-morph",
@@ -3274,7 +3274,7 @@
       "avoid": "Frases largas o que se leen de seguido.",
       "motion": "Cada carácter tiene un layoutId y se recoloca con un resorte.",
       "a11y": "Es un botón con la frase actual como nombre; los puntos son decorativos.",
-      "ai": "Cópialo tal cual: es autocontenido, usa motion y lucide-react y toma sus colores de las variables del tema."
+      "ai": "Cópialo tal cual: es autocontenido, hereda el resorte activo si está dentro de FeelProvider y toma sus colores de las variables del tema. Además de React, usa motion."
     }
   ]
 }

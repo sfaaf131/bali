@@ -13,6 +13,10 @@ function FooterWave() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, level: 0, target: 0 }
     let width = 0, height = 0, t = 0, last = 0, raf = 0, visible = false
+    // El color se resuelve fuera del bucle de 60 fps: solo cambia con el tema.
+    let color = ['23', '24', '26']
+    const updateColor = () => { color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? color }
+    updateColor()
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1)
       width = canvas.clientWidth; height = canvas.clientHeight
@@ -21,7 +25,6 @@ function FooterWave() {
     }
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
-      const color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? ['23', '24', '26']
       const step = 9, cols = Math.max(2, Math.floor(width / step)), rows = Math.floor(height / step)
       for (let i = 0; i < cols; i++) {
         const u = i / (cols - 1)
@@ -49,10 +52,11 @@ function FooterWave() {
       raf = requestAnimationFrame(frame)
     }
     const start = () => { if (!raf && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame) } }
-    const still = () => { resize(); draw() }
+    const still = () => { resize(); updateColor(); draw() }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { still(); start() } else if (raf) { cancelAnimationFrame(raf); raf = 0 } })
-    const theme = new MutationObserver(() => { if (visible) draw() })
-    const move = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); pointer.tx = (e.clientX - r.left) / r.width; pointer.ty = (e.clientY - r.top) / r.height; pointer.target = 1 }
+    const theme = new MutationObserver(() => { updateColor(); if (visible) draw() })
+    const move = (e: PointerEvent) => { if (reduce.matches) return
+      const r = canvas.getBoundingClientRect(); pointer.tx = (e.clientX - r.left) / r.width; pointer.ty = (e.clientY - r.top) / r.height; pointer.target = 1 }
     const leave = () => { pointer.target = 0 }
     const footer = canvas.closest('footer') ?? canvas
     io.observe(canvas); theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] })

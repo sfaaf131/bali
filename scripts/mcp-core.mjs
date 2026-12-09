@@ -5,7 +5,7 @@ import { compileIntentToSpec, compileSpecToFiles, validateSpec } from './compile
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
 
-export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0-rc.1' }
+export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
 const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
 const SLUG = /^[a-z0-9-]+$/
 const HEX = /^#[0-9a-f]{6}$/i

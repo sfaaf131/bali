@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useFeel } from '../lib/feel'
-import { play, soundNames, type SoundName } from '../lib/sound'
 
 // Simula el resorte activo para dibujar su curva real.
 export function SpringCurve() {
@@ -39,57 +38,3 @@ export function SpringCurve() {
   )
 }
 
-const padLabels: Record<SoundName, string> = { tick: 'Tic', pop: 'Pop', on: 'Encender', off: 'Apagar', success: 'Éxito', error: 'Error', send: 'Enviar', whoosh: 'Barrido', lift: 'Levantar', drop: 'Soltar' }
-
-export function SoundPads({ names = soundNames }: { names?: SoundName[] }) {
-  const [hit, setHit] = useState<string | null>(null)
-  return (
-    <div className="pads">
-      {names.map((n, i) => (
-        <motion.button
-          key={n} type="button" className="pad" data-hit={hit === n} whileTap={{ scale: 0.9 }}
-          onClick={() => { play(n); setHit(n); setTimeout(() => setHit((h) => (h === n ? null : h)), 260) }}
-        >
-          <span className="pad-bars" aria-hidden>
-            {Array.from({ length: 7 }, (_, b) => (
-              <motion.i key={b} animate={{ scaleY: hit === n ? 0.3 + ((b * 37 + i * 53) % 70) / 100 : 0.18 }} transition={{ type: 'spring', stiffness: 600, damping: 14, delay: b * 0.012 }} />
-            ))}
-          </span>
-          {padLabels[n]}
-        </motion.button>
-      ))}
-    </div>
-  )
-}
-
-const script = [
-  { who: 'tú', text: 'agrega una caja de prompt con aprobación de comandos' },
-  { who: 'agente', text: 'GET /llms.txt → 2 bloques compatibles' },
-  { who: 'agente', text: 'npx shadcn@latest add /r/prompt-box.json' },
-  { who: 'agente', text: 'npx shadcn@latest add /r/tool-approval.json' },
-  { who: 'ok', text: '2 bloques, núcleo y sonidos agregados en src/blocks' },
-]
-
-export function AgentTerminal() {
-  const reduced = useReducedMotion()
-  const [step, setN] = useState(0)
-  const n = reduced ? script.length : step
-  useEffect(() => {
-    if (reduced) return
-    const t = setTimeout(() => setN((v) => (v >= script.length ? 0 : v + 1)), n >= script.length ? 3200 : n === 0 ? 700 : 900)
-    return () => clearTimeout(t)
-  }, [n, reduced])
-  return (
-    <div className="term" aria-label="Demostración de un agente instalando bloques">
-      <div className="term-bar"><i /><i /><i /><span>agente — proyecto</span></div>
-      <div className="term-body">
-        {script.slice(0, n).map((l, i) => (
-          <motion.p key={i} data-who={l.who} initial={reduced ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}>
-            <b>{l.who === 'tú' ? '›' : l.who === 'ok' ? '✓' : '·'}</b> {l.text}
-          </motion.p>
-        ))}
-        {n < script.length && <span className="tb-caret" />}
-      </div>
-    </div>
-  )
-}

@@ -43,15 +43,6 @@ const defs: Builtin[] = [
     use: 'Acciones del agente con efectos reales: terminal, escritura de archivos, pagos, envíos.', avoid: 'Acciones de solo lectura; pedir permiso para todo cansa al usuario.',
   },
   {
-    slug: 'context-meter', file: 'ContextMeter', name: 'Medidor de contexto', category: 'Agentes', tier: 'gratis',
-    desc: 'Anillo y barra apilada que muestran cuánta ventana de contexto usa la conversación, con acción de compactar.',
-    controls: [c('used', 'Uso', 0, 100, 1, 72, '%'), c('warnAt', 'Umbral de aviso', 50, 95, 5, 80, '%'), c('windowK', 'Ventana', 32, 1000, 8, 200, 'k')], sounds: ['whoosh', 'pop'],
-    motion: 'El arco, el porcentaje y el conteo de tokens siguen un mismo valor animado con el resorte global, así nunca se desincronizan.',
-    a11y: 'El SVG tiene role="img" con el porcentaje en la etiqueta. El aviso de límite usa texto además del color de acento.',
-    ai: 'Pasa `used` desde el conteo real de tokens. El reparto por tipo vive en `parts`; reemplázalo por tus datos.',
-    use: 'Encabezados de chat y paneles laterales de agentes con conversaciones largas.', avoid: 'Productos donde el usuario no puede hacer nada con ese dato.',
-  },
-  {
     slug: 'stream-text', file: 'StreamText', name: 'Texto en streaming', category: 'Agentes', tier: 'gratis',
     desc: 'Respuesta que aparece palabra por palabra con desenfoque, precedida por un estado "Pensando" que se puede abrir.',
     controls: [c('wordsPerSecond', 'Velocidad', 4, 40, 1, 14, 'pal/s'), c('thinkMs', 'Tiempo pensando', 400, 4000, 100, 1600, 'ms')], sounds: ['tick', 'pop'],
@@ -124,15 +115,6 @@ const defs: Builtin[] = [
     use: 'Prioridades, colas de tareas y pasos de un plan.', avoid: 'Listas de más de 30 elementos sin virtualizar.',
   },
   {
-    slug: 'toast-stack', file: 'ToastStack', name: 'Avisos apilados', category: 'Respuesta', tier: 'gratis',
-    desc: 'Avisos que se apilan en profundidad y se despliegan en lista al pasar el cursor.',
-    controls: [c('max', 'Visibles', 1, 5, 1, 3), c('gap', 'Separación', 4, 24, 1, 10, 'px')], sounds: ['pop', 'whoosh'],
-    motion: 'Apilados, cada aviso baja 8 px, escala −5% y pierde 22% de opacidad. Al desplegar se separan con el resorte global. Salen 60 px a la derecha en 180 ms.',
-    a11y: 'Lista ordenada; cada aviso tiene botón de cierre con etiqueta.',
-    ai: 'Conéctalo a tu cola de notificaciones y limita `max` a 3 en móvil.',
-    use: 'Confirmaciones breves que no bloquean.', avoid: 'Errores que requieren una decisión; usa un diálogo.',
-  },
-  {
     slug: 'count-ticker', file: 'CountTicker', name: 'Contador rodante', category: 'Respuesta', tier: 'gratis',
     desc: 'Número donde cada dígito rueda en su propia columna hasta el nuevo valor.',
     controls: [c('start', 'Valor', 0, 999999, 1, 48215), c('step', 'Paso', 1, 20000, 1, 1379)], sounds: ['tick'],
@@ -141,21 +123,10 @@ const defs: Builtin[] = [
     ai: 'Formatea con el locale del usuario antes de dividir en caracteres.',
     use: 'Métricas, precios y saldos que cambian en vivo.', avoid: 'Valores que cambian varias veces por segundo.',
   },
-  {
-    slug: 'burst-like', file: 'BurstLike', name: 'Me gusta con chispas', category: 'Respuesta', tier: 'gratis',
-    desc: 'Botón de reacción que lanza partículas al activarse y hace rodar el contador.',
-    controls: [c('particles', 'Partículas', 4, 24, 1, 10), c('spread', 'Alcance', 16, 90, 2, 44, 'px')], sounds: ['pop', 'tick'],
-    motion: 'Las partículas salen en círculo y se desvanecen en 600 ms. El icono entra desde escala 0.4. El número rueda hacia arriba al sumar y hacia abajo al restar.',
-    a11y: 'Botón con aria-pressed. Las partículas son decorativas.',
-    ai: 'Actualiza el contador de forma optimista y revierte si la petición falla.',
-    use: 'Reacciones, favoritos y votos.', avoid: 'Acciones serias como guardar o pagar.',
-  },
 ]
 
 const order: Category[] = ['Agentes', 'Entradas', 'Respuesta', 'Navegación', 'Datos', 'Texto', 'Fondos', 'Efectos', 'Secciones']
-// Los bloques propios que tienen un equivalente mejor en el código abierto importado salen del catálogo.
-const replaced = ['context-meter', 'toast-stack', 'burst-like', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features']
-const builtins: Block[] = [...defs, ...more, ...more2].filter((d) => !replaced.includes(d.slug)).map((d) => ({
+const builtins: Block[] = [...defs, ...more, ...more2].map((d) => ({
   ...d,
   load: builtinDemos[`./${d.file}.tsx`],
 }))

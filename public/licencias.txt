@@ -17,7 +17,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Fotografías de demostración
 
-Las imágenes de public/crowd, public/lab y public/blocks son fotografías recortadas a 900x1100 px y recomprimidas. Se almacenan en este sitio: no hay peticiones a terceros.
+Las imágenes de public/crowd, public/lab y public/blocks son fotografías recortadas a 640x780 px (crowd: 320x390 px) y recomprimidas. Se almacenan en este sitio: no hay peticiones a terceros.
 
 Dominio público (CC0 1.0 Universal), obtenidas de Wikimedia Commons:
 - public/lab/mount.jpg: "Icy Mountains", Roman Pohorecki.

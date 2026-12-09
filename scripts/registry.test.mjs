@@ -12,7 +12,7 @@ test('registry and agent indexes publish the same catalog without retired or dup
   const slugs = items.map(({ name }) => name)
   assert.equal(slugs.length, 122)
   assert.equal(new Set(slugs).size, slugs.length)
-  for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper']) {
+  for (const slug of ['burst-like', 'otp-field', 'compare-slider', 'tilt-card', 'card-stack', 'number-stepper', 'rank-bars', 'gauge', 'heatmap', 'donut-chart', 'dot-field', 'grid-beams', 'word-rotate', 'split-reveal', 'spotlight-cards', 'section-hero', 'section-cta', 'section-features']) {
     assert.ok(!slugs.includes(slug))
   }
   const indexed = [...read('public/llms.txt').matchAll(/\]\((?:https?:\/\/[^/]+)?\/b\/([\w-]+)\)/g)].map((match) => match[1])
@@ -106,11 +106,14 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
   assert.doesNotMatch('/api/mcp', rewrite)
   assert.doesNotMatch('/theme-init.js', rewrite)
+  assert.doesNotMatch('/manifest.webmanifest', rewrite)
+  assert.ok(config.headers.some((h) => h.source === '/manifest.webmanifest'))
+  assert.equal(config.headers.find((h) => h.source === '/manifest.webmanifest').headers.find((h) => h.key === 'Content-Type').value, 'application/manifest+json; charset=utf-8')
   assert.ok(read('public/theme-init.js').includes('tacto-theme'))
   assert.ok(config.headers.some((h) => h.source === '/theme-init.js'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
-  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'r/registry.json']) {
+  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
   for (const path of ['bloques', 'b/prompt-box', 'docs']) assert.match(`/${path}`, rewrite, path)
@@ -135,8 +138,10 @@ test('index.html pins theme-init.js with Subresource Integrity', () => {
 
 test('MIT and font licenses ship with the site', () => {
   assert.match(read('LICENSE'), /MIT License/)
+  assert.ok(!JSON.parse(read('package.json')).dependencies?.['@fontsource/inter'], '@fontsource/inter sigue en package.json')
+  assert.throws(() => read('public/licenses/inter-OFL.txt'))
   assert.ok(read('public/licencias.txt').length > 0)
-  for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'inter-OFL.txt', 'bricolage-grotesque-OFL.txt']) {
+  for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'bricolage-grotesque-OFL.txt']) {
     assert.ok(read(`public/licenses/${file}`).length > 0, file)
   }
 })

@@ -30,7 +30,7 @@ export function HolographicFoil() {
   return (
     <div className="cur-foil-scene" onPointerMove={move} onPointerLeave={leave}>
       <motion.div ref={ref} className="cur-foil" role="img" aria-label="Tarjeta de colección con foil iridiscente que sigue al puntero" style={{ rotateX, rotateY }}>
-        <img src="/lab/mount.jpg" alt="" className="cur-foil-photo" width="230" height="310" />
+        <img decoding="async" src="/lab/mount.jpg" alt="" className="cur-foil-photo" width="230" height="310" />
         <motion.span className="cur-foil-sheen" style={{ backgroundImage: foil }} animate={{ opacity: active ? 0.48 : 0.22 }} transition={{ duration: 0.3 }} aria-hidden />
         <motion.span className="cur-foil-spot" style={{ backgroundImage: spot }} animate={{ opacity: active ? 0.4 : 0 }} transition={{ duration: 0.3 }} aria-hidden />
         <span className="cur-foil-meta"><small>EDICIÓN 01 / ALPES</small></span>

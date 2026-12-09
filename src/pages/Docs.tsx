@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { FEELS, useFeel, type FeelName } from '../lib/feel'
 import Code from '../ui/Code'
 import { CopyButton, FeelPicker } from '../ui/bits'
+import { onRovingKey } from '../ui/roving'
 import { IcoBot, IcoFile, IcoPlug, IcoScale, IcoShield, IcoTerminal } from '../ui/icons'
 import { SpringCurve } from '../ui/widgets'
 import { blocks } from '../blocks'
@@ -31,7 +33,7 @@ function QuickStart() {
   return (
     <div className="docs-quick">
       <div className="quickstart-tabs" role="tablist" aria-label="Método de instalación">
-        {tabs.map(([key, label]) => <button key={key} type="button" role="tab" id={`dq-tab-${key}`} aria-selected={tab === key} aria-controls="dq-panel" onClick={() => setTab(key)}>{label}</button>)}
+        {tabs.map(([key, label]) => <button key={key} type="button" role="tab" id={`dq-tab-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} aria-controls="dq-panel" onClick={() => setTab(key)} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>{label}</button>)}
       </div>
       <div role="tabpanel" id="dq-panel" aria-labelledby={`dq-tab-${tab}`}><CopyLine text={current[2]} prompt={tab === 'cli'} /></div>
     </div>
@@ -102,7 +104,7 @@ export default function Docs() {
             <p>Los bloques se instalan como código editable en tu proyecto de React. El <a href="/r/registry.json">registro compatible con shadcn</a> incluye las dependencias y los archivos de cada bloque.</p>
             <QuickStart />
             <ol className="docs-steps">
-              <li>Elige un bloque en <a href="/bloques">/bloques</a> y copia su comando de instalación.</li>
+              <li>Elige un bloque en <Link to="/bloques">/bloques</Link> y copia su comando de instalación.</li>
               <li>Los bloques propios comparten el resorte global: importa los estilos y envuelve tu aplicación una vez.</li>
               <li>Los bloques con estilos propios no necesitan <code>FeelProvider</code>: traen sus estilos y el aviso MIT.</li>
             </ol>
@@ -145,6 +147,7 @@ export default function Docs() {
               {tokens.map((t) => <div key={t} role="listitem"><i style={{ background: `var(--${t})` }} /><code>--{t}</code></div>)}
             </div>
             <Code>{`:root {\n  --bg: #ffffff;      /* fondo de página */\n  --surface: #ffffff; /* superficies */\n  --card: #f2f2f3;    /* tarjetas */\n  --ink: #17181a;     /* texto y botones sólidos */\n  --muted: #60636a;   /* texto secundario */\n  --line: rgba(23, 24, 26, 0.08);\n  --accent: #ff5b22;  /* un solo color de acento */\n  --ok: #147a4b;\n  --bad: #d8362f;\n}`}</Code>
+            <Code>{`[data-theme='oscuro'] {\n  --bg: #000000;\n  --surface: #1b1b1e;\n  --card: #121213;\n  --ink: #ffffff;\n  --muted: #98989f;\n  --line: rgba(255, 255, 255, 0.09);\n  --accent: #ff6a35;\n  --ok: #3ccf8a;\n  --bad: #ff6b63;\n}`}</Code>
           </section>
 
           <section id="privacidad">

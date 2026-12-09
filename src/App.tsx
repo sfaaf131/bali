@@ -29,21 +29,52 @@ class RouteBoundary extends Component<{ children: ReactNode }, { error: boolean 
   }
 }
 
-const pageTitles: [RegExp, string][] = [
-  [/^\/$/, 'Tacto — bloques React open source para agentes de código'],
-  [/^\/bloques/, 'Bloques — Tacto'],
-  [/^\/docs/, 'Documentación — Tacto'],
-  [/^\/novedades/, 'Novedades — Tacto'],
+const CANONICAL = 'https://bali-six-ebon.vercel.app'
+
+const pageMeta: [RegExp, string, string][] = [
+  [/^\/$/, 'Tacto — bloques React open source para agentes de código', '122 bloques React open source y un sistema de movimiento que tu agente de código puede instalar.'],
+  [/^\/bloques/, 'Bloques — Tacto', 'Catálogo completo de los 122 bloques React interactivos de Tacto, con vista previa en vivo e instalación por CLI y MCP.'],
+  [/^\/docs/, 'Documentación — Tacto', 'Instala bloques por CLI en segundos, conecta tu agente por MCP y audita la seguridad de cada archivo.'],
+  [/^\/novedades/, 'Novedades — Tacto', 'Historial de versiones de Tacto: nuevos bloques, sistema de movimiento y mejoras del registro.'],
 ]
+
+function syncMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(attr, key)
+    document.head.appendChild(el)
+  }
+  if (el.content !== content) el.content = content
+}
 
 export default function App() {
   const { pathname } = useLocation()
   const { theme } = useFeel()
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'oscuro') }, [theme])
   useEffect(() => {
-    const block = pathname.startsWith('/b/') ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
-    const title = block ? `${block.name} — Tacto` : pageTitles.find(([re]) => re.test(pathname))?.[1] ?? 'Página no encontrada — Tacto'
+    const isBlockRoute = pathname.startsWith('/b/')
+    const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
+    const page = pageMeta.find(([re]) => re.test(pathname))
+    const known = !!block || !!page || /^\/(lab|sonidos|open-source|precios)/.test(pathname)
+    const title = block ? `${block.name} — Tacto` : page?.[1] ?? 'Página no encontrada — Tacto'
+    const description = block ? block.desc : page?.[2] ?? 'La página que buscas no existe en Tacto.'
     document.title = title
+    syncMeta('name', 'description', description)
+    syncMeta('property', 'og:title', title)
+    syncMeta('property', 'og:description', description)
+    syncMeta('property', 'og:url', `${CANONICAL}${pathname}`)
+    syncMeta('name', 'twitter:title', title)
+    syncMeta('name', 'twitter:description', description)
+    syncMeta('name', 'robots', known ? 'index,follow' : 'noindex,follow')
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    if (known) canonical.href = `${CANONICAL}${pathname}`
+    else canonical.remove()
   }, [pathname])
 
   return (

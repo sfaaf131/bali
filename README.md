@@ -1,13 +1,13 @@
 # Tacto
 
-Bloques React interactivos, sonidos de interfaz sintetizados y un sistema de movimiento con un resorte global, pensados para que un agente de código los instale y los adapte.
+122 bloques React open source con un sistema de movimiento de resorte unificado, instalables por CLI y por MCP, pensados para que un agente de código los instale y los adapte. Sin cuentas, sin cookies y sin telemetría.
 
 - **122 bloques** React: MIT, con créditos en /licencias.txt.
-- **10 sonidos** sintetizados con Web Audio, con tono ajustable. No hay archivos de audio.
-- **5 pieles** (Tacto, Cobalto, Bosque, Chicle, Lima), tema claro y oscuro.
+- **Sonidos de interfaz opcionales**: 10 efectos sintetizados con Web Audio (sin archivos de audio), silenciados por defecto hasta que la persona usuaria los activa.
+- Tema claro y oscuro con View Transitions y tipografía editorial Bricolage Grotesque.
 - **Resorte global** con tres ajustes (Calma, Elástico y Seco) y afinado en vivo de rigidez, amortiguación y masa.
 - **Tacto DNA** (`/r/dna.json`, `src/lib/dna.ts`): identidad de diseño portable en W3C DTCG 2025.10 con validador de contraste y resorte, recetas de disposición y exportación a CSS, Tailwind v4 y `AGENTS.md`.
-- **Compilador de diseño** (`src/platform/compiler.ts`): (intención → `TactoSpec v1` → cinco archivos reales) con tres direcciones, edición con deshacer y rehacer y proyectos locales, todo en el navegador y a coste $0.
+- **Compilador de diseño** (`src/platform/compiler.ts`): (intención → `TactoSpec v1` → cinco archivos reales) con tres direcciones y validación, en el navegador y a coste $0.
 - **Tacto Connect**: servidor MCP de solo lectura con nueve herramientas (incluye `compile_design_spec`, `validate_design_spec` y `audit_existing_css`) por stdio (`npm run mcp`) y por HTTP (`/api/mcp`).
 - **Tacto Upgrade**: `npm run upgrade-audit -- --dir <carpeta>` analiza CSS y TSX de forma estática y de solo lectura.
 - **`/api/engine`**: compilación determinista y estimación de costes; la generación con LLM sigue inactiva sin `TACTO_AI_API_KEY` en el servidor. `src/platform/billing.ts` modela la economía por unidad; no hay ningún procesador de pagos activo.
@@ -24,11 +24,11 @@ Instala un bloque como código editable en tu proyecto:
 npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
 ```
 
-Los bloques propios comparten un núcleo (`src/lib/feel.tsx`, `src/lib/sound.ts`, `src/blocks/blocks.css`) que el instalador ya incluye. Envuelve la aplicación una sola vez e importa los estilos:
+Los bloques propios comparten un núcleo que el instalador ya incluye en `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts` y `blocks.css`). Envuelve la aplicación una sola vez e importa los estilos:
 
 ```tsx
-import { FeelProvider } from '@/lib/feel'
-import '@/blocks/blocks.css'
+import { FeelProvider } from '@/components/tacto/lib/feel'
+import '@/components/tacto/blocks.css'
 
 <FeelProvider>
   <App />
@@ -81,7 +81,7 @@ npm run benchmark:consistency              # banco de pruebas controlado de cons
 
 El resto del código, los textos, el nombre y los sonidos se escribieron para este proyecto.
 
-Las tipografías (Plus Jakarta Sans, Geist, Geist Mono e Inter) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
+Las tipografías (Bricolage Grotesque, Geist y Geist Mono) se autoalojan con Fontsource bajo SIL Open Font License; sus textos están en `public/licenses/`.
 
 El servidor MCP, Tacto DNA y Tacto Vision ya están incluidos (ver `docs/ARCHITECTURE.md`). Solo la skill instalable para editores sigue en desarrollo y no hace falta para usar el registro ni `llms.txt`.
 

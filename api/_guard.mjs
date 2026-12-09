@@ -1,7 +1,7 @@
 // Protecciones comunes de los endpoints de Tacto: origen, método, límite de peticiones y tamaño del cuerpo.
 export const MAX_BODY = 32768
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
-const SECURE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'cross-origin' }
+const SECURE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'cross-origin', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }
 
 // Recorre el JSON sin recursión: claves que contaminan prototipos, profundidad excesiva y exceso de nodos.
 export function inspectPayload(value, { maxDepth = 16, maxNodes = 250 } = {}) {
@@ -20,7 +20,8 @@ export function inspectPayload(value, { maxDepth = 16, maxNodes = 250 } = {}) {
   return { ok: true }
 }
 export const hasForbiddenKeys = (value) => inspectPayload(value, { maxDepth: Infinity, maxNodes: Infinity }).reason === 'keys'
-const ALLOWED = [/^https:\/\/bali-six-ebon\.vercel\.app$/, /^https:\/\/bali-[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
+const ALLOWED = [/^https:\/\/bali-six-ebon\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
+const vercelOrigin = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? `https://${process.env.VERCEL_URL}` : null)
 
 export function createRateLimiter({ limit = 60, windowMs = 60_000, maxBuckets = 4096, now = () => Date.now() } = {}) {
   const hits = new Map()
@@ -49,7 +50,7 @@ const clientKey = (req) => {
   return first.replace(/[^0-9a-zA-Z.:_-]/g, '').slice(0, 64) || 'desconocida'
 }
 
-export const originAllowed = (origin) => ALLOWED.some((re) => re.test(origin)) || (process.env.TACTO_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin)
+export const originAllowed = (origin) => ALLOWED.some((re) => re.test(origin)) || origin === vercelOrigin() || (process.env.TACTO_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin)
 
 export function send(res, status, headers, body) {
   res.statusCode = status
