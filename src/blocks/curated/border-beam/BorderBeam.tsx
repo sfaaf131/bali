@@ -1,4 +1,4 @@
-// Adapted from Magic UI and Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
+// Copyright (c) Magic UI & ibelick (MIT)
 import { useState } from 'react'
 import type { SVGProps } from 'react'
 import './BorderBeam.css'

@@ -82,7 +82,7 @@ for (const [slug, component, exportName, title, category, description] of vendor
     `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
   const meta = { license: 'MIT', author: 'Tacto' }
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, code, path, exportName, dependencies, meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, code: retarget(code), path, exportName, dependencies, meta })
 }
 
 // curatedRows imported directly from src/blocks/curated-data.ts

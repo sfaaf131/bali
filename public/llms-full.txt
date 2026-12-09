@@ -2883,7 +2883,7 @@ The context window as a stacked bar or a field of dots. Point at a type to highl
 "use client";
 
 import "./ContextMeter.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -3164,7 +3164,7 @@ Press Generate and an image resolves under the glass, big shapes first.
 "use client";
 
 import "./Generate.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useId, useRef, useState } from "react";
 
 /* ── inlined from lab/spring ──────────────────────── */
@@ -3444,7 +3444,7 @@ Hold to record a waveform, swipe left to discard it and release to play it back.
 "use client";
 
 import "./VoiceNote.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
@@ -3870,7 +3870,7 @@ Press play and each step fills like a bar before moving to the next point.
 "use client";
 
 import "./StepPlayer.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Step player ══════════════════════════════════════════
@@ -4415,7 +4415,7 @@ A single automation step as a card with its controls tucked into the corner.
 "use client";
 
 import "./ActionNode.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Copy, GitCommitHorizontal, Link2, Plus, Settings2 } from "lucide-react";
 
@@ -5231,7 +5231,7 @@ Six boxes that act as one field: paste, autofill and delete just work.
 "use client";
 
 import "./Otp.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useId, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
@@ -5677,7 +5677,7 @@ A field whose label floats up to the top border when focused.
 "use client";
 
 import "./LabelInput.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -5874,7 +5874,7 @@ Push the handle; past the mark it finishes the travel on its own.
 "use client";
 
 import "./SlideConfirm.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
@@ -6363,7 +6363,7 @@ A toggle whose droplet stretches as it crosses the track.
 "use client";
 
 import "./Toggle.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useSpring, useTransform, useVelocity } from "framer-motion";
 
@@ -6719,7 +6719,7 @@ A range made of thin bars, no handle; drag fast and the bars jump in a wake behi
 "use client";
 
 import "./WakeSlider.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Wake slider ══════════════════════════════════════════
@@ -6908,7 +6908,7 @@ A number between minus and plus whose digits roll like an odometer: tap, hold to
 "use client";
 
 import "./Counter.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
@@ -7278,7 +7278,7 @@ Drag the ruler to set a time; fling it and it glides to the nearest step.
 "use client";
 
 import "./Scrub.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Time scrubber ════════════════════════════════════════
@@ -7605,7 +7605,7 @@ Pick an option and it grows while pushing the others aside.
 "use client";
 
 import "./MagneticSelect.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
@@ -8193,7 +8193,7 @@ Assign people from a list and their faces stack into the pill.
 "use client";
 
 import "./Picker.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
@@ -8640,7 +8640,7 @@ Check a task: the box fills, the tick draws itself and the text strikes through.
 "use client";
 
 import "./Checklist.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -9454,7 +9454,7 @@ Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by st
 "use client";
 
 import "./Signature.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
@@ -9772,7 +9772,7 @@ Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
 "use client";
 
 import "./Aspect.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useRef, useState } from "react";
 
 /* ── inlined from lab/motion ──────────────────────── */
@@ -9989,7 +9989,7 @@ Press the heart and it bursts while the counter ticks up a digit.
 "use client";
 
 import "./Like.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart } from "lucide-react";
@@ -10178,7 +10178,7 @@ The message turns into a pill of emojis; pick one and it flies to its chip as th
 "use client";
 
 import "./Reactions.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SmilePlus } from "lucide-react";
@@ -10654,7 +10654,7 @@ Three toasts stacked at the edge; hover them and they fan out into a list.
 "use client";
 
 import "./ToastStack.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { type CSSProperties, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CircleCheck, CircleX, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
@@ -10843,7 +10843,7 @@ Pull the card down and it stretches; release past the line to refresh.
 "use client";
 
 import "./Balance.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /* ══ elastic blocks ═══════════════════════════════════════
@@ -11912,7 +11912,7 @@ A voice room with two people. Join and your orb enters while the others make spa
 "use client";
 
 import "./Huddle.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { GradientAvatar } from "@outpacelabs/avatars";
 import { DotsThree, Microphone, MicrophoneSlash } from "@phosphor-icons/react";
@@ -12059,7 +12059,7 @@ A dock whose icons grow toward the cursor; the nearest one grows the most.
 "use client";
 
 import "./GlassDock.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useLayoutEffect, useRef, useState } from "react";
 import { Bookmark, Folder, House, Search, User } from "lucide-react";
 
@@ -12323,7 +12323,7 @@ Press the search icon and it opens into the field as a single object.
 "use client";
 
 import "./Seek.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Seek ═════════════════════════════════════════════════
@@ -12849,7 +12849,7 @@ Press the pill and it stretches into the create menu.
 "use client";
 
 import "./Create.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Folder, Grid2x2, Plus, Table2 } from "lucide-react";
@@ -13166,7 +13166,7 @@ A playback bar that opens into a full player and folds back down.
 "use client";
 
 import "./Sound.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Heart, SkipBack, SkipForward } from "lucide-react";
 
@@ -14003,7 +14003,7 @@ Cards on a turntable that float, tilt under the cursor and spin when swiped.
 "use client";
 
 import "./Carousel.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /* ── inlined from lab/spring ──────────────────────── */
@@ -14762,7 +14762,7 @@ A month of visits in stacked bars; sweep them and a day stays pinned with its de
 "use client";
 
 import "./StackedBars.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 
@@ -15090,7 +15090,7 @@ Spin the arrow to invert the swap; tap a coin to pick another.
 "use client";
 
 import "./Swap.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { type ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, Check, X } from "lucide-react";
@@ -15477,7 +15477,7 @@ A task list stacked like bricks; remove one and the rest fall.
 "use client";
 
 import "./Tower.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
@@ -16740,7 +16740,7 @@ A set of colors that work together; press for a fresh palette.
 "use client";
 
 import "./Palette.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useId, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 
@@ -17368,7 +17368,7 @@ Dots that melt into a heatmap under the cursor; press for the next shape.
 "use client";
 
 import "./HeatWord.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Heat word ════════════════════════════════════════════
@@ -17830,7 +17830,7 @@ Dots flee the cursor and spring back home; press for a shockwave.
 "use client";
 
 import "./Particles.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef } from "react";
 
 /* ══ Particles ════════════════════════════════════════════
@@ -18134,7 +18134,7 @@ A cube drawn in ink dots: the cursor drags a wake of characters across it.
 "use client";
 
 import "./AsciiWake.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef } from "react";
 
 /* ══ ASCII wake ═══════════════════════════════════════════
@@ -18529,7 +18529,7 @@ A stack of cards in depth: press or fling the front one and it dives to the back
 "use client";
 
 import "./CardSwap.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Card swap ════════════════════════════════════════════
@@ -18703,7 +18703,7 @@ Drag the line to compare two images; fling it and it glides to the edge.
 "use client";
 
 import "./Compare.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ══ Image compare ════════════════════════════════════════
@@ -18906,7 +18906,7 @@ Point at an image and it opens while its neighbors give way.
 "use client";
 
 import "./Accordion.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ── inlined from lab/spring ──────────────────────── */
@@ -19327,7 +19327,7 @@ A card that sinks under the cursor instead of lifting.
 "use client";
 
 import "./Tilt.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ── inlined from lab/spring ──────────────────────── */
@@ -19675,7 +19675,7 @@ Drag a glass ball over an image and watch it bend.
 "use client";
 
 import "./LiquidGlass.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 
 /* ── inlined from lab/spring ──────────────────────── */
@@ -20086,7 +20086,7 @@ Two eyes on a soft cube that track the cursor across the block.
 "use client";
 
 import "./Watcher.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 /* ══ Eye tracker ═══════════════════════════════════════════
@@ -20614,7 +20614,7 @@ A ball you grab: it swells under the cursor and squashes while you hold it.
 "use client";
 
 import "./Ball.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Liquid } from "liquid-gooey";
@@ -20938,7 +20938,7 @@ Pull the ball and the band stretches; release and it flies, bounces off the wall
 "use client";
 
 import "./Slingshot.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef } from "react";
 import { ArrowUp } from "lucide-react";
 
@@ -21334,7 +21334,7 @@ A bill you can grab, drag and fold.
 "use client";
 
 import "./FoldingBill.css";
-import "../bencho-tokens.css";
+import "../tokens.css";
 import { useEffect, useRef } from "react";
 
 type Three = typeof import("three");
@@ -21915,7 +21915,7 @@ Biometric button: it scans with a spinning arc and the face turns into a green c
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './UnlockFaceId.css'
@@ -21961,7 +21961,7 @@ Three stacked cards; pick one and it springs to the front.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './WalletCard.css'
@@ -22008,7 +22008,7 @@ A card with 3D tilt and a prismatic sheen that follows the pointer.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useRef, useState, type PointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import './HolographicFoil.css'
@@ -22059,7 +22059,7 @@ An orb of chromatic layers whose spin, glow and scale change with state.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './SiriOrb.css'
@@ -22105,7 +22105,7 @@ An avatar pin that expands into a thread where you can write a reply.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22173,7 +22173,7 @@ Monthly and yearly switch with digits that roll vertically.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import './PriceFlow.css'
@@ -22218,7 +22218,7 @@ A floating bar that springs open into a search field and folds back.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+// Copyright (c) 2024 ibelick (MIT)
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22274,7 +22274,7 @@ Four photo strips; the chosen one springs wider and shows its caption.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './ExpandableCards.css'
@@ -22311,7 +22311,7 @@ A circular lens follows the pointer and magnifies the photo 2.2 times.
 - Dependencies besides React: none
 
 ```tsx
-// Adapted from Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Copyright (c) Magic UI (MIT)
 import { useRef, useState, type PointerEvent } from 'react'
 import './LensZoom.css'
 
@@ -22343,7 +22343,7 @@ A track with a knob you drag with resistance until power off confirms.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import type { SVGProps } from 'react'
@@ -22391,7 +22391,7 @@ A metallic layer you scratch with the pointer to reveal a badge.
 - Dependencies besides React: none
 
 ```tsx
-// Adapted from Magic UI (MIT), © Magic UI: https://github.com/magicuidesign/magicui
+// Copyright (c) Magic UI (MIT)
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import './ScratchToReveal.css'
 
@@ -22457,7 +22457,7 @@ A status card with a beam of light traveling its border; press to change speed.
 - Dependencies besides React: none
 
 ```tsx
-// Adapted from Magic UI and Motion Primitives (MIT): https://github.com/magicuidesign/magicui · https://github.com/ibelick/motion-primitives
+// Copyright (c) Magic UI & ibelick (MIT)
 import { useState } from 'react'
 import type { SVGProps } from 'react'
 import './BorderBeam.css'
@@ -22491,7 +22491,7 @@ Three fanned invites; pressing the front one springs it to the back.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './AppleInvites.css'
@@ -22534,7 +22534,7 @@ One phrase morphs into another: each letter springs to its new place.
 - Dependencies besides React: motion
 
 ```tsx
-// Adapted from Motion Primitives (MIT), © 2024 ibelick: https://github.com/ibelick/motion-primitives
+// Copyright (c) 2024 ibelick (MIT)
 import { useState } from 'react'
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import './TextMorph.css'

@@ -11,7 +11,7 @@ import Masonry from '../ui/Masonry'
 function useShown(cat: Category | 'All', q: string) {
   return useMemo(() => {
     const needle = fold(q.trim())
-    return blocks.filter((b) => (cat === 'All' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category} ${b.origin ?? 'tacto'}`).includes(needle))
+    return blocks.filter((b) => (cat === 'All' || b.category === cat) && fold(`${b.name} ${b.desc} ${b.slug} ${b.category}`).includes(needle))
   }, [cat, q])
 }
 

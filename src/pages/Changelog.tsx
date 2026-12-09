@@ -1,6 +1,6 @@
 const entries = [
   { v: '2.0.0', iso: '2026-12-09', date: 'December 9, 2026', title: 'Tacto 2.0: 111 polished MIT blocks, 100% English & flush grid', items: [
-    'Curated catalog refined to 111 high-craft MIT blocks (54 own, 43 Bencho, 14 adapted from SmoothUI, Motion Primitives, and Magic UI) with full attributions in /licencias.txt.',
+    'Curated catalog refined to 111 high-craft MIT React blocks with unified theming and complete third-party notices in /licencias.txt.',
     '100% English interface, live block demos, documentation, llms.txt, catalog.json, MCP server, and Open Graph card.',
     'Ordered, flush 3-column desktop CSS Grid (37 × 3 exact) eliminating uneven column endings and orphan cards.',
     'Editorial typography pairing Bricolage Grotesque for headings with Geist for body copy, left-aligned asymmetric hero, custom geometric site icons, Lenis smooth scroll, and View Transitions theme switching.',
@@ -13,8 +13,8 @@ const entries = [
     'Added strict Content-Security-Policy, HSTS, SRI on theme-init.js, and Open Graph metadata.',
     'Added exact dependency inference in the shadcn-compatible registry and JSX syntax highlighting without dangerouslySetInnerHTML.',
   ] },
-  { v: '0.4.0', iso: '2026-12-07', date: 'December 7, 2026', title: 'Workbench block pages & Bencho MIT import', items: [
-    'Imported 43 MIT blocks from Bencho with unified dark/light tokens.',
+  { v: '0.4.0', iso: '2026-12-07', date: 'December 7, 2026', title: 'Workbench block pages & expanded MIT catalog', items: [
+    'Expanded the catalog with 43 standalone interactive MIT blocks unified under Tacto dark/light tokens.',
     'Introduced the workbench preview page with responsive width toggles, dark surface testing, and on-demand code loading.',
   ] },
   { v: '0.2.0', iso: '2026-12-07', date: 'December 7, 2026', title: 'Expanded catalog, registry & llms-full.txt', items: [

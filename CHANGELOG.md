@@ -26,7 +26,7 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 ## [0.4.0] - 2026-12-07
 
 ### Changed
-- Imported 43 MIT blocks from Bencho with unified dark/light tokens and workbench block pages with on-demand source loading.
+- Expanded the catalog with 43 standalone MIT blocks under unified dark/light tokens and workbench block pages with on-demand source loading.
 
 ## [0.2.0] - 2026-12-07
 

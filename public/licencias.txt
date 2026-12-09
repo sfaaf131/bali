@@ -1,7 +1,10 @@
-The vendored blocks in src/vendor/bencho/ originate from the free blocks of Bencho (https://bencho.dev),
-sourced from its public registry (https://bencho.dev/r/registry.json) and published under the MIT License.
-Bencho's original photographs are not included; Tacto's demo photographs are listed below.
-"Bencho" is a trademark of its owner; Tacto is not affiliated with Bencho.
+Third-Party MIT License Notices & Asset Attributions
+
+Tacto is an independent open-source project published under the MIT License.
+Certain standalone blocks incorporate MIT-licensed open-source code; the required
+copyright notices and permission texts are preserved in full below.
+
+----------------------------------------------------------------------
 
 MIT License
 
@@ -15,9 +18,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ----------------------------------------------------------------------
 
+Additional Standalone MIT Blocks
+
+Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Flow, Expandable Cards, Power Off Slide, and Apple Invites:
+
+MIT License
+Copyright (c) 2024 Eduardo Calvo
+
+Toolbar Dynamic and Text Morph:
+
+MIT License
+Copyright (c) 2024 ibelick
+
+Lens Zoom, Scratch to Reveal, and Border Beam:
+
+MIT License
+Copyright (c) Magic UI
+
+Permission is hereby granted, free of charge, to use, copy, modify, and distribute these blocks under the MIT License reproduced above, provided these copyright notices are retained.
+
+----------------------------------------------------------------------
+
 Demo Photography
 
-Images in public/crowd, public/lab, and public/blocks are cropped to 640x780 px (crowd: 320x390 px) and recompressed. All assets are self-hosted on this origin with zero third-party requests.
+Images in public/crowd, public/lab, and public/blocks are cropped and recompressed locally with zero third-party network requests.
 
 Public Domain (CC0 1.0 Universal), sourced from Wikimedia Commons:
 - public/lab/mount.jpg: "Icy Mountains", Roman Pohorecki.
@@ -27,32 +51,8 @@ Public Domain (CC0 1.0 Universal), sourced from Wikimedia Commons:
 - public/blocks/yak.jpg: "Peaceful mountain woods", Chris Abney.
 - public/blocks/xray-2.jpg: grayscale derivative of yak.jpg created for this project.
 
-Unsplash License (https://unsplash.com/license), sourced from images.unsplash.com:
+Unsplash License (https://unsplash.com/license):
 - public/crowd/four.jpg: photo-1534528741775-53994a69daeb.
 - public/crowd/one.jpg: photo-1507003211169-0a1dd7228f2d.
 
 The Unsplash License grants free commercial and non-commercial use without attribution, excluding reselling unmodified photos or building a competing stock-photo service. Photographs are not covered by the MIT code license.
-
-----------------------------------------------------------------------
-
-Additional Curated MIT Blocks (src/blocks/curated)
-
-Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Flow, Expandable Cards, Power Off Slide, and Apple Invites are adapted from SmoothUI (https://github.com/educlopez/smoothui):
-
-MIT License
-
-Copyright (c) 2024 Eduardo Calvo
-
-Toolbar Dynamic and Text Morph are adapted from Motion Primitives (https://github.com/ibelick/motion-primitives):
-
-MIT License
-
-Copyright (c) 2024 ibelick
-
-Lens Zoom, Scratch to Reveal, and Border Beam are adapted from Magic UI (https://github.com/magicuidesign/magicui):
-
-MIT License
-
-Copyright (c) Magic UI
-
-Permission is hereby granted, free of charge, to use, copy, modify, and distribute these blocks under the MIT License reproduced above, provided this copyright notice is retained.

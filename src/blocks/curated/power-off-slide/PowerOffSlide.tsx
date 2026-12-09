@@ -1,4 +1,4 @@
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import type { SVGProps } from 'react'

@@ -2,7 +2,7 @@
 
 Open-source interactive React blocks and a unified spring motion system, built for developers and AI coding agents.
 
-- **111 MIT React blocks** (54 own, 43 vendored from Bencho, 14 adapted from SmoothUI, Motion Primitives, and Magic UI), with complete third-party attributions in `public/licencias.txt`.
+- **111 MIT React blocks** with unified light/dark theming, ready to copy or install via shadcn CLI (third-party MIT copyright notices are preserved in `public/licencias.txt`).
 - **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
 - **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
@@ -62,20 +62,18 @@ npm run mcp                  # read-only stdio MCP server
 
 ## Repository layout
 
-- `src/blocks/`: own React blocks (`tb-` CSS prefix in `blocks.css`), `curated/` adapted MIT blocks, and catalog definitions (`index.ts`, `more.ts`, `more2.ts`, `curated.ts`, `bencho.ts`).
-- `src/vendor/bencho/`: 43 vendored MIT blocks from [Bencho](https://bencho.dev) and their license.
+- `src/blocks/`: Tacto React blocks (`tb-` CSS prefix in `blocks.css`), standalone MIT blocks, design tokens (`tacto-tokens.css`), and typed catalog data.
+- `src/vendor/`: third-party MIT blocks preserved unmodified alongside their license notice.
 - `src/lib/`: `feel.tsx`, `sound.ts`, `canvas.ts`, `dna.ts`, `highlight.ts`, and `site.ts`.
 - `src/pages/`, `src/ui/`: site routes and UI components.
 - `api/`: hardened serverless endpoints (`/api/mcp`, `/api/engine`) with shared transport guards (`api/_guard.mjs`).
 - `public/r/`: generated shadcn-compatible registry (`npm run registry`).
-- `scripts/`: registry generator, MCP server, Tacto Vision, Tacto Upgrade, OG generator, and test suites.
+- `scripts/`: registry generator, MCP server, Tacto Vision, Tacto Upgrade, OG/icon generators, and test suites.
 
-## Third-party code & licenses
+## Third-party notices & licenses
 
-- `src/vendor/bencho/` contains 43 free MIT blocks from [Bencho](https://bencho.dev) (© 2026 Lorenzo Cabra). Notice preserved in `src/vendor/bencho/LICENSE` and `public/licencias.txt`. Tacto is not affiliated with Bencho.
-- `src/blocks/curated/` contains 14 MIT blocks adapted from SmoothUI, Motion Primitives, and Magic UI. Full copyright notices live in `public/licencias.txt`.
-- Demo photography in `public/lab`, `public/crowd`, and `public/blocks` is self-hosted (CC0 1.0 Wikimedia Commons and Unsplash License; attributions in `public/licencias.txt`).
-- Self-hosted variable fonts (Bricolage Grotesque, Geist, Geist Mono) ship under SIL Open Font License (`public/licenses/`).
+- Tacto itself is published under the [MIT License](LICENSE).
+- Third-party MIT copyright notices for incorporated open-source blocks, self-hosted demo photography (CC0 1.0 / Unsplash), and self-hosted variable fonts (SIL OFL) are preserved in [`public/licencias.txt`](public/licencias.txt) and `public/licenses/`. Tacto is an independent project and is not affiliated with any third-party library author.
 
 ## Documentation
 

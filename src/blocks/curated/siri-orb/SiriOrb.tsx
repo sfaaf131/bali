@@ -1,4 +1,4 @@
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './SiriOrb.css'

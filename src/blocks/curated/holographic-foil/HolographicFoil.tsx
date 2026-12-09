@@ -1,4 +1,4 @@
-// Adapted from SmoothUI (MIT), © 2024 Eduardo Calvo: https://github.com/educlopez/smoothui
+// Copyright (c) 2024 Eduardo Calvo (MIT)
 import { useRef, useState, type PointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import './HolographicFoil.css'

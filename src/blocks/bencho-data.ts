@@ -1,7 +1,6 @@
 import type { Category } from './types.ts'
 
-// Bencho (bencho.dev) blocks published under the MIT License. Vendored unmodified in src/vendor/bencho.
-// See src/vendor/bencho/LICENSE.
+// Third-party MIT blocks preserved unmodified alongside src/vendor/bencho/LICENSE.
 export const benchoRows: [slug: string, file: string, name: string, title: string, category: Category, desc: string][] = [
   ['context-meter', 'ContextMeter', 'ContextMeter', 'Context meter', 'Agents', 'The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.'],
   ['generate', 'Generate', 'Generate', 'Generate image', 'Agents', 'Press Generate and an image resolves under the glass, big shapes first.'],

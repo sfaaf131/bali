@@ -1,4 +1,4 @@
-// Adapted from Motion Primitives (MIT), © Ibelick: https://github.com/ibelick/motion-primitives
+// Copyright (c) 2024 ibelick (MIT)
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import type { SVGProps } from 'react'

@@ -25,9 +25,9 @@ Note that consumers install blocks into `components/tacto/` (`components/tacto/l
 
 After editing blocks, core files, or catalog metadata, run `npm run registry` to keep `public/r/`, `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`, and `public/sitemap.xml` synchronized (CI verifies they are up to date). If you update `public/icon.svg`, run `npm run icons` to regenerate the PNG and ICO icons.
 
-## Third-party code
+## Third-party notices
 
-`src/vendor/bencho/` preserves vendored MIT blocks from Bencho. Keep `src/vendor/bencho/LICENSE` intact, avoid modifying vendor files except for documented bug or accessibility fixes, and document any change in `README.md`.
+`src/vendor/bencho/` preserves unmodified third-party MIT blocks. Keep `src/vendor/bencho/LICENSE` and `public/licencias.txt` intact, avoid modifying vendored files except for documented bug or accessibility fixes.
 
 ## Before opening a pull request
 
