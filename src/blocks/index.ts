@@ -126,6 +126,7 @@ const rank = (b: Block) => { const n = showcase.indexOf(b.slug); return n < 0 ? 
 export const blocks = [...bencho, ...curated, ...builtins].sort((a, b) => (a.origin ? 0 : 1) - (b.origin ? 0 : 1) || rank(a) - rank(b) || order.indexOf(a.category) - order.indexOf(b.category))
 export const categories: Category[] = order
 export const featured = [...showcase.slice(0, 32), 'tool-approval']
-export const bySlug = (slug?: string) => blocks.find((b) => b.slug === slug)
+const bySlugMap = new Map(blocks.map((b) => [b.slug, b]))
+export const bySlug = (slug?: string) => (slug ? bySlugMap.get(slug) : undefined)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
 export const freeCount = blocks.filter((b) => b.tier === 'free').length

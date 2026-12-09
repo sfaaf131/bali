@@ -379,7 +379,7 @@ test('compileSpecToFiles emits a portable five-file bundle', () => {
   const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: { 'kpi-card': { file: 'KpiCard', name: 'Tarjeta de métrica', use: 'Métricas' } } })
   assert.deepEqual(Object.keys(files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
   const app = files['src/App.tsx']
-  for (const part of ["import { FeelProvider } from '@/lib/feel'", "import '@/blocks/blocks.css'", "import './tokens.css'", "import KpiCard from '@/blocks/KpiCard'", "import WakeSlider from '@/blocks/WakeSlider'", '<KpiCard />', 'data-columns={2}', '<h1>{"Panel \\"Norte\\": tus métricas en tiempo real"}</h1>']) assert.ok(app.includes(part), part)
+  for (const part of ["import { FeelProvider } from '@/components/tacto/lib/feel'", "import '@/components/tacto/blocks.css'", "import './tokens.css'", "import KpiCard from '@/components/tacto/KpiCard'", "import WakeSlider from '@/components/tacto/WakeSlider'", '<KpiCard />', 'data-columns={2}', '<h1>{"Panel \\"Norte\\": live metrics"}</h1>']) assert.ok(app.includes(part), part)
   assert.ok(!app.includes('SpringSwitch') && !app.includes('HoldButton'), 'las secciones ocultas no se emiten')
   assert.ok(files['src/tokens.css'].includes(":root {") && files['src/tokens.css'].includes('.tacto-grid[data-columns=') && files['src/tokens.css'].includes("[data-theme='oscuro']"))
   assert.deepEqual(JSON.parse(files['tacto.spec.json']), spec)
@@ -389,7 +389,7 @@ test('compileSpecToFiles emits a portable five-file bundle', () => {
   assert.match(files['AGENTS.md'], /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/kpi-card\.json/)
   assert.ok(!files['AGENTS.md'].includes('spring-switch'))
   const vendored = compileSpecToFiles(applySpecPatch(spec, { op: 'update-section', sectionId: 'kpi-strip-1', blocks: ['huddle'] }), { blockMeta: { huddle: { file: 'Huddle', exportName: 'Huddle', dir: 'huddle', name: 'Huddle' } } })
-  assert.ok(vendored['src/App.tsx'].includes("import { Huddle } from '@/vendor/bencho/huddle/Huddle'"))
+  assert.ok(vendored['src/App.tsx'].includes("import { Huddle } from '@/components/tacto/huddle/Huddle'"))
 })
 
 test('credit ledger is idempotent and enforces limits', () => {
@@ -555,13 +555,21 @@ test('billing provider boundary keeps payments deferred', async () => {
   }
 })
 
-test('shared utilities, motion parity, mode aliases, and Confetti cleanup hold', () => {
+test('shared utilities, motion parity, mode aliases, and block hygiene hold', () => {
   assert.equal(fold('Código de Energía'), 'codigo de energia')
   const pkg = JSON.parse(read('package.json'))
   assert.equal(pkg.dependencies.motion, pkg.dependencies['framer-motion'], 'motion and framer-motion versions must stay in lockstep')
   assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'dark', createdAt: stamp }).dna.defaultMode, 'oscuro')
   assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'light', createdAt: stamp }).dna.defaultMode, 'claro')
   assert.match(read('src/blocks/Confetti.tsx'), /useEffect\(\(\) => \(\) => \{\s*cancelAnimationFrame\(raf\.current\)/)
+  assert.match(read('src/blocks/Combobox.tsx'), /useId\(\)/)
+  assert.match(read('src/blocks/Combobox.tsx'), /aria-activedescendant=/)
+  assert.match(read('src/blocks/PasswordField.tsx'), /useId\(\)/)
+  assert.match(read('src/blocks/curated/power-off-slide/PowerOffSlide.tsx'), /onDragEnd=.*reduce \? \{ duration: 0 \}/)
+  for (const file of ['ToolApproval.tsx', 'FeedbackBar.tsx', 'HoldButton.tsx', 'Tooltip.tsx', 'CopyField.tsx', 'CodeBlock.tsx']) {
+    assert.match(read(`src/blocks/${file}`), /useEffect\(\(\) => \(\) => .*clearTimeout/, file)
+  }
+  assert.doesNotMatch(read('src/blocks/TypingDots.tsx'), /\bplay\(/)
 })
 
 test('Spanish auto-naming keeps connectors lowercase', () => {

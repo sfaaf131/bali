@@ -36,7 +36,7 @@ npm run registry
 npm test
 npm run lint
 npm run build
-npm run audit:blocks   # when changing UI or blocks (requires a preview server on port 4173)
+npm run audit:blocks   # when changing UI or blocks (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
 ```
 
 The repository compiles with TypeScript `strict: true` and lints with `oxlint --deny-warnings` (zero warnings policy). Describe what changed and why, attach screenshots for visual updates, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).

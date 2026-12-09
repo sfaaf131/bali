@@ -152,4 +152,3 @@
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licencias.txt)
 - Read-only MCP server: `node scripts/mcp-server.mjs` (stdio) or `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP).
 - Deterministic visual auditor: `npm run vision -- --url <url>`.
-- Installable editor skill: in progress.

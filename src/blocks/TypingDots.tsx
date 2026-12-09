@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useFeel } from '../lib/feel'
-import { play } from '../lib/sound'
 
 type Props = { bounce?: number; typeMs?: number }
 const replies = ['Done, tests are green.', 'Found two unused files.', 'Opened the pull request.']
@@ -12,7 +11,8 @@ export default function TypingDots({ bounce = 5, typeMs = 1700 }: Props) {
   const [typing, setTyping] = useState(true)
   useEffect(() => {
     const t = setTimeout(() => {
-      if (typing) { setTyping(false); play('pop') } else { setN((v) => (v + 1) % replies.length); setTyping(true) }
+      if (typing) setTyping(false)
+      else { setN((v) => (v + 1) % replies.length); setTyping(true) }
     }, typing ? typeMs : 2200)
     return () => clearTimeout(t)
   }, [typing, typeMs])

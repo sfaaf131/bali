@@ -65,7 +65,7 @@ test('Tacto Vision fails the flawed page and passes the repaired one', { timeout
   assert.equal(drift.measured, '#f4f2ec')
   assert.equal(drift.expected, '#ffffff')
   assert.match(drift.fix, /--bg: #ffffff/)
-  assert.ok(bad.repairPrompt.includes('## Errores') && bad.repairPrompt.length > 200)
+  assert.ok(bad.repairPrompt.includes('## Errors') && bad.repairPrompt.length > 200)
 
   const good = await auditUrl({ url: `${base}/repaired.html`, dnaPath })
   assert.deepEqual(good.summary, { errors: 0, warnings: 0 }, JSON.stringify(good.viewports.flatMap((v) => v.findings), null, 1))

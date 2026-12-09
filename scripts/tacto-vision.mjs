@@ -83,7 +83,7 @@ function inspectPage({ tokens, mobile, width }) {
       const r = target.getBoundingClientRect()
       return { selector: sel(el), w: Math.round(r.width), h: Math.round(r.height) }
     }).filter((t) => t.w < 32 || t.h < 32) : [],
-    brokenImages: [...document.images].filter((img) => img.loading !== 'lazy' && (!img.complete || img.naturalWidth === 0)).map((img) => img.getAttribute('src') ?? '(sin src)'),
+    brokenImages: [...document.images].filter((img) => img.loading !== 'lazy' && (!img.complete || img.naturalWidth === 0)).map((img) => img.getAttribute('src') ?? '(missing src)'),
     vitals: window.__vision ?? { lcp: 0, cls: 0, longTasks: [] },
   }
 }
@@ -92,52 +92,52 @@ function findingsFor(vp, data, extras, dna, axeViolations) {
   const out = []
   const add = (dimension, severity, code, message, fix, extra = {}) => out.push({ viewport: vp, dimension, severity, code, message, fix, ...extra })
 
-  if (data.scrollWidth > data.innerWidth) add('layout-overflow', 'error', 'HORIZONTAL_OVERFLOW', `La página se desborda horizontalmente: scrollWidth ${data.scrollWidth} px > ancho ${data.innerWidth} px.`, 'Quita anchos fijos, usa max-width: 100% y min-width: 0 en los hijos de rejillas y flex.', { measured: data.scrollWidth, expected: `<= ${data.innerWidth}` })
-  for (const c of data.clipped) add('layout-overflow', c.left >= data.innerWidth ? 'error' : 'warning', 'CLIPPED_INTERACTIVE', `${c.selector} queda fuera del borde derecho (${c.left}-${c.right} px de ${data.innerWidth}).`, 'Haz que el elemento quepa en el ancho disponible o permite que su contenedor haga scroll.', { selector: c.selector })
+  if (data.scrollWidth > data.innerWidth) add('layout-overflow', 'error', 'HORIZONTAL_OVERFLOW', `Horizontal overflow: scrollWidth ${data.scrollWidth} px > viewport ${data.innerWidth} px.`, 'Remove fixed widths; apply max-width: 100% and min-width: 0 on grid/flex children.', { measured: data.scrollWidth, expected: `<= ${data.innerWidth}` })
+  for (const c of data.clipped) add('layout-overflow', c.left >= data.innerWidth ? 'error' : 'warning', 'CLIPPED_INTERACTIVE', `${c.selector} overflows the right edge (${c.left}–${c.right} px of ${data.innerWidth}).`, 'Fit the element within the available width or allow its container to scroll.', { selector: c.selector })
 
   const levels = data.headings
-  if (!levels.some((h) => h.level === 1)) add('typography-hierarchy', 'error', 'NO_H1', 'No hay ningún h1 visible.', 'Añade un único h1 con el título de la página.')
-  for (let i = 1; i < levels.length; i++) if (levels[i].level - levels[i - 1].level > 1) add('typography-hierarchy', 'warning', 'HEADING_SKIP', `Se salta de h${levels[i - 1].level} a h${levels[i].level} (${levels[i].selector}).`, `Usa h${levels[i - 1].level + 1} en ese punto.`, { selector: levels[i].selector })
-  if (data.bodySize < 14) add('typography-hierarchy', 'warning', 'BODY_TOO_SMALL', `El texto base mide ${data.bodySize} px.`, 'Define body { font-size: 16px } (mínimo 14 px).', { measured: data.bodySize, expected: '>= 14' })
+  if (!levels.some((h) => h.level === 1)) add('typography-hierarchy', 'error', 'NO_H1', 'No visible h1 found.', 'Add a single visible h1 heading for the page.')
+  for (let i = 1; i < levels.length; i++) if (levels[i].level - levels[i - 1].level > 1) add('typography-hierarchy', 'warning', 'HEADING_SKIP', `Heading level jumps from h${levels[i - 1].level} to h${levels[i].level} (${levels[i].selector}).`, `Use h${levels[i - 1].level + 1} here.`, { selector: levels[i].selector })
+  if (data.bodySize < 14) add('typography-hierarchy', 'warning', 'BODY_TOO_SMALL', `Base body font size is ${data.bodySize} px.`, 'Set body { font-size: 16px } (minimum 14 px).', { measured: data.bodySize, expected: '>= 14' })
   const h1 = levels.find((h) => h.level === 1)
-  if (h1 && h1.size < 24) add('typography-hierarchy', 'warning', 'H1_TOO_SMALL', `El h1 mide ${h1.size} px.`, 'Sube el h1 a 24 px o más.', { selector: h1.selector, measured: h1.size, expected: '>= 24' })
+  if (h1 && h1.size < 24) add('typography-hierarchy', 'warning', 'H1_TOO_SMALL', `h1 font size is ${h1.size} px.`, 'Increase h1 font size to at least 24 px.', { selector: h1.selector, measured: h1.size, expected: '>= 24' })
 
-  for (const v of axeViolations) add('accessibility-wcag', v.impact === 'critical' || v.impact === 'serious' ? 'error' : 'warning', `AXE_${v.id}`, `${v.help} (${v.nodes.length} elemento${v.nodes.length === 1 ? '' : 's'}).`, v.nodes[0]?.failureSummary?.replace(/\s+/g, ' ').trim() ?? v.description, { selector: v.nodes[0]?.target?.join(' ') })
+  for (const v of axeViolations) add('accessibility-wcag', v.impact === 'critical' || v.impact === 'serious' ? 'error' : 'warning', `AXE_${v.id}`, `${v.help} (${v.nodes.length} ${v.nodes.length === 1 ? 'element' : 'elements'}).`, v.nodes[0]?.failureSummary?.replace(/\s+/g, ' ').trim() ?? v.description, { selector: v.nodes[0]?.target?.join(' ') })
   for (const t of data.small) {
     const floor = t.w < 24 || t.h < 24
-    add('accessibility-wcag', floor ? 'error' : 'warning', floor ? 'TAP_TARGET_WCAG_AA' : 'TAP_TARGET_COMFORT', `${t.selector} mide ${t.w}x${t.h} px en móvil; ${floor ? 'por debajo del mínimo de 24 px de WCAG 2.2 AA (2.5.8)' : 'el tamaño cómodo es 32 px por lado'}.`, floor ? 'Dale al elemento al menos 24 px de ancho y de alto (idealmente 40 px o más).' : 'Dale al elemento al menos 32 px de ancho y de alto (idealmente 40 px o más).', { selector: t.selector, measured: `${t.w}x${t.h}`, expected: floor ? '>= 24x24' : '>= 32x32' })
+    add('accessibility-wcag', floor ? 'error' : 'warning', floor ? 'TAP_TARGET_WCAG_AA' : 'TAP_TARGET_COMFORT', `${t.selector} measures ${t.w}x${t.h} px on mobile; ${floor ? 'below WCAG 2.2 AA 24 px minimum (2.5.8)' : 'recommended comfortable target is 32 px'}.`, floor ? 'Ensure at least 24x24 px (ideally 40 px+).' : 'Ensure at least 32x32 px (ideally 40 px+).', { selector: t.selector, measured: `${t.w}x${t.h}`, expected: floor ? '>= 24x24' : '>= 32x32' })
   }
 
   if (dna) {
     const expected = data.dark ? dna.dark : dna.light
     for (const [name, want] of Object.entries(expected)) {
       const got = data.colors[name]
-      if (got !== want) add('dna-consistency', name === '--bg' || name === '--ink' ? 'error' : 'warning', `DRIFT_${name.slice(2).toUpperCase()}`, `${name} es ${got ?? 'no está definido'} y la identidad pide ${want} (tema ${data.dark ? 'oscuro' : 'claro'}).`, `:root { ${name}: ${want}; }`, { measured: got, expected: want })
+      if (got !== want) add('dna-consistency', name === '--bg' || name === '--ink' ? 'error' : 'warning', `DRIFT_${name.slice(2).toUpperCase()}`, `${name} is ${got ?? 'undefined'} but DNA specifies ${want} (${data.dark ? 'dark' : 'light'} theme).`, `:root { ${name}: ${want}; }`, { measured: got, expected: want })
     }
-    if (dna.radius !== undefined && data.radius !== dna.radius) add('dna-consistency', 'warning', 'DRIFT_R', `--r es ${data.radius === null ? 'indefinido' : `${data.radius}px`} y la identidad pide ${dna.radius}px.`, `:root { --r: ${dna.radius}px; }`, { measured: data.radius, expected: dna.radius })
+    if (dna.radius !== undefined && data.radius !== dna.radius) add('dna-consistency', 'warning', 'DRIFT_R', `--r is ${data.radius === null ? 'undefined' : `${data.radius}px`} but DNA specifies ${dna.radius}px.`, `:root { --r: ${dna.radius}px; }`, { measured: data.radius, expected: dna.radius })
   }
 
-  for (const src of data.brokenImages) add('media-privacy', 'error', 'BROKEN_IMAGE', `La imagen ${src} no se carga.`, 'Corrige la ruta de la imagen o elimínala.', { selector: `img[src="${src}"]` })
-  for (const m of extras.pageErrors) add('media-privacy', 'error', 'PAGE_ERROR', `Excepción no capturada: ${m}`, 'Corrige el error de JavaScript.')
-  for (const m of extras.consoleErrors) add('media-privacy', 'error', 'CONSOLE_ERROR', `console.error: ${m}`, 'Revisa el mensaje y corrige su causa.')
-  for (const m of extras.badResponses) add('media-privacy', 'error', 'BAD_RESPONSE', `Respuesta HTTP ${m}`, 'Corrige o elimina el recurso que falla.')
-  if (extras.external.length) add('media-privacy', 'warning', 'EXTERNAL_REQUESTS', `${extras.external.length} petición(es) a otros orígenes: ${extras.external.slice(0, 5).join(', ')}.`, 'Aloja esos recursos en tu propio origen para no compartir datos de visitantes con terceros.')
+  for (const src of data.brokenImages) add('media-privacy', 'error', 'BROKEN_IMAGE', `Image ${src} failed to load.`, 'Fix the image path or remove it.', { selector: `img[src="${src}"]` })
+  for (const m of extras.pageErrors) add('media-privacy', 'error', 'PAGE_ERROR', `Uncaught exception: ${m}`, 'Fix the JavaScript error.')
+  for (const m of extras.consoleErrors) add('media-privacy', 'error', 'CONSOLE_ERROR', `console.error: ${m}`, 'Inspect the error message and fix its root cause.')
+  for (const m of extras.badResponses) add('media-privacy', 'error', 'BAD_RESPONSE', `HTTP error response ${m}`, 'Fix or remove the failing asset/request.')
+  if (extras.external.length) add('media-privacy', 'warning', 'EXTERNAL_REQUESTS', `${extras.external.length} third-party request(s): ${extras.external.slice(0, 5).join(', ')}.`, 'Self-host these assets on your own origin to avoid leaking visitor data.')
 
   const { lcp, cls, longTasks } = data.vitals
-  if (lcp > 2500) add('performance-vitals', 'error', 'LCP_SLOW', `LCP de ${Math.round(lcp)} ms (límite 2500 ms).`, 'Reduce el recurso más grande de la primera pantalla o precárgalo.', { measured: Math.round(lcp), expected: '<= 2500' })
-  if (cls > 0.1) add('performance-vitals', 'error', 'CLS_HIGH', `CLS de ${cls.toFixed(3)} (límite 0.1).`, 'Reserva espacio con width y height o aspect-ratio en imágenes y bloques que cargan tarde.', { measured: Number(cls.toFixed(3)), expected: '<= 0.1' })
-  for (const d of longTasks.filter((n) => n > 200)) add('performance-vitals', 'warning', 'LONG_TASK', `Tarea larga de ${d} ms en el hilo principal.`, 'Divide el trabajo pesado o muévelo fuera del hilo principal.', { measured: d, expected: '<= 200' })
+  if (lcp > 2500) add('performance-vitals', 'error', 'LCP_SLOW', `LCP is ${Math.round(lcp)} ms (threshold 2500 ms).`, 'Reduce or preload the largest above-the-fold element.', { measured: Math.round(lcp), expected: '<= 2500' })
+  if (cls > 0.1) add('performance-vitals', 'error', 'CLS_HIGH', `CLS is ${cls.toFixed(3)} (threshold 0.1).`, 'Reserve space with width/height or aspect-ratio on late-loading assets.', { measured: Number(cls.toFixed(3)), expected: '<= 0.1' })
+  for (const d of longTasks.filter((n) => n > 200)) add('performance-vitals', 'warning', 'LONG_TASK', `Long main-thread task of ${d} ms.`, 'Split heavy work or move it off the main thread.', { measured: d, expected: '<= 200' })
   return out
 }
 
 function repairPromptFor(url, verdict, findings) {
-  const lines = [`# Reparaciones de Tacto Vision para ${url}`, '', `Veredicto: ${verdict}. Corrige primero los errores y después los avisos; no cambies nada que no aparezca aquí.`, '']
-  for (const [severity, title] of [['error', 'Errores'], ['warning', 'Avisos']]) {
+  const lines = [`# Tacto Vision Fixes for ${url}`, '', `Verdict: ${verdict}. Fix errors first, then warnings; do not touch unrelated code.`, '']
+  for (const [severity, title] of [['error', 'Errors'], ['warning', 'Warnings']]) {
     const list = findings.filter((f) => f.severity === severity)
     if (!list.length) continue
     lines.push(`## ${title} (${list.length})`, '')
-    for (const f of list.slice(0, 30)) lines.push(`- [${f.viewport}] ${f.dimension}/${f.code}${f.selector ? ` en \`${f.selector}\`` : ''}: ${f.message} Arreglo: ${f.fix}`)
-    if (list.length > 30) lines.push(`- … y ${list.length - 30} más en vision-report.json.`)
+    for (const f of list.slice(0, 30)) lines.push(`- [${f.viewport}] ${f.dimension}/${f.code}${f.selector ? ` on \`${f.selector}\`` : ''}: ${f.message} Fix: ${f.fix}`)
+    if (list.length > 30) lines.push(`- … and ${list.length - 30} more in vision-report.json.`)
     lines.push('')
   }
   return lines.join('\n')
@@ -153,7 +153,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
   try {
     for (const name of viewports) {
       const vp = VIEWPORTS[name]
-      if (!vp) throw new Error(`Viewport desconocido: ${name}. Usa desktop o mobile.`)
+      if (!vp) throw new Error(`Unknown viewport: ${name}. Use desktop or mobile.`)
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: 1 })
       await context.addInitScript(OBSERVERS)
       const page = await context.newPage()
@@ -164,7 +164,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
           const u = new URL(request.url())
           if (u.protocol === 'http:' || u.protocol === 'https:') {
             if (request.isNavigationRequest() && request.frame() === page.mainFrame()) assertAllowedTargetUrl(u.href, allowOrigins)
-            else if (isLinkLocal(u.hostname) || ((isPrivate(u.hostname) || isUnspecified(u.hostname)) && !allowOrigins.some((o) => o === u.origin || o === u.hostname))) throw new Error('interno')
+            else if (isLinkLocal(u.hostname) || ((isPrivate(u.hostname) || isUnspecified(u.hostname)) && !allowOrigins.some((o) => o === u.origin || o === u.hostname))) throw new Error('internal')
           }
         } catch { return route.abort('blockedbyclient') }
         return route.continue()
@@ -175,6 +175,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
       page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== target.origin) extras.external.push(u) })
       await page.goto(target.href, { waitUntil: 'load' })
       await page.waitForTimeout(600)
+      await page.waitForFunction(() => [...document.images].filter((img) => img.loading !== 'lazy').every((img) => img.complete), undefined, { timeout: 2500 }).catch(() => {})
       await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), undefined, { timeout: 4000 }).catch(() => {})
       await page.waitForTimeout(200)
       const screenshot = outDir ? join(outDir, `${name}.png`) : undefined
@@ -209,7 +210,7 @@ function parseArgs(argv) {
     else if (flag === '--viewports') args.viewports = String(value()).split(',').map((s) => s.trim()).filter(Boolean)
     else if (flag === '--allow-origin') args.allowOrigins.push(value())
     else if (flag === '--strict') args.strict = true
-    else throw new Error(`Opción desconocida: ${flag}`)
+    else throw new Error(`Unknown option: ${flag}`)
   }
   return args
 }
@@ -217,13 +218,13 @@ function parseArgs(argv) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const args = parseArgs(process.argv.slice(2))
-    if (!args.url) throw new Error('Falta --url. Uso: npm run vision -- --url http://127.0.0.1:4173/ [--dna ruta] [--out carpeta] [--viewports desktop,mobile] [--allow-origin origen] [--strict]')
+    if (!args.url) throw new Error('Missing --url. Usage: npm run vision -- --url http://127.0.0.1:4173/ [--dna path] [--out dir] [--viewports desktop,mobile] [--allow-origin origin] [--strict]')
     const report = await auditUrl({ url: args.url, dnaPath: args.dna, outDir: args.out, viewports: args.viewports, allowOrigins: args.allowOrigins })
     console.log(`Tacto Vision · ${report.url}`)
-    for (const [dimension, { errors, warnings }] of Object.entries(report.dimensions)) console.log(`  ${dimension}: ${errors} errores, ${warnings} avisos`)
-    console.log(`Veredicto: ${report.verdict} (${report.summary.errors} errores, ${report.summary.warnings} avisos)`)
+    for (const [dimension, { errors, warnings }] of Object.entries(report.dimensions)) console.log(`  ${dimension}: ${errors} errors, ${warnings} warnings`)
+    console.log(`Verdict: ${report.verdict} (${report.summary.errors} errors, ${report.summary.warnings} warnings)`)
     if (report.verdict !== 'pass') console.log(`\n${report.repairPrompt}`)
-    if (args.out) console.log(`Informe: ${join(args.out, 'vision-report.json')}`)
+    if (args.out) console.log(`Report: ${join(args.out, 'vision-report.json')}`)
     process.exit(report.verdict === 'fail' || (args.strict && report.verdict === 'warn') ? 1 : 0)
   } catch (error) {
     console.error(error.message)

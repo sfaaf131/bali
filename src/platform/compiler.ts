@@ -52,43 +52,43 @@ const DEFAULT_BLOCKS: Record<SectionKind, string[]> = {
   'settings-panel': ['spring-switch', 'hold-button'],
 }
 const DEFAULT_TITLES: Record<SectionKind, string> = {
-  'hero-split': 'Instrumento principal', 'kpi-strip': 'Pulso del negocio', 'workspace-split': 'Espacio de trabajo', 'diff-review': 'Revisión de cambios',
-  'component-grid': 'Especímenes', 'control-deck': 'Controles de precisión', 'settings-panel': 'Preferencias',
+  'hero-split': 'Primary instrument', 'kpi-strip': 'Key metrics', 'workspace-split': 'Workspace', 'diff-review': 'Change review',
+  'component-grid': 'Specimens', 'control-deck': 'Precision controls', 'settings-panel': 'Preferences',
 }
 
 type Plan = { kind: SectionKind; title: string; subtitle: string; columns: 1 | 2 | 3; blocks: string[]; badge?: string }
 const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (name: string) => string; sections: Plan[] }> = {
   dashboard: {
-    recipeId: 'telemetry-dashboard', skin: 'cobalto', headline: (n) => `${n}: tus métricas en tiempo real`,
+    recipeId: 'telemetry-dashboard', skin: 'cobalto', headline: (n) => `${n}: live metrics`,
     sections: [
-      { kind: 'kpi-strip', title: 'Pulso del negocio', subtitle: 'Las cifras que importan, con números tabulares y una lectura por tarjeta.', columns: 2, blocks: ['kpi-card', 'bar-chart'], badge: 'En vivo' },
-      { kind: 'workspace-split', title: 'Tendencias y reparto', subtitle: 'Series y composición para entender qué cambió y por qué.', columns: 2, blocks: ['line-chart', 'stacked-bars'] },
-      { kind: 'control-deck', title: 'Controles de precisión', subtitle: 'Ajusta umbrales y rangos con una respuesta física inmediata.', columns: 2, blocks: ['wake-slider', 'elastic-slider'] },
-      { kind: 'settings-panel', title: 'Preferencias', subtitle: 'Opciones del panel y acciones que piden confirmación.', columns: 2, blocks: ['spring-switch', 'hold-button'] },
+      { kind: 'kpi-strip', title: 'Key metrics', subtitle: 'The numbers that matter, set in tabular figures with one readout per card.', columns: 2, blocks: ['kpi-card', 'bar-chart'], badge: 'Live' },
+      { kind: 'workspace-split', title: 'Trends & breakdown', subtitle: 'Time series and composition to see what moved and why.', columns: 2, blocks: ['line-chart', 'stacked-bars'] },
+      { kind: 'control-deck', title: 'Precision controls', subtitle: 'Tune thresholds and ranges with immediate spring response.', columns: 2, blocks: ['wake-slider', 'elastic-slider'] },
+      { kind: 'settings-panel', title: 'Preferences', subtitle: 'Panel options and actions that require explicit confirmation.', columns: 2, blocks: ['spring-switch', 'hold-button'] },
     ],
   },
   'agent-console': {
-    recipeId: 'agent-console', skin: 'lima', headline: (n) => `${n}: consola de agente`,
+    recipeId: 'agent-console', skin: 'lima', headline: (n) => `${n}: agent console`,
     sections: [
-      { kind: 'hero-split', title: 'Sesión del agente', subtitle: 'Estado vivo y entrada de instrucciones en un mismo lugar.', columns: 2, blocks: ['huddle', 'prompt-box'], badge: 'Sesión' },
-      { kind: 'diff-review', title: 'Revisión y aprobación', subtitle: 'Cada comando y cada cambio se aprueban antes de aplicarse.', columns: 2, blocks: ['diff-view', 'tool-approval'] },
-      { kind: 'workspace-split', title: 'Pasos y terminal', subtitle: 'El plan del agente junto a la salida real de los comandos.', columns: 2, blocks: ['agent-steps', 'terminal'] },
+      { kind: 'hero-split', title: 'Agent session', subtitle: 'Live session status and prompt input side by side.', columns: 2, blocks: ['huddle', 'prompt-box'], badge: 'Session' },
+      { kind: 'diff-review', title: 'Review & approval', subtitle: 'Every command and diff hunk is approved before applying.', columns: 2, blocks: ['diff-view', 'tool-approval'] },
+      { kind: 'workspace-split', title: 'Steps & terminal', subtitle: 'The agent plan paired with live command output.', columns: 2, blocks: ['agent-steps', 'terminal'] },
     ],
   },
   landing: {
-    recipeId: 'instrument-hero', skin: 'tacto', headline: (n) => `${n}: interfaces que se sienten al tacto`,
+    recipeId: 'instrument-hero', skin: 'tacto', headline: (n) => `${n}: tactile interfaces`,
     sections: [
-      { kind: 'hero-split', title: 'Pruébalo ahora', subtitle: 'Un instrumento real, arrastrable, en lugar de una captura.', columns: 2, blocks: ['huddle', 'context-meter'], badge: 'Interactivo' },
-      { kind: 'component-grid', title: 'Gestos y física', subtitle: 'Menús, mazos e imanes que responden al gesto con el mismo resorte.', columns: 3, blocks: ['card-swap', 'wake-slider', 'asset-swap'] },
-      { kind: 'control-deck', title: 'Afínalo a tu gusto', subtitle: 'Controles con peso y confirmaciones que se sienten.', columns: 2, blocks: ['elastic-slider', 'hold-button'] },
+      { kind: 'hero-split', title: 'Try it live', subtitle: 'Real interactive components instead of static screenshots.', columns: 2, blocks: ['huddle', 'context-meter'], badge: 'Interactive' },
+      { kind: 'component-grid', title: 'Gestures & physics', subtitle: 'Decks, sliders, and controls sharing one spring system.', columns: 3, blocks: ['card-swap', 'wake-slider', 'asset-swap'] },
+      { kind: 'control-deck', title: 'Tune every detail', subtitle: 'Weighted controls and tactile confirmation flows.', columns: 2, blocks: ['elastic-slider', 'hold-button'] },
     ],
   },
   storefront: {
-    recipeId: 'specimen-catalog', skin: 'tacto', headline: (n) => `${n}: tienda con tacto`,
+    recipeId: 'specimen-catalog', skin: 'tacto', headline: (n) => `${n}: tactile storefront`,
     sections: [
-      { kind: 'hero-split', title: 'Producto destacado', subtitle: 'Explora el producto con gestos y ajusta lo que importa.', columns: 2, blocks: ['card-swap', 'huddle'], badge: 'Nuevo' },
-      { kind: 'component-grid', title: 'Elige a tu medida', subtitle: 'Valoraciones, rangos y confirmaciones claras.', columns: 3, blocks: ['price-flow', 'range-slider', 'hold-button'] },
-      { kind: 'settings-panel', title: 'Pago y preferencias', subtitle: 'Opciones de envío y un pago con progreso visible.', columns: 2, blocks: ['spring-switch', 'progress-button'] },
+      { kind: 'hero-split', title: 'Featured product', subtitle: 'Explore the product with gestures and tune what matters.', columns: 2, blocks: ['card-swap', 'huddle'], badge: 'New' },
+      { kind: 'component-grid', title: 'Configure your plan', subtitle: 'Animated pricing, ranges, and clear confirmations.', columns: 3, blocks: ['price-flow', 'range-slider', 'hold-button'] },
+      { kind: 'settings-panel', title: 'Checkout & preferences', subtitle: 'Shipping options and visible progress feedback.', columns: 2, blocks: ['spring-switch', 'progress-button'] },
     ],
   },
 }
@@ -246,7 +246,7 @@ export function compileSpecToFiles(spec: TactoSpec, options: { origin?: string; 
   const tag = (slug: string) => meta[slug]?.exportName ?? meta[slug]?.file ?? pascal(slug)
   const imports = slugs.map((slug) => {
     const m = meta[slug]
-    return m?.dir ? `import { ${tag(slug)} } from '@/vendor/bencho/${m.dir}/${m.file}'` : `import ${tag(slug)} from '@/blocks/${m?.file ?? pascal(slug)}'`
+    return m?.dir ? `import { ${tag(slug)} } from '@/components/tacto/${m.dir}/${m.file}'` : `import ${tag(slug)} from '@/components/tacto/${m?.file ?? pascal(slug)}'`
   })
   const body = sections.map((s) => `        <section className="tacto-section" aria-labelledby={${lit(s.id)}}>
           <header>
@@ -257,8 +257,8 @@ export function compileSpecToFiles(spec: TactoSpec, options: { origin?: string; 
 ${s.blocks.map((slug) => `            <div><${tag(slug)} /></div>`).join('\n')}
           </div>
         </section>`).join('\n')
-  const app = `import { FeelProvider } from '@/lib/feel'
-import '@/blocks/blocks.css'
+  const app = `import { FeelProvider } from '@/components/tacto/lib/feel'
+import '@/components/tacto/blocks.css'
 import './tokens.css'
 ${imports.join('\n')}
 
@@ -292,7 +292,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 `
   const origin = options.origin ?? 'https://bali-six-ebon.vercel.app'
   const brief = toAgentContext(spec.dna, { origin, recipeId: spec.recipeId, blocks: slugs.map((slug) => ({ slug, name: meta[slug]?.name ?? slug, use: meta[slug]?.use, avoid: meta[slug]?.avoid, a11y: meta[slug]?.a11y, ai: meta[slug]?.ai })) })
-  const agents = `# ${spec.name.replace(/[<>\r\n]+/g, ' ')}\n\n> Generado por el compilador de Tacto (spec v${spec.schemaVersion}, revisión ${spec.revision}). Intención original: ${spec.prompt ? lit(spec.prompt) : '(sin descripción)'}\n\nArchivos: \`src/App.tsx\`, \`src/tokens.css\`, \`tacto.spec.json\`, \`tacto.dna.json\`.\n\n## Instala los bloques\n\n\`\`\`bash\nnpx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}\n\`\`\`\n\n${brief}`
+  const agents = `# ${spec.name.replace(/[<>\r\n]+/g, ' ')}\n\n> Generated by the Tacto compiler (spec v${spec.schemaVersion}, revision ${spec.revision}). Original intent: ${spec.prompt ? lit(spec.prompt) : '(no description)'}\n\nFiles: \`src/App.tsx\`, \`src/tokens.css\`, \`tacto.spec.json\`, \`tacto.dna.json\`.\n\n## Install blocks\n\n\`\`\`bash\nnpx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}\n\`\`\`\n\n${brief}`
   return {
     'src/App.tsx': app,
     'src/tokens.css': css,

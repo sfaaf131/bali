@@ -24,7 +24,7 @@ function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay:
       n++; setTyped(n)
       if (n >= command.length) {
         clearInterval(id)
-        id2 = window.setInterval(() => { l++; setLines(l); if (l >= output.length) { clearInterval(id2); play('error') } }, lineMs)
+        id2 = window.setInterval(() => { l++; setLines(l); if (l >= output.length) clearInterval(id2) }, lineMs)
       }
     }, typeMs)
     return () => { clearInterval(id); clearInterval(id2) }

@@ -5,17 +5,17 @@
   "recipes": [
     {
       "id": "instrument-hero",
-      "name": "Portada con instrumento",
-      "summary": "Manifiesto editorial asimétrico junto a un banco de instrumentos interactivos reales, visible sin hacer scroll.",
+      "name": "Instrument hero",
+      "summary": "Asymmetric editorial headline paired with live interactive components visible above the fold.",
       "gridSpec": "grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4vw, 64px); align-items: center",
       "breakpoints": [
         {
           "query": "(max-width: 1100px)",
-          "layout": "Una columna: el texto primero y el instrumento debajo."
+          "layout": "Single column: headline first, live blocks underneath."
         },
         {
           "query": "(max-width: 720px)",
-          "layout": "Titular de 34-48 px, acciones apiladas y barra de telemetría en una columna."
+          "layout": "34–48 px display headline, stacked actions, single-column showcase."
         }
       ],
       "density": "equilibrada",
@@ -26,26 +26,26 @@
         "card-swap"
       ],
       "compositionRules": [
-        "El titular es una frase corta y concreta; el subtítulo explica en una línea qué se puede tocar.",
-        "El instrumento es un componente real y arrastrable, no una captura.",
-        "Debajo del banco va una barra de telemetría con los controles del resorte.",
-        "Los bordes son de 1 px y las etiquetas técnicas usan tipografía mono."
+        "Keep the headline concrete and concise; let the subtitle clarify what can be copied or installed.",
+        "Showcase real interactive components instead of static screenshots.",
+        "Use crisp 1px borders and monospace labels for technical metadata.",
+        "Align the hero width with the gallery grid below."
       ],
       "antiPatterns": [
-        "Una ilustración o captura estática en lugar del componente vivo.",
-        "Un degradado de fondo que compita con el instrumento.",
-        "Tres tarjetas de características idénticas bajo el titular."
+        "Static mockups instead of live interactive components.",
+        "Decorative background gradients competing with components.",
+        "Three generic identical feature cards under the hero."
       ]
     },
     {
       "id": "workbench-split",
-      "name": "Banco de trabajo dividido",
-      "summary": "Una bahía hundida de vista previa y un inspector fijo de precisión a la derecha.",
-      "gridSpec": "grid-template-columns: minmax(0, 1fr) 312px; gap: 0; borde exterior de 1 px",
+      "name": "Split workbench",
+      "summary": "Wide live preview bay paired with a fixed precision inspector sidebar on the right.",
+      "gridSpec": "grid-template-columns: minmax(0, 1fr) 312px; gap: 0; 1px outer hairline",
       "breakpoints": [
         {
           "query": "(max-width: 940px)",
-          "layout": "El inspector pasa debajo de la vista previa a todo el ancho."
+          "layout": "Inspector moves below the preview bay at full width."
         }
       ],
       "density": "compacta",
@@ -55,30 +55,30 @@
         "tool-approval"
       ],
       "compositionRules": [
-        "La vista previa ocupa la bahía con una cuadrícula técnica de 16 px y puede alternar claro y oscuro.",
-        "El inspector lista controles reales: cada deslizador cambia el componente de inmediato.",
-        "La acción principal (copiar para el agente) queda al pie del inspector.",
-        "Las pestañas tienen role=\"tab\" y se pueden recorrer con el teclado."
+        "Preview bay supports light/dark testing and responsive width toggles.",
+        "Every inspector slider updates the live component immediately.",
+        "Pin the primary action (\"Copy for agent\") to the bottom of the inspector.",
+        "Expose role=\"tab\" tabs with full keyboard navigation."
       ],
       "antiPatterns": [
-        "Controles decorativos que no cambian nada.",
-        "Inspector flotante que tapa la vista previa.",
-        "Esconder la acción principal en un menú."
+        "Decorative controls that change nothing.",
+        "Floating inspector overlapping the preview.",
+        "Burying the copy/install action inside a menu."
       ]
     },
     {
       "id": "specimen-catalog",
-      "name": "Catálogo de especímenes",
-      "summary": "Barra de consola fija y rejilla de tres columnas con placas de identificación; incluye un índice técnico sin demos.",
-      "gridSpec": "grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; consola con position: sticky",
+      "name": "Specimen catalog",
+      "summary": "Sticky filter toolbar above an aligned 3-column flush CSS Grid with hover-revealed actions.",
+      "gridSpec": "grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch",
       "breakpoints": [
         {
-          "query": "(max-width: 1100px)",
-          "layout": "Dos columnas."
+          "query": "(max-width: 1023px)",
+          "layout": "Two equal columns."
         },
         {
-          "query": "(max-width: 720px)",
-          "layout": "Una columna y consola estática."
+          "query": "(max-width: 639px)",
+          "layout": "Single column with stacked filter bar."
         }
       ],
       "density": "equilibrada",
@@ -89,26 +89,26 @@
         "magnetic-button"
       ],
       "compositionRules": [
-        "Cada tarjeta es un marco de 1 px con la demo arriba y una placa inferior con número, nombre, origen y acciones.",
-        "La consola reúne origen, vista, búsqueda con atajo \"/\" y categorías con conteos reales.",
-        "El modo índice es una tabla sin demos montadas para recorrer cientos de bloques rápido.",
-        "Las demos se montan al acercarse a la pantalla."
+        "Each card renders a live demo with hover/focus actions for CLI copy and workbench inspection.",
+        "Combine category chips with accent-insensitive \"/\" keyboard search.",
+        "Keep row heights aligned so the grid ends flush.",
+        "Lazy-mount demos as cards approach the viewport."
       ],
       "antiPatterns": [
-        "Montar todas las demos a la vez.",
-        "Contadores o insignias inventadas.",
-        "Tarjetas sin borde sobre un fondo gris plano."
+        "Mounting all demos simultaneously on initial load.",
+        "Fake metrics or decorative badges.",
+        "Unaligned masonry columns leaving orphan cards at the bottom."
       ]
     },
     {
       "id": "agent-console",
-      "name": "Consola de agente",
-      "summary": "Sesión compacta de un agente de código: estado vivo, entrada, aprobación de comandos y revisión de cambios por bloques.",
-      "gridSpec": "grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; paneles con borde de 1 px",
+      "name": "Agent console",
+      "summary": "Compact coding-agent workspace combining live status, prompt input, tool approval, and diff review.",
+      "gridSpec": "grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; 1px bordered panels",
       "breakpoints": [
         {
           "query": "(min-width: 1100px)",
-          "layout": "Dos columnas: la conversación a la izquierda y la revisión de cambios a la derecha."
+          "layout": "Two columns: session stream on the left and diff review on the right."
         }
       ],
       "density": "compacta",
@@ -120,30 +120,30 @@
         "agent-steps"
       ],
       "compositionRules": [
-        "La cápsula de estado muestra siempre lo que hace el agente.",
-        "Nunca se ejecuta un comando antes de la aprobación; se muestra el comando literal.",
-        "Los cambios se revisan bloque por bloque y descartar nunca modifica archivos.",
-        "Los sonidos de éxito y error solo acompañan resultados."
+        "Keep live agent status visible at all times.",
+        "Never execute side-effecting commands without explicit user approval showing the literal command.",
+        "Review diffs hunk by hunk; dismissing never mutates files.",
+        "Trigger success/error audio only on explicit outcomes."
       ],
       "antiPatterns": [
-        "Ejecutar acciones con efectos sin pedir permiso.",
-        "Ocultar el comando real detrás de un resumen.",
-        "Pedir permiso para acciones de solo lectura."
+        "Executing destructive actions without confirmation.",
+        "Hiding the actual shell command behind a vague summary.",
+        "Prompting for approval on read-only operations."
       ]
     },
     {
       "id": "telemetry-dashboard",
-      "name": "Panel de telemetría",
-      "summary": "Rejilla densa de métricas y gráficos con líneas finas, números tabulares y controles en vivo.",
-      "gridSpec": "grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; filas separadas por líneas de 1 px",
+      "name": "Telemetry dashboard",
+      "summary": "Dense metrics and charts grid with crisp hairlines, tabular numbers, and live controls.",
+      "gridSpec": "grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; 1px hairline dividers",
       "breakpoints": [
         {
           "query": "(max-width: 940px)",
-          "layout": "Seis columnas."
+          "layout": "Six columns."
         },
         {
           "query": "(max-width: 560px)",
-          "layout": "Una columna."
+          "layout": "Single column."
         }
       ],
       "density": "compacta",
@@ -155,15 +155,15 @@
         "data-table"
       ],
       "compositionRules": [
-        "Los números usan cifras tabulares y tipografía mono.",
-        "Cada métrica indica su unidad y su periodo.",
-        "Los gráficos tienen etiqueta textual además del color.",
-        "Un único color de acento marca lo que importa."
+        "Render figures with tabular numerals and monospace alignment.",
+        "Label every metric with its unit and time window.",
+        "Pair chart colors with text labels so color is never the sole channel.",
+        "Reserve one accent color for what actually needs attention."
       ],
       "antiPatterns": [
-        "Tarjetas con brillo neón y degradados.",
-        "Colores como único canal para distinguir series.",
-        "Valores que cambian varias veces por segundo."
+        "Neon glowing cards and purple gradients.",
+        "Color-only chart legends.",
+        "Metrics flickering multiple times per second."
       ]
     }
   ]

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, ShieldAlert, Terminal, X } from 'lucide-react'
 import { play } from '../lib/sound'
@@ -8,8 +8,10 @@ type State = 'ask' | 'running' | 'done' | 'denied'
 
 export default function ToolApproval({ runMs = 1800, command = 'npm run migrate -- --env production' }: Props) {
   const [state, setState] = useState<State>('ask')
-  const allow = () => { play('on'); setState('running'); setTimeout(() => { setState('done'); play('success') }, runMs) }
-  const deny = () => { play('error'); setState('denied') }
+  const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const allow = () => { play('on'); setState('running'); clearTimeout(timer.current); timer.current = window.setTimeout(() => { setState('done'); play('success') }, runMs) }
+  const deny = () => { clearTimeout(timer.current); play('error'); setState('denied') }
 
   return (
     <motion.div className="tb-approval" layout data-state={state}>

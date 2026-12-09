@@ -8,7 +8,7 @@ const steps = ['Read the repository', 'Plan the changes', 'Edit 4 files', 'Run t
 
 export default function AgentSteps({ stepMs = 1100 }: Props) {
   const [run, setRun] = useState(0)
-  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => setRun((r) => r + 1)} />
+  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => { play('tick'); setRun((r) => r + 1) }} />
 }
 
 function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => void }) {
@@ -17,8 +17,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
   useEffect(() => {
     const t = setInterval(() => {
       setAt((a) => {
-        if (a + 1 >= steps.length) { clearInterval(t); play('success'); return steps.length }
-        play('tick')
+        if (a + 1 >= steps.length) { clearInterval(t); return steps.length }
         return a + 1
       })
     }, stepMs)

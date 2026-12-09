@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/tr/2025.10/format/",
-  "$description": "Identidad de diseño «Tacto» de Tacto: Instrumento de precisión táctil.",
+  "$description": "Identidad de diseño «Tacto» de Tacto: Tactile precision instrument.",
   "color": {
     "light": {
       "bg": {
@@ -384,8 +384,8 @@
       "version": "2.0.0",
       "id": "tacto",
       "name": "Tacto",
-      "tagline": "Instrumento de precisión táctil",
-      "personality": "Blanco limpio — tarjetas grises sin borde, radios amplios y un solo acento vermellón",
+      "tagline": "Tactile precision instrument",
+      "personality": "Pure white & black surfaces, borderless neutral cards, clear radius hierarchy, and a single vermilion accent",
       "defaultMode": "claro",
       "motion": {
         "preset": "elastico",

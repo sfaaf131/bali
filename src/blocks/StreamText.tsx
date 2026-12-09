@@ -26,7 +26,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
     if (phase !== 'writing') return
     const t = setInterval(() => {
       setCount((c) => {
-        if (c + 1 >= answer.length) { clearInterval(t); setPhase('done'); play('pop') }
+        if (c + 1 >= answer.length) { clearInterval(t); setPhase('done') }
         return c + 1
       })
     }, 1000 / wordsPerSecond)

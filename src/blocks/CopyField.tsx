@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from '../lib/sound'
@@ -9,6 +9,7 @@ const command = 'npx tacto add copy-field'
 export default function CopyField({ holdMs = 1600 }: Props) {
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const copy = () => {
     void navigator.clipboard?.writeText(command).catch(() => {})
     play('pop'); setCopied(true)

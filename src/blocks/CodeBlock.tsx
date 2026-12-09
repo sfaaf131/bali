@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from '../lib/sound'
@@ -15,6 +15,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
   const [tab, setTab] = useState(0)
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const file = files[tab]
   const copy = () => {
     void navigator.clipboard?.writeText(file.code.join('\n')).catch(() => {})

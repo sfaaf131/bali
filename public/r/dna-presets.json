@@ -2,8 +2,8 @@
   "tacto": {
     "id": "tacto",
     "name": "Tacto",
-    "tagline": "Instrumento de precisión táctil",
-    "personality": "Blanco limpio — tarjetas grises sin borde, radios amplios y un solo acento vermellón",
+    "tagline": "Tactile precision instrument",
+    "personality": "Pure white & black surfaces, borderless neutral cards, clear radius hierarchy, and a single vermilion accent",
     "skin": "tacto",
     "defaultMode": "claro",
     "light": {
@@ -93,9 +93,9 @@
   },
   "cobalto": {
     "id": "cobalto",
-    "name": "Cobalto",
-    "tagline": "Laboratorio técnico en azul cobalto",
-    "personality": "Laboratorio técnico — azul cobalto, tipografía Geist y movimiento seco y exacto",
+    "name": "Cobalt",
+    "tagline": "Technical lab in cobalt blue",
+    "personality": "Technical laboratory — cobalt blue, Geist typography, and crisp zero-overshoot motion",
     "skin": "cobalto",
     "defaultMode": "claro",
     "light": {
@@ -185,9 +185,9 @@
   },
   "bosque": {
     "id": "bosque",
-    "name": "Bosque",
-    "tagline": "Herramienta serena en verde bosque",
-    "personality": "Herramienta serena — verde bosque, papel cálido y movimiento calmado de herramienta de trabajo",
+    "name": "Forest",
+    "tagline": "Calm workbench in forest green",
+    "personality": "Serene utility — forest green, warm paper surfaces, and calm productivity-oriented springs",
     "skin": "bosque",
     "defaultMode": "claro",
     "light": {
@@ -277,9 +277,9 @@
   },
   "chicle": {
     "id": "chicle",
-    "name": "Chicle",
-    "tagline": "Producto de consumo expresivo en rosa",
-    "personality": "Producto de consumo expresivo — rosa intenso, tinta casi negra y resorte elástico con un rebote",
+    "name": "Bubblegum",
+    "tagline": "Expressive consumer UI in vivid rose",
+    "personality": "Expressive consumer product — vivid rose accent, deep ink, and elastic tactile rebound",
     "skin": "chicle",
     "defaultMode": "claro",
     "light": {
@@ -370,8 +370,8 @@
   "lima": {
     "id": "lima",
     "name": "Lima",
-    "tagline": "Consola de desarrollo en verde lima",
-    "personality": "Consola de desarrollo — verde lima, titulares en mono y movimiento seco sin rebote",
+    "tagline": "Developer console in acid lime",
+    "personality": "Developer console — lime accent, monospace telemetry, and snappy zero-overshoot springs",
     "skin": "lima",
     "defaultMode": "oscuro",
     "light": {

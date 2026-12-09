@@ -129,7 +129,7 @@ const steps = ['Read the repository', 'Plan the changes', 'Edit 4 files', 'Run t
 
 export default function AgentSteps({ stepMs = 1100 }: Props) {
   const [run, setRun] = useState(0)
-  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => setRun((r) => r + 1)} />
+  return <AgentStepsRun key={`${run}-${stepMs}`} stepMs={stepMs} onReplay={() => { play('tick'); setRun((r) => r + 1) }} />
 }
 
 function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => void }) {
@@ -138,8 +138,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
   useEffect(() => {
     const t = setInterval(() => {
       setAt((a) => {
-        if (a + 1 >= steps.length) { clearInterval(t); play('success'); return steps.length }
-        play('tick')
+        if (a + 1 >= steps.length) { clearInterval(t); return steps.length }
         return a + 1
       })
     }, stepMs)
@@ -352,7 +351,7 @@ Code with per-file tabs, highlighted lines and a copy button.
 - Notes for agents: The coloring is minimal on purpose: swap in your highlighter if you need it.
 
 ```tsx
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from './lib/sound'
@@ -369,6 +368,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
   const [tab, setTab] = useState(0)
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const file = files[tab]
   const copy = () => {
     void navigator.clipboard?.writeText(file.code.join('\n')).catch(() => {})
@@ -410,7 +410,7 @@ A field that filters a list as you type, with keyboard support and an empty stat
 - Notes for agents: Filter on the server beyond a few hundred options.
 
 ```tsx
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Search } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -421,6 +421,7 @@ const repos = ['store-web', 'store-api', 'payments', 'admin-panel', 'docs', 'inf
 
 export default function Combobox({ rows = 4 }: Props) {
   const { spring } = useFeel()
+  const listId = useId()
   const [text, setText] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -431,7 +432,7 @@ export default function Combobox({ rows = 4 }: Props) {
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
       <label>
         <Search size={14} />
-        <input role="combobox" aria-expanded={open} aria-controls="tb-combo-list" aria-autocomplete="list" aria-label="Repository" placeholder={value} value={text}
+        <input role="combobox" aria-expanded={open} aria-controls={listId} aria-activedescendant={open && found[active] ? `${listId}-opt-${active}` : undefined} aria-autocomplete="list" aria-label="Repository" placeholder={value} value={text}
           onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0) }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(found.length - 1, a + 1)); play('tick') }
@@ -442,10 +443,10 @@ export default function Combobox({ rows = 4 }: Props) {
       </label>
       <AnimatePresence>
         {open && (
-          <motion.ul id="tb-combo-list" role="listbox" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul id={listId} role="listbox" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
             {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
-              <motion.li key={r} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>
+              <motion.li key={r} id={`${listId}-opt-${i}`} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>
                 <span>{r}</span>{r === value && <Check size={13} />}
               </motion.li>
             ))}
@@ -535,7 +536,7 @@ A command with a copy button that confirms with a check and a floating label.
 - Notes for agents: Change `command`; do not remove the clipboard catch, it fails without permission.
 
 ```tsx
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from './lib/sound'
@@ -546,6 +547,7 @@ const command = 'npx tacto add copy-field'
 export default function CopyField({ holdMs = 1600 }: Props) {
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const copy = () => {
     void navigator.clipboard?.writeText(command).catch(() => {})
     play('pop'); setCopied(true)
@@ -1101,7 +1103,7 @@ Copy, rate and regenerate under a response, with reasons when voting down.
 - Notes for agents: Send the vote instantly; the reason is optional.
 
 ```tsx
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -1116,12 +1118,14 @@ export default function FeedbackBar({ lift = 5 }: Props) {
   const [reason, setReason] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [spin, setSpin] = useState(0)
+  const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
   const choose = (v: 'up' | 'down') => { setVote(vote === v ? null : v); setReason(null); play(vote === v ? 'off' : v === 'up' ? 'success' : 'tick') }
   return (
     <div className="tb-feedback">
       <p>The bug was in the cache: it kept the old token after the session was renewed.</p>
       <div className="tb-feedback-bar" role="toolbar" aria-label="Response actions">
-        <motion.button aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
+        <motion.button aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
         <motion.button aria-label="Good response" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>
         <motion.button aria-label="Bad response" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>
         <motion.button aria-label="Regenerate" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>
@@ -1206,7 +1210,7 @@ Button for destructive actions that confirms by holding it down while it fills.
 - Notes for agents: Call your action inside `onComplete`. Do not go below 600 ms for irreversible actions.
 
 ```tsx
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Check, Trash2 } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -1220,6 +1224,8 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
   const progress = useMotionValue(0)
   const clip = useTransform(progress, (p) => `inset(0 ${100 - p * 100}% 0 0)`)
   const run = useRef<ReturnType<typeof animate> | null>(null)
+  const timer = useRef(0)
+  useEffect(() => () => { run.current?.stop(); clearTimeout(timer.current) }, [])
 
   const press = () => {
     if (done) return
@@ -1231,7 +1237,8 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
       onComplete: () => {
         setDone(true)
         play('success')
-        setTimeout(() => { setDone(false); progress.set(0) }, 1800)
+        clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => { setDone(false); progress.set(0) }, 1800)
       },
     })
   }
@@ -1601,7 +1608,7 @@ A password field with an eye toggle, strength meter and rules that check off as 
 - Notes for agents: Do not block pasting or password managers.
 
 ```tsx
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Eye, EyeOff } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -1612,6 +1619,7 @@ const names = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong']
 
 export default function PasswordField({ min = 10 }: Props) {
   const { spring } = useFeel()
+  const rulesId = useId()
   const [value, setValue] = useState('tacto2026')
   const [show, setShow] = useState(false)
   const rules = [
@@ -1624,7 +1632,7 @@ export default function PasswordField({ min = 10 }: Props) {
   return (
     <div className="tb-pass" data-score={score}>
       <label>
-        <input type={show ? 'text' : 'password'} value={value} aria-label="Password" aria-describedby="tb-pass-rules" autoComplete="off" spellCheck={false}
+        <input type={show ? 'text' : 'password'} value={value} aria-label="Password" aria-describedby={rulesId} autoComplete="off" spellCheck={false}
           onChange={(e) => { const next = e.target.value; setValue(next) }} />
         <button type="button" className="tb-icon-btn" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => { setShow(!show); play('tick') }}>
           <AnimatePresence mode="wait" initial={false}>
@@ -1634,7 +1642,7 @@ export default function PasswordField({ min = 10 }: Props) {
       </label>
       <div className="tb-pass-bars" aria-hidden>{[1, 2, 3, 4].map((n) => <i key={n}><motion.b animate={{ scaleX: n <= score ? 1 : 0 }} transition={{ ...spring, delay: n <= score ? (n - 1) * 0.04 : 0 }} /></i>)}</div>
       <small aria-live="polite">{names[score]}</small>
-      <ul id="tb-pass-rules">
+      <ul id={rulesId}>
         {rules.map((r) => (
           <li key={r.text} data-ok={r.ok}>
             <span><motion.b animate={{ scale: r.ok ? 1 : 0 }} transition={spring}><Check size={10} strokeWidth={3} /></motion.b></span>{r.text}
@@ -2436,7 +2444,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
     if (phase !== 'writing') return
     const t = setInterval(() => {
       setCount((c) => {
-        if (c + 1 >= answer.length) { clearInterval(t); setPhase('done'); play('pop') }
+        if (c + 1 >= answer.length) { clearInterval(t); setPhase('done') }
         return c + 1
       })
     }, 1000 / wordsPerSecond)
@@ -2598,7 +2606,7 @@ function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay:
       n++; setTyped(n)
       if (n >= command.length) {
         clearInterval(id)
-        id2 = window.setInterval(() => { l++; setLines(l); if (l >= output.length) { clearInterval(id2); play('error') } }, lineMs)
+        id2 = window.setInterval(() => { l++; setLines(l); if (l >= output.length) clearInterval(id2) }, lineMs)
       }
     }, typeMs)
     return () => { clearInterval(id); clearInterval(id2) }
@@ -2671,7 +2679,7 @@ Card where the agent asks permission before running a command, with pending, run
 - Notes for agents: Never run the command before `state` is "running". Always show the literal command about to run.
 
 ```tsx
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, ShieldAlert, Terminal, X } from 'lucide-react'
 import { play } from './lib/sound'
@@ -2681,8 +2689,10 @@ type State = 'ask' | 'running' | 'done' | 'denied'
 
 export default function ToolApproval({ runMs = 1800, command = 'npm run migrate -- --env production' }: Props) {
   const [state, setState] = useState<State>('ask')
-  const allow = () => { play('on'); setState('running'); setTimeout(() => { setState('done'); play('success') }, runMs) }
-  const deny = () => { play('error'); setState('denied') }
+  const timer = useRef(0)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const allow = () => { play('on'); setState('running'); clearTimeout(timer.current); timer.current = window.setTimeout(() => { setState('done'); play('success') }, runMs) }
+  const deny = () => { clearTimeout(timer.current); play('error'); setState('denied') }
 
   return (
     <motion.div className="tb-approval" layout data-state={state}>
@@ -2729,7 +2739,7 @@ A tooltip with initial delay that vanishes when moving between buttons.
 - Notes for agents: Do not put actions inside the tooltip; only text and a shortcut.
 
 ```tsx
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bold, Italic, Link2, Sparkles } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2746,6 +2756,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const [open, setOpen] = useState<number | null>(null)
   const timer = useRef(0)
   const warm = useRef(false)
+  useEffect(() => () => clearTimeout(timer.current), [])
   // Tras el primer tooltip los siguientes aparecen sin espera, como en un menú nativo.
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
@@ -2781,7 +2792,6 @@ A chat bubble with three dots that becomes the message when it arrives.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useFeel } from './lib/feel'
-import { play } from './lib/sound'
 
 type Props = { bounce?: number; typeMs?: number }
 const replies = ['Done, tests are green.', 'Found two unused files.', 'Opened the pull request.']
@@ -2792,7 +2802,8 @@ export default function TypingDots({ bounce = 5, typeMs = 1700 }: Props) {
   const [typing, setTyping] = useState(true)
   useEffect(() => {
     const t = setTimeout(() => {
-      if (typing) { setTyping(false); play('pop') } else { setN((v) => (v + 1) % replies.length); setTyping(true) }
+      if (typing) setTyping(false)
+      else { setN((v) => (v + 1) % replies.length); setTyping(true) }
     }, typing ? typeMs : 2200)
     return () => clearTimeout(t)
   }, [typing, typeMs])
@@ -22361,7 +22372,7 @@ export function PowerOffSlide() {
         <motion.span className="cur-power-fill" style={{ width: fill }} aria-hidden />
         <motion.span className="cur-power-label" style={{ opacity: labelOpacity }} aria-hidden>Slide to power off</motion.span>
         {off && <span className="cur-power-done" role="status">Powered off</span>}
-        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Device powered off' : 'Slide to power off. Press Enter or ArrowRight to confirm'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
+        <motion.button ref={knob} type="button" className="cur-power-knob" aria-label={off ? 'Device powered off' : 'Slide to power off. Press Enter or ArrowRight to confirm'} drag={off ? false : 'x'} dragConstraints={{ left: 0, right: MAX }} dragElastic={0.08} dragMomentum={false} style={{ x }} onDragEnd={() => (x.get() > MAX * 0.8 ? lock() : animate(x, 0, reduce ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 30 }))} onKeyDown={key} whileTap={{ scale: 0.96 }}>
           <Power size={20} aria-hidden />
         </motion.button>
       </div>

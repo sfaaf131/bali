@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bold, Italic, Link2, Sparkles } from 'lucide-react'
 import { useFeel } from '../lib/feel'
@@ -15,6 +15,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const [open, setOpen] = useState<number | null>(null)
   const timer = useRef(0)
   const warm = useRef(false)
+  useEffect(() => () => clearTimeout(timer.current), [])
   // Tras el primer tooltip los siguientes aparecen sin espera, como en un menú nativo.
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }

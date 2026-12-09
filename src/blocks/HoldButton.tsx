@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Check, Trash2 } from 'lucide-react'
 import { useFeel } from '../lib/feel'
@@ -12,6 +12,8 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
   const progress = useMotionValue(0)
   const clip = useTransform(progress, (p) => `inset(0 ${100 - p * 100}% 0 0)`)
   const run = useRef<ReturnType<typeof animate> | null>(null)
+  const timer = useRef(0)
+  useEffect(() => () => { run.current?.stop(); clearTimeout(timer.current) }, [])
 
   const press = () => {
     if (done) return
@@ -23,7 +25,8 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
       onComplete: () => {
         setDone(true)
         play('success')
-        setTimeout(() => { setDone(false); progress.set(0) }, 1800)
+        clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => { setDone(false); progress.set(0) }, 1800)
       },
     })
   }

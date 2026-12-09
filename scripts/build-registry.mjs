@@ -177,7 +177,6 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licencias.txt)
 - Read-only MCP server: \`node scripts/mcp-server.mjs\` (stdio) or \`POST ${publicSite}/api/mcp\` (Streamable HTTP).
 - Deterministic visual auditor: \`npm run vision -- --url <url>\`.
-- Installable editor skill: in progress.
 `)
 
 writeFileSync('public/llms-full.txt', `${head}
