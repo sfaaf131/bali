@@ -79,7 +79,7 @@ npm run benchmark:consistency              # banco de pruebas controlado de cons
 
 ## Origen del código y licencias
 
-`src/vendor/bencho/` contiene 43 bloques gratuitos de [Bencho](https://bencho.dev), publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso está en `src/vendor/bencho/LICENSE` y debe conservarse. Se mantienen como en el origen salvo un ajuste mínimo de contraste WCAG AA en `huddle/Huddle.css` (`--hdl-mute`); además, `src/bench.css` sobrescribe el color de `.ctx-of` en la vitrina. Las imágenes de `public/lab`, `public/crowd` y `public/blocks` son propias de Tacto. Tacto no está afiliado a Bencho.
+`src/vendor/bencho/` contiene 43 bloques gratuitos de [Bencho](https://bencho.dev), publicados bajo licencia MIT (© 2026 Lorenzo Cabra). El aviso está en `src/vendor/bencho/LICENSE` y debe conservarse. Se mantienen como en el origen salvo un ajuste mínimo de contraste WCAG AA en `huddle/Huddle.css` (`--hdl-mute`); además, `src/bench.css` sobrescribe el color de `.ctx-of` en la vitrina. Las fotografías de demostración de `public/lab`, `public/crowd` y `public/blocks` se almacenan en el propio sitio: cinco son de dominio público (CC0 1.0, vía Wikimedia Commons) y dos se publican bajo la Unsplash License; los autores están en `public/licencias.txt`. No forman parte de la licencia MIT del código. Tacto no está afiliado a Bencho.
 
 El resto del código, los textos, el nombre y los sonidos se escribieron para este proyecto.
 

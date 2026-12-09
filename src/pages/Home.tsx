@@ -1,12 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Bot, ChevronDown, Code2, MousePointer2, Terminal } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { blocks, bySlug, featured, type Block } from '../blocks'
-import { site } from '../lib/site'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
-import { Command } from '../ui/bits'
 
 const faqs = [
   ['¿Qué es Tacto?', `Una colección open source de ${blocks.length} bloques React interactivos, y un sistema de movimiento. Copias el código a tu proyecto y es tuyo: no hay paquete que actualizar ni proveedor que envolver.`],
@@ -18,7 +16,6 @@ const faqs = [
   ['¿Puedo cambiar cómo se mueve todo?', 'Sí. Hay tres ajustes —Calma, Elástico y Seco— que cambian el resorte de todos los bloques a la vez, y cinco pieles que cambian color, radios y tipografía.'],
 ]
 
-const agents = [[Terminal, 'Claude Code'], [MousePointer2, 'Cursor'], [Code2, 'Codex'], [Bot, 'Devin']] as const
 
 export default function Home() {
   const [faq, setFaq] = useState<number | null>(null)
@@ -29,16 +26,11 @@ export default function Home() {
         <i className="hero-dots" data-side="l" aria-hidden /><i className="hero-dots" data-side="r" aria-hidden />
         <motion.h1 className="display" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>Bloques de interfaz vivos <br />para agentes de código</motion.h1>
         <motion.p className="lead" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
-          Una librería <b>open source</b> de <b>componentes React interactivos</b> y <b>microinteracciones</b> que tu agente puede instalar, listos para cualquier proyecto.
+          <b>{blocks.length} componentes React open source</b>, vivos y ajustables, listos para copiar en cualquier proyecto.
         </motion.p>
-        <motion.ul className="hero-agents" aria-label="Funciona con" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }}>
-          {agents.map(([Icon, name]) => <li key={name} title={name}><Icon size={15} /><span>{name}</span></li>)}
-        </motion.ul>
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}>
-          <div className="hero-actions"><Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link><Link to="/lab" className="btn">Abrir Lab</Link><a href={site.repo} target="_blank" rel="noopener noreferrer" className="btn">GitHub</a></div>
-          <div className="hero-command"><Command>{`npx shadcn@latest add ${window.location.origin}/r/huddle.json`}</Command></div>
+        <motion.div className="hero-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
+          <Link to="/bloques" className="btn btn-solid">Explorar los bloques</Link>
         </motion.div>
-        <p className="hero-note">{blocks.length} bloques MIT · tema claro y oscuro · 3 resortes globales</p>
       </section>
 
       <section className="bleed">
