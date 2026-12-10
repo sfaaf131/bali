@@ -2,7 +2,7 @@
 
 import "./Swap.css";
 import "../bencho-tokens.css";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, Check, X } from "lucide-react";
 
@@ -221,7 +221,11 @@ export function Swap({
     return { amount: units(i === payer ? c.lot : v / c.price, c), fiat: usd(v) };
   };
 
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const root = useRef<HTMLDivElement | null>(null);
+  const restoreTo = useRef<number | null>(null);
   const open = (slot: number) => {
+    restoreTo.current = slot;
     setPick(slot);
     setLifted(slot);
   };
@@ -247,8 +251,24 @@ export function Swap({
     return () => window.removeEventListener("keydown", key);
   }, [pick]);
 
+  /* the picker is a dialog: opening moves focus into it and every
+     close path returns focus to the coin that opened it */
+  useEffect(() => {
+    if (pick !== null) {
+      const id = window.requestAnimationFrame(() => {
+        root.current?.querySelector<HTMLElement>(".swp-pick-row")?.focus();
+      });
+      return () => window.cancelAnimationFrame(id);
+    }
+    if (restoreTo.current !== null) {
+      const slot = restoreTo.current;
+      restoreTo.current = null;
+      window.requestAnimationFrame(() => triggers.current[slot]?.focus());
+    }
+  }, [pick]);
+
   return (
-    <div className="swp" style={{ width: W, height: H, ["--swp-r" as string]: `${corner}px` }}>
+    <div ref={root} className="swp" style={{ width: W, height: H, ["--swp-r" as string]: `${corner}px` }}>
       {coins.map((sym, i) => {
         const coin = BY[sym];
         const on = pick === i;
@@ -309,6 +329,7 @@ export function Swap({
               <span className="swp-fiat">{shown(i).fiat}</span>
               <button
                 type="button"
+                ref={(el) => { triggers.current[i] = el; }}
                 className="swp-coin"
                 onClick={() => open(i)}
                 tabIndex={pick === null ? 0 : -1}

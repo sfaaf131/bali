@@ -35,7 +35,7 @@
 - [Generate image](https://bali-six-ebon.vercel.app/b/generate) (MIT): Press Generate and an image resolves under the glass, big shapes first.
 - [Voice note](https://bali-six-ebon.vercel.app/b/voice-note) (MIT): Hold to record a waveform, swipe left to discard it and release to play it back.
 - [Step player](https://bali-six-ebon.vercel.app/b/step-player) (MIT): Press play and each step fills like a bar before moving to the next point.
-- [Action node](https://bali-six-ebon.vercel.app/b/action-node) (MIT): A single automation step as a card with its controls tucked into the corner.
+- [Action node](https://bali-six-ebon.vercel.app/b/action-node) (MIT): A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.
 - [Fluid AI orb](https://bali-six-ebon.vercel.app/b/siri-orb) (MIT): An orb of chromatic layers whose spin, glow and scale change with state.
 - [Contextual comment](https://bali-six-ebon.vercel.app/b/figma-comment) (MIT): An avatar pin that expands into a thread where you can write a reply.
 
@@ -75,8 +75,8 @@
 - [Pagination](https://bali-six-ebon.vercel.app/b/pagination) (MIT): Compact pagination with a sliding indicator and ellipses.
 - [Collapsible sidebar](https://bali-six-ebon.vercel.app/b/sidebar) (MIT): A sidebar that collapses to icons, with active indicator and counters.
 - [Magnifying dock](https://bali-six-ebon.vercel.app/b/dock) (MIT): A dock whose icons grow toward the cursor; the nearest one grows the most.
-- [Expanding search](https://bali-six-ebon.vercel.app/b/seek) (MIT): Press the search icon and it opens into the field as a single object.
-- [Create menu](https://bali-six-ebon.vercel.app/b/liq-create) (MIT): Press the pill and it stretches into the create menu.
+- [Expanding search](https://bali-six-ebon.vercel.app/b/seek) (MIT): Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.
+- [Create menu](https://bali-six-ebon.vercel.app/b/liq-create) (MIT): Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.
 - [Now playing](https://bali-six-ebon.vercel.app/b/sound) (MIT): A playback bar that opens into a full player and folds back down.
 - [Carousel](https://bali-six-ebon.vercel.app/b/carousel) (MIT): Cards on a turntable that float, tilt under the cursor and spin when swiped.
 - [Elastic toolbar](https://bali-six-ebon.vercel.app/b/toolbar-dynamic) (MIT): A floating bar that springs open into a search field and folds back.
@@ -111,7 +111,7 @@
 - [Sortable table](https://bali-six-ebon.vercel.app/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
 - [Timeline](https://bali-six-ebon.vercel.app/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
 - [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.
-- [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another.
+- [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.
 - [Task tower](https://bali-six-ebon.vercel.app/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
 - [Palette](https://bali-six-ebon.vercel.app/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
 - [Card wallet](https://bali-six-ebon.vercel.app/b/wallet-card) (MIT): Three stacked cards; pick one and it springs to the front.

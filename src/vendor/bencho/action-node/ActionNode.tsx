@@ -605,9 +605,14 @@ export function ActionNode({
          finish its demo with the fan still out. */
       onPointerOut={(e) => {
         const to = e.relatedTarget as Node | null;
+        if ((!to || !e.currentTarget.contains(to)) && !e.currentTarget.contains(document.activeElement)) setOn(false);
+      }}
+      onPointerCancel={(e) => { if (!e.currentTarget.contains(document.activeElement)) setOn(false); }}
+      onFocusCapture={() => setOn(true)}
+      onBlurCapture={(e) => {
+        const to = e.relatedTarget as Node | null;
         if (!to || !e.currentTarget.contains(to)) setOn(false);
       }}
-      onPointerCancel={() => setOn(false)}
     >
       <div className="nod-card" data-on={on || undefined}>
         <div className="nod-top">
@@ -749,10 +754,9 @@ export function ActionNode({
               type="button"
               aria-label={a.label}
               title={a.label}
-              /* hidden from the keyboard while it is folded
-                 away: a control you cannot see should not be
-                 the next thing tab lands on */
-              tabIndex={on ? 0 : -1}
+              /* the first tab stop is what opens the fan for a
+                 keyboard user, exactly as the first hover does
+                 for a pointer user */
               style={{
                 width: DOT,
                 height: DOT,

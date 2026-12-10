@@ -1,5 +1,5 @@
 // Copyright (c) 2024 Eduardo Calvo (MIT)
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import './AppleInvites.css'
 
@@ -11,10 +11,20 @@ const cards = [
 
 export function AppleInvites() {
   const [order, setOrder] = useState([0, 1, 2])
+  const root = useRef<HTMLDivElement>(null)
+  const focusFront = useRef(false)
   const reduce = useReducedMotion()
-  const cycle = () => setOrder(([first, ...rest]) => [...rest, first])
+  useEffect(() => {
+    if (!focusFront.current) return
+    focusFront.current = false
+    root.current?.querySelector<HTMLElement>('.cur-inv-card[tabindex="0"]')?.focus()
+  }, [order])
+  const cycle = () => {
+    focusFront.current = true
+    setOrder(([first, ...rest]) => [...rest, first])
+  }
   return (
-    <div className="cur-inv">
+    <div className="cur-inv" ref={root}>
       {cards.map((c, i) => {
         const depth = order.indexOf(i)
         const front = depth === 0

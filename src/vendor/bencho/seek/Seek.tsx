@@ -294,6 +294,7 @@ export function Seek({
 
   const frame = useRef<HTMLDivElement | null>(null);
   const field = useRef<HTMLInputElement | null>(null);
+  const restoreTrigger = useRef(false);
   const beat = useRef(0);
   const rest = useRef(0);
 
@@ -406,6 +407,13 @@ export function Seek({
     setOpen(false);
   };
 
+  useEffect(() => {
+    if (open || !restoreTrigger.current) return;
+    restoreTrigger.current = false;
+    const id = window.requestAnimationFrame(() => frame.current?.querySelector<HTMLElement>(".sek-hit")?.focus());
+    return () => window.cancelAnimationFrame(id);
+  }, [open]);
+
   /* the lens acknowledges typing without performing it — one
      short beat per burst, not one per character */
   /* One short mark per BURST of typing, not one per key — the
@@ -497,6 +505,7 @@ export function Seek({
             if (e.key !== "Escape") return;
             e.preventDefault();
             setValue("");
+            restoreTrigger.current = true;
             setOpen(false);
             field.current?.blur();
           }}

@@ -591,7 +591,7 @@
       "name": "action-node",
       "type": "registry:block",
       "title": "Action node",
-      "description": "A single automation step as a card with its controls tucked into the corner.",
+      "description": "A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -800,7 +800,7 @@
       "name": "seek",
       "type": "registry:block",
       "title": "Expanding search",
-      "description": "Press the search icon and it opens into the field as a single object.",
+      "description": "Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -811,7 +811,7 @@
       "name": "liq-create",
       "type": "registry:block",
       "title": "Create menu",
-      "description": "Press the pill and it stretches into the create menu.",
+      "description": "Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -855,7 +855,7 @@
       "name": "asset-swap",
       "type": "registry:block",
       "title": "Asset swap",
-      "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
+      "description": "Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",

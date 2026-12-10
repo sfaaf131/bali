@@ -77,9 +77,9 @@
 
 .hdl-keys { display: flex; gap: 8px; margin-top: 16px; }
 
-.hdl-mute, .hdl-more { flex: none; width: 40px; background: var(--hdl-w6); color: var(--hdl-ink); animation: hdl-meta 220ms var(--hdl-out) both; }
+.hdl-mute { flex: none; width: 40px; background: var(--hdl-w6); color: var(--hdl-ink); animation: hdl-meta 220ms var(--hdl-out) both; }
 
-.hdl-mute span, .hdl-more span { display: grid; place-items: center; }
+.hdl-mute span { display: grid; place-items: center; }
 
 .hdl-mute[data-muted] { background: var(--hdl-ink); color: var(--hdl-slab); }
 

@@ -29,7 +29,7 @@ export function UnlockFaceId() {
         </svg>
       </button>
       <p className="cur-fid-label" role="status">{label[state]}</p>
-      {state === 'ok' && <button type="button" className="cur-fid-reset" onClick={() => setState('idle')}>Repetir</button>}
+      {state === 'ok' && <button type="button" className="cur-fid-reset" onClick={() => setState('idle')}>Try again</button>}
     </div>
   )
 }

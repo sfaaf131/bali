@@ -2,7 +2,7 @@
 
 import "./Create.css";
 import "../bencho-tokens.css";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Folder, Grid2x2, Plus, Table2 } from "lucide-react";
 
@@ -113,8 +113,20 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
   const [sink, setSink] = useState(false);
 
   const panel = useRef<HTMLDivElement | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const focusOnOpen = useRef(false);
+  const menuId = useId();
   const say = useRef<HTMLSpanElement | null>(null);
   const beat = useRef(0);
+
+  useEffect(() => {
+    if (!open || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const id = window.requestAnimationFrame(() => {
+      panel.current?.querySelector<HTMLElement>(".crt-item button")?.focus();
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [open]);
 
   const [sayW, setSayW] = useState(96);
   /* ── MEASURE TWICE: ONCE NOW, ONCE THE FONT IS REAL ────────
@@ -206,7 +218,12 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
 
-  const press = () => {
+  const press = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    if (e.detail === 0) focusOnOpen.current = true;
     setSink(true);
     window.clearTimeout(beat.current);
     /* 60ms handoff against a 120ms sink: the spread begins
@@ -233,6 +250,12 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
       data-open={open || undefined}
       data-sink={sink || undefined}
       ref={panel}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        e.preventDefault();
+        setOpen(false);
+        trigger.current?.focus();
+      }}
       style={{
         "--pill-w": `${pillW}px`,
         "--crt-r": `${clamp(corner, 0, CRT_MAX)}px`,
@@ -268,7 +291,7 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
         />
       </div>
 
-      <button className="crt-pill" onClick={press} aria-expanded={open}>
+      <button ref={trigger} type="button" className="crt-pill" onClick={press} aria-expanded={open} aria-controls={menuId}>
         <span className="crt-glyph" aria-hidden="true">
           <Plus size={16} strokeWidth={2} />
         </span>
@@ -277,7 +300,7 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
         </span>
       </button>
 
-      <div className="crt-panel">
+      <div className="crt-panel" id={menuId} aria-hidden={!open || undefined}>
         {/* each row lights its own wash — see .crt-item button::before;
             nothing travels between them */}
         <ul className="crt-menu">
@@ -292,7 +315,9 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
               style={{ transitionDelay: open ? `${30 + i * 22}ms` : "0ms" }}
             >
               <button
-                onClick={() => { setOpen(false); }}
+                type="button"
+                tabIndex={open ? 0 : -1}
+                onClick={() => { setOpen(false); trigger.current?.focus(); }}
               >
                 <it.icon size={16} strokeWidth={2} />
                 {it.label}

@@ -6,6 +6,9 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 
 ### Fixed
 - Keyboard parity in vendored interactive blocks: slide-to-confirm, card-swap, heat-word, image-compare, magnetic-select, picker, emoji-reactions, stacked-bars, time-scrubber and wake-slider now expose complete focus, activation, arrow, Home/End and Escape behavior where applicable. This accessibility-only vendor correction is explicitly allowed by `AGENTS.md`.
+- Disclosure focus management in liquid-create, asset-swap, seek and action-node; removed an inert More options control from huddle; curated figma-comment and apple-invites now preserve or restore focus correctly.
+- Registry demo photography is embedded directly in installable bundles so copied blocks do not reference missing `/lab` or `/crowd` assets.
+- Malformed JSON bodies rejected at the transport edge now return a precise 400 parse error instead of a misleading 413 size error.
 
 ## [2.0.0] - 2026-12-09
 

@@ -16,11 +16,21 @@ export function FigmaComment() {
   const [draft, setDraft] = useState('')
   const [thread, setThread] = useState<Message[]>([{ who: 'Tom', text: 'Adjust the spacing of this block before shipping.', time: '2 min ago' }])
   const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const focusOnOpen = useRef(false)
   const id = useId()
   const reduce = useReducedMotion()
   useEffect(() => {
     if (!open) return
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    if (focusOnOpen.current) {
+      focusOnOpen.current = false
+      requestAnimationFrame(() => root.current?.querySelector<HTMLInputElement>('input')?.focus())
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      trigger.current?.focus()
+    }
     const down = (e: PointerEvent) => { if (root.current && !root.current.contains(e.target as Node)) setOpen(false) }
     window.addEventListener('keydown', key)
     window.addEventListener('pointerdown', down)
@@ -37,7 +47,7 @@ export function FigmaComment() {
     <div className="cur-fc" ref={root}>
       <div className="cur-fc-canvas" aria-hidden><span /><span /><span /></div>
       <motion.div className="cur-fc-pin" layout transition={reduce ? { duration: 0 } : undefined} data-open={open}>
-        <button type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Close comments' : `Open comments (${thread.length})`} onClick={() => setOpen(!open)}>
+        <button ref={trigger} type="button" className="cur-fc-avatar" aria-expanded={open} aria-controls={id} aria-label={open ? 'Close comments' : `Open comments (${thread.length})`} onClick={(e) => { if (!open && e.detail === 0) focusOnOpen.current = true; setOpen(!open) }}>
           <img decoding="async" src="/crowd/one.jpg" alt="" width="34" height="34" />
         </button>
         <AnimatePresence initial={false}>

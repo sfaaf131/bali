@@ -2202,7 +2202,7 @@
     {
       "slug": "action-node",
       "name": "Action node",
-      "description": "A single automation step as a card with its controls tucked into the corner.",
+      "description": "A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.",
       "category": "Agents",
       "origin": "Tacto",
       "license": "MIT",
@@ -2486,7 +2486,7 @@
     {
       "slug": "seek",
       "name": "Expanding search",
-      "description": "Press the search icon and it opens into the field as a single object.",
+      "description": "Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.",
       "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
@@ -2499,7 +2499,7 @@
     {
       "slug": "liq-create",
       "name": "Create menu",
-      "description": "Press the pill and it stretches into the create menu.",
+      "description": "Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.",
       "category": "Navigation",
       "origin": "Tacto",
       "license": "MIT",
@@ -2558,7 +2558,7 @@
     {
       "slug": "asset-swap",
       "name": "Asset swap",
-      "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
+      "description": "Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.",
       "category": "Data",
       "origin": "Tacto",
       "license": "MIT",
@@ -2859,7 +2859,7 @@
       "use": "Comments on a design or a page.",
       "avoid": "Long conversations.",
       "motion": "The pin and card resize with a spring and a short fade.",
-      "a11y": "The button exposes aria-expanded; Escape and outside click close it; the field is labeled.",
+      "a11y": "The button exposes aria-expanded; keyboard opening focuses the field; Escape closes and restores focus.",
       "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
@@ -3013,7 +3013,7 @@
       "use": "Events, tickets and announcements.",
       "avoid": "Long lists.",
       "motion": "Rotation, position and scale of each card follow a spring by depth.",
-      "a11y": "Only the front card is focusable and announces how to advance.",
+      "a11y": "Only the front card is focusable, announces how to advance, and retains focus after rotation.",
       "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {

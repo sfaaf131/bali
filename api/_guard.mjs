@@ -91,7 +91,7 @@ export async function guardPost(req, res, { limiter, errorBody }) {
   cors['X-RateLimit-Limit'] = String(limit.limit)
   cors['X-RateLimit-Remaining'] = String(limit.remaining)
   if (!limit.ok) return fail(429, -32000, 'Too many requests.', { 'Retry-After': String(limit.retryAfter) })
-  const raw = await readBody(req).catch(() => null)
+  const raw = await readBody(req).catch(() => '')
   if (raw === null) return fail(413, -32000, 'Request body exceeds 32 KB.')
   let body
   try { body = JSON.parse(raw) } catch { return fail(400, -32700, 'Parse error: invalid JSON.') }

@@ -4,7 +4,7 @@ import "./Huddle.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { GradientAvatar } from "@outpacelabs/avatars";
-import { DotsThree, Microphone, MicrophoneSlash } from "@phosphor-icons/react";
+import { Microphone, MicrophoneSlash } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* ══ Huddle ════════════════════════════════════════════════
@@ -120,11 +120,6 @@ export function Huddle() {
         {joined && (
           <button type="button" className="hdl-go hdl-mute" data-muted={muted || undefined} aria-pressed={muted} aria-label={muted ? "Unmute" : "Mute"} onClick={() => { setMuted(!muted); }}>
             <span key={muted ? "u" : "m"}>{muted ? <MicrophoneSlash size={18} weight="fill" aria-hidden="true" /> : <Microphone size={18} weight="fill" aria-hidden="true" />}</span>
-          </button>
-        )}
-        {joined && (
-          <button type="button" className="hdl-go hdl-more" aria-label="More options" onClick={() => void 0}>
-            <span><DotsThree size={20} weight="bold" aria-hidden="true" /></span>
           </button>
         )}
         <button type="button" className="hdl-go" data-in={joined || undefined} onClick={() => { setJoined(!joined); }}>

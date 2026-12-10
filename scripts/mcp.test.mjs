@@ -395,6 +395,21 @@ test('engine endpoint routes, estimates, compiles and refuses to fake generation
   }
 })
 
+test('transport guard treats an unreadable stream as malformed JSON, not oversized input', async () => {
+  const headers = {}
+  let body = ''
+  const res = { statusCode: 0, setHeader(k, v) { headers[k.toLowerCase()] = v }, end(s) { body = s } }
+  const req = {
+    method: 'POST',
+    headers: { 'x-forwarded-for': '192.0.2.252', 'content-type': 'application/json' },
+    socket: {},
+    [Symbol.asyncIterator]() { return { async next() { throw new Error('stream reset before parsing') } } },
+  }
+  await engine(req, res)
+  assert.equal(res.statusCode, 400)
+  assert.match(body, /Parse error: invalid JSON/)
+})
+
 test('engine endpoint applies the same transport guards', async () => {
   assert.equal((await fetch(engineUrl)).status, 405)
   assert.equal((await fetch(engineUrl, { method: 'OPTIONS' })).status, 204)

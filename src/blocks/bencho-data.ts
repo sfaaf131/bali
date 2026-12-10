@@ -1,12 +1,12 @@
 import type { Category } from './types.ts'
 
-// Third-party MIT blocks preserved unmodified alongside src/vendor/bencho/LICENSE.
+// Third-party MIT blocks preserved with documented accessibility corrections alongside src/vendor/bencho/LICENSE.
 export const benchoRows: [slug: string, file: string, name: string, title: string, category: Category, desc: string][] = [
   ['context-meter', 'ContextMeter', 'ContextMeter', 'Context meter', 'Agents', 'The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.'],
   ['generate', 'Generate', 'Generate', 'Generate image', 'Agents', 'Press Generate and an image resolves under the glass, big shapes first.'],
   ['voice-note', 'VoiceNote', 'VoiceNote', 'Voice note', 'Agents', 'Hold to record a waveform, swipe left to discard it and release to play it back.'],
   ['step-player', 'StepPlayer', 'StepPlayer', 'Step player', 'Agents', 'Press play and each step fills like a bar before moving to the next point.'],
-  ['action-node', 'ActionNode', 'ActionNode', 'Action node', 'Agents', 'A single automation step as a card with its controls tucked into the corner.'],
+  ['action-node', 'ActionNode', 'ActionNode', 'Action node', 'Agents', 'A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.'],
   ['one-time-code', 'Otp', 'Otp', 'One-time code', 'Inputs', 'Six boxes that act as one field: paste, autofill and delete just work.'],
   ['label-input', 'LabelInput', 'LabelInput', 'Label input', 'Inputs', 'A field whose label floats up to the top border when focused.'],
   ['slide-confirm', 'SlideConfirm', 'SlideConfirm', 'Slide to confirm', 'Inputs', 'Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.'],
@@ -25,12 +25,12 @@ export const benchoRows: [slug: string, file: string, name: string, title: strin
   ['pull', 'Balance', 'Balance', 'Pull to refresh', 'Feedback', 'Pull the card down and it stretches; release past the line to refresh.'],
   ['huddle', 'Huddle', 'Huddle', 'Voice room', 'Feedback', 'A voice room with two people. Join and your orb enters while the others make space.'],
   ['dock', 'GlassDock', 'GlassDock', 'Magnifying dock', 'Navigation', 'A dock whose icons grow toward the cursor; the nearest one grows the most.'],
-  ['seek', 'Seek', 'Seek', 'Expanding search', 'Navigation', 'Press the search icon and it opens into the field as a single object.'],
-  ['liq-create', 'Create', 'Create', 'Create menu', 'Navigation', 'Press the pill and it stretches into the create menu.'],
+  ['seek', 'Seek', 'Seek', 'Expanding search', 'Navigation', 'Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.'],
+  ['liq-create', 'Create', 'Create', 'Create menu', 'Navigation', 'Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.'],
   ['sound', 'Sound', 'Sound', 'Now playing', 'Navigation', 'A playback bar that opens into a full player and folds back down.'],
   ['carousel', 'Carousel', 'Carousel', 'Carousel', 'Navigation', 'Cards on a turntable that float, tilt under the cursor and spin when swiped.'],
   ['stacked-bars', 'StackedBars', 'StackedBars', 'Stacked bars', 'Data', 'A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.'],
-  ['asset-swap', 'Swap', 'Swap', 'Asset swap', 'Data', 'Spin the arrow to invert the swap; tap a coin to pick another.'],
+  ['asset-swap', 'Swap', 'Swap', 'Asset swap', 'Data', 'Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.'],
   ['todo-tower', 'Tower', 'Tower', 'Task tower', 'Data', 'A task list stacked like bricks; remove one and the rest fall.'],
   ['palette', 'Palette', 'Palette', 'Palette', 'Data', 'A set of colors that work together; press for a fresh palette.'],
   ['heat-word', 'HeatWord', 'HeatWord', 'Heat word', 'Backgrounds', 'Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.'],
