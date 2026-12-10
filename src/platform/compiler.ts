@@ -93,19 +93,22 @@ const PLANS: Record<AppArchetype, { recipeId: string; skin: DnaSkin; headline: (
   },
 }
 
+// oxlint-disable-next-line no-control-regex
+const cleanText = (s: string) => s.replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim()
+
 const CONNECTORS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'con', 'para', 'en', 'por', 'a'])
 const nameFromPrompt = (prompt: string) => {
-  const words = prompt.trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).slice(0, 3)
-  return words.length ? words.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : CONNECTORS.has(fold(w)) ? w.toLowerCase() : w)).join(' ') : 'Proyecto Tacto'
+  const words = cleanText(prompt).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).slice(0, 3)
+  return words.length ? words.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : CONNECTORS.has(fold(w)) ? w.toLowerCase() : w)).join(' ') : 'Tacto Project'
 }
 
 const normalizeMode = (m?: 'claro' | 'oscuro' | 'light' | 'dark'): 'claro' | 'oscuro' | undefined => m === 'light' ? 'claro' : m === 'dark' ? 'oscuro' : m
 
 export function compileIntentToSpec(input: { prompt: string; name?: string; archetype?: AppArchetype; skin?: DnaSkin; mode?: 'claro' | 'oscuro' | 'light' | 'dark'; density?: 'compacta' | 'equilibrada' | 'amplia'; createdAt?: string }): TactoSpec {
-  const prompt = (input.prompt ?? '').trim().slice(0, 600)
+  const prompt = cleanText(input.prompt ?? '').slice(0, 600)
   const archetype = input.archetype ?? inferArchetype(prompt)
   const plan = PLANS[archetype]
-  const name = (input.name?.trim() || nameFromPrompt(prompt)).slice(0, 60)
+  const name = (cleanText(input.name ?? '') || nameFromPrompt(prompt)).slice(0, 60)
   const skin = input.skin ?? plan.skin
   const dna = parseDnaOverride({ base: skin, name, defaultMode: normalizeMode(input.mode) ?? DNA_PRESETS[skin].defaultMode, geometry: input.density ? { density: input.density } : undefined })
   const sections: SpecSection[] = plan.sections.map((s, i) => ({ id: `${s.kind}-${i + 1}`, kind: s.kind, title: s.title, subtitle: s.subtitle, columns: s.columns, blocks: [...s.blocks], visible: true, ...(s.badge ? { badge: s.badge } : {}) }))
@@ -152,8 +155,8 @@ export function applySpecPatch(spec: TactoSpec, patch: SpecPatch): TactoSpec {
   const find = (id: string) => page?.sections.findIndex((s) => s.id === id) ?? -1
   switch (patch.op) {
     case 'set-meta':
-      if (typeof patch.name === 'string' && patch.name.trim()) { next.name = patch.name.trim().slice(0, 60); next.dna = { ...next.dna, name: next.name } }
-      if (typeof patch.prompt === 'string') next.prompt = patch.prompt.trim().slice(0, 600)
+      if (typeof patch.name === 'string' && cleanText(patch.name)) { next.name = cleanText(patch.name).slice(0, 60); next.dna = { ...next.dna, name: next.name } }
+      if (typeof patch.prompt === 'string') next.prompt = cleanText(patch.prompt).slice(0, 600)
       break
     case 'set-dna':
       next.dna = patchDna(next.dna, patch)

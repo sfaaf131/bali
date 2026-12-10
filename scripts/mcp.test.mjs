@@ -504,6 +504,9 @@ test('hostile prompts never become raw markup in the compiled files', async () =
     assert.doesNotMatch(content, /<script|<\/script|<img src=x/i, file)
   }
   assert.doesNotMatch(payload.files['src/App.tsx'], /\$\{1\+1\}\s*[^"\\]*<\//)
+  for (const file of ['tacto.spec.json', 'tacto.dna.json', 'src/App.tsx', 'AGENTS.md']) {
+    assert.doesNotMatch(payload.files[file], /<script|<\/script/i, file)
+  }
 })
 
 test('the API never logs or sets cookies', () => {

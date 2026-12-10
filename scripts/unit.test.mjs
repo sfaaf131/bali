@@ -582,7 +582,7 @@ test('Spanish auto-naming keeps connectors lowercase', () => {
   assert.equal(name('Panel del equipo'), 'Panel del equipo')
   assert.equal(name('de la tienda'), 'De la tienda')
   assert.equal(name('Tienda para zapatos'), 'Tienda para zapatos')
-  assert.equal(name(''), 'Proyecto Tacto')
+  assert.equal(name(''), 'Tacto Project')
 })
 
 test('commercial and theme files exist without secrets', () => {
