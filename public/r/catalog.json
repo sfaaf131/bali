@@ -278,7 +278,7 @@
       "use": "Volume, brightness, intensity: continuous values without exact precision.",
       "avoid": "Values that must be exact; use a number field.",
       "motion": "The track grows from 12 to 22 px tall when pressed. Past the limit it stretches in X and squashes in Y; on release it returns with the global spring.",
-      "a11y": "role=\"slider\" with aria values and keyboard arrows in steps of 5.",
+      "a11y": "role=\"slider\" with arrows, PageUp/PageDown and Home/End; arrow steps are 5 and Page steps 20.",
       "ai": "For ranges other than 0–100, normalize before passing `initial`."
     },
     {
@@ -387,7 +387,7 @@
       "use": "Priorities, task queues and steps of a plan.",
       "avoid": "Lists over 30 items without virtualization.",
       "motion": "The dragged row scales up and gains shadow. Neighbors rearrange with layout and the global spring.",
-      "a11y": "Dragging starts only from the handle, which has its own label. Keyboard support is missing: add it before production.",
+      "a11y": "The labeled handle reorders with ArrowUp/ArrowDown/Home/End and announces the new position; dragging is optional.",
       "ai": "Use stable identifiers as `value`, not the index."
     },
     {
@@ -605,7 +605,7 @@
       "use": "Short series: days, weeks, categories.",
       "avoid": "More than 12 values.",
       "motion": "Each bar animates its height with the global spring and a 30 ms delay after the previous one.",
-      "a11y": "The container is role=\"img\" with a description; the active value is shown as text.",
+      "a11y": "The chart is role=\"img\" with a visually hidden data table; the active value is also shown as text.",
       "ai": "Normalize your data to a percentage of the height. The default active bar is the maximum."
     },
     {
@@ -646,7 +646,7 @@
       "use": "Trends over time.",
       "avoid": "Comparing many series at once.",
       "motion": "The stroke animates pathLength from 0 to 1 in one second. The point and guide move with the global spring.",
-      "a11y": "role=\"img\" with a description and the value under the cursor as text.",
+      "a11y": "role=\"img\" with a visually hidden latency table; the value under the cursor is also shown as text.",
       "ai": "The curves are cubic Béziers; with smoothing 0 they stay straight."
     },
     {
@@ -690,7 +690,7 @@
       "use": "Dashboards and summaries.",
       "avoid": "Tables of many metrics: use plain cells.",
       "motion": "The number interpolates with the global spring. The sparkline morphs its points when the period changes.",
-      "a11y": "The period is a radiogroup. The delta uses an icon and sign besides color.",
+      "a11y": "The period is a roving radiogroup with arrow/Home/End selection. The delta uses an icon and sign besides color.",
       "ai": "Format with the user locale. Do not animate if the value changes every second."
     },
     {
@@ -725,7 +725,7 @@
       "use": "Short comparison tables.",
       "avoid": "Paginated or virtualized data.",
       "motion": "Rows use layout: each travels to its new spot with the global spring. The arrow rotates 180°.",
-      "a11y": "Headers are buttons with aria-sort.",
+      "a11y": "Headers are buttons; aria-sort appears only on the actively sorted column.",
       "ai": "For more than 50 rows drop layout and sort without animation."
     },
     {
@@ -801,7 +801,7 @@
       "use": "Side panels of coding agents.",
       "avoid": "Trees of thousands of nodes without virtualization.",
       "motion": "Folders animate their height with the global spring and the arrow rotates 90°.",
-      "a11y": "role=\"tree\" with treeitem and aria-expanded.",
+      "a11y": "Roving tabindex with tree, treeitem and aria-expanded; arrows move, open, close and return to the parent.",
       "ai": "The M and N marks come from your real diff. Open the folder with changes by default."
     },
     {
@@ -1037,7 +1037,7 @@
       "use": "Continuous parameters like temperature or volume.",
       "avoid": "Values that must be typed precisely.",
       "motion": "The knob rotates with the global spring. Each step sounds once.",
-      "a11y": "role=\"slider\" with keyboard arrows.",
+      "a11y": "role=\"slider\" with arrows, PageUp/PageDown, Home/End and an announced numeric value.",
       "ai": "6 px of drag equal one step; adjust it if you change the step count."
     },
     {
@@ -1074,7 +1074,7 @@
       "use": "FAQs and grouped settings.",
       "avoid": "Content the user needs to compare.",
       "motion": "The height animates with the global spring and the plus sign rotates 45° into a cross.",
-      "a11y": "Buttons with aria-expanded.",
+      "a11y": "Buttons expose aria-expanded/controls and support arrow/Home/End navigation; panels are labelled regions.",
       "ai": "Do not nest accordions."
     },
     {
@@ -1319,7 +1319,7 @@
       "use": "Icon-only buttons.",
       "avoid": "Essential information or touch screens.",
       "motion": "It appears with scale 0.9→1 from its base. After the first one, the next show without delay for 400 ms.",
-      "a11y": "Opens on focus and closes with Escape. Uses role=\"tooltip\" and aria-describedby.",
+      "a11y": "Opens on focus and closes with Escape. The toolbar uses roving focus with arrow/Home/End movement.",
       "ai": "Do not put actions inside the tooltip; only text and a shortcut."
     },
     {
@@ -1606,7 +1606,7 @@
       "use": "Below each assistant response.",
       "avoid": "Content the model did not generate.",
       "motion": "The thumb jumps and spins 14°. Regenerate does a full turn. The reasons appear staggered.",
-      "a11y": "Votes are buttons with aria-pressed inside a role=\"toolbar\".",
+      "a11y": "Votes are buttons with aria-pressed inside a roving toolbar with arrow/Home/End movement.",
       "ai": "Send the vote instantly; the reason is optional."
     },
     {
@@ -1799,7 +1799,7 @@
       "use": "Tables and results with many pages.",
       "avoid": "Infinite-scroll feeds.",
       "motion": "The indicator travels between slots with layoutId and the global spring.",
-      "a11y": "aria-current marks the page; left and right arrows change it.",
+      "a11y": "aria-current marks the page; arrows, Home and End move the page and focus together.",
       "ai": "Keep the first and last page always visible."
     },
     {
@@ -1890,7 +1890,7 @@
       "use": "Price, date or budget filters.",
       "avoid": "A single value: use the elastic slider.",
       "motion": "The active end grows to 1.25. The one nearest the pressed point moves.",
-      "a11y": "Two role=\"slider\" with arrows and announced values.",
+      "a11y": "Two role=\"slider\" thumbs with arrows, PageUp/PageDown, Home/End and announced values.",
       "ai": "Respect `gap` so the interval never becomes empty."
     },
     {
@@ -1927,7 +1927,7 @@
       "use": "Picking a nearby date.",
       "avoid": "Distant dates like birthdates: use text fields.",
       "motion": "The month enters from the direction you move. The selection circle slides with layoutId.",
-      "a11y": "Each day is a button with the full date in its label; today is marked with color and weight.",
+      "a11y": "A calendar grid with one tab stop; arrows, Home/End and PageUp/PageDown move focus, and days expose full dates.",
       "ai": "The week starts on Monday; adjust `lead` if your region uses Sunday."
     },
     {
@@ -2839,7 +2839,7 @@
       "use": "Voice assistants and agents that listen or think.",
       "avoid": "Text-heavy screens.",
       "motion": "The layers loop faster or slower by mode and the scale uses a spring.",
-      "a11y": "States are a radio group and the orb has a name with the current state.",
+      "a11y": "States are a roving radio group with arrow/Home/End selection, and the orb names the current state.",
       "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
@@ -2899,7 +2899,7 @@
       "use": "Compact action bars.",
       "avoid": "Primary navigation with many sections.",
       "motion": "Button width and position animate with layout and a spring.",
-      "a11y": "It is a toolbar with named buttons; Escape collapses the search.",
+      "a11y": "Roving toolbar buttons support arrows/Home/End; Escape collapses search and restores focus.",
       "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {

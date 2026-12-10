@@ -17,23 +17,36 @@ const items = [[User, 'User'], [MessageCircle, 'Messages'], [Search, 'Search'], 
 export function ToolbarDynamic() {
   const [active, setActive] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const [focusIndex, setFocusIndex] = useState(0)
   const reduce = useReducedMotion()
   const searching = active === 'Search'
   useEffect(() => { if (searching) input.current?.focus() }, [searching])
+  const collapse = (restoreFocus = false) => {
+    setActive(null)
+    if (restoreFocus) requestAnimationFrame(() => root.current?.querySelector<HTMLButtonElement>('button[aria-label="Search"]')?.focus())
+  }
+  const keyMove = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : delta ? (i + delta + items.length) % items.length : -1
+    if (next < 0) return
+    e.preventDefault()
+    e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
+  }
   return (
-    <div className="cur-tb" role="toolbar" aria-label="Toolbar" onKeyDown={(e) => { if (e.key === 'Escape') setActive(null) }}>
+    <div className="cur-tb" role="toolbar" aria-label="Toolbar" ref={root} onKeyDown={(e) => { if (e.key === 'Escape') collapse(true) }}>
       <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
-        {items.map(([Icon, label]) => {
+        {items.map(([Icon, label], i) => {
           if (label === 'Search' && searching) {
             return (
               <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : undefined}>
                 <Search size={17} aria-hidden />
-                <input ref={input} placeholder="Search…" aria-label="Search" onBlur={() => setActive(null)} />
+                <input ref={input} placeholder="Search…" aria-label="Search" onBlur={() => collapse()} />
               </motion.label>
             )
           }
           return (
-            <motion.button key={label} type="button" layout className="cur-tb-btn" aria-label={label} aria-pressed={active === label} onClick={() => setActive(active === label ? null : label)}>
+            <motion.button key={label} type="button" layout className="cur-tb-btn" aria-label={label} aria-pressed={active === label} tabIndex={searching ? 0 : focusIndex === i ? 0 : -1} onFocus={() => setFocusIndex(i)} onKeyDown={searching ? undefined : (e) => keyMove(e, i)} onClick={() => setActive(active === label ? null : label)}>
               <Icon size={18} aria-hidden />
             </motion.button>
           )

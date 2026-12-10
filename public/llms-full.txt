@@ -463,7 +463,7 @@ Handleless slider that thickens when touched and stretches when dragged past the
 - When to use: Volume, brightness, intensity: continuous values without exact precision.
 - When not to use: Values that must be exact; use a number field.
 - Motion: The track grows from 12 to 22 px tall when pressed. Past the limit it stretches in X and squashes in Y; on release it returns with the global spring.
-- Accessibility: role="slider" with aria values and keyboard arrows in steps of 5.
+- Accessibility: role="slider" with arrows, PageUp/PageDown and Home/End; arrow steps are 5 and Page steps 20.
 - Notes for agents: For ranges other than 0–100, normalize before passing `initial`.
 
 ```tsx
@@ -649,7 +649,7 @@ List that reorders by dragging from the handle; the row lifts and the others mak
 - When to use: Priorities, task queues and steps of a plan.
 - When not to use: Lists over 30 items without virtualization.
 - Motion: The dragged row scales up and gains shadow. Neighbors rearrange with layout and the global spring.
-- Accessibility: Dragging starts only from the handle, which has its own label. Keyboard support is missing: add it before production.
+- Accessibility: The labeled handle reorders with ArrowUp/ArrowDown/Home/End and announces the new position; dragging is optional.
 - Notes for agents: Use stable identifiers as `value`, not the index.
 
 ```tsx
@@ -869,7 +869,7 @@ Bar chart that grows on a spring, highlights the active bar and swaps datasets.
 - When to use: Short series: days, weeks, categories.
 - When not to use: More than 12 values.
 - Motion: Each bar animates its height with the global spring and a 30 ms delay after the previous one.
-- Accessibility: The container is role="img" with a description; the active value is shown as text.
+- Accessibility: The chart is role="img" with a visually hidden data table; the active value is also shown as text.
 - Notes for agents: Normalize your data to a percentage of the height. The default active bar is the maximum.
 
 ```tsx
@@ -920,7 +920,7 @@ A curve that draws itself, with a gradient area and a point that follows the cur
 - When to use: Trends over time.
 - When not to use: Comparing many series at once.
 - Motion: The stroke animates pathLength from 0 to 1 in one second. The point and guide move with the global spring.
-- Accessibility: role="img" with a description and the value under the cursor as text.
+- Accessibility: role="img" with a visually hidden latency table; the value under the cursor is also shown as text.
 - Notes for agents: The curves are cubic Béziers; with smoothing 0 they stay straight.
 
 ```tsx
@@ -970,7 +970,7 @@ A headline figure that counts up to its value, with a delta and a sparkline per 
 - When to use: Dashboards and summaries.
 - When not to use: Tables of many metrics: use plain cells.
 - Motion: The number interpolates with the global spring. The sparkline morphs its points when the period changes.
-- Accessibility: The period is a radiogroup. The delta uses an icon and sign besides color.
+- Accessibility: The period is a roving radiogroup with arrow/Home/End selection. The delta uses an icon and sign besides color.
 - Notes for agents: Format with the user locale. Do not animate if the value changes every second.
 
 ```tsx
@@ -1023,7 +1023,7 @@ A table whose rows slide to their new position when the sort changes.
 - When to use: Short comparison tables.
 - When not to use: Paginated or virtualized data.
 - Motion: Rows use layout: each travels to its new spot with the global spring. The arrow rotates 180°.
-- Accessibility: Headers are buttons with aria-sort.
+- Accessibility: Headers are buttons; aria-sort appears only on the actively sorted column.
 - Notes for agents: For more than 50 rows drop layout and sort without animation.
 
 ```tsx
@@ -1127,7 +1127,7 @@ A collapsible tree that marks the files the agent modified or created.
 - When to use: Side panels of coding agents.
 - When not to use: Trees of thousands of nodes without virtualization.
 - Motion: Folders animate their height with the global spring and the arrow rotates 90°.
-- Accessibility: role="tree" with treeitem and aria-expanded.
+- Accessibility: Roving tabindex with tree, treeitem and aria-expanded; arrows move, open, close and return to the parent.
 - Notes for agents: The M and N marks come from your real diff. Open the folder with changes by default.
 
 ```tsx
@@ -1505,7 +1505,7 @@ A dial you turn by dragging vertically, with marks that light up.
 - When to use: Continuous parameters like temperature or volume.
 - When not to use: Values that must be typed precisely.
 - Motion: The knob rotates with the global spring. Each step sounds once.
-- Accessibility: role="slider" with keyboard arrows.
+- Accessibility: role="slider" with arrows, PageUp/PageDown, Home/End and an announced numeric value.
 - Notes for agents: 6 px of drag equal one step; adjust it if you change the step count.
 
 ```tsx
@@ -1553,7 +1553,7 @@ A list of questions where only one is open and the content rises as it appears.
 - When to use: FAQs and grouped settings.
 - When not to use: Content the user needs to compare.
 - Motion: The height animates with the global spring and the plus sign rotates 45° into a cross.
-- Accessibility: Buttons with aria-expanded.
+- Accessibility: Buttons expose aria-expanded/controls and support arrow/Home/End navigation; panels are labelled regions.
 - Notes for agents: Do not nest accordions.
 
 ```tsx
@@ -1872,7 +1872,7 @@ A tooltip with initial delay that vanishes when moving between buttons.
 - When to use: Icon-only buttons.
 - When not to use: Essential information or touch screens.
 - Motion: It appears with scale 0.9→1 from its base. After the first one, the next show without delay for 400 ms.
-- Accessibility: Opens on focus and closes with Escape. Uses role="tooltip" and aria-describedby.
+- Accessibility: Opens on focus and closes with Escape. The toolbar uses roving focus with arrow/Home/End movement.
 - Notes for agents: Do not put actions inside the tooltip; only text and a shortcut.
 
 ```tsx
@@ -1880,6 +1880,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Bold, Italic, Link2, Sparkles } from 'lucide-react'
 import { useFeel } from './lib/feel'
+import { onToolbarKey } from './lib/roving'
 
 type Props = { delayMs?: number; offset?: number }
 const tools = [
@@ -1893,6 +1894,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const [open, setOpen] = useState<number | null>(null)
   const timer = useRef(0)
   const warm = useRef(false)
+  const [focusIndex, setFocusIndex] = useState(0)
   useEffect(() => () => clearTimeout(timer.current), [])
   // After the first tooltip opens, adjacent tooltips appear immediately without delay.
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
@@ -1901,7 +1903,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
     <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">
-          <button aria-describedby={open === i ? id : undefined} aria-label={tip} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => enter(i)} onBlur={leave}><Icon size={16} /></button>
+          <button tabIndex={focusIndex === i ? 0 : -1} aria-describedby={open === i ? id : undefined} aria-label={tip} onKeyDown={onToolbarKey} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => { setFocusIndex(i); enter(i) }} onBlur={leave}><Icon size={16} /></button>
           <AnimatePresence>
             {open === i && (
               <motion.span id={id} role="tooltip" className="tb-tip" style={{ bottom: `calc(100% + ${offset}px)`, x: '-50%' }} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.1 } }} transition={spring}>
@@ -2293,7 +2295,7 @@ Copy, rate and regenerate under a response, with reasons when voting down.
 - When to use: Below each assistant response.
 - When not to use: Content the model did not generate.
 - Motion: The thumb jumps and spins 14°. Regenerate does a full turn. The reasons appear staggered.
-- Accessibility: Votes are buttons with aria-pressed inside a role="toolbar".
+- Accessibility: Votes are buttons with aria-pressed inside a roving toolbar with arrow/Home/End movement.
 - Notes for agents: Send the vote instantly; the reason is optional.
 
 ```tsx
@@ -2302,6 +2304,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react'
 import { useFeel } from './lib/feel'
 import { play } from './lib/sound'
+import { onToolbarKey } from './lib/roving'
 
 type Props = { lift?: number }
 const reasons = ['Incorrect', 'Too long', 'Ignored the instruction']
@@ -2312,6 +2315,7 @@ export default function FeedbackBar({ lift = 5 }: Props) {
   const [reason, setReason] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [spin, setSpin] = useState(0)
+  const [focusIndex, setFocusIndex] = useState(0)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
   const choose = (v: 'up' | 'down') => { setVote(vote === v ? null : v); setReason(null); play(vote === v ? 'off' : v === 'up' ? 'success' : 'tick') }
@@ -2319,10 +2323,10 @@ export default function FeedbackBar({ lift = 5 }: Props) {
     <div className="tb-feedback">
       <p>The bug was in the cache: it kept the old token after the session was renewed.</p>
       <div className="tb-feedback-bar" role="toolbar" aria-label="Response actions">
-        <motion.button aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
-        <motion.button aria-label="Good response" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>
-        <motion.button aria-label="Bad response" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>
-        <motion.button aria-label="Regenerate" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>
+        <motion.button tabIndex={focusIndex === 0 ? 0 : -1} onFocus={() => setFocusIndex(0)} onKeyDown={onToolbarKey} aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
+        <motion.button tabIndex={focusIndex === 1 ? 0 : -1} onFocus={() => setFocusIndex(1)} onKeyDown={onToolbarKey} aria-label="Good response" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>
+        <motion.button tabIndex={focusIndex === 2 ? 0 : -1} onFocus={() => setFocusIndex(2)} onKeyDown={onToolbarKey} aria-label="Bad response" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>
+        <motion.button tabIndex={focusIndex === 3 ? 0 : -1} onFocus={() => setFocusIndex(3)} onKeyDown={onToolbarKey} aria-label="Regenerate" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>
       </div>
       <AnimatePresence initial={false}>
         {vote === 'down' && (
@@ -2604,11 +2608,11 @@ Compact pagination with a sliding indicator and ellipses.
 - When to use: Tables and results with many pages.
 - When not to use: Infinite-scroll feeds.
 - Motion: The indicator travels between slots with layoutId and the global spring.
-- Accessibility: aria-current marks the page; left and right arrows change it.
+- Accessibility: aria-current marks the page; arrows, Home and End move the page and focus together.
 - Notes for agents: Keep the first and last page always visible.
 
 ```tsx
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2619,12 +2623,30 @@ type Props = { pages?: number }
 export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
   const [page, setPage] = useState(1)
-  const go = (p: number) => { const n = Math.max(1, Math.min(pages, p)); if (n !== page) { setPage(n); play('tick') } }
+  const nav = useRef<HTMLElement>(null)
+  const pendingFocus = useRef(false)
+  const go = (p: number, focus = false) => {
+    const n = Math.max(1, Math.min(pages, p))
+    if (n === page) return
+    pendingFocus.current = focus
+    setPage(n)
+    play('tick')
+  }
+  useEffect(() => {
+    if (!pendingFocus.current) return
+    nav.current?.querySelector<HTMLButtonElement>('[aria-current="page"]')?.focus()
+    pendingFocus.current = false
+  }, [page])
   // Always five slots: first, last, and a sliding window around the current page.
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (
-    <nav className="tb-pages" aria-label="Pagination" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(page - 1); if (e.key === 'ArrowRight') go(page + 1) }}>
+    <nav ref={nav} className="tb-pages" aria-label="Pagination" onKeyDown={(e) => {
+      const next = e.key === 'ArrowLeft' ? page - 1 : e.key === 'ArrowRight' ? page + 1 : e.key === 'Home' ? 1 : e.key === 'End' ? pages : null
+      if (next === null) return
+      e.preventDefault()
+      go(next, true)
+    }}>
       <button aria-label="Previous" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>
       {shown.map((p, i) => (
         <span key={i} className="tb-pages-cell">
@@ -2690,7 +2712,7 @@ A slider with two ends that never cross, for picking an interval.
 - When to use: Price, date or budget filters.
 - When not to use: A single value: use the elastic slider.
 - Motion: The active end grows to 1.25. The one nearest the pressed point moves.
-- Accessibility: Two role="slider" with arrows and announced values.
+- Accessibility: Two role="slider" thumbs with arrows, PageUp/PageDown, Home/End and announced values.
 - Notes for agents: Respect `gap` so the interval never becomes empty.
 
 ```tsx
@@ -2751,7 +2773,7 @@ A monthly calendar with months entering sideways and selection traveling between
 - When to use: Picking a nearby date.
 - When not to use: Distant dates like birthdates: use text fields.
 - Motion: The month enters from the direction you move. The selection circle slides with layoutId.
-- Accessibility: Each day is a button with the full date in its label; today is marked with color and weight.
+- Accessibility: A calendar grid with one tab stop; arrows, Home/End and PageUp/PageDown move focus, and days expose full dates.
 - Notes for agents: The week starts on Monday; adjust `lead` if your region uses Sunday.
 
 ```tsx
@@ -22531,23 +22553,36 @@ const items = [[User, 'User'], [MessageCircle, 'Messages'], [Search, 'Search'], 
 export function ToolbarDynamic() {
   const [active, setActive] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const [focusIndex, setFocusIndex] = useState(0)
   const reduce = useReducedMotion()
   const searching = active === 'Search'
   useEffect(() => { if (searching) input.current?.focus() }, [searching])
+  const collapse = (restoreFocus = false) => {
+    setActive(null)
+    if (restoreFocus) requestAnimationFrame(() => root.current?.querySelector<HTMLButtonElement>('button[aria-label="Search"]')?.focus())
+  }
+  const keyMove = (e: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : delta ? (i + delta + items.length) % items.length : -1
+    if (next < 0) return
+    e.preventDefault()
+    e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
+  }
   return (
-    <div className="cur-tb" role="toolbar" aria-label="Toolbar" onKeyDown={(e) => { if (e.key === 'Escape') setActive(null) }}>
+    <div className="cur-tb" role="toolbar" aria-label="Toolbar" ref={root} onKeyDown={(e) => { if (e.key === 'Escape') collapse(true) }}>
       <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
-        {items.map(([Icon, label]) => {
+        {items.map(([Icon, label], i) => {
           if (label === 'Search' && searching) {
             return (
               <motion.label key={label} className="cur-tb-search" layout initial={{ width: 40 }} animate={{ width: 190 }} transition={reduce ? { duration: 0 } : undefined}>
                 <Search size={17} aria-hidden />
-                <input ref={input} placeholder="Search…" aria-label="Search" onBlur={() => setActive(null)} />
+                <input ref={input} placeholder="Search…" aria-label="Search" onBlur={() => collapse()} />
               </motion.label>
             )
           }
           return (
-            <motion.button key={label} type="button" layout className="cur-tb-btn" aria-label={label} aria-pressed={active === label} onClick={() => setActive(active === label ? null : label)}>
+            <motion.button key={label} type="button" layout className="cur-tb-btn" aria-label={label} aria-pressed={active === label} tabIndex={searching ? 0 : focusIndex === i ? 0 : -1} onFocus={() => setFocusIndex(i)} onKeyDown={searching ? undefined : (e) => keyMove(e, i)} onClick={() => setActive(active === label ? null : label)}>
               <Icon size={18} aria-hidden />
             </motion.button>
           )

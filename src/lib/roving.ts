@@ -14,3 +14,17 @@ export function onRovingKey<T extends string>(e: KeyboardEvent<HTMLElement>, key
   const buttons = e.currentTarget.parentElement?.querySelectorAll('button')
   buttons?.[keys.indexOf(next)]?.focus()
 }
+
+// Horizontal/vertical toolbar focus movement. The toolbar owns the key interaction;
+// controls keep their normal activation behavior.
+export function onToolbarKey(e: KeyboardEvent<HTMLElement>) {
+  const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+  const toolbar = e.currentTarget.closest('[role="toolbar"]')
+  if (!toolbar || (!delta && e.key !== 'Home' && e.key !== 'End')) return
+  const controls = [...toolbar.querySelectorAll<HTMLElement>('button:not(:disabled)')]
+  const at = controls.indexOf(e.currentTarget)
+  if (at < 0 || !controls.length) return
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? controls.length - 1 : (at + delta + controls.length) % controls.length
+  e.preventDefault()
+  controls[next]?.focus()
+}
