@@ -72,7 +72,7 @@ export default function Header() {
           <nav className="nav" aria-label="Main">
             {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
           </nav>
-          <button type="button" className="search" aria-keyshortcuts="Control+K Meta+K" onClick={() => { setOpenedAtPath(null); setOpen(true) }}>
+          <button type="button" className="search" aria-label={`Search blocks ${shortcut}`} aria-keyshortcuts="Control+K Meta+K" onClick={() => { setOpenedAtPath(null); setOpen(true) }}>
             <Search size={14} /> <span>Search blocks</span> <kbd>{shortcut}</kbd>
           </button>
           <div className="header-tools">
