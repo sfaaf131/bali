@@ -49,6 +49,35 @@ for (let i = 0; i < slugs.length; i += 20) {
 }
 console.log(`blocks: ${slugs.length} pages checked`)
 
+for (let i = 0; i < slugs.length; i += 20) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
+  for (const slug of slugs.slice(i, i + 20)) {
+    const [page, seen] = await newPage(context)
+    const where = `/b/${slug} mobile`
+    await page.goto(`${base}/b/${slug}`, { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => (document.querySelector('.stage-frame > div')?.children.length ?? 0) > 0, null, { timeout: 3000 }).catch(() => {})
+    await page.waitForTimeout(350)
+    const dom = await page.evaluate(() => {
+      const frame = document.querySelector('.stage-frame')?.getBoundingClientRect()
+      const child = document.querySelector('.stage-frame > div > *')?.getBoundingClientRect()
+      return {
+        empty: (document.querySelector('.stage-frame > div')?.children.length ?? 0) === 0,
+        documentOverflow: document.documentElement.scrollWidth > window.innerWidth,
+        frameOutside: frame ? frame.left < -1 || frame.right > window.innerWidth + 1 : true,
+        childOutside: child ? child.left < -1 || child.right > window.innerWidth + 1 : true,
+      }
+    })
+    report(where, seen)
+    check(where, !dom.empty, 'empty stage')
+    check(where, !dom.documentOverflow, 'document horizontal overflow')
+    check(where, !dom.frameOutside, 'stage frame escapes the viewport')
+    check(where, !dom.childOutside, 'block preview escapes the viewport')
+    await page.close()
+  }
+  await context.close()
+}
+console.log(`blocks: ${slugs.length} mobile viewport pages checked`)
+
 async function scenario(name, run, { viewport = { width: 1440, height: 900 }, init, reducedMotion } = {}) {
   const context = await browser.newContext({ viewport, ...(reducedMotion ? { reducedMotion: 'reduce' } : {}) })
   if (init) await context.addInitScript(init)
