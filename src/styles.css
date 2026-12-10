@@ -53,7 +53,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .header { position: sticky; top: 0; z-index: 40; padding: 12px 0; transition: padding 0.25s var(--ease); }
 .header-in { width: min(1180px, 100% - 40px); margin-inline: auto; display: flex; align-items: center; gap: 22px; height: 54px; padding: 0 10px 0 18px; border-radius: 999px; border: 1px solid transparent; transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, width 0.35s var(--ease); }
 .header[data-scrolled='true'] .header-in { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); border-color: var(--line); box-shadow: var(--shadow); width: min(1040px, 100% - 40px); }
-.logo { display: inline-flex; align-items: center; gap: 9px; font: 750 21px var(--display); letter-spacing: -0.04em; }
+.logo { display: inline-flex; align-items: center; min-height: 32px; gap: 9px; font: 750 21px var(--display); letter-spacing: -0.04em; }
 .logo-mark { width: 24px; height: 24px; border-radius: 8px; background: var(--ink); display: grid; place-items: center; }
 .logo-mark i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); transform: translate(3px, -3px); }
 .nav { display: flex; gap: 4px; }

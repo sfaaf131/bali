@@ -60,6 +60,18 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
   assert.match(registry('image-compare').files[0].content, /data:image\/jpeg;base64,/)
 })
 
+test('every installable bundle ships the complete license text', () => {
+  const files = readdirSync('public/r').filter((f) => f.endsWith('.json') && !['catalog.json', 'registry.json', 'dna.json', 'dna-presets.json', 'recipes.json'].includes(f))
+  assert.equal(files.length, 112)
+  for (const file of files) {
+    const bundle = JSON.parse(read(`public/r/${file}`))
+    const license = bundle.files.find((f) => f.target === 'components/tacto/LICENSES.txt')
+    assert.ok(license, `${file} must install components/tacto/LICENSES.txt`)
+    assert.match(license.content, /Copyright \(c\) 2026 Agustin Saez C\. and contributors/, file)
+    assert.match(license.content, /Copyright \(c\) 2026 Lorenzo Cabra/, file)
+  }
+})
+
 test('curated MIT blocks ship self-contained with a unified target and the license', () => {
   const slugs = ['unlock-face-id', 'wallet-card', 'holographic-foil', 'siri-orb', 'figma-comment', 'price-flow', 'toolbar-dynamic', 'expandable-cards', 'lens-zoom', 'power-off-slide', 'scratch-to-reveal', 'border-beam', 'apple-invites', 'text-morph']
   assert.equal(slugs.length, 14)

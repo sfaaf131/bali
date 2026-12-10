@@ -13,6 +13,8 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 - Disclosure focus management in liquid-create, asset-swap, seek and action-node; removed an inert More options control from huddle; curated figma-comment and apple-invites now preserve or restore focus correctly.
 - Registry demo photography is embedded directly in installable bundles so copied blocks do not reference missing `/lab` or `/crowd` assets.
 - Malformed JSON bodies rejected at the transport edge now return a precise 400 parse error instead of a misleading 413 size error.
+- Tacto Vision no longer counts visually hidden skip links or disabled controls as active pointer targets, while preserving its tap-target checks for actionable controls; footer, logo, quickstart tabs, and prompt-model controls now meet the 32 px comfort target in mobile layouts.
+- Every installable registry bundle, including first-party blocks and the shared core, now ships `components/tacto/LICENSES.txt` with the complete Tacto MIT license plus upstream copyright notices; `/licenses.txt` is now the full canonical license file instead of third-party notices alone.
 
 ## [2.0.0] - 2026-12-09
 

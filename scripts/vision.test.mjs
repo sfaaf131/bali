@@ -16,9 +16,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main
 const repaired = `${head()}<style>:root{--bg:#ffffff;--surface:#ffffff;--ink:#17181a;--muted:#60636a;--accent:#ff5b22;--r:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px;max-width:720px}
 h1{font-size:32px;margin:0 0 12px}h2{font-size:22px;margin:16px 0 8px}p{color:var(--muted)}img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
-.card{background:var(--surface);border:1px solid #ececee;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}</style></head>
-<body><main><h1>Panel reparado</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo alabastro.</p>
-<img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button></section></main></body></html>`
+.skip-link{position:fixed;top:10px;left:10px;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip-link:focus-visible{width:auto;height:auto;padding:8px 14px;clip-path:none}
+.card{background:var(--surface);border:1px solid #ececee;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}button.off{min-width:0;min-height:0;width:18px;height:18px;padding:0}</style></head>
+<body><a class="skip-link" href="#content">Skip to content</a><main id="content"><h1>Panel reparado</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo alabastro.</p>
+<img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button><button class="off" type="button" disabled aria-label="Disabled while empty"></button></section></main></body></html>`
 
 let server
 let base

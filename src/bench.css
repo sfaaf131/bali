@@ -89,7 +89,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .wordmark span { color: var(--muted); }
 .footer p { font-size: 14.5px; max-width: 30ch; margin-top: 8px; }
 .footer h2 { font: 500 14.5px var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); margin-bottom: 12px; }
-.footer-grid a:not(.wordmark) { color: var(--muted); font-size: 14.5px; padding: 3px 0; }
+.footer-grid a:not(.wordmark) { color: var(--muted); font-size: 14.5px; padding: 7px 0; }
 .footer-grid a:not(.wordmark):hover { color: var(--ink); transform: none; }
 .footer-wave { display: block; width: 100%; height: 164px; color: var(--ink); }
 .footer-end { width: auto; border: 0; margin-top: 12px; padding: 0; font: 13.5px var(--sans); }
@@ -304,7 +304,7 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 
 .quickstart { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 8px auto 0; }
 .quickstart-tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 4px; padding: 3px; border-radius: 999px; background: var(--card); }
-.quickstart-tabs button { height: 30px; padding: 0 14px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.quickstart-tabs button { height: 32px; padding: 0 14px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
 .quickstart-tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
 .quickstart .command { margin: 0; max-width: 100%; }
 .quickstart .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

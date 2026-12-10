@@ -46,8 +46,10 @@ const dependencyFields = (sources) => {
   return devDependencies.length ? { devDependencies } : {}
 }
 
+const license = file('public/licenses.txt', read('public/licenses.txt'), tacto('LICENSES.txt'))
 const tactoTokens = file('src/blocks/tacto-tokens.css', read('src/blocks/tacto-tokens.css'), tacto('tacto-tokens.css'))
 const coreFiles = [
+  license,
   file('src/lib/feel.tsx', read('src/lib/feel.tsx'), tacto('lib/feel.tsx')),
   file('src/lib/sound.ts', read('src/lib/sound.ts'), tacto('lib/sound.ts')),
   file('src/lib/canvas.ts', read('src/lib/canvas.ts'), tacto('lib/canvas.ts')),
@@ -93,7 +95,6 @@ for (const d of ownDefs) {
   items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta, origin: 'Tacto' })
 }
 
-const license = file('public/licenses.txt', read('public/licenses.txt'), tacto('LICENSES.txt'))
 const targetOf = (path, root) => tacto(posix.relative(root, path).replace('bencho-tokens.css', 'tokens.css'))
 const retarget = (code) => code.replaceAll('bencho-tokens.css', 'tokens.css')
 
@@ -162,7 +163,7 @@ writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipe
 
 const head = `# Tacto
 
-> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licenses.txt.
+> Open-source library of interactive React blocks under the MIT license. The MIT license and third-party notices live at /licenses.txt.
 
 ## Installation
 - Via registry: \`npx shadcn@latest add ${publicSite}/r/<block>.json\`. Every bundle includes its shared files and npm dependencies.

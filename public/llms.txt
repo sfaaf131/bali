@@ -1,6 +1,6 @@
 # Tacto
 
-> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licenses.txt.
+> Open-source library of interactive React blocks under the MIT license. The MIT license and third-party notices live at /licenses.txt.
 
 ## Installation
 - Via registry: `npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<block>.json`. Every bundle includes its shared files and npm dependencies.

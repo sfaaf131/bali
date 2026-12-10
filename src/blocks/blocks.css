@@ -5,7 +5,7 @@
 .tb-link { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .tb-icon-btn { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--muted); transition: background 0.15s, color 0.15s; }
 .tb-icon-btn:hover { background: var(--sunken); color: var(--ink); }
-.tb-ghost { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.tb-ghost { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px; color: var(--muted); }
 .tb-ghost:hover { background: var(--sunken); color: var(--ink); }
 .tb-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; display: block; animation: tb-spin 0.7s linear infinite; }
 .tb-caret { display: inline-block; width: 7px; height: 1.05em; background: var(--accent); vertical-align: text-bottom; border-radius: 2px; animation: tb-blink 1s steps(2) infinite; }

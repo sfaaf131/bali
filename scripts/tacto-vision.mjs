@@ -47,7 +47,8 @@ const OBSERVERS = () => {
 function inspectPage({ tokens, mobile, width }) {
   const visible = (el) => {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el)
-    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) !== 0
+    const visuallyHidden = r.width <= 1 && r.height <= 1 && s.overflow === 'hidden' && (/inset\(50%\)/.test(s.clipPath) || /^rect\(/.test(s.clip))
+    return r.width > 0 && r.height > 0 && !visuallyHidden && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) !== 0
   }
   const sel = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/)[0]}` : ''}`
   const iw = width
@@ -78,7 +79,7 @@ function inspectPage({ tokens, mobile, width }) {
   return {
     scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), innerWidth: iw, clipped, headings, dark,
     bodySize: parseFloat(getComputedStyle(document.body).fontSize), colors, radius: radiusRaw ? parseFloat(radiusRaw) : null,
-    small: mobile ? interactive.filter((el) => !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')).map((el) => {
+    small: mobile ? interactive.filter((el) => !el.matches(':disabled') && !(el.tagName === 'A' && getComputedStyle(el).display === 'inline')).map((el) => {
       const target = el.tagName === 'INPUT' && el.type === 'range' ? el.closest('label') ?? el : el
       const r = target.getBoundingClientRect()
       return { selector: sel(el), w: Math.round(r.width), h: Math.round(r.height) }
