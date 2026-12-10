@@ -31,7 +31,7 @@ export default function Combobox({ rows = 4 }: Props) {
       </label>
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
             {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
               <motion.li key={r} id={`${listId}-opt-${i}`} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>

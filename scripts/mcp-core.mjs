@@ -146,7 +146,7 @@ const summarize = (i, base) => ({
   slug: i.slug, name: i.name, description: i.description, category: i.category, origin: i.origin, flagship: i.flagship,
   registryUrl: `${base}/r/${i.slug}.json`, pageUrl: `${base}/b/${i.slug}`,
 })
-const shared = (path) => path.startsWith('components/tacto/lib/') || ['components/tacto/blocks.css', 'components/tacto/LICENSES.txt', 'components/tacto/tokens.css'].includes(path)
+const shared = (path) => path.startsWith('components/tacto/lib/') || ['components/tacto/blocks.css', 'components/tacto/LICENSES.txt', 'components/tacto/tokens.css', 'components/tacto/tacto-tokens.css'].includes(path)
 
 const handlers = {
   search_components(args, ctx) {

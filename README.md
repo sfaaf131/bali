@@ -19,7 +19,7 @@ Install any block as editable source code in your React project:
 npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
 ```
 
-Own blocks share a core installed under `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts`, `blocks.css`). Wrap your app once and import the styles:
+Own blocks share a core installed under `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts`, `lib/roving.ts`, `blocks.css`). Wrap your app once and import the styles:
 
 ```tsx
 import { FeelProvider } from '@/components/tacto/lib/feel'

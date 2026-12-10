@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useFeel } from '../lib/feel'
+import { onRovingKey } from '../lib/roving'
 import { play } from '../lib/sound'
 
 type Props = { travel?: number }
@@ -21,13 +22,13 @@ export default function SlideTabs({ travel = 18 }: Props) {
     <div className="tb-tabs">
       <div className="tb-tabs-list" role="tablist">
         {tabs.map((t, i) => (
-          <button key={t.id} role="tab" aria-selected={i === index} className="tb-tab" onClick={() => go(i)}>
+          <button key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
             {i === index && <motion.span layoutId={`${id}-pill`} className="tb-tab-pill" />}
             <span>{t.label}</span>
           </button>
         ))}
       </div>
-      <div className="tb-tabs-panel" role="tabpanel">
+      <div className="tb-tabs-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab.id}`}>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.div
             key={tab.id}

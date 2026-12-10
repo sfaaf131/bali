@@ -522,7 +522,11 @@
 .tb-quote figcaption { display: flex; align-items: center; gap: 11px; margin-top: 18px; }
 .tb-quote figcaption i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--mono); font-style: normal; color: #14130f; }
 .tb-quote figcaption span { display: grid; } .tb-quote figcaption strong { font-size: 13.5px; } .tb-quote figcaption small { font-size: 12px; color: var(--muted); }
+.tb-quote-controls { display: flex; align-items: center; gap: 10px; }
+.tb-quote-controls .tb-quote-nav { flex: 1; }
 .tb-quote-nav { display: flex; gap: 6px; }
+.tb-quote-toggle { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+.tb-quote-toggle:hover { background: var(--sunken); color: var(--ink); }
 .tb-quote-nav button { flex: 1; max-width: 70px; height: 16px; position: relative; }
 .tb-quote-nav button::before, .tb-quote-nav button i { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 3px; border-radius: 3px; background: var(--line); }
 .tb-quote-nav button i { background: var(--accent); transform-origin: left; }

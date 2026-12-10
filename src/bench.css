@@ -141,7 +141,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .inspector > .inspector-reset + .inspector-cta { margin-top: 8px; }
 .inspector > .inspector-reset { margin-top: auto; }
 .panel { margin-top: 8px; padding: clamp(20px, 3vw, 34px); border: 1px solid var(--line); border-radius: 30px; }
-.panel h1 { font: 500 20px var(--sans); letter-spacing: -0.01em; }
+.panel .panel-title { font: 500 20px var(--sans); letter-spacing: -0.01em; }
 .panel-desc { margin-top: 8px; max-width: 62ch; color: var(--muted); font-size: 15.5px; }
 .panel .meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .panel .tag { height: 26px; border: 0; background: var(--sunken); font: 500 12px var(--sans); color: var(--ink); }

@@ -80,6 +80,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.match(component.install, /^npx shadcn@latest add https?:\/\/.+\/r\/prompt-box\.json$/)
   assert.ok(component.files.find((f) => f.path === 'components/tacto/PromptBox.tsx').content.includes('export default function PromptBox'))
   assert.ok(component.files.some((f) => f.shared && f.content === undefined))
+  assert.ok(component.files.every((f) => !f.shared || f.content === undefined), JSON.stringify(component.files.filter((f) => f.shared && f.content !== undefined).map((f) => f.path)))
   assert.equal((await call(s, 'get_component', { slug: '../../package.json' })).isError, true)
   assert.equal((await call(s, 'get_component', { slug: 'no-existe' })).isError, true)
   assert.equal((await call(s, 'get_component', {})).isError, true)

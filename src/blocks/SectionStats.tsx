@@ -5,10 +5,10 @@ import { play } from '../lib/sound'
 
 type Props = { seconds?: number }
 const stats = [
-  { to: 4.2, dec: 1, unit: ' M', label: 'lines reviewed' },
-  { to: 94, dec: 0, unit: ' %', label: 'changes accepted' },
-  { to: 12, dec: 0, unit: ' min', label: 'per task' },
-  { to: 310, dec: 0, unit: '', label: 'teams' },
+  { to: 4.2, dec: 1, unit: ' M', label: 'sample events' },
+  { to: 94, dec: 0, unit: ' %', label: 'sample completion' },
+  { to: 12, dec: 0, unit: ' min', label: 'sample minutes' },
+  { to: 310, dec: 0, unit: '', label: 'sample teams' },
 ]
 
 function Stat({ to, dec, unit, label, seconds, delay, run }: (typeof stats)[number] & { seconds: number; delay: number; run: number }) {

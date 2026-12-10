@@ -590,6 +590,7 @@ Tabs with an indicator that travels between options and content that enters from
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useFeel } from './lib/feel'
+import { onRovingKey } from './lib/roving'
 import { play } from './lib/sound'
 
 type Props = { travel?: number }
@@ -610,13 +611,13 @@ export default function SlideTabs({ travel = 18 }: Props) {
     <div className="tb-tabs">
       <div className="tb-tabs-list" role="tablist">
         {tabs.map((t, i) => (
-          <button key={t.id} role="tab" aria-selected={i === index} className="tb-tab" onClick={() => go(i)}>
+          <button key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
             {i === index && <motion.span layoutId={`${id}-pill`} className="tb-tab-pill" />}
             <span>{t.label}</span>
           </button>
         ))}
       </div>
-      <div className="tb-tabs-panel" role="tabpanel">
+      <div className="tb-tabs-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab.id}`}>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
           <motion.div
             key={tab.id}
@@ -2020,10 +2021,11 @@ Code with per-file tabs, highlighted lines and a copy button.
 - Notes for agents: The coloring is minimal on purpose: swap in your highlighter if you need it.
 
 ```tsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from './lib/sound'
+import { onRovingKey } from './lib/roving'
 
 type Props = { holdMs?: number }
 const files = [
@@ -2035,6 +2037,7 @@ const paint = (line: string) => line.split(/(\b(?:export|async|function|const|aw
 
 export default function CodeBlock({ holdMs = 1500 }: Props) {
   const [tab, setTab] = useState(0)
+  const id = useId()
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -2048,7 +2051,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
       <header>
         <div role="tablist" aria-label="Files">
           {files.map((f, i) => (
-            <button key={f.name} role="tab" aria-selected={tab === i} onClick={() => { setTab(i); play('tick') }}>
+            <button key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
               {tab === i && <motion.i layoutId="tb-code-tab" />}<span>{f.name}</span>
             </button>
           ))}
@@ -2060,7 +2063,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
         </button>
       </header>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.pre key={tab} role="tabpanel" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+        <motion.pre key={tab} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab}`} tabIndex={0} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
           {file.code.map((line, i) => <span key={i} data-mark={file.mark.includes(i + 1)}><i>{i + 1}</i>{paint(line)}{'\n'}</span>)}
         </motion.pre>
       </AnimatePresence>
@@ -2079,7 +2082,7 @@ A dropdown of models with description, traveling highlight and full keyboard sup
 - Notes for agents: Do not exceed six options; group if there are more.
 
 ```tsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Brain, Check, ChevronsUpDown, Gauge, Zap } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2087,17 +2090,22 @@ import { play } from './lib/sound'
 
 type Props = { rise?: number }
 const models = [
-  { id: 'rapido', name: 'Fast', note: 'Short answers, low cost', Icon: Zap },
-  { id: 'equilibrado', name: 'Balanced', note: 'Everyday use', Icon: Gauge },
-  { id: 'profundo', name: 'Deep', note: 'Reasons before answering', Icon: Brain },
+  { id: 'fast', name: 'Fast', note: 'Short answers, low cost', Icon: Zap },
+  { id: 'balanced', name: 'Balanced', note: 'Everyday use', Icon: Gauge },
+  { id: 'deep', name: 'Deep', note: 'Reasons before answering', Icon: Brain },
 ]
 
 export default function ModelPicker({ rise = 8 }: Props) {
   const { spring } = useFeel()
+  const listId = useId()
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState(1)
   const [active, setActive] = useState(1)
+  const [auto, setAuto] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const keyboardNav = useRef(false)
   const { Icon, name } = models[value]
   useEffect(() => {
     if (!open) return
@@ -2105,24 +2113,38 @@ export default function ModelPicker({ rise = 8 }: Props) {
     document.addEventListener('pointerdown', out)
     return () => document.removeEventListener('pointerdown', out)
   }, [open])
-  const pick = (i: number) => { setValue(i); setOpen(false); play('pop') }
+  useEffect(() => {
+    if (!open || auto || !keyboardNav.current) return
+    list.current?.querySelectorAll<HTMLElement>('[role="option"]')[active]?.focus()
+  }, [open, active, auto])
+  const close = (restoreFocus = false) => {
+    setOpen(false)
+    if (restoreFocus && !auto) trigger.current?.focus()
+  }
+  const pick = (i: number) => { setValue(i); play('pop'); close(true) }
+  const openList = (next: number) => { keyboardNav.current = true; setOpen(true); setActive(next) }
   const key = (e: React.KeyboardEvent) => {
-    if (!open) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); setActive(value) } return }
-    if (e.key === 'Escape') setOpen(false)
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % models.length); play('tick') }
-    if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => (a + models.length - 1) % models.length); play('tick') }
-    if (e.key === 'Enter') { e.preventDefault(); pick(active) }
+    if (!open) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(e.key === 'ArrowDown' ? value : models.length - 1) }
+      return
+    }
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return }
+    if (e.key === 'ArrowDown') { e.preventDefault(); keyboardNav.current = true; setActive((a) => (a + 1) % models.length); play('tick'); return }
+    if (e.key === 'ArrowUp') { e.preventDefault(); keyboardNav.current = true; setActive((a) => (a + models.length - 1) % models.length); play('tick'); return }
+    if (e.key === 'Home') { e.preventDefault(); keyboardNav.current = true; setActive(0); return }
+    if (e.key === 'End') { e.preventDefault(); keyboardNav.current = true; setActive(models.length - 1); return }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active) }
   }
   return (
     <div ref={root} className="tb-model" onKeyDown={key}>
-      <button data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} onClick={() => { setOpen(!open); setActive(value); play('tick') }}>
+      <button ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
         <Icon size={15} /><span>{name}</span><ChevronsUpDown size={13} />
       </button>
       <AnimatePresence>
         {open && (
-          <motion.ul role="listbox" aria-label="Model" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul ref={list} id={`${listId}-list`} role="listbox" aria-label="Model" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
             {models.map((m, i) => (
-              <li key={m.id} role="option" aria-selected={value === i} data-active={active === i} onPointerEnter={() => setActive(i)} onClick={() => pick(i)}>
+              <li key={m.id} role="option" tabIndex={-1} aria-selected={value === i} data-active={active === i} onPointerEnter={() => { keyboardNav.current = false; setActive(i) }} onClick={() => pick(i)}>
                 {active === i && <motion.i layoutId="tb-model-hl" transition={{ type: 'spring', stiffness: 700, damping: 45 }} />}
                 <m.Icon size={15} />
                 <span><strong>{m.name}</strong><small>{m.note}</small></span>
@@ -2246,7 +2268,7 @@ A modal dialog with blurred backdrop, trapped focus and Escape to close.
 - Notes for agents: The destructive action never receives initial focus.
 
 ```tsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { TriangleAlert } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2261,11 +2283,12 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   const panel = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const [auto, setAuto] = useState(false)
+  const id = useId()
   const close = (msg: string, sound: 'off' | 'success') => { setOpen(false); setResult(msg); play(sound); if (!auto) trigger.current?.focus() }
   useEffect(() => { if (open && !auto) panel.current?.querySelector<HTMLElement>('[data-first]')?.focus() }, [open, auto])
   // Keep focus inside the dialog: Tab wraps between the first and last focusable element.
   const trap = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') return close('Cancelled', 'off')
+    if (e.key === 'Escape') { e.preventDefault(); close('Cancelled', 'off'); return }
     if (e.key !== 'Tab') return
     const f = [...panel.current!.querySelectorAll<HTMLElement>('button')]
     const first = f[0], last = f[f.length - 1]
@@ -2279,11 +2302,11 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
       <AnimatePresence>
         {open && (
           <motion.div className="tb-dialog-veil" initial={{ opacity: 0, backdropFilter: 'blur(0px)' }} animate={{ opacity: 1, backdropFilter: `blur(${blur}px)` }} exit={{ opacity: 0, backdropFilter: 'blur(0px)' }} transition={{ duration: 0.18 }} onPointerDown={(e) => e.target === e.currentTarget && close('Cancelled', 'off')}>
-            <motion.div ref={panel} className="tb-dialog" role="alertdialog" aria-modal="true" aria-labelledby="tb-dialog-t" aria-describedby="tb-dialog-d" onKeyDown={trap}
+            <motion.div ref={panel} className="tb-dialog" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`} onKeyDown={trap}
               initial={{ opacity: 0, scale: scale / 100, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: scale / 100, y: 8, transition: { duration: 0.12 } }} transition={spring}>
               <span className="tb-dialog-ico"><TriangleAlert size={17} /></span>
-              <strong id="tb-dialog-t">Delete this branch?</strong>
-              <p id="tb-dialog-d">This will delete <code>fix/session</code> with its 4 commits. It cannot be undone.</p>
+              <strong id={`${id}-title`}>Delete this branch?</strong>
+              <p id={`${id}-desc`}>This will delete <code>fix/session</code> with its 4 commits. It cannot be undone.</p>
               <footer>
                 <button className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
                 <button className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
@@ -2307,7 +2330,7 @@ A sheet that rises from the bottom and closes by dragging, with gesture velocity
 - Notes for agents: Drag only from the handle so inner scroll is not blocked.
 
 ```tsx
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { GitBranch, Share2, Star } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2321,21 +2344,41 @@ export default function Drawer({ closeAt = 70 }: Props) {
   const [open, setOpen] = useState(false)
   const [auto, setAuto] = useState(false)
   const drag = useDragControls()
-  const close = () => { setOpen(false); play('off') }
+  const trigger = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const close = (restoreFocus = true) => {
+    setOpen(false)
+    play('off')
+    if (restoreFocus && !auto) trigger.current?.focus()
+  }
+  useEffect(() => {
+    if (open && !auto) panel.current?.querySelector<HTMLElement>('ul button')?.focus()
+  }, [open, auto])
+  const keys = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return }
+    if (e.key !== 'Tab') return
+    const focusable = [...(panel.current?.querySelectorAll<HTMLElement>('button') ?? [])]
+    if (!focusable.length) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (!panel.current?.contains(document.activeElement)) { e.preventDefault(); first.focus(); return }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  }
   return (
-    <div className="tb-drawer-host" onKeyDown={(e) => e.key === 'Escape' && open && close()}>
-      <button data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
+    <div className="tb-drawer-host">
+      <button ref={trigger} data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
       <AnimatePresence>
         {open && (
           <>
-            <motion.div className="tb-drawer-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close} />
-            <motion.div className="tb-drawer" role="dialog" aria-label="Session actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
+            <motion.div className="tb-drawer-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => close()} />
+            <motion.div ref={panel} className="tb-drawer" role="dialog" aria-modal="true" aria-label="Session actions" onKeyDown={keys} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
               drag="y" dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.8 }}
               onDragEnd={(_, info) => (info.offset.y > closeAt || info.velocity.y > 500) && close()}>
-              <button className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={close}><i /></button>
+              <button className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={() => close()}><i /></button>
               <ul>{actions.map(({ Icon, text }, i) => (
                 <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
-                  <button autoFocus={i === 0 && !auto} onClick={close}><Icon size={15} />{text}</button>
+                  <button onClick={() => close()}><Icon size={15} />{text}</button>
                 </motion.li>
               ))}</ul>
             </motion.div>
@@ -2357,7 +2400,7 @@ A context menu with shortcuts, staggered entry and a separated destructive actio
 - Notes for agents: Keep the destructive action last and separated.
 
 ```tsx
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Archive, Copy, MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2365,42 +2408,57 @@ import { play } from './lib/sound'
 
 type Props = { stagger?: number }
 const items = [
-  { Icon: Pencil, text: 'Rename', keys: 'R' }, { Icon: Copy, text: 'Duplicate', keys: 'D' },
-  { Icon: Archive, text: 'Archive', keys: 'A' }, { Icon: Trash2, text: 'Delete', keys: '⌫', danger: true },
+  { Icon: Pencil, text: 'Rename', keys: 'R', hotkey: 'r' }, { Icon: Copy, text: 'Duplicate', keys: 'D', hotkey: 'd' },
+  { Icon: Archive, text: 'Archive', keys: 'A', hotkey: 'a' }, { Icon: Trash2, text: 'Delete', keys: '⌫', hotkey: 'backspace', shortcut: 'Backspace', danger: true },
 ]
 
 export default function DropdownMenu({ stagger = 30 }: Props) {
   const { spring } = useFeel()
+  const id = useId()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [last, setLast] = useState('Session 14')
+  const [auto, setAuto] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLUListElement>(null)
+  const keyboardNav = useRef(false)
   useEffect(() => {
     if (!open) return
     const out = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false)
     document.addEventListener('pointerdown', out)
     return () => document.removeEventListener('pointerdown', out)
   }, [open])
-  const run = (i: number) => { setLast(items[i].text); setOpen(false); play(items[i].danger ? 'error' : 'pop'); trigger.current?.focus() }
+  useEffect(() => {
+    if (!open || auto || !keyboardNav.current) return
+    menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]')[active]?.focus()
+  }, [active, open, auto])
+  const restore = () => { if (!auto) trigger.current?.focus() }
+  const close = (restoreFocus = false) => { setOpen(false); if (restoreFocus) restore() }
+  const run = (i: number) => { setLast(items[i].text); play(items[i].danger ? 'error' : 'pop'); close(true) }
   const key = (e: React.KeyboardEvent) => {
-    if (!open) return
-    if (e.key === 'Escape') { setOpen(false); trigger.current?.focus() }
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % items.length) }
-    if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => (a + items.length - 1) % items.length) }
-    if (e.key === 'Enter') { e.preventDefault(); run(active) }
-    const hit = items.findIndex((it) => it.keys.toLowerCase() === e.key.toLowerCase())
+    if (!open) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); keyboardNav.current = true; setAuto(false); setOpen(true); setActive(e.key === 'ArrowDown' ? 0 : items.length - 1) }
+      return
+    }
+    if (e.key === 'Escape') { e.preventDefault(); close(true); return }
+    if (e.key === 'ArrowDown') { e.preventDefault(); keyboardNav.current = true; setActive((a) => (a + 1) % items.length); return }
+    if (e.key === 'ArrowUp') { e.preventDefault(); keyboardNav.current = true; setActive((a) => (a + items.length - 1) % items.length); return }
+    if (e.key === 'Home') { e.preventDefault(); keyboardNav.current = true; setActive(0); return }
+    if (e.key === 'End') { e.preventDefault(); keyboardNav.current = true; setActive(items.length - 1); return }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(active); return }
+    const hit = items.findIndex((it) => it.hotkey === e.key.toLowerCase())
     if (hit >= 0) run(hit)
   }
   return (
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
-      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-label="More actions" onClick={() => { setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
+      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
       <AnimatePresence>
         {open && (
-          <motion.ul role="menu" style={{ originX: 1, originY: 0 }} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }} transition={spring}>
-            {items.map(({ Icon, text, keys, danger }, i) => (
-              <motion.li key={text} role="menuitem" data-active={active === i} data-danger={danger} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (i * stagger) / 1000 }} onPointerEnter={() => setActive(i)} onClick={() => run(i)}>
+          <motion.ul ref={menu} id={`${id}-menu`} role="menu" aria-label="Session actions" style={{ originX: 1, originY: 0 }} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }} transition={spring}>
+            {items.map(({ Icon, text, keys, shortcut, danger }, i) => (
+              <motion.li key={text} role="menuitem" tabIndex={-1} aria-keyshortcuts={shortcut ?? keys} data-active={active === i} data-danger={danger} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (i * stagger) / 1000 }} onPointerEnter={() => { keyboardNav.current = false; setActive(i) }} onClick={() => run(i)}>
                 <Icon size={14} /><span>{text}</span><kbd>{keys}</kbd>
               </motion.li>
             ))}
@@ -2650,7 +2708,7 @@ export default function Combobox({ rows = 4 }: Props) {
       </label>
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
             {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
               <motion.li key={r} id={`${listId}-opt-${i}`} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>
@@ -2766,50 +2824,59 @@ export default function Timeline({ stagger = 220 }: Props) {
 
 ## Testimonials (section-testimonials)
 Category: Sections · License: MIT
-Testimonials that auto-rotate with a time bar and pause on hover.
+Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.
 - When to use: Social proof on the home page.
 - When not to use: Long reviews.
 - Motion: The quote swaps with fade, 14 px and blur. The active bar fills linearly.
-- Accessibility: It pauses on hover or focus; with reduced motion it does not rotate. Selection uses role="tab".
+- Accessibility: It pauses on hover or focus, has an explicit pause control, and does not rotate with reduced motion. Buttons use a plain group rather than fake tabs.
 - Notes for agents: Names and quotes are placeholders: replace them with real testimonials.
 
 ```tsx
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Pause, Play as PlayIcon } from 'lucide-react'
 import { useFeel } from './lib/feel'
 import { play } from './lib/sound'
 
 type Props = { everyMs?: number }
 const quotes = [
-  { text: 'We stopped reviewing half-finished interfaces. Now they arrive with the detail in place.', name: 'Camila Soto', role: 'Product lead', hue: 18 },
-  { text: 'The agent stopped inventing animations: it uses the ones we already defined, and it shows.', name: 'Diego Paredes', role: 'Interface engineer', hue: 210 },
-  { text: 'We went from three days to one afternoon to have a presentable dashboard.', name: 'Laura Muñoz', role: 'Founder', hue: 150 },
+  { text: 'Sample testimonial text for a customer quote about interface quality.', name: 'A. Example', role: 'Sample attribution', hue: 18 },
+  { text: 'Use this space for a real customer quote once permission and attribution are confirmed.', name: 'M. Placeholder', role: 'Sample attribution', hue: 210 },
+  { text: 'A short proof point can appear here with a name, role, and company your customers recognize.', name: 'R. Sample', role: 'Sample attribution', hue: 150 },
 ]
 
 export default function SectionTestimonials({ everyMs = 4200 }: Props) {
   const { spring } = useFeel()
   const [i, setI] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const [held, setHeld] = useState(false)
+  const [stopped, setStopped] = useState(false)
+  const paused = held || stopped
   useEffect(() => {
     if (paused || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const t = setTimeout(() => setI((v) => (v + 1) % quotes.length), everyMs)
     return () => clearTimeout(t)
   }, [i, paused, everyMs])
   const q = quotes[i]
+  const choose = (n: number) => { setI(n); setStopped(true); play('tick') }
   return (
-    <section className="tb-sec tb-quote" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+    <section className="tb-sec tb-quote" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.figure key={i} initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }} transition={{ duration: 0.28 }}>
           <blockquote>“{q.text}”</blockquote>
           <figcaption><i style={{ background: `oklch(0.72 0.14 ${q.hue})` }}>{q.name.split(' ').map((w) => w[0]).join('')}</i><span><strong>{q.name}</strong><small>{q.role}</small></span></figcaption>
         </motion.figure>
       </AnimatePresence>
-      <div className="tb-quote-nav" role="tablist" aria-label="Testimonials">
-        {quotes.map((x, n) => (
-          <button key={x.name} role="tab" aria-selected={n === i} aria-label={`Testimonial from ${x.name}`} onClick={() => { setI(n); play('tick') }}>
-            {n === i && <motion.i key={`${i}-${paused}`} initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={paused ? spring : { duration: everyMs / 1000, ease: 'linear' }} />}
-          </button>
-        ))}
+      <div className="tb-quote-controls">
+        <div className="tb-quote-nav" role="group" aria-label="Choose testimonial">
+          {quotes.map((x, n) => (
+            <button key={x.name} type="button" aria-current={n === i} aria-label={`Show sample testimonial ${n + 1}`} onClick={() => choose(n)}>
+              {n === i && <motion.i key={`${i}-${paused}`} initial={{ scaleX: 0 }} animate={{ scaleX: paused ? 0 : 1 }} transition={paused ? spring : { duration: everyMs / 1000, ease: 'linear' }} />}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="tb-quote-toggle" aria-label={stopped ? 'Resume automatic rotation' : 'Pause automatic rotation'} aria-pressed={stopped} onClick={() => { setStopped(!stopped); play('tick') }}>
+          {stopped ? <PlayIcon size={12} /> : <Pause size={12} />}
+        </button>
       </div>
     </section>
   )
@@ -2823,7 +2890,7 @@ Four figures that count up from zero when scrolled into view.
 - When not to use: Live-changing figures: use the rolling counter.
 - Motion: Each figure counts with an ease-out curve and 120 ms of stagger.
 - Accessibility: With reduced motion it shows the final value without counting.
-- Notes for agents: The number writes straight to the DOM to avoid re-rendering every frame.
+- Notes for agents: The figures and labels are placeholders, not real Tacto claims. The number writes straight to the DOM to avoid re-rendering every frame.
 
 ```tsx
 import { useEffect, useRef, useState } from 'react'
@@ -2833,10 +2900,10 @@ import { play } from './lib/sound'
 
 type Props = { seconds?: number }
 const stats = [
-  { to: 4.2, dec: 1, unit: ' M', label: 'lines reviewed' },
-  { to: 94, dec: 0, unit: ' %', label: 'changes accepted' },
-  { to: 12, dec: 0, unit: ' min', label: 'per task' },
-  { to: 310, dec: 0, unit: '', label: 'teams' },
+  { to: 4.2, dec: 1, unit: ' M', label: 'sample events' },
+  { to: 94, dec: 0, unit: ' %', label: 'sample completion' },
+  { to: 12, dec: 0, unit: ' min', label: 'sample minutes' },
+  { to: 310, dec: 0, unit: '', label: 'sample teams' },
 ]
 
 function Stat({ to, dec, unit, label, seconds, delay, run }: (typeof stats)[number] & { seconds: number; delay: number; run: number }) {
@@ -2866,7 +2933,7 @@ export default function SectionStats({ seconds = 1.6 }: Props) {
 
 ## Logo band (section-logos)
 Category: Sections · License: MIT
-A row of brands that appear staggered when scrolled into view.
+A clearly marked sample row of fictional brands that appear staggered when scrolled into view.
 - When to use: Brief social proof.
 - When not to use: If you have no customers to show yet.
 - Motion: Each brand enters with a 12 px rise and 4 px of blur.
@@ -2884,7 +2951,7 @@ const marks = [{ Icon: Hexagon, name: 'Hive' }, { Icon: Orbit, name: 'Orbit' }, 
 export default function SectionLogos({ stagger = 60 }: Props) {
   return (
     <section className="tb-sec tb-logos">
-      <p>Teams already building with agents</p>
+      <p>Sample logo band — replace with approved customer logos</p>
       <ul>
         {marks.map(({ Icon, name }, i) => (
           <motion.li key={name} initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true }} transition={{ duration: 0.4, delay: (i * stagger) / 1000 }}>

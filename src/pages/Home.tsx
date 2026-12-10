@@ -6,7 +6,7 @@ import { blocks, bySlug, featured, type Block } from '../blocks'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import { CopyButton } from '../ui/bits'
-import { onRovingKey } from '../ui/roving'
+import { onRovingKey } from '../lib/roving'
 
 const quick = [['cli', 'CLI'], ['mcp', 'MCP HTTP'], ['llms', 'llms.txt']] as const
 

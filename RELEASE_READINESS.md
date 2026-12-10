@@ -14,8 +14,8 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 | Types | TypeScript `strict: true` across both configs: 0 errors |
 | Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
 | Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
-| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 111/111 block pages, keyboard/focus-trap, mobile-navigation, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
-| Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...` |
+| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 111/111 block pages, keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
+| Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...`; the exact final `prompt-box` package was also installed into a clean Vite consumer and passed `tsc -b && vite build` with the shared `lib/roving.ts` core |
 
 ## Security & Privacy
 
@@ -24,4 +24,5 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 - Read-only MCP server (9 tools, 8 resources) over `/api/mcp` and stdio: 32 KB message cap, prototype-pollution and JSON nesting/node-flood guards, exact origin validation without wildcard preview subdomains, 60 req/min per-IP rate limiting, and API `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
 - Canonical public schema values are English (`light`/`dark`, `calm`/`elastic`/`snappy`/`custom`, `compact`/`balanced`/`spacious`) with backward-compatible acceptance of legacy Spanish aliases.
 - Tacto Vision SSRF protection blocks private networks, cloud metadata, IPv4-mapped IPv6 (`::ffff:`), and unspecified IPv6 (`[::]`).
+- Honest social-proof primitives: testimonial, statistics, and logo-band demos are explicitly labeled as samples/placeholders rather than invented traction or customer claims.
 - **0 cookies**, **0 third-party requests**, no application-level request logging of secrets or payloads, and only 3 persistent `localStorage` keys (`tacto-theme`, `tacto-feel`, `tacto-muted`). A transient `tacto-chunk-reload` session key may prevent reload loops after deployments; one-click **Clear local data** in `/docs#privacy` removes both local and session Tacto keys.

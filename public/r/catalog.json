@@ -2040,7 +2040,7 @@
     {
       "slug": "section-testimonials",
       "name": "Testimonials",
-      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
+      "description": "Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.",
       "category": "Sections",
       "origin": "Tacto",
       "license": "MIT",
@@ -2049,6 +2049,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/section-testimonials.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
       "dependencies": [
+        "lucide-react",
         "motion",
         "react-dom"
       ],
@@ -2069,7 +2070,7 @@
       "use": "Social proof on the home page.",
       "avoid": "Long reviews.",
       "motion": "The quote swaps with fade, 14 px and blur. The active bar fills linearly.",
-      "a11y": "It pauses on hover or focus; with reduced motion it does not rotate. Selection uses role=\"tab\".",
+      "a11y": "It pauses on hover or focus, has an explicit pause control, and does not rotate with reduced motion. Buttons use a plain group rather than fake tabs.",
       "ai": "Names and quotes are placeholders: replace them with real testimonials."
     },
     {
@@ -2106,12 +2107,12 @@
       "avoid": "Live-changing figures: use the rolling counter.",
       "motion": "Each figure counts with an ease-out curve and 120 ms of stagger.",
       "a11y": "With reduced motion it shows the final value without counting.",
-      "ai": "The number writes straight to the DOM to avoid re-rendering every frame."
+      "ai": "The figures and labels are placeholders, not real Tacto claims. The number writes straight to the DOM to avoid re-rendering every frame."
     },
     {
       "slug": "section-logos",
       "name": "Logo band",
-      "description": "A row of brands that appear staggered when scrolled into view.",
+      "description": "A clearly marked sample row of fictional brands that appear staggered when scrolled into view.",
       "category": "Sections",
       "origin": "Tacto",
       "license": "MIT",

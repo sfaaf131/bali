@@ -6,7 +6,7 @@ import { blocks, bySlug, defaults, type Block } from '../blocks'
 import { loadSource, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
-import { onRovingKey } from '../ui/roving'
+import { onRovingKey } from '../lib/roving'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import BlockPreview, { useVendoredA11yFixes } from '../ui/BlockPreview'
@@ -53,7 +53,7 @@ Rules: ${b.ai}
 
 Install (includes core and dependencies): ${install(b)}
 Dependencies: npm install ${ownDependencies(src.code).join(' ')}
-If copying manually, also copy components/tacto/lib/feel.tsx (global spring), components/tacto/lib/sound.ts (optional sounds), components/tacto/blocks.css (styles), components/tacto/tacto-tokens.css (theme tokens)${src.code.includes('./lib/canvas') ? ' and components/tacto/lib/canvas.ts (canvas helper)' : ''}, and wrap the app in <FeelProvider>.
+If copying manually, also copy components/tacto/lib/feel.tsx (global spring), components/tacto/lib/sound.ts (optional sounds), components/tacto/lib/roving.ts (keyboard navigation helpers), components/tacto/blocks.css (styles), components/tacto/tacto-tokens.css (theme tokens)${src.code.includes('./lib/canvas') ? ' and components/tacto/lib/canvas.ts (canvas helper)' : ''}, and wrap the app in <FeelProvider>.
 License: MIT.
 Save the file as components/tacto/${b.file}.tsx without renaming CSS classes (tb- prefix).
 
@@ -115,6 +115,7 @@ function BlockBench({ block }: { block: Block }) {
 
   return (
     <section className="block-page">
+      <h1 className="sr-only">{block.name}</h1>
       <div className="bench" data-tab={tab}>
         <div className="bench-main">
           <div className="bench-bar">
@@ -198,7 +199,7 @@ function BlockBench({ block }: { block: Block }) {
       </div>
 
       <div className="panel">
-        <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
+        <motion.p key={block.slug} className="panel-title" aria-hidden="true" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.p>
         <p className="panel-desc">{block.desc}</p>
         <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} lines` : 'Loading…'}</span></div>
         <div className="facts-grid">

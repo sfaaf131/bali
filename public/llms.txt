@@ -133,9 +133,9 @@
 - [Face ID unlock](https://bali-six-ebon.vercel.app/b/unlock-face-id) (MIT): Biometric button: it scans with a spinning arc and the face turns into a green check.
 
 ### Sections
-- [Testimonials](https://bali-six-ebon.vercel.app/b/section-testimonials) (MIT): Testimonials that auto-rotate with a time bar and pause on hover.
+- [Testimonials](https://bali-six-ebon.vercel.app/b/section-testimonials) (MIT): Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.
 - [Stats band](https://bali-six-ebon.vercel.app/b/section-stats) (MIT): Four figures that count up from zero when scrolled into view.
-- [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A row of brands that appear staggered when scrolled into view.
+- [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A clearly marked sample row of fictional brands that appear staggered when scrolled into view.
 
 ### Backgrounds
 - [Heat word](https://bali-six-ebon.vercel.app/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press for the next shape.

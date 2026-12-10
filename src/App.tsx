@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from 'react'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
 import { blocks } from './blocks'
@@ -68,6 +68,31 @@ function syncMeta(attr: 'name' | 'property', key: string, content: string) {
 
 export default function App() {
   const { pathname } = useLocation()
+  const initialPath = useRef(true)
+  useEffect(() => {
+    if (initialPath.current) { initialPath.current = false; return }
+    const content = document.getElementById('content')
+    if (!content) return
+    let done = false
+    const focusHeading = () => {
+      if (done) return
+      const heading = content.querySelector<HTMLElement>('h1')
+      if (!heading) return
+      done = true
+      observer.disconnect()
+      clearTimeout(fallback)
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+    const observer = new MutationObserver(focusHeading)
+    const fallback = window.setTimeout(() => {
+      observer.disconnect()
+      if (!done) content.focus({ preventScroll: true })
+    }, 2000)
+    observer.observe(content, { childList: true, subtree: true })
+    focusHeading()
+    return () => { observer.disconnect(); clearTimeout(fallback) }
+  }, [pathname])
   useEffect(() => {
     const isBlockRoute = pathname.startsWith('/b/')
     const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined

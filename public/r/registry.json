@@ -517,7 +517,7 @@
       "name": "section-testimonials",
       "type": "registry:block",
       "title": "Testimonials",
-      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
+      "description": "Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"
@@ -537,7 +537,7 @@
       "name": "section-logos",
       "type": "registry:block",
       "title": "Logo band",
-      "description": "A row of brands that appear staggered when scrolled into view.",
+      "description": "A clearly marked sample row of fictional brands that appear staggered when scrolled into view.",
       "meta": {
         "license": "MIT",
         "author": "Tacto"

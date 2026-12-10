@@ -110,6 +110,29 @@ await scenario('palette', async (page) => {
 
 
 
+
+await scenario('SPA route focus moves to the next page heading', async (page) => {
+  await page.goto(base)
+  await page.waitForSelector('.hero-actions a')
+  await page.click('.hero-actions a:text-is("Explore blocks")')
+  await page.waitForSelector('h1:text-is("Interactive blocks")')
+  await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
+  check('route focus', await page.evaluate(() => document.activeElement?.textContent === 'Interactive blocks'), `focused: ${await page.evaluate(() => document.activeElement?.textContent ?? 'none')}`)
+})
+
+
+await scenario('SPA route focus reaches the first block-page heading', async (page) => {
+  await page.goto(`${base}/blocks`)
+  await page.waitForSelector('.card .card-name')
+  const name = await page.locator('.card .card-name').first().textContent()
+  await page.locator('.card').first().hover()
+  await page.waitForTimeout(280)
+  await page.locator('.card .card-name').first().click()
+  await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
+  check('block route focus', await page.evaluate(() => document.activeElement?.classList.contains('sr-only')), `focused: ${await page.evaluate(() => document.activeElement?.className ?? 'none')}`)
+  check('block route focus', await page.evaluate(() => document.activeElement === document.querySelector('.block-page > h1')), `unexpected h1 for ${name}`)
+})
+
 await scenario('prompt box model menu keyboard interaction', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await page.waitForSelector('.tb-prompt')
@@ -122,6 +145,54 @@ await scenario('prompt box model menu keyboard interaction', async (page) => {
   await page.waitForSelector('.tb-menu', { state: 'detached' })
 })
 
+
+await scenario('dropdown menu keyboard interaction', async (page) => {
+  await page.goto(`${base}/b/dropdown-menu`)
+  await page.waitForSelector('.tb-dd')
+  await page.click('.tb-dd .tb-icon-btn')
+  await page.waitForSelector('.tb-dd [role="menuitem"]')
+  check('dropdown menu', await page.evaluate(() => document.activeElement?.textContent?.includes('Rename')), 'first menu item did not receive focus')
+  await page.keyboard.press('End')
+  check('dropdown menu', await page.evaluate(() => document.activeElement?.textContent?.includes('Delete')), 'End did not focus Delete')
+  await page.keyboard.press('Backspace')
+  await page.waitForSelector('.tb-dd [role="menu"]', { state: 'detached' })
+  check('dropdown menu', await page.evaluate(() => document.activeElement?.classList.contains('tb-icon-btn') && document.querySelector('.tb-dd > span')?.textContent === 'Delete'), 'Backspace did not run Delete and restore focus')
+})
+
+await scenario('model picker keyboard interaction', async (page) => {
+  await page.goto(`${base}/b/model-picker`)
+  await page.waitForSelector('.tb-model')
+  await page.click('.tb-model-trigger')
+  await page.waitForSelector('.tb-model [role="option"]')
+  check('model picker', await page.evaluate(() => document.activeElement?.textContent?.includes('Balanced')), 'selected option did not receive focus')
+  await page.keyboard.press('ArrowDown')
+  check('model picker', await page.evaluate(() => document.activeElement?.textContent?.includes('Deep')), 'ArrowDown did not move to Deep')
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('.tb-model [role="listbox"]', { state: 'detached' })
+  check('model picker', await page.evaluate(() => document.activeElement?.classList.contains('tb-model-trigger') && document.activeElement?.textContent?.includes('Deep')), 'Enter did not select Deep and restore focus')
+})
+
+await scenario('bottom sheet keyboard containment', async (page) => {
+  await page.goto(`${base}/b/drawer`)
+  await page.waitForSelector('.tb-drawer-host > .tb-btn')
+  await page.click('.tb-drawer-host > .tb-btn')
+  await page.waitForSelector('.tb-drawer')
+  check('bottom sheet', await page.evaluate(() => document.activeElement?.textContent?.includes('Share session')), 'first action did not receive focus')
+  await page.keyboard.press('Shift+Tab')
+  check('bottom sheet', await page.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'Close sheet'), 'Shift+Tab did not wrap to the close grip')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('.tb-drawer', { state: 'detached' })
+  check('bottom sheet', await page.evaluate(() => document.activeElement?.classList.contains('tb-btn')), 'Escape did not restore focus to the trigger')
+})
+
+await scenario('testimonials expose explicit pause control and sample attribution', async (page) => {
+  await page.goto(`${base}/b/section-testimonials`)
+  await page.waitForSelector('.tb-quote-toggle')
+  check('testimonials', await page.evaluate(() => document.querySelector('.tb-quote')?.textContent?.includes('Sample attribution') && document.querySelector('.tb-quote-toggle')?.getAttribute('aria-label')?.includes('Pause')), 'missing honest sample copy or pause control')
+  await page.click('.tb-quote-toggle')
+  check('testimonials', await page.evaluate(() => document.querySelector('.tb-quote-toggle')?.getAttribute('aria-pressed') === 'true'), 'pause control did not toggle')
+})
+
 await scenario('mobile navigation closes on the active route', async (page) => {
   await page.goto(`${base}/blocks`)
   await page.waitForSelector('.nav-toggle')
@@ -130,6 +201,25 @@ await scenario('mobile navigation closes on the active route', async (page) => {
   await page.click('.mobile-nav a:text-is("Blocks")')
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
   check('mobile navigation', await page.evaluate(() => location.pathname === '/blocks' && !document.querySelector('.mobile-nav')), 'menu did not close on the active route')
+}, { viewport: { width: 390, height: 844 } })
+
+await scenario('mobile navigation contains keyboard focus', async (page) => {
+  await page.goto(`${base}/`)
+  await page.waitForSelector('.nav-toggle')
+  await page.click('.nav-toggle')
+  await page.waitForSelector('.mobile-nav')
+  const read = () => page.evaluate(() => ({ cls: document.activeElement?.className ?? '', text: document.activeElement?.textContent ?? '' }))
+  check('mobile focus', (await read()).text === 'Blocks', 'opening the menu did not focus the first link')
+  await page.keyboard.press('Shift+Tab')
+  check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Shift+Tab did not wrap to the menu toggle')
+  await page.keyboard.press('Tab')
+  check('mobile focus', (await read()).text === 'Blocks', 'Tab did not wrap back to the first navigation link')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Tab did not contain focus within the menu controls')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('.mobile-nav', { state: 'detached' })
+  check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Escape did not restore focus to the menu toggle')
 }, { viewport: { width: 390, height: 844 } })
 
 await scenario('reduced motion freezes CSS animations', async (page) => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoMenu as Menu, IcoMoon as Moon, IcoSearch as Search, IcoSun as Sun, IcoClose as X, IcoGitHub } from './icons'
@@ -22,21 +22,48 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [openedAtPath, setOpenedAtPath] = useState<string | null>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const mobileNavRef = useRef<HTMLElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const navOpen = openedAtPath === pathname
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform)
+  const shortcut = mac ? '⌘ K' : 'Ctrl K'
+  const closeMobile = useCallback((restoreFocus = false) => {
+    setOpenedAtPath(null)
+    if (restoreFocus) requestAnimationFrame(() => toggleRef.current?.focus())
+  }, [])
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen((o) => !o) } }
+    const key = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setOpenedAtPath(null)
+        setOpen((o) => !o)
+      }
+    }
     const scroll = () => setScrolled(window.scrollY > 12)
     window.addEventListener('keydown', key); window.addEventListener('scroll', scroll, { passive: true })
     return () => { window.removeEventListener('keydown', key); window.removeEventListener('scroll', scroll) }
   }, [])
   useEffect(() => {
     if (!navOpen) return
-    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpenedAtPath(null); toggleRef.current?.focus() } }
-    window.addEventListener('keydown', close)
-    return () => window.removeEventListener('keydown', close)
-  }, [navOpen])
+    mobileNavRef.current?.querySelector<HTMLElement>('a')?.focus()
+    const keys = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeMobile(true); return }
+      if (e.key !== 'Tab') return
+      const toggle = toggleRef.current
+      const links = [...(mobileNavRef.current?.querySelectorAll<HTMLElement>('a[href]') ?? [])]
+      const controls = [...(toggle ? [toggle] : []), ...links].filter((el) => !el.hasAttribute('disabled'))
+      if (!controls.length) return
+      const current = controls.indexOf(document.activeElement as HTMLElement)
+      const next = current === -1
+        ? 0
+        : (current + (e.shiftKey ? -1 : 1) + controls.length) % controls.length
+      e.preventDefault()
+      controls[next]?.focus()
+    }
+    window.addEventListener('keydown', keys)
+    return () => window.removeEventListener('keydown', keys)
+  }, [navOpen, closeMobile])
   return (
     <>
       <header className="header" data-scrolled={scrolled}>
@@ -45,8 +72,8 @@ export default function Header() {
           <nav className="nav" aria-label="Main">
             {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
           </nav>
-          <button type="button" className="search" aria-label="Search blocks Ctrl K" onClick={() => setOpen(true)}>
-            <Search size={14} /> <span>Search blocks</span> <kbd>Ctrl K</kbd>
+          <button type="button" className="search" aria-keyshortcuts="Control+K Meta+K" onClick={() => { setOpenedAtPath(null); setOpen(true) }}>
+            <Search size={14} /> <span>Search blocks</span> <kbd>{shortcut}</kbd>
           </button>
           <div className="header-tools">
             <button type="button" className="tool" aria-label={theme === 'light' ? 'Dark theme' : 'Light theme'} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) }}>
@@ -61,15 +88,15 @@ export default function Header() {
           </div>
         </div>
       </header>
-      {navOpen && <div className="mobile-nav-veil" aria-hidden="true" onClick={() => setOpenedAtPath(null)} />}
+      {navOpen && <div className="mobile-nav-veil" aria-hidden="true" onClick={() => closeMobile(true)} />}
       <AnimatePresence>
         {navOpen && (
           <motion.nav
-            id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation"
+            id="mobile-nav" ref={mobileNavRef} className="mobile-nav" aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16 }}
           >
-            {nav.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpenedAtPath(null)}>{label}</NavLink>)}
+            {nav.map(([to, label]) => <NavLink key={to} to={to} onClick={() => closeMobile(to === pathname)}>{label}</NavLink>)}
           </motion.nav>
         )}
       </AnimatePresence>

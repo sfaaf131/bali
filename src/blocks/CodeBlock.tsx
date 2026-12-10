@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Copy } from 'lucide-react'
 import { play } from '../lib/sound'
+import { onRovingKey } from '../lib/roving'
 
 type Props = { holdMs?: number }
 const files = [
@@ -13,6 +14,7 @@ const paint = (line: string) => line.split(/(\b(?:export|async|function|const|aw
 
 export default function CodeBlock({ holdMs = 1500 }: Props) {
   const [tab, setTab] = useState(0)
+  const id = useId()
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -26,7 +28,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
       <header>
         <div role="tablist" aria-label="Files">
           {files.map((f, i) => (
-            <button key={f.name} role="tab" aria-selected={tab === i} onClick={() => { setTab(i); play('tick') }}>
+            <button key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
               {tab === i && <motion.i layoutId="tb-code-tab" />}<span>{f.name}</span>
             </button>
           ))}
@@ -38,7 +40,7 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
         </button>
       </header>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.pre key={tab} role="tabpanel" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
+        <motion.pre key={tab} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${tab}`} tabIndex={0} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
           {file.code.map((line, i) => <span key={i} data-mark={file.mark.includes(i + 1)}><i>{i + 1}</i>{paint(line)}{'\n'}</span>)}
         </motion.pre>
       </AnimatePresence>

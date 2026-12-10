@@ -8,7 +8,7 @@ const marks = [{ Icon: Hexagon, name: 'Hive' }, { Icon: Orbit, name: 'Orbit' }, 
 export default function SectionLogos({ stagger = 60 }: Props) {
   return (
     <section className="tb-sec tb-logos">
-      <p>Teams already building with agents</p>
+      <p>Sample logo band — replace with approved customer logos</p>
       <ul>
         {marks.map(({ Icon, name }, i) => (
           <motion.li key={name} initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true }} transition={{ duration: 0.4, delay: (i * stagger) / 1000 }}>

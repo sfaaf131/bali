@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoCheck as Check, IcoAlert as CircleAlert, IcoCopy as Copy } from './icons'
 import { FEELS, useFeel, type FeelName } from '../lib/feel'
-import { onRovingKey } from './roving'
+import { onRovingKey } from '../lib/roving'
 import { play } from '../lib/sound'
 
 export function CopyButton({ text, label = 'Copy', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {

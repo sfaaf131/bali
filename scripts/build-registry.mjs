@@ -26,6 +26,7 @@ const coreFiles = [
   file('src/lib/feel.tsx', read('src/lib/feel.tsx'), tacto('lib/feel.tsx')),
   file('src/lib/sound.ts', read('src/lib/sound.ts'), tacto('lib/sound.ts')),
   file('src/lib/canvas.ts', read('src/lib/canvas.ts'), tacto('lib/canvas.ts')),
+  file('src/lib/roving.ts', read('src/lib/roving.ts'), tacto('lib/roving.ts')),
   tactoTokens,
   file('src/blocks/blocks.css', `@import './tacto-tokens.css';\n\n${read('src/blocks/blocks.css')}`, tacto('blocks.css')),
 ]
