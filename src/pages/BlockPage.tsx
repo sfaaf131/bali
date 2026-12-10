@@ -11,6 +11,7 @@ import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import BlockPreview from '../ui/BlockPreview'
 import { useFeel, type SpringConfig } from '../lib/feel'
+import { isChunkError, reloadOnceForStaleChunk } from '../lib/chunkReload'
 import benchoLicense from '../vendor/bencho/LICENSE?raw'
 
 const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
@@ -33,7 +34,7 @@ What it is: ${b.desc}
 License: MIT. Keep the license notice alongside the code.${b.origin === 'Bencho' ? '' : ' Copyright notices for the original authors are in /licencias.txt.'}
 
 Install (includes dependencies and assets): ${install(b)}
-If copying manually, save the .tsx and .css files in components/tacto/${b.dir}/. ${b.origin === 'Bencho' ? `Keep this license notice in components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Keep the license notices from https://' + window.location.host + '/licencias.txt in components/tacto/LICENSES.txt.'}
+If copying manually, save the .tsx and .css files in components/tacto/${b.dir}/${b.origin === 'Bencho' ? '' : ' and keep components/tacto/tacto-tokens.css alongside them'}. ${b.origin === 'Bencho' ? `Keep this license notice in components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Keep the license notices from https://' + window.location.host + '/licencias.txt in components/tacto/LICENSES.txt.'}
 
 Usage: import { ${b.exportName} } from '@/components/tacto/${b.dir}/${b.file}'
 
@@ -52,7 +53,7 @@ Rules: ${b.ai}
 
 Install (includes core and dependencies): ${install(b)}
 Dependencies: npm install ${ownDependencies(src.code).join(' ')}
-If copying manually, also copy components/tacto/lib/feel.tsx (global spring), components/tacto/lib/sound.ts (optional sounds), components/tacto/blocks.css (styles)${src.code.includes('../lib/canvas') ? ' and components/tacto/lib/canvas.ts (canvas helper)' : ''}, and wrap the app in <FeelProvider>.
+If copying manually, also copy components/tacto/lib/feel.tsx (global spring), components/tacto/lib/sound.ts (optional sounds), components/tacto/blocks.css (styles), components/tacto/tacto-tokens.css (theme tokens)${src.code.includes('./lib/canvas') ? ' and components/tacto/lib/canvas.ts (canvas helper)' : ''}, and wrap the app in <FeelProvider>.
 License: MIT.
 Save the file as components/tacto/${b.file}.tsx without renaming CSS classes (tb- prefix).
 
@@ -93,12 +94,11 @@ function BlockBench({ block }: { block: Block }) {
   const [run, setRun] = useState(0)
   const [src, setSrc] = useState<Source>({ code: '' })
   const [srcError, setSrcError] = useState(false)
-  const [srcRun, setSrcRun] = useState(0)
   useEffect(() => {
     let live = true
-    loadSource(block).then((r) => { if (live) setSrc(r) }, () => { if (live) setSrcError(true) })
+    loadSource(block).then((r) => { if (live) setSrc(r) }, (err: unknown) => { if (isChunkError(err) && reloadOnceForStaleChunk()) return; if (live) setSrcError(true) })
     return () => { live = false }
-  }, [block, srcRun])
+  }, [block])
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
@@ -146,7 +146,7 @@ function BlockBench({ block }: { block: Block }) {
                 {srcError ? (
                   <div className="bench-error" role="alert">
                     <p>Could not load source code.</p>
-                    <button type="button" className="btn btn-sm" onClick={() => { setSrc({ code: '' }); setSrcError(false); setSrcRun((r) => r + 1) }}>Retry</button>
+                    <button type="button" className="btn btn-sm" onClick={() => window.location.reload()}>Retry</button>
                   </div>
                 ) : <Code max={520} lines>{tab === 'code' ? source : agentText}</Code>}
                 {tab === 'code' && src.css && <><div className="bench-file"><span>components/tacto/{block.dir}/{block.file}.css</span><CopyButton text={block.origin === 'Bencho' ? licensed(src.css) : src.css} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
