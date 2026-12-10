@@ -7,325 +7,541 @@
       "name": "prompt-box",
       "type": "registry:block",
       "title": "Prompt box",
-      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop."
+      "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "tool-approval",
       "type": "registry:block",
       "title": "Tool approval",
-      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states."
+      "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "stream-text",
       "type": "registry:block",
       "title": "Streaming text",
-      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state."
+      "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "agent-steps",
       "type": "registry:block",
       "title": "Agent steps",
-      "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself."
+      "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "voice-orb",
       "type": "registry:block",
       "title": "Voice orb",
-      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking."
+      "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "hold-button",
       "type": "registry:block",
       "title": "Hold button",
-      "description": "Button for destructive actions that confirms by holding it down while it fills."
+      "description": "Button for destructive actions that confirms by holding it down while it fills.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "elastic-slider",
       "type": "registry:block",
       "title": "Elastic slider",
-      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit."
+      "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "spring-switch",
       "type": "registry:block",
       "title": "Spring switch",
-      "description": "Switch whose knob widens when pressed and travels to the other side on a spring."
+      "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "slide-tabs",
       "type": "registry:block",
       "title": "Sliding tabs",
-      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move."
+      "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "sort-list",
       "type": "registry:block",
       "title": "Sortable list",
-      "description": "List that reorders by dragging from the handle; the row lifts and the others make way."
+      "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "scramble-text",
       "type": "registry:block",
       "title": "Scramble text",
-      "description": "A line that reveals itself character by character through random glyphs."
+      "description": "A line that reveals itself character by character through random glyphs.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "shimmer-text",
       "type": "registry:block",
       "title": "Thinking state",
-      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur."
+      "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "magnetic-button",
       "type": "registry:block",
       "title": "Magnetic button",
-      "description": "A button that lets itself be pulled toward the cursor when it is near."
+      "description": "A button that lets itself be pulled toward the cursor when it is near.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "marquee",
       "type": "registry:block",
       "title": "Marquee",
-      "description": "Two rows of tags scrolling in opposite directions that pause on hover."
+      "description": "Two rows of tags scrolling in opposite directions that pause on hover.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "bar-chart",
       "type": "registry:block",
       "title": "Animated bars",
-      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets."
+      "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "line-chart",
       "type": "registry:block",
       "title": "Line with cursor",
-      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor."
+      "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "kpi-card",
       "type": "registry:block",
       "title": "Metric card",
-      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period."
+      "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "data-table",
       "type": "registry:block",
       "title": "Sortable table",
-      "description": "A table whose rows slide to their new position when the sort changes."
+      "description": "A table whose rows slide to their new position when the sort changes.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "diff-view",
       "type": "registry:block",
       "title": "Change review",
-      "description": "Agent changes per file, with accept or reject for each hunk."
+      "description": "Agent changes per file, with accept or reject for each hunk.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "file-tree",
       "type": "registry:block",
       "title": "File tree",
-      "description": "A collapsible tree that marks the files the agent modified or created."
+      "description": "A collapsible tree that marks the files the agent modified or created.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "terminal",
       "type": "registry:block",
       "title": "Live terminal",
-      "description": "A terminal window that types the command and releases the output line by line."
+      "description": "A terminal window that types the command and releases the output line by line.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "sources",
       "type": "registry:block",
       "title": "Cited sources",
-      "description": "A pill with stacked sources that opens into a numbered list."
+      "description": "A pill with stacked sources that opens into a numbered list.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "suggestions",
       "type": "registry:block",
       "title": "Prompt suggestions",
-      "description": "Suggestions that enter staggered; the chosen one flies into the prompt box."
+      "description": "Suggestions that enter staggered; the chosen one flies into the prompt box.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "tags-input",
       "type": "registry:block",
       "title": "Tags input",
-      "description": "A field that turns typed text into tags and shakes on a duplicate."
+      "description": "A field that turns typed text into tags and shakes on a duplicate.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "dropzone",
       "type": "registry:block",
       "title": "Dropzone",
-      "description": "A file drop area with drag feedback and per-file progress."
+      "description": "A file drop area with drag feedback and per-file progress.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "knob",
       "type": "registry:block",
       "title": "Knob",
-      "description": "A dial you turn by dragging vertically, with marks that light up."
+      "description": "A dial you turn by dragging vertically, with marks that light up.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "accordion",
       "type": "registry:block",
       "title": "Accordion",
-      "description": "A list of questions where only one is open and the content rises as it appears."
+      "description": "A list of questions where only one is open and the content rises as it appears.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "activity-pill",
       "type": "registry:block",
       "title": "Activity pill",
-      "description": "A pill that morphs between idle, working and done."
+      "description": "A pill that morphs between idle, working and done.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "progress-button",
       "type": "registry:block",
       "title": "Progress button",
-      "description": "A button that goes from idle to working to done without moving."
+      "description": "A button that goes from idle to working to done without moving.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "copy-field",
       "type": "registry:block",
       "title": "Copy field",
-      "description": "A command with a copy button that confirms with a check and a floating label."
+      "description": "A command with a copy button that confirms with a check and a floating label.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "confetti",
       "type": "registry:block",
       "title": "Confetti",
-      "description": "A canvas confetti burst with gravity, spin and fade."
+      "description": "A canvas confetti burst with gravity, spin and fade.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "alert-banner",
       "type": "registry:block",
       "title": "Inline alert",
-      "description": "An alert with three tones that swaps in place and can be dismissed."
+      "description": "An alert with three tones that swaps in place and can be dismissed.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "tooltip",
       "type": "registry:block",
       "title": "Tooltip",
-      "description": "A tooltip with initial delay that vanishes when moving between buttons."
+      "description": "A tooltip with initial delay that vanishes when moving between buttons.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty state",
-      "description": "An empty state with a floating illustration that yields to the list when the first item is created."
+      "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "typing-dots",
       "type": "registry:block",
       "title": "Typing bubble",
-      "description": "A chat bubble with three dots that becomes the message when it arrives."
+      "description": "A chat bubble with three dots that becomes the message when it arrives.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "chat-thread",
       "type": "registry:block",
       "title": "Chat thread",
-      "description": "A full conversation: type, send and the reply arrives word by word."
+      "description": "A full conversation: type, send and the reply arrives word by word.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "reasoning",
       "type": "registry:block",
       "title": "Collapsible reasoning",
-      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done."
+      "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "code-block",
       "type": "registry:block",
       "title": "Code block",
-      "description": "Code with per-file tabs, highlighted lines and a copy button."
+      "description": "Code with per-file tabs, highlighted lines and a copy button.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "model-picker",
       "type": "registry:block",
       "title": "Model picker",
-      "description": "A dropdown of models with description, traveling highlight and full keyboard support."
+      "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "feedback-bar",
       "type": "registry:block",
       "title": "Response actions",
-      "description": "Copy, rate and regenerate under a response, with reasons when voting down."
+      "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "response-pager",
       "type": "registry:block",
       "title": "Response versions",
-      "description": "Navigation between regenerated responses, with counter and dots."
+      "description": "Navigation between regenerated responses, with counter and dots.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "dialog",
       "type": "registry:block",
       "title": "Confirmation dialog",
-      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close."
+      "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "drawer",
       "type": "registry:block",
       "title": "Bottom sheet",
-      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity."
+      "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "dropdown-menu",
       "type": "registry:block",
       "title": "Action menu",
-      "description": "A context menu with shortcuts, staggered entry and a separated destructive action."
+      "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "pagination",
       "type": "registry:block",
       "title": "Pagination",
-      "description": "Compact pagination with a sliding indicator and ellipses."
+      "description": "Compact pagination with a sliding indicator and ellipses.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "sidebar",
       "type": "registry:block",
       "title": "Collapsible sidebar",
-      "description": "A sidebar that collapses to icons, with active indicator and counters."
+      "description": "A sidebar that collapses to icons, with active indicator and counters.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "range-slider",
       "type": "registry:block",
       "title": "Range slider",
-      "description": "A slider with two ends that never cross, for picking an interval."
+      "description": "A slider with two ends that never cross, for picking an interval.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "date-picker",
       "type": "registry:block",
       "title": "Date picker",
-      "description": "A monthly calendar with months entering sideways and selection traveling between days."
+      "description": "A monthly calendar with months entering sideways and selection traveling between days.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "combobox",
       "type": "registry:block",
       "title": "Combobox",
-      "description": "A field that filters a list as you type, with keyboard support and an empty state."
+      "description": "A field that filters a list as you type, with keyboard support and an empty state.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "password-field",
       "type": "registry:block",
       "title": "Password field",
-      "description": "A password field with an eye toggle, strength meter and rules that check off as met."
+      "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "timeline",
       "type": "registry:block",
       "title": "Timeline",
-      "description": "Events that appear in order while the connecting line draws itself."
+      "description": "Events that appear in order while the connecting line draws itself.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "section-testimonials",
       "type": "registry:block",
       "title": "Testimonials",
-      "description": "Testimonials that auto-rotate with a time bar and pause on hover."
+      "description": "Testimonials that auto-rotate with a time bar and pause on hover.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "section-stats",
       "type": "registry:block",
       "title": "Stats band",
-      "description": "Four figures that count up from zero when scrolled into view."
+      "description": "Four figures that count up from zero when scrolled into view.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "section-logos",
       "type": "registry:block",
       "title": "Logo band",
-      "description": "A row of brands that appear staggered when scrolled into view."
+      "description": "A row of brands that appear staggered when scrolled into view.",
+      "meta": {
+        "license": "MIT",
+        "author": "Tacto"
+      }
     },
     {
       "name": "context-meter",
@@ -334,7 +550,8 @@
       "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -344,7 +561,8 @@
       "description": "Press Generate and an image resolves under the glass, big shapes first.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -354,7 +572,8 @@
       "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -364,7 +583,8 @@
       "description": "Press play and each step fills like a bar before moving to the next point.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -374,7 +594,8 @@
       "description": "A single automation step as a card with its controls tucked into the corner.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -384,7 +605,8 @@
       "description": "Six boxes that act as one field: paste, autofill and delete just work.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -394,7 +616,8 @@
       "description": "A field whose label floats up to the top border when focused.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -404,7 +627,8 @@
       "description": "Push the handle; past the mark it finishes the travel on its own.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -414,7 +638,8 @@
       "description": "A toggle whose droplet stretches as it crosses the track.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -424,7 +649,8 @@
       "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -434,7 +660,8 @@
       "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -444,7 +671,8 @@
       "description": "Drag the ruler to set a time; fling it and it glides to the nearest step.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -454,7 +682,8 @@
       "description": "Pick an option and it grows while pushing the others aside.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -464,7 +693,8 @@
       "description": "Assign people from a list and their faces stack into the pill.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -474,7 +704,8 @@
       "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -484,7 +715,8 @@
       "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -494,7 +726,8 @@
       "description": "Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -504,7 +737,8 @@
       "description": "Press the heart and it bursts while the counter ticks up a digit.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -514,7 +748,8 @@
       "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -524,7 +759,8 @@
       "description": "Three toasts stacked at the edge; hover them and they fan out into a list.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -534,7 +770,8 @@
       "description": "Pull the card down and it stretches; release past the line to refresh.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -544,7 +781,8 @@
       "description": "A voice room with two people. Join and your orb enters while the others make space.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -554,7 +792,8 @@
       "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -564,7 +803,8 @@
       "description": "Press the search icon and it opens into the field as a single object.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -574,7 +814,8 @@
       "description": "Press the pill and it stretches into the create menu.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -584,7 +825,8 @@
       "description": "A playback bar that opens into a full player and folds back down.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -594,7 +836,8 @@
       "description": "Cards on a turntable that float, tilt under the cursor and spin when swiped.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -604,7 +847,8 @@
       "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -614,7 +858,8 @@
       "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -624,7 +869,8 @@
       "description": "A task list stacked like bricks; remove one and the rest fall.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -634,7 +880,8 @@
       "description": "A set of colors that work together; press for a fresh palette.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -644,7 +891,8 @@
       "description": "Dots that melt into a heatmap under the cursor; press for the next shape.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -654,7 +902,8 @@
       "description": "Dots flee the cursor and spring back home; press for a shockwave.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -664,7 +913,8 @@
       "description": "A cube drawn in ink dots: the cursor drags a wake of characters across it.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -674,7 +924,8 @@
       "description": "A stack of cards in depth: press or fling the front one and it dives to the back.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -684,7 +935,8 @@
       "description": "Drag the line to compare two images; fling it and it glides to the edge.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -694,7 +946,8 @@
       "description": "Point at an image and it opens while its neighbors give way.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -704,7 +957,8 @@
       "description": "A card that sinks under the cursor instead of lifting.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -714,7 +968,8 @@
       "description": "Drag a glass ball over an image and watch it bend.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -724,7 +979,8 @@
       "description": "Two eyes on a soft cube that track the cursor across the block.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -734,7 +990,8 @@
       "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -744,7 +1001,8 @@
       "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -754,7 +1012,8 @@
       "description": "A bill you can grab, drag and fold.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Lorenzo Cabra",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -764,7 +1023,8 @@
       "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -774,7 +1034,8 @@
       "description": "Three stacked cards; pick one and it springs to the front.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -784,7 +1045,8 @@
       "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -794,7 +1056,8 @@
       "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -804,7 +1067,8 @@
       "description": "An avatar pin that expands into a thread where you can write a reply.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -814,7 +1078,8 @@
       "description": "Monthly and yearly switch with digits that roll vertically.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -824,7 +1089,8 @@
       "description": "A floating bar that springs open into a search field and folds back.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "ibelick (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -834,7 +1100,8 @@
       "description": "Four photo strips; the chosen one springs wider and shows its caption.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -844,7 +1111,8 @@
       "description": "A circular lens follows the pointer and magnifies the photo 2.2 times.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Magic UI (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -854,7 +1122,8 @@
       "description": "A track with a knob you drag with resistance until power off confirms.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -864,7 +1133,8 @@
       "description": "A metallic layer you scratch with the pointer to reveal a badge.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Magic UI (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -874,7 +1144,8 @@
       "description": "A status card with a beam of light traveling its border; press to change speed.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Magic UI & ibelick (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -884,7 +1155,8 @@
       "description": "Three fanned invites; pressing the front one springs it to the back.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Eduardo Calvo (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     },
     {
@@ -894,7 +1166,8 @@
       "description": "One phrase morphs into another: each letter springs to its new place.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "ibelick (adapted by Tacto)",
+        "notice": "components/tacto/LICENSES.txt"
       }
     }
   ]

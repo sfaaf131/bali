@@ -16,7 +16,7 @@ Open-source interactive React blocks and a unified spring motion system, built f
 Install any block as editable source code in your React project:
 
 ```bash
-npx shadcn@latest add https://bali-six-ebon.vercel.app/r/huddle.json
+npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
 ```
 
 Own blocks share a core installed under `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts`, `blocks.css`). Wrap your app once and import the styles:
@@ -73,7 +73,7 @@ npm run mcp                  # read-only stdio MCP server
 ## Third-party notices & licenses
 
 - Tacto itself is published under the [MIT License](LICENSE).
-- Third-party MIT copyright notices for incorporated open-source blocks, self-hosted demo photography (CC0 1.0 / Unsplash), and self-hosted variable fonts (SIL OFL) are preserved in [`public/licencias.txt`](public/licencias.txt) and `public/licenses/`. Tacto is an independent project and is not affiliated with any third-party library author.
+- Tacto ships **54 original React blocks** built by Tacto alongside **57 community MIT-licensed blocks** whose copyright notices and upstream sources are preserved in [`public/licencias.txt`](public/licencias.txt) and `src/vendor/bencho/LICENSE`; demo photography (CC0 1.0 / Unsplash) and self-hosted variable fonts (SIL OFL) are attributed there and in `public/licenses/`. Tacto is an independent project and is not affiliated with or endorsed by any upstream author or project.
 
 ## Documentation
 

@@ -9,7 +9,7 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 | Catalog | 111 polished MIT React blocks (`npm run registry`: `registry: 111 blocks + core`; third-party MIT notices in `/licencias.txt`) |
 | Layout | Ordered, flush CSS Grid: 37 × 3 desktop, 11 × 3 Home showcase (0 orphan cards) |
 | Language | 100% English across site chrome, all 111 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
-| Tests | `npm test` 74/74 (including static security scan & CSS-variable completeness across all bundles), `npm run test:vision` 2/2 |
+| Tests | `npm test` 75/75 (including static security scan, honest MIT authorship & CSS-variable completeness across all bundles), `npm run test:vision` 2/2 |
 | Lint | `oxlint --deny-warnings`: 0 errors, 0 warnings |
 | Types | TypeScript `strict: true` across both configs: 0 errors |
 | Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |

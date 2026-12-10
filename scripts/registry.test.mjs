@@ -87,7 +87,7 @@ test('build-registry ignores ephemeral Vercel preview URLs', () => {
 
 test('own blocks include the core and do not depend on localhost or another origin', () => {
   const { files: core } = registry('core')
-  for (const { name } of items.filter(({ meta }) => !meta)) {
+  for (const { name } of items.filter(({ meta }) => meta?.author === 'Tacto')) {
     const item = registry(name)
     assert.equal(item.registryDependencies, undefined)
     assert.deepEqual(item.files.slice(1), core)
@@ -95,6 +95,28 @@ test('own blocks include the core and do not depend on localhost or another orig
     const packageNames = [...item.files.filter(({ target }) => /\.tsx?$/.test(target)).map(({ content }) => content).join('\n').matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react')
     const expected = [...new Set(['motion', ...packageNames])].sort()
     assert.deepEqual(item.dependencies, expected, `${name} dependencies`)
+  }
+})
+
+test('third-party MIT bundles credit their original authors and every catalog item exposes an author', () => {
+  const vendored = new Set(readdirSync('src/vendor/bencho', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name))
+  const catalog = JSON.parse(read('public/r/catalog.json'))
+  assert.equal(catalog.items.length, 111)
+  for (const item of catalog.items) assert.ok(typeof item.author === 'string' && item.author.length > 0, `${item.slug} catalog author`)
+  for (const { name, meta } of items) {
+    const bundle = registry(name)
+    if (vendored.has(name)) {
+      assert.equal(meta.author, 'Lorenzo Cabra', name)
+      assert.equal(bundle.meta.author, 'Lorenzo Cabra', name)
+      assert.equal(bundle.meta.notice, 'components/tacto/LICENSES.txt', name)
+    } else if (meta.author !== 'Tacto') {
+      assert.match(meta.author, /\(adapted by Tacto\)$/, name)
+      assert.ok(!meta.author.startsWith('Tacto'), name)
+      assert.equal(bundle.meta.author, meta.author, name)
+      assert.equal(bundle.meta.notice, 'components/tacto/LICENSES.txt', name)
+    } else {
+      assert.equal(bundle.meta.author, 'Tacto', name)
+    }
   }
 })
 

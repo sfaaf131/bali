@@ -37,7 +37,7 @@ function CopyLine({ text, prompt }: { text: string; prompt?: boolean }) {
 
 function QuickStart() {
   const origin = window.location.origin
-  const tabs = [['cli', 'CLI (shadcn)', `npx shadcn@latest add ${origin}/r/huddle.json`], ['http', 'MCP HTTP', `${origin}/api/mcp`], ['stdio', 'MCP stdio', 'node scripts/mcp-server.mjs'], ['llms', 'llms.txt', `${origin}/llms.txt`]] as const
+  const tabs = [['cli', 'CLI (shadcn)', `npx shadcn@latest add ${origin}/r/prompt-box.json`], ['http', 'MCP HTTP', `${origin}/api/mcp`], ['stdio', 'MCP stdio', 'node scripts/mcp-server.mjs'], ['llms', 'llms.txt', `${origin}/llms.txt`]] as const
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('cli')
   const current = tabs.find(([key]) => key === tab)!
   return (

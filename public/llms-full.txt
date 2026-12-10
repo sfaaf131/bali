@@ -292,7 +292,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
         {steps.map((s, i) => {
           const state = i < at ? 'done' : i === at ? 'now' : 'next'
           return (
-            <motion.li key={s} data-state={state} animate={{ opacity: state === 'next' ? 0.45 : 1 }}>
+            <li key={s} data-state={state}>
               <span className="tb-steps-mark">
                 {state === 'done' ? (
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -301,7 +301,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
                 ) : state === 'now' ? <span className="tb-spinner" /> : null}
               </span>
               <span className={state === 'now' ? 'tb-shimmer' : ''}>{s}</span>
-            </motion.li>
+            </li>
           )
         })}
       </ol>

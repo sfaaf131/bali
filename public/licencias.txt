@@ -4,6 +4,14 @@ Tacto is an independent open-source project published under the MIT License.
 Certain standalone blocks incorporate MIT-licensed open-source code; the required
 copyright notices and permission texts are preserved in full below.
 
+Upstream sources:
+- Bencho blocks (Lorenzo Cabra): https://bencho.dev
+- SmoothUI blocks (Eduardo Calvo): https://github.com/educlopez/smoothui
+- Motion Primitives blocks (ibelick): https://github.com/ibelick/motion-primitives
+- Magic UI blocks: https://github.com/magicuidesign/magicui
+
+Tacto is an independent project and is not affiliated with or endorsed by any upstream author or project.
+
 ----------------------------------------------------------------------
 
 MIT License

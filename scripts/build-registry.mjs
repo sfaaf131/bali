@@ -61,8 +61,9 @@ for (const d of ownDefs) {
   const flagship = d.flagship === true
   const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
   const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles] })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content })
+  const meta = { license: 'MIT', author: 'Tacto' }
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles], meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta })
 }
 
 const license = file('public/licencias.txt', read('public/licencias.txt'), tacto('LICENSES.txt'))
@@ -80,7 +81,7 @@ for (const [slug, component, exportName, title, category, description] of vendor
   })
   const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) =>
     `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
-  const meta = { license: 'MIT', author: 'Tacto' }
+  const meta = { license: 'MIT', author: 'Lorenzo Cabra', notice: 'components/tacto/LICENSES.txt' }
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, code: retarget(code), path, exportName, dependencies, meta })
 }
@@ -96,7 +97,8 @@ for (const [slug, component, title, category, description, motion, a11y, use, av
   const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) => `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
   const dependencies = dependenciesOf([code])
   const styles = importNames(code).filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => file(posix.join(dir, name), `@import '../tacto-tokens.css';\n\n${read(posix.join(dir, name))}`, targetOf(posix.join(dir, name), 'src/blocks/curated')))
-  const meta = { license: 'MIT', author: 'Tacto' }
+  const holder = code.match(/^\/\/ Copyright \(c\) (?:\d{4} )?(.+?) \(MIT\)/)?.[1] ?? 'Upstream MIT authors'
+  const meta = { license: 'MIT', author: `${holder} (adapted by Tacto)`, notice: 'components/tacto/LICENSES.txt' }
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, tactoTokens, license], meta })
   items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta })
 }
@@ -107,7 +109,7 @@ writeFileSync(`${out}/catalog.json`, JSON.stringify({
   name: 'tacto', version: '2.0.0', homepage: publicSite, total: items.length,
   items: items.map((i) => ({
     slug: i.name, name: i.title, description: i.description, category: i.category,
-    origin: 'Tacto', license: 'MIT', flagship: i.flagship,
+    origin: 'Tacto', license: 'MIT', author: i.meta?.author ?? 'Tacto', flagship: i.flagship,
     registryUrl: `${publicSite}/r/${i.name}.json`, pageUrl: `${publicSite}/b/${i.name}`, dependencies: i.dependencies,
     ...(i.controls ? { controls: i.controls, sounds: i.sounds } : {}),
     ...Object.fromEntries(['use', 'avoid', 'motion', 'a11y', 'ai'].filter((k) => i[k]).map((k) => [k, i[k]])),
@@ -164,7 +166,7 @@ writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
 Category: ${i.category} · License: MIT
 ${i.description}
-${i.meta ? `- License: [MIT](${publicSite}/licencias.txt)
+${i.path ? `- License: [MIT](${publicSite}/licencias.txt)
 - Registry bundle with styles & assets: [${i.name}.json](${publicSite}/r/${i.name}.json)
 - Usage: \`import { ${i.exportName} } from '@/components/tacto/${i.name}/${i.path.split('/').pop().replace(/\.tsx$/, '')}'\`
 - Dependencies besides React: ${i.dependencies.join(', ') || 'none'}` : `- When to use: ${i.use}
