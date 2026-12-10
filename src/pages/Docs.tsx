@@ -61,14 +61,11 @@ function SpringPreview() {
 }
 
 function Privacy() {
-  const { feel, setFeel, theme, toggleTheme, customSpring, setCustomSpring } = useFeel()
+  const { resetPreferences } = useFeel()
   const [cleared, setCleared] = useState('')
   const clear = () => {
-    if (feel !== 'elastico') setFeel('elastico')
-    if (theme !== 'claro') toggleTheme()
-    if (customSpring) setCustomSpring(null)
+    resetPreferences()
     clearTactoStorage()
-    setTimeout(clearTactoStorage, 120)
     setCleared('Local data cleared')
   }
   return (
