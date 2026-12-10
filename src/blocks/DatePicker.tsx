@@ -15,7 +15,7 @@ export default function DatePicker({ travel = 22 }: Props) {
   const [picked, setPicked] = useState(today)
   const [dir, setDir] = useState(1)
   const move = (d: number) => { setDir(d); setView(new Date(view.getFullYear(), view.getMonth() + d, 1)); play('tick') }
-  const lead = (view.getDay() + 6) % 7 // la semana empieza en lunes
+  const lead = (view.getDay() + 6) % 7 // week starts on Monday
   const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()
   return (
     <div className="tb-date">

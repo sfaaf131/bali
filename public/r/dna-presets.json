@@ -5,7 +5,7 @@
     "tagline": "Tactile precision instrument",
     "personality": "Pure white & black surfaces, borderless neutral cards, clear radius hierarchy, and a single vermilion accent",
     "skin": "tacto",
-    "defaultMode": "claro",
+    "defaultMode": "light",
     "light": {
       "bg": "#ffffff",
       "surface": "#ffffff",
@@ -47,11 +47,11 @@
       "radius": 16,
       "radiusSm": 8,
       "borderWidth": 1,
-      "density": "equilibrada",
+      "density": "balanced",
       "maxWidth": 1560
     },
     "motion": {
-      "preset": "elastico",
+      "preset": "elastic",
       "stiffness": 430,
       "damping": 17,
       "mass": 1,
@@ -97,7 +97,7 @@
     "tagline": "Technical lab in cobalt blue",
     "personality": "Technical laboratory — cobalt blue, Geist typography, and crisp zero-overshoot motion",
     "skin": "cobalto",
-    "defaultMode": "claro",
+    "defaultMode": "light",
     "light": {
       "bg": "#f1f3f8",
       "surface": "#fbfcfe",
@@ -139,11 +139,11 @@
       "radius": 14,
       "radiusSm": 8,
       "borderWidth": 1,
-      "density": "equilibrada",
+      "density": "balanced",
       "maxWidth": 1560
     },
     "motion": {
-      "preset": "seco",
+      "preset": "snappy",
       "stiffness": 820,
       "damping": 48,
       "mass": 1,
@@ -189,7 +189,7 @@
     "tagline": "Calm workbench in forest green",
     "personality": "Serene utility — forest green, warm paper surfaces, and calm productivity-oriented springs",
     "skin": "bosque",
-    "defaultMode": "claro",
+    "defaultMode": "light",
     "light": {
       "bg": "#f1f3ea",
       "surface": "#fbfcf8",
@@ -231,11 +231,11 @@
       "radius": 14,
       "radiusSm": 8,
       "borderWidth": 1,
-      "density": "equilibrada",
+      "density": "balanced",
       "maxWidth": 1560
     },
     "motion": {
-      "preset": "calma",
+      "preset": "calm",
       "stiffness": 190,
       "damping": 28,
       "mass": 1,
@@ -281,7 +281,7 @@
     "tagline": "Expressive consumer UI in vivid rose",
     "personality": "Expressive consumer product — vivid rose accent, deep ink, and elastic tactile rebound",
     "skin": "chicle",
-    "defaultMode": "claro",
+    "defaultMode": "light",
     "light": {
       "bg": "#faf1f4",
       "surface": "#fffafc",
@@ -323,11 +323,11 @@
       "radius": 14,
       "radiusSm": 8,
       "borderWidth": 1,
-      "density": "equilibrada",
+      "density": "balanced",
       "maxWidth": 1560
     },
     "motion": {
-      "preset": "elastico",
+      "preset": "elastic",
       "stiffness": 430,
       "damping": 17,
       "mass": 1,
@@ -373,7 +373,7 @@
     "tagline": "Developer console in acid lime",
     "personality": "Developer console — lime accent, monospace telemetry, and snappy zero-overshoot springs",
     "skin": "lima",
-    "defaultMode": "oscuro",
+    "defaultMode": "dark",
     "light": {
       "bg": "#f3f4ec",
       "surface": "#fbfcf6",
@@ -415,11 +415,11 @@
       "radius": 14,
       "radiusSm": 8,
       "borderWidth": 1,
-      "density": "equilibrada",
+      "density": "balanced",
       "maxWidth": 1560
     },
     "motion": {
-      "preset": "seco",
+      "preset": "snappy",
       "stiffness": 820,
       "damping": 48,
       "mass": 1,

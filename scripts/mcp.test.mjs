@@ -92,7 +92,7 @@ test('stdio server runs a real MCP session', async () => {
   assert.match(dtcg.color.light.accent.$value.hex, /^#[0-9a-f]{6}$/)
   assert.match(body(await call(s, 'get_design_system', { skin: 'cobalto', format: 'css' })), /--accent: #2f5bff/)
   assert.match(body(await call(s, 'get_design_system', { format: 'tailwind' })), /@theme/)
-  assert.match(body(await call(s, 'get_design_system', { format: 'summary' })), /Spring elastico/)
+  assert.match(body(await call(s, 'get_design_system', { format: 'summary' })), /Spring elastic/)
   assert.equal((await call(s, 'get_design_system', { skin: 'neon' })).isError, true)
 
   const recipe = JSON.parse(body(await call(s, 'get_layout_recipe', { recipeId: 'agent-console' })))

@@ -18,7 +18,7 @@
           "layout": "34–48 px display headline, stacked actions, single-column showcase."
         }
       ],
-      "density": "equilibrada",
+      "density": "balanced",
       "recommendedBlocks": [
         "huddle",
         "context-meter",
@@ -48,7 +48,7 @@
           "layout": "Inspector moves below the preview bay at full width."
         }
       ],
-      "density": "compacta",
+      "density": "compact",
       "recommendedBlocks": [
         "prompt-box",
         "diff-view",
@@ -81,7 +81,7 @@
           "layout": "Single column with stacked filter bar."
         }
       ],
-      "density": "equilibrada",
+      "density": "balanced",
       "recommendedBlocks": [
         "context-meter",
         "hold-button",
@@ -111,7 +111,7 @@
           "layout": "Two columns: session stream on the left and diff review on the right."
         }
       ],
-      "density": "compacta",
+      "density": "compact",
       "recommendedBlocks": [
         "huddle",
         "prompt-box",
@@ -146,7 +146,7 @@
           "layout": "Single column."
         }
       ],
-      "density": "compacta",
+      "density": "compact",
       "recommendedBlocks": [
         "kpi-card",
         "bar-chart",

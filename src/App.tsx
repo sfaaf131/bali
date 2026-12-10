@@ -70,7 +70,7 @@ function syncMeta(attr: 'name' | 'property', key: string, content: string) {
 export default function App() {
   const { pathname } = useLocation()
   const { theme } = useFeel()
-  useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'oscuro') }, [theme])
+  useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark') }, [theme])
   useEffect(() => {
     const isBlockRoute = pathname.startsWith('/b/')
     const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined

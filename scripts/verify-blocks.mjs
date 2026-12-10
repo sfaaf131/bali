@@ -49,8 +49,8 @@ for (let i = 0; i < slugs.length; i += 20) {
 }
 console.log(`blocks: ${slugs.length} pages checked`)
 
-async function scenario(name, run, { viewport = { width: 1440, height: 900 }, init } = {}) {
-  const context = await browser.newContext({ viewport })
+async function scenario(name, run, { viewport = { width: 1440, height: 900 }, init, reducedMotion } = {}) {
+  const context = await browser.newContext({ viewport, ...(reducedMotion ? { reducedMotion: 'reduce' } : {}) })
   if (init) await context.addInitScript(init)
   const [page, seen] = await newPage(context)
   try { await run(page) } catch (e) { fail(name, e.message) }
@@ -92,6 +92,21 @@ await scenario('palette', async (page) => {
   check('palette', await page.evaluate(() => document.activeElement?.classList.contains('search')), 'focus not restored to the search button')
 })
 
+
+await scenario('reduced motion freezes CSS animations', async (page) => {
+  await page.goto(`${base}/b/prompt-box`)
+  await page.waitForSelector('.bench-bar')
+  const animations = await page.evaluate(() => [...document.querySelectorAll('body *')].map((el) => getComputedStyle(el).animationName).filter((name) => name !== 'none'))
+  check('reduced motion', animations.length === 0, `active CSS animations: ${animations.slice(0, 8).join(', ')}`)
+}, { viewport: { width: 1440, height: 900 }, reducedMotion: true })
+
+await scenario('legacy dark storage boots without a light flash', async (page) => {
+  await page.goto(`${base}/`)
+  await page.waitForSelector('h1')
+  const boot = await page.evaluate(() => ({ theme: document.documentElement.dataset.theme, dark: document.documentElement.classList.contains('dark') }))
+  check('legacy dark boot', boot.theme === 'dark' && boot.dark === true, JSON.stringify(boot))
+}, { init: `localStorage.setItem('tacto-theme', 'dark')` })
+
 for (const hash of ['#[invalid', '#%ZZ']) {
   await scenario(`docs${hash}`, async (page) => {
     await page.goto(`${base}/docs${hash}`)
@@ -103,10 +118,10 @@ await scenario('corrupted storage', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await page.waitForSelector('.bench-bar')
   const attrs = await page.evaluate(() => ({ feel: document.documentElement.dataset.feel, theme: document.documentElement.dataset.theme, skin: document.documentElement.dataset.skin }))
-  check('corrupted storage', attrs.feel === 'elastico' && attrs.theme === 'claro' && attrs.skin === 'tacto', JSON.stringify(attrs))
+  check('corrupted storage', attrs.feel === 'elastic' && attrs.theme === 'light' && attrs.skin === 'tacto', JSON.stringify(attrs))
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
-for (const theme of ['claro', 'oscuro']) {
+for (const theme of ['light', 'dark']) {
   for (const route of ['/', '/blocks', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']) {
     await scenario(`axe ${theme} ${route}`, async (page) => {
       await page.goto(`${base}${route}`)

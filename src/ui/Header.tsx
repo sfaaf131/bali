@@ -49,10 +49,10 @@ export default function Header() {
             <Search size={14} /> <span>Search blocks</span> <kbd>Ctrl K</kbd>
           </button>
           <div className="header-tools">
-            <button type="button" className="tool" aria-label={theme === 'claro' ? 'Dark theme' : 'Light theme'} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) }}>
+            <button type="button" className="tool" aria-label={theme === 'light' ? 'Dark theme' : 'Light theme'} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 }) }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span key={theme} style={{ display: 'grid', placeItems: 'center' }} initial={{ opacity: 0, rotate: -35, scale: 0.72 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: 35, scale: 0.72 }} transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}>
-                  {theme === 'claro' ? <Moon size={16} /> : <Sun size={16} />}
+                  {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
                 </motion.span>
               </AnimatePresence>
             </button>

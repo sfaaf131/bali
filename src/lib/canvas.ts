@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 
 export type Frame = { ctx: CanvasRenderingContext2D; w: number; h: number; t: number; pointer: { x: number; y: number; in: boolean }; css: (name: string) => string }
 
-// Lienzo que se ajusta a su contenedor, se pausa fuera de pantalla y respeta el movimiento reducido.
+// Canvas that fits its container, pauses offscreen, and respects reduced motion.
 export function useCanvas(draw: (f: Frame) => void) {
   const ref = useRef<HTMLCanvasElement>(null)
   const fn = useRef(draw)

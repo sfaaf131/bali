@@ -13,7 +13,7 @@ const quick = [['cli', 'CLI'], ['mcp', 'MCP HTTP'], ['llms', 'llms.txt']] as con
 function Quickstart() {
   const [tab, setTab] = useState<(typeof quick)[number][0]>('cli')
   const origin = window.location.origin
-  const text = { cli: `npx shadcn@latest add ${origin}/r/huddle.json`, mcp: `${origin}/api/mcp`, llms: `${origin}/llms.txt` }[tab]
+  const text = { cli: `npx shadcn@latest add ${origin}/r/prompt-box.json`, mcp: `${origin}/api/mcp`, llms: `${origin}/llms.txt` }[tab]
   return (
     <div className="quickstart">
       <div className="quickstart-tabs" role="tablist" aria-label="Connect an agent">

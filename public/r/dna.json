@@ -386,9 +386,9 @@
       "name": "Tacto",
       "tagline": "Tactile precision instrument",
       "personality": "Pure white & black surfaces, borderless neutral cards, clear radius hierarchy, and a single vermilion accent",
-      "defaultMode": "claro",
+      "defaultMode": "light",
       "motion": {
-        "preset": "elastico",
+        "preset": "elastic",
         "stiffness": 430,
         "damping": 17,
         "mass": 1,

@@ -136,7 +136,7 @@ export default function Docs() {
             <div className="doc-table" tabIndex={0} aria-label="Motion presets"><table className="props">
               <thead><tr><th>Preset</th><th>Stiffness</th><th>Damping</th><th>Best for</th></tr></thead>
               <tbody>
-                {(Object.keys(FEELS) as FeelName[]).map((f) => <tr key={f}><td>{FEELS[f].label}</td><td>{FEELS[f].stiffness}</td><td>{FEELS[f].damping}</td><td>{f === 'calma' ? 'Productivity tools and dense dashboards' : f === 'elastico' ? 'Consumer apps and interactive demos' : 'Precision controls and data views'}</td></tr>)}
+                {(Object.keys(FEELS) as FeelName[]).map((f) => <tr key={f}><td>{FEELS[f].label}</td><td>{FEELS[f].stiffness}</td><td>{FEELS[f].damping}</td><td>{f === 'calm' ? 'Productivity tools and dense dashboards' : f === 'elastic' ? 'Consumer apps and interactive demos' : 'Precision controls and data views'}</td></tr>)}
               </tbody>
             </table></div>
             <ul className="docs-rules">

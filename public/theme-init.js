@@ -3,13 +3,14 @@
     var root = document.documentElement
     root.dataset.skin = 'tacto'
     try { localStorage.removeItem('tacto-skin') } catch (e) { void e }
-    if (localStorage.getItem('tacto-theme') === 'oscuro') {
-      root.dataset.theme = 'oscuro'
+    var stored = localStorage.getItem('tacto-theme')
+    if (stored === 'dark' || stored === 'oscuro') {
+      root.dataset.theme = 'dark'
       root.classList.add('dark')
       var meta = document.querySelector('meta[name="theme-color"]')
       if (meta) meta.setAttribute('content', '#000000')
     } else {
-      root.dataset.theme = 'claro'
+      root.dataset.theme = 'light'
     }
-  } catch { /* almacenamiento no disponible */ }
+  } catch { /* storage unavailable */ }
 })()

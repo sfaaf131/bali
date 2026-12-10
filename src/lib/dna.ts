@@ -11,12 +11,12 @@ export type DnaConfig = {
   tagline: string
   personality: string
   skin: DnaSkin
-  defaultMode: 'claro' | 'oscuro'
+  defaultMode: 'light' | 'dark'
   light: DnaColors
   dark: DnaColors
   typography: { display: string; sans: string; mono: string; scaleRatio: number; tightTracking: string }
-  geometry: { radius: number; radiusSm: number; borderWidth: number; density: 'compacta' | 'equilibrada' | 'amplia'; maxWidth: number }
-  motion: { preset: 'calma' | 'elastico' | 'seco' | 'personalizado'; stiffness: number; damping: number; mass: number; reducedMotion: 'opacity-only'; rules: string[] }
+  geometry: { radius: number; radiusSm: number; borderWidth: number; density: 'compact' | 'balanced' | 'spacious'; maxWidth: number }
+  motion: { preset: 'calm' | 'elastic' | 'snappy' | 'custom'; stiffness: number; damping: number; mass: number; reducedMotion: 'opacity-only'; rules: string[] }
   audio: { enabledByDefault: boolean; maxGain: number; pitch: number; rule: string }
   accessibility: { target: 'WCAG 2.2 AA'; minTextContrast: 4.5; minLargeContrast: 3.0; minTouchTargetPx: 36 }
   recommendedBlocks: string[]
@@ -46,12 +46,12 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
   tacto: {
     id: 'tacto', name: 'Tacto', tagline: 'Tactile precision instrument',
     personality: 'Pure white & black surfaces, borderless neutral cards, clear radius hierarchy, and a single vermilion accent',
-    skin: 'tacto', defaultMode: 'claro',
+    skin: 'tacto', defaultMode: 'light',
     light: { bg: '#ffffff', surface: '#ffffff', panel: '#f2f2f3', sunken: '#ececef', ink: '#17181a', muted: '#60636a', line: '#ececee', lineStrong: '#d9dadd', accent: '#ff5b22', accentText: '#c2360c', accentInk: '#17181a', ok: '#147a4b', bad: '#d8362f' },
     dark: { bg: '#000000', surface: '#1b1b1e', panel: '#121213', sunken: '#222226', ink: '#ffffff', muted: '#98989f', line: '#1f1f23', lineStrong: '#34343b', accent: '#ff6a35', accentText: '#ff8559', accentInk: '#17160f', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 16, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
-    motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
+    geometry: { radius: 16, radiusSm: 8, borderWidth: 1, density: 'balanced', maxWidth: 1560 },
+    motion: { preset: 'elastic', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['context-meter', 'huddle', 'prompt-box', 'diff-view', 'tool-approval'],
@@ -60,12 +60,12 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
   cobalto: {
     id: 'cobalto', name: 'Cobalt', tagline: 'Technical lab in cobalt blue',
     personality: 'Technical laboratory — cobalt blue, Geist typography, and crisp zero-overshoot motion',
-    skin: 'cobalto', defaultMode: 'claro',
+    skin: 'cobalto', defaultMode: 'light',
     light: { bg: '#f1f3f8', surface: '#fbfcfe', panel: '#e5e9f2', sunken: '#dfe4ef', ink: '#0e1320', muted: '#525a70', line: '#d3d9e6', lineStrong: '#aeb7cc', accent: '#2f5bff', accentText: '#1a38b3', accentInk: '#ffffff', ok: '#0f6a40', bad: '#b3241e' },
     dark: { bg: '#0a0d16', surface: '#11151f', panel: '#151a26', sunken: '#1d2331', ink: '#eef0f7', muted: '#949bb0', line: '#232a3b', lineStrong: '#3a4359', accent: '#5b7fff', accentText: '#8aa4ff', accentInk: '#060914', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Geist Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
-    motion: { preset: 'seco', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
+    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'balanced', maxWidth: 1560 },
+    motion: { preset: 'snappy', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['kpi-card', 'bar-chart', 'line-chart', 'data-table', 'elastic-slider'],
@@ -74,12 +74,12 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
   bosque: {
     id: 'bosque', name: 'Forest', tagline: 'Calm workbench in forest green',
     personality: 'Serene utility — forest green, warm paper surfaces, and calm productivity-oriented springs',
-    skin: 'bosque', defaultMode: 'claro',
+    skin: 'bosque', defaultMode: 'light',
     light: { bg: '#f1f3ea', surface: '#fbfcf8', panel: '#e4e8d9', sunken: '#dde2d0', ink: '#121910', muted: '#525d4c', line: '#d2d8c3', lineStrong: '#acb598', accent: '#12a066', accentText: '#08613c', accentInk: '#08140c', ok: '#0f6a40', bad: '#b3241e' },
     dark: { bg: '#0a0f0b', surface: '#111712', panel: '#151c16', sunken: '#1c251e', ink: '#ecf2ec', muted: '#91a094', line: '#222c24', lineStrong: '#394a3c', accent: '#2fc486', accentText: '#52dba0', accentInk: '#05100a', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
-    motion: { preset: 'calma', stiffness: 190, damping: 28, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
+    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'balanced', maxWidth: 1560 },
+    motion: { preset: 'calm', stiffness: 190, damping: 28, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['agent-steps', 'tool-approval', 'prompt-box', 'stacked-bars', 'sort-list'],
@@ -88,12 +88,12 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
   chicle: {
     id: 'chicle', name: 'Bubblegum', tagline: 'Expressive consumer UI in vivid rose',
     personality: 'Expressive consumer product — vivid rose accent, deep ink, and elastic tactile rebound',
-    skin: 'chicle', defaultMode: 'claro',
+    skin: 'chicle', defaultMode: 'light',
     light: { bg: '#faf1f4', surface: '#fffafc', panel: '#f1e2e9', sunken: '#ecdae3', ink: '#1c0e15', muted: '#6d4f5d', line: '#e8d2dc', lineStrong: '#cfaebf', accent: '#f0357f', accentText: '#a8174f', accentInk: '#1c0e15', ok: '#0f6a40', bad: '#b3241e' },
     dark: { bg: '#130a0f', surface: '#1b1016', panel: '#201319', sunken: '#2a1a22', ink: '#f8eef2', muted: '#a8909c', line: '#31202a', lineStrong: '#4e3443', accent: '#ff5c9d', accentText: '#ff85b6', accentInk: '#1a0810', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
-    motion: { preset: 'elastico', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
+    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'balanced', maxWidth: 1560 },
+    motion: { preset: 'elastic', stiffness: 430, damping: 17, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['hold-button', 'magnetic-button', 'like', 'card-swap', 'asset-swap'],
@@ -102,12 +102,12 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
   lima: {
     id: 'lima', name: 'Lima', tagline: 'Developer console in acid lime',
     personality: 'Developer console — lime accent, monospace telemetry, and snappy zero-overshoot springs',
-    skin: 'lima', defaultMode: 'oscuro',
+    skin: 'lima', defaultMode: 'dark',
     light: { bg: '#f3f4ec', surface: '#fbfcf6', panel: '#e5e8d8', sunken: '#dee2cf', ink: '#11130b', muted: '#565a45', line: '#d3d6c1', lineStrong: '#adb293', accent: '#7aa800', accentText: '#466600', accentInk: '#11130b', ok: '#0f6a40', bad: '#b3241e' },
     dark: { bg: '#0b0c08', surface: '#12140d', panel: '#171a10', sunken: '#1f2316', ink: '#f1f4e6', muted: '#9aa088', line: '#262a1b', lineStrong: '#3f4630', accent: '#c2f03a', accentText: '#cdf560', accentInk: '#10130a', ok: '#34d17a', bad: '#ff6b63' },
     typography: { display: "'Bricolage Grotesque Variable', system-ui, sans-serif", sans: SANS, mono: MONO, scaleRatio: 1.25, tightTracking: '-0.035em' },
-    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'equilibrada', maxWidth: 1560 },
-    motion: { preset: 'seco', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
+    geometry: { radius: 14, radiusSm: 8, borderWidth: 1, density: 'balanced', maxWidth: 1560 },
+    motion: { preset: 'snappy', stiffness: 820, damping: 48, mass: 1, reducedMotion: 'opacity-only', rules: MOTION_RULES },
     audio: { enabledByDefault: false, maxGain: 0.22, pitch: 1, rule: AUDIO_RULE },
     accessibility: ACCESSIBILITY,
     recommendedBlocks: ['huddle', 'diff-view', 'tool-approval', 'agent-steps', 'data-table'],
@@ -121,7 +121,7 @@ export type LayoutRecipe = {
   summary: string
   gridSpec: string
   breakpoints: { query: string; layout: string }[]
-  density: 'compacta' | 'equilibrada' | 'amplia'
+  density: 'compact' | 'balanced' | 'spacious'
   recommendedBlocks: string[]
   compositionRules: string[]
   antiPatterns: string[]
@@ -133,7 +133,7 @@ export const LAYOUT_RECIPES: LayoutRecipe[] = [
     summary: 'Asymmetric editorial headline paired with live interactive components visible above the fold.',
     gridSpec: 'grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4vw, 64px); align-items: center',
     breakpoints: [{ query: '(max-width: 1100px)', layout: 'Single column: headline first, live blocks underneath.' }, { query: '(max-width: 720px)', layout: '34–48 px display headline, stacked actions, single-column showcase.' }],
-    density: 'equilibrada',
+    density: 'balanced',
     recommendedBlocks: ['huddle', 'context-meter', 'wake-slider', 'card-swap'],
     compositionRules: ['Keep the headline concrete and concise; let the subtitle clarify what can be copied or installed.', 'Showcase real interactive components instead of static screenshots.', 'Use crisp 1px borders and monospace labels for technical metadata.', 'Align the hero width with the gallery grid below.'],
     antiPatterns: ['Static mockups instead of live interactive components.', 'Decorative background gradients competing with components.', 'Three generic identical feature cards under the hero.'],
@@ -143,7 +143,7 @@ export const LAYOUT_RECIPES: LayoutRecipe[] = [
     summary: 'Wide live preview bay paired with a fixed precision inspector sidebar on the right.',
     gridSpec: 'grid-template-columns: minmax(0, 1fr) 312px; gap: 0; 1px outer hairline',
     breakpoints: [{ query: '(max-width: 940px)', layout: 'Inspector moves below the preview bay at full width.' }],
-    density: 'compacta',
+    density: 'compact',
     recommendedBlocks: ['prompt-box', 'diff-view', 'tool-approval'],
     compositionRules: ['Preview bay supports light/dark testing and responsive width toggles.', 'Every inspector slider updates the live component immediately.', 'Pin the primary action ("Copy for agent") to the bottom of the inspector.', 'Expose role="tab" tabs with full keyboard navigation.'],
     antiPatterns: ['Decorative controls that change nothing.', 'Floating inspector overlapping the preview.', 'Burying the copy/install action inside a menu.'],
@@ -153,7 +153,7 @@ export const LAYOUT_RECIPES: LayoutRecipe[] = [
     summary: 'Sticky filter toolbar above an aligned 3-column flush CSS Grid with hover-revealed actions.',
     gridSpec: 'grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch',
     breakpoints: [{ query: '(max-width: 1023px)', layout: 'Two equal columns.' }, { query: '(max-width: 639px)', layout: 'Single column with stacked filter bar.' }],
-    density: 'equilibrada',
+    density: 'balanced',
     recommendedBlocks: ['context-meter', 'hold-button', 'elastic-slider', 'magnetic-button'],
     compositionRules: ['Each card renders a live demo with hover/focus actions for CLI copy and workbench inspection.', 'Combine category chips with accent-insensitive "/" keyboard search.', 'Keep row heights aligned so the grid ends flush.', 'Lazy-mount demos as cards approach the viewport.'],
     antiPatterns: ['Mounting all demos simultaneously on initial load.', 'Fake metrics or decorative badges.', 'Unaligned masonry columns leaving orphan cards at the bottom.'],
@@ -163,7 +163,7 @@ export const LAYOUT_RECIPES: LayoutRecipe[] = [
     summary: 'Compact coding-agent workspace combining live status, prompt input, tool approval, and diff review.',
     gridSpec: 'grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; 1px bordered panels',
     breakpoints: [{ query: '(min-width: 1100px)', layout: 'Two columns: session stream on the left and diff review on the right.' }],
-    density: 'compacta',
+    density: 'compact',
     recommendedBlocks: ['huddle', 'prompt-box', 'tool-approval', 'diff-view', 'agent-steps'],
     compositionRules: ['Keep live agent status visible at all times.', 'Never execute side-effecting commands without explicit user approval showing the literal command.', 'Review diffs hunk by hunk; dismissing never mutates files.', 'Trigger success/error audio only on explicit outcomes.'],
     antiPatterns: ['Executing destructive actions without confirmation.', 'Hiding the actual shell command behind a vague summary.', 'Prompting for approval on read-only operations.'],
@@ -173,7 +173,7 @@ export const LAYOUT_RECIPES: LayoutRecipe[] = [
     summary: 'Dense metrics and charts grid with crisp hairlines, tabular numbers, and live controls.',
     gridSpec: 'grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; 1px hairline dividers',
     breakpoints: [{ query: '(max-width: 940px)', layout: 'Six columns.' }, { query: '(max-width: 560px)', layout: 'Single column.' }],
-    density: 'compacta',
+    density: 'compact',
     recommendedBlocks: ['kpi-card', 'bar-chart', 'line-chart', 'stacked-bars', 'data-table'],
     compositionRules: ['Render figures with tabular numerals and monospace alignment.', 'Label every metric with its unit and time window.', 'Pair chart colors with text labels so color is never the sole channel.', 'Reserve one accent color for what actually needs attention.'],
     antiPatterns: ['Neon glowing cards and purple gradients.', 'Color-only chart legends.', 'Metrics flickering multiple times per second.'],
@@ -191,12 +191,12 @@ export type DnaOverride = {
   name?: string
   tagline?: string
   personality?: string
-  defaultMode?: 'claro' | 'oscuro'
+  defaultMode?: 'light' | 'dark' | 'claro' | 'oscuro'
   light?: Partial<DnaColors>
   dark?: Partial<DnaColors>
   typography?: Partial<DnaConfig['typography']>
-  geometry?: Partial<DnaConfig['geometry']>
-  motion?: Partial<Pick<DnaConfig['motion'], 'preset' | 'stiffness' | 'damping' | 'mass'>>
+  geometry?: Partial<Omit<DnaConfig['geometry'], 'density'> & { density: DnaConfig['geometry']['density'] | 'compacta' | 'equilibrada' | 'amplia' }>
+  motion?: Partial<Omit<Pick<DnaConfig['motion'], 'preset' | 'stiffness' | 'damping' | 'mass'>, 'preset'> & { preset: DnaConfig['motion']['preset'] | 'calma' | 'elastico' | 'seco' | 'personalizado' }>
   audio?: Partial<DnaConfig['audio']>
   recommendedBlocks?: string[]
 }
@@ -215,14 +215,16 @@ export function parseDnaOverride(input: DnaOverride = {}): DnaConfig {
   const t = source.typography ?? {}
   const a = source.audio ?? {}
   const custom = [m.stiffness, m.damping, m.mass].some((v) => typeof v === 'number' && Number.isFinite(v))
-  const preset = m.preset && ['calma', 'elastico', 'seco', 'personalizado'].includes(m.preset) ? m.preset : custom ? 'personalizado' : base.motion.preset
+  const legacyPreset = { calma: 'calm', elastico: 'elastic', seco: 'snappy', personalizado: 'custom' } as const
+  const rawPreset = m.preset as keyof typeof legacyPreset | DnaConfig['motion']['preset'] | undefined
+  const preset = rawPreset && ['calm', 'elastic', 'snappy', 'custom'].includes(rawPreset) ? rawPreset as DnaConfig['motion']['preset'] : rawPreset && rawPreset in legacyPreset ? legacyPreset[rawPreset as keyof typeof legacyPreset] : custom ? 'custom' : base.motion.preset
   return {
     ...base,
     id: source.name ? text(source.name, base.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || base.id : base.id,
     name: text(source.name, base.name),
     tagline: text(source.tagline, base.tagline),
     personality: text(source.personality, base.personality),
-    defaultMode: source.defaultMode === 'oscuro' || source.defaultMode === 'claro' ? source.defaultMode : base.defaultMode,
+    defaultMode: source.defaultMode === 'dark' || source.defaultMode === 'oscuro' ? 'dark' : source.defaultMode === 'light' || source.defaultMode === 'claro' ? 'light' : base.defaultMode,
     light: mergeColors(base.light, source.light),
     dark: mergeColors(base.dark, source.dark),
     typography: {
@@ -232,7 +234,7 @@ export function parseDnaOverride(input: DnaOverride = {}): DnaConfig {
     geometry: {
       radius: num(g.radius, base.geometry.radius, 0, 32), radiusSm: num(g.radiusSm, base.geometry.radiusSm, 0, 24),
       borderWidth: num(g.borderWidth, base.geometry.borderWidth, 0, 4), maxWidth: num(g.maxWidth, base.geometry.maxWidth, 640, 2400),
-      density: g.density === 'compacta' || g.density === 'amplia' || g.density === 'equilibrada' ? g.density : base.geometry.density,
+      density: g.density === 'compact' || g.density === 'compacta' ? 'compact' : g.density === 'spacious' || g.density === 'amplia' ? 'spacious' : g.density === 'balanced' || g.density === 'equilibrada' ? 'balanced' : base.geometry.density,
     },
     motion: {
       ...base.motion, preset,
@@ -306,7 +308,7 @@ export function analyzeSpring(stiffness: number, damping: number, mass: number):
   }
 }
 
-export type ContrastCheck = { mode: 'claro' | 'oscuro'; pair: string; foreground: string; background: string; ratio: number; required: number; pass: boolean }
+export type ContrastCheck = { mode: 'light' | 'dark'; pair: string; foreground: string; background: string; ratio: number; required: number; pass: boolean }
 export type DnaIssue = { severity: 'error' | 'warning'; code: string; message: string; fix: string }
 export type DnaValidation = { valid: boolean; summary: { passed: number; warnings: number; errors: number }; contrast: ContrastCheck[]; spring: SpringAnalysis; issues: DnaIssue[] }
 
@@ -319,7 +321,7 @@ export function validateDna(dna: DnaConfig): DnaValidation {
   const issues: DnaIssue[] = []
   const contrast: ContrastCheck[] = []
   let passed = 0
-  for (const [mode, colors] of [['claro', dna.light], ['oscuro', dna.dark]] as const) {
+  for (const [mode, colors] of [['light', dna.light], ['dark', dna.dark]] as const) {
     for (const [fg, bg, required] of PAIRS) {
       const ratio = contrastRatio(colors[fg], colors[bg])
       const pass = Number.isFinite(ratio) && ratio >= required
@@ -327,12 +329,12 @@ export function validateDna(dna: DnaConfig): DnaValidation {
       if (pass) passed++
       else issues.push({
         severity: 'error', code: `CONTRAST_${fg.toUpperCase()}_${bg.toUpperCase()}`,
-        message: Number.isFinite(ratio) ? `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ${fg} (${colors[fg]}) on ${bg} (${colors[bg]}) has contrast ${ratio.toFixed(2)}:1; requires ${required}:1.` : `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ${fg} or ${bg} is not a 6-digit hex color.`,
+        message: Number.isFinite(ratio) ? `${mode === 'dark' ? 'Dark' : 'Light'} theme: ${fg} (${colors[fg]}) on ${bg} (${colors[bg]}) has contrast ${ratio.toFixed(2)}:1; requires ${required}:1.` : `${mode === 'dark' ? 'Dark' : 'Light'} theme: ${fg} or ${bg} is not a 6-digit hex color.`,
         fix: `Adjust ${fg} (or ${bg}) to reach at least ${required}:1 under WCAG relative luminance.`,
       })
     }
     const lead = contrastRatio(colors.ink, colors.bg)
-    if (lead >= 4.5 && lead < 7) issues.push({ severity: 'warning', code: 'CONTRAST_INK_BG_IDEAL', message: `${mode === 'oscuro' ? 'Dark' : 'Light'} theme: ink on bg is ${lead.toFixed(2)}:1; 7:1 is ideal for primary text.`, fix: 'Move ink further from bg to reach 7:1.' })
+    if (lead >= 4.5 && lead < 7) issues.push({ severity: 'warning', code: 'CONTRAST_INK_BG_IDEAL', message: `${mode === 'dark' ? 'Dark' : 'Light'} theme: ink on bg is ${lead.toFixed(2)}:1; 7:1 is ideal for primary text.`, fix: 'Move ink further from bg to reach 7:1.' })
   }
 
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)
@@ -378,7 +380,7 @@ ${cssVars(dna.light)}
   color-scheme: light;
 }
 
-[data-theme='oscuro'], [data-theme='dark'] {
+[data-theme='dark'], [data-theme='oscuro'], .dark {
 ${cssVars(dna.dark)}
   color-scheme: dark;
 }
@@ -401,7 +403,7 @@ ${block(dna.light, '  ')}
   --radius-sm: ${radiusXs(dna)}px;
 }
 
-[data-theme='oscuro'] {
+[data-theme='dark'], [data-theme='oscuro'], .dark {
 ${block(dna.dark, '  ')}
 }
 `

@@ -185,7 +185,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 
 }
 /* vendored blocks: bind variables to the active theme */
-[data-theme='oscuro'], .dark-scope {
+[data-theme='dark'], [data-theme='oscuro'], .dark-scope {
   --bencho-bg: #000000; --bencho-board: #141415; --bencho-card: #121213; --bencho-surface: #18181a; --bencho-surface-2: #202024; --bencho-surface-3: #28282d; --bencho-pane: #1c1c1f;
   --bencho-ink: #ffffff; --bencho-ink-rgb: 255, 255, 255; --bencho-ink-2: #b4b4b4; --bencho-ink-3: #9a9a9a; --bencho-ink-4: #959595; --bencho-ink-5: #6b6b6b;
   --bencho-on-ink: #000000; --bencho-on-ink-rgb: 0, 0, 0; --bencho-slab: #1c1c1f; --bencho-on-slab: #ffffff; --bencho-slab-dark: #1c1c1f; --bencho-fill-slab: #1c1c1f;
@@ -273,7 +273,7 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .card .card-lab, .card .card-open { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(15, 16, 18, 0.08); }
 .card .card-lab:hover, .card .card-open:hover { background: var(--sunken); }
 .card .card-lab[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-[data-theme='oscuro'] .card .card-lab:not([aria-pressed='true']), [data-theme='oscuro'] .card .card-open { background: var(--sunken); box-shadow: none; }
+[data-theme='dark'] .card .card-lab:not([aria-pressed='true']), [data-theme='dark'] .card .card-open, [data-theme='oscuro'] .card .card-lab:not([aria-pressed='true']), [data-theme='oscuro'] .card .card-open { background: var(--sunken); box-shadow: none; }
 @media (max-width: 720px) {
   .card-open, .card-lab, .seg-item { min-height: 34px; min-width: 34px; }
   .card-name { line-height: 28px; }
@@ -285,7 +285,7 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 
 /* WCAG AA contrast for secondary labels inside imported blocks */
 .card .stb-tab:not([aria-selected='true']), .card .stb-unit, .card .stb-axis > span, .card .tst-text > span, .card .swp-label, .card .swp-fiat { color: #5c5f66; }
-[data-theme='oscuro'] .card .stb-tab:not([aria-selected='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
+[data-theme='dark'] .card .stb-tab:not([aria-selected='true']), [data-theme='dark'] .card .stb-unit, [data-theme='dark'] .card .stb-axis > span, [data-theme='dark'] .card .tst-text > span, [data-theme='dark'] .card .swp-label, [data-theme='dark'] .card .swp-fiat, [data-theme='oscuro'] .card .stb-tab:not([aria-selected='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
 
 /* Unified transitions and tactile press feedback */
 .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease); }
@@ -306,7 +306,7 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .quickstart .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* WCAG AA contrast for idle Huddle speaker names */
-:root:not([data-theme='oscuro']) .card .hdl-name, :root:not([data-theme='oscuro']) .stage:not(.dark-scope) .hdl-name { color: #5c5f66; }
+:root:not([data-theme='oscuro']):not([data-theme='dark']) .card .hdl-name, :root:not([data-theme='oscuro']):not([data-theme='dark']) .stage:not(.dark-scope) .hdl-name { color: #5c5f66; }
 
 /* Shared editorial grid for Home and /blocks */
 .hero.hero-editorial { width: min(1400px, 100% - 28px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items: end; justify-items: start; gap: 20px 48px; padding: 44px 0 32px; text-align: left; overflow: visible; }

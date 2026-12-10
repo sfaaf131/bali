@@ -164,7 +164,7 @@ function BlockBench({ block }: { block: Block }) {
                   </button>
                 ))}
               </div>
-              {theme === 'claro' && <button type="button" className="round" aria-pressed={dark} aria-label="Test on dark background" title="Test on dark background" onClick={() => { setDark(!dark) }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
+              {theme === 'light' && <button type="button" className="round" aria-pressed={dark} aria-label="Test on dark background" title="Test on dark background" onClick={() => { setDark(!dark) }}>{dark ? <Sun size={15} /> : <Moon size={15} />}</button>}
               <button type="button" className="round" aria-label="Replay animation" title="Replay" onClick={() => { setRun((r) => r + 1) }}><RotateCcw size={15} /></button>
             </div>
           )}

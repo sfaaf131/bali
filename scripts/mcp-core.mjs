@@ -211,7 +211,7 @@ const handlers = {
     if (k !== undefined) dna.motion.stiffness = k
     if (c !== undefined) dna.motion.damping = c
     if (m !== undefined) dna.motion.mass = m
-    if ([k, c, m].some((v) => v !== undefined)) dna.motion.preset = 'personalizado'
+    if ([k, c, m].some((v) => v !== undefined)) dna.motion.preset = 'custom'
     const radius = finite(args, 'radius', { min: 0, max: 200 }), radiusSm = finite(args, 'radiusSm', { min: 0, max: 200 })
     if (radius !== undefined) dna.geometry.radius = radius
     if (radiusSm !== undefined) dna.geometry.radiusSm = radiusSm

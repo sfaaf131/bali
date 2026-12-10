@@ -22,7 +22,7 @@ import { DNA_PRESETS, parseDnaOverride, toAgentContext, toCssTokens, toDtcgJson,
  
 
 const fold = (s        ) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const slugify = (s        ) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'proyecto'
+const slugify = (s        ) => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project'
 const pascal = (slug        ) => slug.split('-').filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join('')
 
 const KEYWORDS                                                     = {
@@ -103,9 +103,9 @@ const nameFromPrompt = (prompt        ) => {
   return words.length ? words.map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : CONNECTORS.has(fold(w)) ? w.toLowerCase() : w)).join(' ') : 'Tacto Project'
 }
 
-const normalizeMode = (m                                        )                                 => m === 'light' ? 'claro' : m === 'dark' ? 'oscuro' : m
+const normalizeMode = (m                                        )                               => m === 'light' || m === 'claro' ? 'light' : m === 'dark' || m === 'oscuro' ? 'dark' : undefined
 
-export function compileIntentToSpec(input                                                                                                                                                                                                )            {
+export function compileIntentToSpec(input                                                                                                                                                                                                                                      )            {
   const prompt = cleanText(input.prompt ?? '').slice(0, 600)
   const archetype = input.archetype ?? inferArchetype(prompt)
   const plan = PLANS[archetype]
@@ -123,7 +123,7 @@ export function compileIntentToSpec(input                                       
 
                        
                                                       
-                                                                                                                                                                                                                                                                                                                  
+                                                                                                                                                                                                                                                                                                                                                                                              
                                                                                                                                              
                                                                           
                                                                                
@@ -133,18 +133,18 @@ const isNum = (v         )              => typeof v === 'number' && Number.isFin
 
 function patchDna(dna           , patch                                       )            {
   const skinChanged = patch.skin !== undefined && patch.skin !== dna.skin
-  const defaultMode = patch.defaultMode ?? (skinChanged ? DNA_PRESETS[patch.skin           ].defaultMode : dna.defaultMode)
-  const target = patch.mode ?? defaultMode
+  const defaultMode = normalizeMode(patch.defaultMode) ?? (skinChanged ? DNA_PRESETS[patch.skin           ].defaultMode : dna.defaultMode)
+  const target = normalizeMode(patch.mode) ?? defaultMode
   const colorPatch = { accent: patch.accent, accentText: patch.accentText, muted: patch.muted, bg: patch.bg }
   const edits = Object.fromEntries(Object.entries(colorPatch).filter(([, v]) => v !== undefined))
-  const carry = (mode                    ) => ({ ...(skinChanged ? {} : dna[mode === 'claro' ? 'light' : 'dark']), ...(target === mode ? edits : {}) })
+  const carry = (mode                  ) => ({ ...(skinChanged ? {} : dna[mode]), ...(target === mode ? edits : {}) })
   const tuned = [patch.stiffness, patch.damping, patch.mass].some(isNum)
   const radius = isNum(patch.radius) ? patch.radius : dna.geometry.radius
   return parseDnaOverride({
     base: patch.skin ?? dna.skin, name: dna.name, tagline: skinChanged ? undefined : dna.tagline, personality: skinChanged ? undefined : dna.personality, defaultMode,
-    light: carry('claro'), dark: carry('oscuro'), typography: skinChanged ? undefined : dna.typography,
+    light: carry('light'), dark: carry('dark'), typography: skinChanged ? undefined : dna.typography,
     geometry: { ...dna.geometry, radius, radiusSm: isNum(patch.radius) ? Math.max(4, Math.round(patch.radius * 0.57)) : dna.geometry.radiusSm, borderWidth: isNum(patch.borderWidth) ? patch.borderWidth : dna.geometry.borderWidth, density: patch.density ?? dna.geometry.density },
-    motion: skinChanged && !tuned ? undefined : { preset: tuned ? 'personalizado' : dna.motion.preset, stiffness: isNum(patch.stiffness) ? patch.stiffness : dna.motion.stiffness, damping: isNum(patch.damping) ? patch.damping : dna.motion.damping, mass: isNum(patch.mass) ? patch.mass : dna.motion.mass },
+    motion: skinChanged && !tuned ? undefined : { preset: tuned ? 'custom' : dna.motion.preset, stiffness: isNum(patch.stiffness) ? patch.stiffness : dna.motion.stiffness, damping: isNum(patch.damping) ? patch.damping : dna.motion.damping, mass: isNum(patch.mass) ? patch.mass : dna.motion.mass },
     audio: dna.audio, recommendedBlocks: dna.recommendedBlocks,
   })
 }
@@ -198,14 +198,14 @@ export function applySpecPatch(spec           , patch           )            {
 
 export function createDirectionVariants(prompt        , name         , archetype               ) {
   const base = { prompt, name, archetype }
-  const make = (id        , label        , skin         , mode                    , density                                       , patch                                                          ) => {
+  const make = (id        , label        , skin         , mode                  , density                                     , patch                                                          ) => {
     const spec = compileIntentToSpec({ ...base, skin, mode, density })
     return { id, label, skin, spec: patch ? applySpecPatch(spec, { op: 'set-dna', ...patch }) : spec }
   }
   return [
-    make('alabaster-precision', 'Alabaster Precision', 'tacto', 'claro', 'equilibrada', null),
-    make('technical-blueprint', 'Technical Blueprint', 'cobalto', 'claro', 'compacta', { radius: 10 }),
-    make('obsidian-console', 'Obsidian Console', 'lima', 'oscuro', 'compacta', { radius: 6, stiffness: 600, damping: 32 }),
+    make('alabaster-precision', 'Alabaster Precision', 'tacto', 'light', 'balanced', null),
+    make('technical-blueprint', 'Technical Blueprint', 'cobalto', 'light', 'compact', { radius: 10 }),
+    make('obsidian-console', 'Obsidian Console', 'lima', 'dark', 'compact', { radius: 6, stiffness: 600, damping: 32 }),
   ]
 }
 
@@ -277,7 +277,7 @@ ${body}
   )
 }
 `
-  const gap = { compacta: 12, equilibrada: 16, amplia: 24 }[spec.dna.geometry.density]
+  const gap = { compact: 12, balanced: 16, spacious: 24 }[spec.dna.geometry.density]
   const css = `${toCssTokens(spec.dna)}
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
 .tacto-app { max-width: ${spec.dna.geometry.maxWidth}px; margin: 0 auto; padding: ${gap * 2}px ${gap}px; display: grid; gap: ${gap * 2}px; }

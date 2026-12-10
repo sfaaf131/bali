@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
-import { IcoArrowUpRight as ArrowUpRight, IcoCheck as Check, IcoCopy as Copy } from './icons'
+import { IcoArrowUpRight as ArrowUpRight } from './icons'
 import { defaults, type Block } from '../blocks'
 import { quiet } from '../lib/sound'
+import { CopyButton } from './bits'
 import BlockPreview, { useVendoredA11yFixes } from './BlockPreview'
 
 const heavyBlocks = new Set(['folding-bill', 'particles', 'glass-bubble'])
@@ -53,23 +54,13 @@ export default function BlockCard({ block }: { block: Block }) {
   // Blocks that start collapsed to a single button open once on entry, silently and without stealing focus.
   const shown = useInView(ref, { once: true, amount: 0.6 })
   const opened = useRef(false)
-  const [copied, setCopied] = useState(false)
-  const copyTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(copyTimer.current), [])
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(`npx shadcn@latest add ${window.location.origin}/r/${block.slug}.json`) } catch { return }
-    setCopied(true)
-    clearTimeout(copyTimer.current)
-    copyTimer.current = setTimeout(() => setCopied(false), 1600)
-  }
+  const command = `npx shadcn@latest add ${window.location.origin}/r/${block.slug}.json`
   return (
     <article className="card" data-slug={block.slug} data-own={!block.dir} ref={ref}>
       <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} block={block}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
-        <button type="button" className="card-lab" aria-label={copied ? `CLI command for ${block.name} copied` : `Copy CLI command for ${block.name}`} title={copied ? 'Copied' : 'Copy CLI command'} onClick={copy}>
-          {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-        </button>
+        <CopyButton text={command} label="" className="card-lab" name={block.name} />
         <Link to={`/b/${block.slug}`} className="card-open" aria-label={`Open ${block.name}`} title="Open & customize"><ArrowUpRight size={16} /></Link>
       </div>
     </article>
