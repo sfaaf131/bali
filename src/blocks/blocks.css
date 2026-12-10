@@ -122,10 +122,12 @@
 
 /* ---------- Text ---------- */
 .tb-scramble { display: grid; gap: 10px; justify-items: center; text-align: center; }
-.tb-scramble > span { font: 500 17px var(--mono); letter-spacing: -0.01em; white-space: pre; }
+.tb-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tb-scramble > span:not(.tb-sr) { font: 500 17px var(--mono); letter-spacing: -0.01em; white-space: pre; }
 .tb-scramble i { font-style: normal; color: var(--accent); transition: color 0.25s; }
 .tb-scramble i[data-done='true'] { color: var(--ink); }
-.tb-scramble small { font: 400 11px var(--mono); color: var(--muted); }
+.tb-scramble .tb-link { font: 400 11px var(--mono); color: var(--muted); text-decoration: none; }
+.tb-scramble .tb-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tb-think { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14.5px; overflow: hidden; }
 .tb-think-ico { display: inline-flex; color: var(--accent); }
 .tb-think-text { display: inline-block; background: linear-gradient(90deg, var(--muted) 35%, var(--ink) 50%, var(--muted) 65%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: tb-shimmer 1.6s linear infinite; white-space: nowrap; }

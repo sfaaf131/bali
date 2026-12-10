@@ -22,9 +22,10 @@ function ScrambleLine({ target, speed, trail, onNext }: Required<Props> & { targ
     return '\u00a0'
   })
   return (
-    <button type="button" className="tb-scramble" aria-label={`${target} Click for the next line`} onClick={onNext}>
-      <span aria-hidden>{text.map((ch, i) => <i key={i} data-done={i < n - trail}>{ch}</i>)}</span>{' '}
-      <small>Click for the next line</small>
-    </button>
+    <div className="tb-scramble">
+      <span className="tb-sr" aria-live="polite">{target}</span>
+      <span aria-hidden>{text.map((ch, i) => <i key={i} data-done={i < n - trail}>{ch}</i>)}</span>
+      <button type="button" className="tb-link" onClick={onNext}>Click for the next line</button>
+    </div>
   )
 }
