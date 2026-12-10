@@ -5,8 +5,7 @@
   "title": "Line with cursor",
   "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
   "dependencies": [
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

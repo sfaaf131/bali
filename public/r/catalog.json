@@ -17,8 +17,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -56,8 +55,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -94,8 +92,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/stream-text",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -140,8 +137,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/agent-steps",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -176,8 +172,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -222,8 +217,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/hold-button",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -259,8 +253,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -293,8 +286,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -329,8 +321,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-tabs.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-tabs",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -365,8 +356,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sort-list",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -402,8 +392,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/scramble-text.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/scramble-text",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -446,8 +435,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/shimmer-text",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -489,8 +477,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/magnetic-button",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -533,8 +520,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/marquee.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/marquee",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -576,8 +562,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -620,8 +605,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/line-chart.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/line-chart",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -662,8 +646,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/kpi-card",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -706,8 +689,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/data-table",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -741,8 +723,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -779,8 +760,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/file-tree",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -817,8 +797,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -862,8 +841,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/sources.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sources",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -899,8 +877,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/suggestions",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -936,8 +913,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tags-input",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -973,8 +949,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dropzone",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1009,8 +984,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/knob.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/knob",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1053,8 +1027,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/accordion",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1090,8 +1063,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/activity-pill",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1128,8 +1100,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/progress-button",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1174,8 +1145,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/copy-field",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1210,8 +1180,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/confetti",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1253,8 +1222,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/alert-banner",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1292,8 +1260,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tooltip",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1335,8 +1302,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/empty-state",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1380,8 +1346,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/typing-dots.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/typing-dots",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1425,8 +1390,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1471,8 +1435,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/reasoning",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1509,8 +1472,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/code-block",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1546,8 +1508,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/model-picker",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1583,8 +1544,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/feedback-bar",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1622,8 +1582,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/response-pager",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1658,8 +1617,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dialog",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1705,8 +1663,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/drawer",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1742,8 +1699,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dropdown-menu",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1780,8 +1736,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/pagination",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1815,8 +1770,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sidebar",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1861,8 +1815,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/range-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/range-slider",
       "dependencies": [
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1906,8 +1859,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/date-picker",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1943,8 +1895,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/combobox",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -1979,8 +1930,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/password-field",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -2014,8 +1964,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/timeline",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -2050,8 +1999,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -2086,8 +2034,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-stats",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -2122,8 +2069,7 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-logos",
       "dependencies": [
         "lucide-react@1.88.0",
-        "motion@15.0.1",
-        "react-dom@19.3.1"
+        "motion@15.0.1"
       ],
       "controls": [
         {
@@ -2148,7 +2094,7 @@
       "name": "Context meter",
       "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2156,27 +2102,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/context-meter",
       "dependencies": [
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For a compact, glanceable model-context or resource-composition meter in an agent interface.",
+      "avoid": "For precise analytics, billing meters, or any case where every segment must be read and compared exactly.",
+      "motion": "Segments and dots reorganize smoothly as the context compacts, and hovering highlights one type.",
+      "a11y": "Compact is a real button and the summary uses aria-live; segment detail is primarily visual, so expose exact values elsewhere when they matter.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "generate",
       "name": "Generate image",
       "description": "Press Generate and an image resolves under the glass, big shapes first.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/generate.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/generate",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For demonstrating progressive AI image generation or a staged loading result.",
+      "avoid": "As a real image generator, accurate job progress indicator, or replacement for an image alternative text workflow.",
+      "motion": "The image resolves progressively from large blurred shapes into detail while the percentage advances.",
+      "a11y": "Generation starts from a keyboard-focusable button and progress is exposed as a status text; the visual result itself remains decorative.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "voice-note",
       "name": "Voice note",
       "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2184,27 +2140,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-note",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For prototyping the feel of recording and reviewing short voice notes without microphone access.",
+      "avoid": "For production audio capture, transcription, accessibility-critical recording, or any flow that needs a non-gesture input method.",
+      "motion": "The pill expands into a waveform, then folds into playback with a playhead that lights the recorded bars.",
+      "a11y": "Recording supports hold-to-record with keyboard keys, and playback/discard are real buttons; waveform scrubbing is primarily pointer-driven.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "step-player",
       "name": "Step player",
       "description": "Press play and each step fills like a bar before moving to the next point.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/step-player.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/step-player",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For guided walkthroughs, pipeline progress, or agent steps that benefit from automatic playback.",
+      "avoid": "For multi-step forms where users must freely navigate backwards and edit earlier steps.",
+      "motion": "Each step fills like a progress bar before attention advances to the next point.",
+      "a11y": "Playback controls are buttons with visible focus and adequate target size; use the text content as the primary information.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "action-node",
       "name": "Action node",
       "description": "A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2212,14 +2178,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/action-node",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For compact automation or workflow nodes whose secondary controls can stay tucked away.",
+      "avoid": "For dense node editors, persistent toolbars, or actions users must see before interacting.",
+      "motion": "Hidden actions fan out of the node corner under hover or keyboard focus.",
+      "a11y": "Keyboard focus opens the same fan as hover and every action is a reachable button.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "one-time-code",
       "name": "One-time code",
       "description": "Six boxes that act as one field: paste, autofill and delete just work.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2227,14 +2198,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/one-time-code",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For short verification codes where segmented visual feedback improves confidence.",
+      "avoid": "For passwords, long secrets, or inputs that need per-cell browser semantics.",
+      "motion": "Cells respond as a single field while digits, paste, autofill, and deletion update the visual boxes.",
+      "a11y": "The visually drawn boxes are backed by one focusable input, preserving typing, paste, and browser autofill behavior.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "label-input",
       "name": "Label input",
       "description": "A field whose label floats up to the top border when focused.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2242,14 +2218,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/label-input",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For compact forms that need a polished floating-label treatment.",
+      "avoid": "For complex validation-heavy forms where helper text and error placement are more important than the effect.",
+      "motion": "The label floats from inside the field onto the border when the field is focused or filled.",
+      "a11y": "The floating label remains associated with the input instead of relying on placeholder-only labeling.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "slide-confirm",
       "name": "Slide to confirm",
       "description": "Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2258,14 +2239,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For irreversible or high-friction confirmations where a deliberate gesture reduces accidental activation.",
+      "avoid": "For ordinary submits, frequent confirmations, or interfaces where the added friction would be annoying.",
+      "motion": "The handle stretches and completes its travel once it passes the confirmation threshold.",
+      "a11y": "Enter, Space, End, and ArrowRight provide a keyboard confirmation path; Home and ArrowLeft reset it.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "liq-toggle",
       "name": "Liquid toggle",
       "description": "A toggle whose droplet stretches as it crosses the track.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2273,27 +2259,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/liq-toggle",
       "dependencies": [
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For a small number of high-visibility binary settings.",
+      "avoid": "For dense settings forms, tri-state choices, or switches whose state is not immediately applied.",
+      "motion": "The thumb stretches like a droplet while crossing the track.",
+      "a11y": "It is a native-focusable button with switch semantics and keyboard toggle behavior.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "wake-slider",
       "name": "Wake slider",
       "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/wake-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/wake-slider",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For expressive continuous controls such as intensity, volume, or speed.",
+      "avoid": "For exact numeric entry, dense forms, or settings where the animated wake distracts from precision.",
+      "motion": "Thin bars jump in a trailing wake as the value moves quickly.",
+      "a11y": "It exposes slider semantics with arrows, PageUp/PageDown, Home, and End.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "rolling-counter",
       "name": "Rolling counter",
       "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2301,27 +2297,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/rolling-counter",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For small integer quantities where tactile feedback makes adjustment delightful.",
+      "avoid": "For large ranges, decimal entry, or productivity forms where direct typing is faster.",
+      "motion": "Digits roll like an odometer, with acceleration when controls are held or the value is flung.",
+      "a11y": "Minus and plus are buttons and the value itself is a spinbutton with keyboard adjustment.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "time-scrubber",
       "name": "Time ruler",
       "description": "Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/time-scrubber.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/time-scrubber",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For scrubbing a compact timeline or choosing a time within a bounded range.",
+      "avoid": "For full calendar scheduling, timezone-aware entry, or precise timestamp editing.",
+      "motion": "The ruler glides under the pointer and settles physically at the selected time.",
+      "a11y": "It exposes slider semantics with arrows, PageUp/PageDown, Home, and End.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "magnet-select",
       "name": "Magnetic select",
       "description": "Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2329,14 +2335,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/magnet-select",
       "dependencies": [
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For choosing among two to five visible options with strong tactile feedback.",
+      "avoid": "For long option lists or data-dependent choices that need search or typeahead.",
+      "motion": "The selected option grows magnetically while the neighboring choices yield space.",
+      "a11y": "It is a radiogroup with roving tabindex and arrow, Home, and End navigation.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "picker",
       "name": "Assign people",
       "description": "Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2345,14 +2356,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For assigning a small set of people or entities in a compact collaborative control.",
+      "avoid": "For large directories, permissions management, or selections needing search and bulk operations.",
+      "motion": "Selected faces stack into the trigger pill while the listbox opens from it.",
+      "a11y": "The trigger opens a labeled listbox with arrow navigation, Home/End, Escape, and focus restoration.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "checklist",
       "name": "Checklist",
       "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2360,14 +2376,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/checklist",
       "dependencies": [
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For small, satisfying task lists and completion flows.",
+      "avoid": "For deeply nested projects, bulk editing, or task systems requiring rich metadata.",
+      "motion": "The checkbox fills, the tick draws itself, and the task text strikes through.",
+      "a11y": "Tasks are exposed as keyboard-operable controls; motion is feedback rather than the only state indicator.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "signature",
       "name": "Signature",
       "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2375,27 +2396,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/signature",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For playful signing prototypes or non-critical handwritten input demonstrations.",
+      "avoid": "For legally binding signatures, accessibility-critical forms, or identity verification without a robust alternative.",
+      "motion": "Ink thickness responds to drawing speed and Clear rewinds the strokes visibly.",
+      "a11y": "Drawing is inherently pointer-first and has no typed-name alternative; Clear is keyboard-accessible.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "aspect",
       "name": "Aspect ratio",
       "description": "Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/aspect.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/aspect",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For media cropping or preview tools with a small fixed set of aspect ratios.",
+      "avoid": "For arbitrary numeric crop dimensions or professional image-editing controls.",
+      "motion": "The crop changes ratio while preserving visual area, making the transition feel continuous.",
+      "a11y": "Ratio choices form a radiogroup with roving tabindex and arrow-key navigation.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "like",
       "name": "Like",
       "description": "Press the heart and it bursts while the counter ticks up a digit.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2404,14 +2435,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For lightweight appreciation or reaction feedback.",
+      "avoid": "For ratings, audit-sensitive votes, or social counts requiring strong consistency guarantees.",
+      "motion": "The heart bursts and the counter rolls upward when pressed.",
+      "a11y": "It is a real button with a clear label; the count remains readable text.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "emoji-reactions",
       "name": "Emoji reactions",
       "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2420,14 +2456,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For compact chat or annotation reactions with a small fixed emoji set.",
+      "avoid": "For large emoji pickers, threaded discussions, or reactions requiring rich labels and moderation.",
+      "motion": "The message compresses into an emoji menu and the chosen reaction flies into its counted chip.",
+      "a11y": "The reaction menu supports arrow navigation, Home/End, Escape, and focus restoration after selection.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "toast-stack",
       "name": "Toast stack",
       "description": "Three toasts stacked at the edge; hover them and they fan out into a list.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2436,27 +2477,37 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For a small number of transient notifications in a compact surface.",
+      "avoid": "For critical alerts, long notification centers, or messages that must remain persistently visible.",
+      "motion": "Collapsed notifications fan into a readable stack under hover.",
+      "a11y": "The region is labeled and actions are buttons, but hidden stacked actions are intentionally removed from tab order until exposed.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "pull",
       "name": "Pull to refresh",
       "description": "Pull the card down and it stretches; release past the line to refresh.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/pull.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/pull",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For touch-first feeds, portfolios, or dashboards where pull-to-refresh is a familiar gesture.",
+      "avoid": "As the only refresh mechanism in dense desktop productivity interfaces.",
+      "motion": "The card stretches with the pull and releases into a refresh when the threshold is crossed.",
+      "a11y": "Enter provides a keyboard refresh path, while the elastic pull itself remains pointer-first.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "huddle",
       "name": "Voice room",
       "description": "A voice room with two people. Join and your orb enters while the others make space.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2466,14 +2517,19 @@
         "@outpacelabs/avatars@0.6.0",
         "@phosphor-icons/react@2.1.10",
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For lightweight voice-room or presence prototypes.",
+      "avoid": "For real audio conferencing, participant management, or accessibility-critical live communication.",
+      "motion": "Participant orbs make space and settle physically when someone joins or leaves.",
+      "a11y": "Join and leave actions are real buttons; decorative presence motion is not required to understand the state.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses @outpacelabs/avatars@0.6.0 and @phosphor-icons/react@2.1.10 and framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "dock",
       "name": "Magnifying dock",
       "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2481,27 +2537,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dock",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For a small launcher of memorable apps or actions.",
+      "avoid": "For primary navigation with many destinations or interfaces where stable hit target geometry matters most.",
+      "motion": "Icons magnify toward the pointer with the nearest item growing most.",
+      "a11y": "Each item remains a labeled button; magnification is visual enhancement rather than the only affordance.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "seek",
       "name": "Expanding search",
       "description": "Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/seek.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/seek",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For secondary search in compact toolbars and navigation surfaces.",
+      "avoid": "For primary search experiences where the input should always be visible.",
+      "motion": "The search icon expands directly into the field as one continuous object.",
+      "a11y": "The expanding input is labeled, Escape closes it, and focus returns to the trigger.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "liq-create",
       "name": "Create menu",
       "description": "Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2510,14 +2576,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For a compact creation affordance with two or three equally important actions.",
+      "avoid": "For large menus, nested navigation, or actions users need to scan permanently.",
+      "motion": "The trigger stretches into a small create menu with liquid motion.",
+      "a11y": "Hidden actions stay out of tab order until open, the trigger is keyboard-operable, Escape closes the menu, and focus returns to the trigger.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "sound",
       "name": "Now playing",
       "description": "A playback bar that opens into a full player and folds back down.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2525,27 +2596,37 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sound",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For compact media playback or audio-state prototypes.",
+      "avoid": "For full media editing, playlists, or real audio products that need complete transport and volume semantics.",
+      "motion": "The compact playback bar unfolds into a full player and folds back into its resting shape.",
+      "a11y": "Transport, like, and expansion controls are labeled buttons; collapsed-only controls leave tab order.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "carousel",
       "name": "Carousel",
       "description": "Cards on a turntable that float, tilt under the cursor and spin when swiped.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/carousel.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/carousel",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For a small set of featured visual cards where exploration matters more than throughput.",
+      "avoid": "For critical ordered content, long lists, or data users must compare without rotation.",
+      "motion": "Cards float on a turntable, tilt beneath the cursor, and spin with swipe or keyboard input.",
+      "a11y": "The carousel group is keyboard-focusable and supports directional keyboard rotation; cards remain visual content.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "stacked-bars",
       "name": "Stacked bars",
       "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2553,14 +2634,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/stacked-bars",
       "dependencies": [
         "framer-motion@15.0.1"
-      ]
+      ],
+      "use": "For compact exploratory traffic or activity visualization.",
+      "avoid": "For precise analytical charts, screen-reader-first data tables, or exact comparison-heavy reporting.",
+      "motion": "Bars respond to sweeping while the pinned day and detail panel update physically.",
+      "a11y": "The Day/Week control is a keyboard-accessible radiogroup; exact bar values should also be exposed textually when they matter.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1; keep the MIT notices."
     },
     {
       "slug": "asset-swap",
       "name": "Asset swap",
       "description": "Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2569,14 +2655,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For compact conversion or asset-selection prototypes.",
+      "avoid": "For real financial exchange, live rates, or trading workflows that need validation and safeguards.",
+      "motion": "The arrow spins the conversion direction and the selected asset swaps with physical feedback.",
+      "a11y": "The picker dialog receives focus when opened and returns focus to the invoking coin when closed.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "todo-tower",
       "name": "Task tower",
       "description": "A task list stacked like bricks; remove one and the rest fall.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2584,14 +2675,19 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/todo-tower",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For a small playful task list where physical motion reinforces progress.",
+      "avoid": "For large project management, dense nested tasks, or workflows requiring robust keyboard reordering.",
+      "motion": "Tasks fall like stacked bricks when lower items are removed or completed.",
+      "a11y": "Completion controls are labeled buttons; complex drag behavior is supplemental rather than required for completion.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "palette",
       "name": "Palette",
       "description": "A set of colors that work together; press for a fresh palette.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2599,131 +2695,181 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/palette",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For color inspiration, generative palettes, or visual exploration tools.",
+      "avoid": "For design-token governance or production theming without contrast validation.",
+      "motion": "A new palette arrives as a coordinated set rather than independent color changes.",
+      "a11y": "Palette generation is a labeled keyboard-accessible button; colors should not be the only carrier of meaning.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "heat-word",
       "name": "Heat word",
       "description": "Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.",
       "category": "Backgrounds",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/heat-word.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/heat-word",
-      "dependencies": []
+      "dependencies": [],
+      "use": "As a decorative interactive title or ambient background moment.",
+      "avoid": "For essential navigation, data communication, or content that must be understood from motion.",
+      "motion": "Dots melt into a heatmap under the cursor and morph into the next shape when activated.",
+      "a11y": "The block exposes button behavior and can be activated with Enter or Space, though detailed motion remains visual.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "particles",
       "name": "Particles",
       "description": "Dots flee the cursor and spring back home; press for a shockwave.",
       "category": "Backgrounds",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/particles.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/particles",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For playful hero backgrounds and brand moments.",
+      "avoid": "For functional dashboards, low-power contexts, or users who need a static interface.",
+      "motion": "Particles flee the pointer, spring home, and emit a shockwave when pressed.",
+      "a11y": "It is exposed as a decorative image-like interaction; do not place essential meaning or controls inside it.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "ascii-wake",
       "name": "ASCII wake",
       "description": "A cube drawn in ink dots: the cursor drags a wake of characters across it.",
       "category": "Backgrounds",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/ascii-wake.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/ascii-wake",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For technical-brand backgrounds and experimental hero sections.",
+      "avoid": "For conveying content, controls, or state that users must perceive.",
+      "motion": "A dot-rendered cube drags a wake of ASCII-like characters behind the pointer.",
+      "a11y": "It is exposed as a decorative image with a concise label; the wake is not essential information.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "card-swap",
       "name": "Card swap",
       "description": "A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/card-swap.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/card-swap",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For browsing a very small set of visual cards with a tactile stack metaphor.",
+      "avoid": "For large carousels, critical comparisons, or content requiring direct access to every card.",
+      "motion": "The front card dives through depth to the back while the next card rises forward.",
+      "a11y": "The front card is keyboard-focusable and Enter, Space, or arrow keys advance the stack.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "image-compare",
       "name": "Image compare",
       "description": "Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/image-compare.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/image-compare",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For before/after visual comparisons with two related images.",
+      "avoid": "For image diff analysis requiring exact measurements or more than two states.",
+      "motion": "The comparison line follows dragging smoothly across the two images.",
+      "a11y": "It exposes slider semantics with horizontal and vertical arrows, PageUp/PageDown, Home, and End.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "image-accordion",
       "name": "Image accordion",
       "description": "Point at an image and it opens while its neighbors give way.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/image-accordion.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/image-accordion",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For visual editorial galleries or atmospheric feature strips.",
+      "avoid": "For essential navigation, image comparison, or content that keyboard and touch users must open reliably.",
+      "motion": "The hovered image expands while neighboring panels yield space.",
+      "a11y": "Expansion is pointer-driven and decorative; provide the same images or content in a static alternative when they matter.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "tilt",
       "name": "Tilt card",
       "description": "A card that sinks under the cursor instead of lifting.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tilt.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tilt",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For premium cards and hero surfaces that benefit from tactile depth.",
+      "avoid": "Around dense controls, long-form reading, or contexts where motion should remain minimal.",
+      "motion": "The card sinks and tilts beneath the pointer rather than lifting conventionally.",
+      "a11y": "The effect is decorative and does not alter semantic content; keep underlying content accessible without it.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "glass-bubble",
       "name": "Glass bubble",
       "description": "Drag a glass ball over an image and watch it bend.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/glass-bubble.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/glass-bubble",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For showcase imagery, visual demos, and tactile brand moments.",
+      "avoid": "For functional cropping, inspection tools, or interactions whose result users must reproduce without a pointer.",
+      "motion": "A draggable glass sphere refracts and bends the image beneath it.",
+      "a11y": "It is exposed as a decorative draggable visual; dragging has no keyboard equivalent because no functional state changes.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "eye-tracker",
       "name": "Following eyes",
       "description": "Two eyes on a soft cube that track the cursor across the block.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/eye-tracker.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/eye-tracker",
-      "dependencies": []
+      "dependencies": [],
+      "use": "For playful empty states, mascots, and visual personality.",
+      "avoid": "Where motion tracking would distract from reading or imply surveillance in a serious workflow.",
+      "motion": "Two eyes track the cursor across the surface with a soft physical lag.",
+      "a11y": "It is decorative image-like content with an accessible label and no required interaction.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it needs no extra dependencies; keep the MIT notices."
     },
     {
       "slug": "drag-ball",
       "name": "Draggable ball",
       "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2732,14 +2878,19 @@
       "dependencies": [
         "framer-motion@15.0.1",
         "liquid-gooey@0.2.2"
-      ]
+      ],
+      "use": "For physics demonstrations, playful loading spaces, or tactile brand moments.",
+      "avoid": "For controls, gestures with consequences, or interfaces needing keyboard-equivalent manipulation.",
+      "motion": "The ball swells under the cursor and squashes while held.",
+      "a11y": "The toy is pointer-first and decorative; it should never carry essential functionality.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses framer-motion@15.0.1 and liquid-gooey@0.2.2; keep the MIT notices."
     },
     {
       "slug": "slingshot",
       "name": "Slingshot",
       "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
@@ -2747,27 +2898,39 @@
       "pageUrl": "https://bali-six-ebon.vercel.app/b/slingshot",
       "dependencies": [
         "lucide-react@1.88.0"
-      ]
+      ],
+      "use": "For a memorable physics toy or playful illustration.",
+      "avoid": "For launch/confirm actions, destructive gestures, or functional input.",
+      "motion": "The elastic band stretches, releases the ball, and lets it bounce back into place.",
+      "a11y": "The interaction is pointer-first and decorative; do not use it as the only path to an action.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses lucide-react@1.88.0; keep the MIT notices."
     },
     {
       "slug": "folding-bill",
       "name": "Folding bill",
       "description": "A bill you can grab, drag and fold.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/folding-bill.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/folding-bill",
-      "dependencies": []
+      "dependencies": [
+        "three@0.187.0"
+      ],
+      "use": "For high-impact 3D showcases and experimental visual demonstrations.",
+      "avoid": "For payment forms, financial data, low-power devices, or accessibility-critical flows.",
+      "motion": "A three-dimensional bill folds and deforms as it is grabbed and dragged.",
+      "a11y": "The WebGL interaction is pointer-first and visual; provide any payment or currency information separately.",
+      "ai": "Copy it as-is: it is self-contained and preserves the original interaction. Besides React, it uses three@0.187.0; keep the MIT notices."
     },
     {
       "slug": "unlock-face-id",
       "name": "Face ID unlock",
       "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
       "category": "Feedback",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2787,7 +2950,7 @@
       "name": "Card wallet",
       "description": "Three stacked cards; pick one and it springs to the front.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2807,7 +2970,7 @@
       "name": "Holographic card",
       "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2827,7 +2990,7 @@
       "name": "Fluid AI orb",
       "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2847,7 +3010,7 @@
       "name": "Contextual comment",
       "description": "An avatar pin that expands into a thread where you can write a reply.",
       "category": "Agents",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2867,7 +3030,7 @@
       "name": "Animated pricing",
       "description": "Monthly and yearly switch with digits that roll vertically.",
       "category": "Data",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2887,7 +3050,7 @@
       "name": "Elastic toolbar",
       "description": "A floating bar that springs open into a search field and folds back.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "Motion Primitives",
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
       "flagship": false,
@@ -2907,7 +3070,7 @@
       "name": "Expandable cards",
       "description": "Four photo strips; the chosen one springs wider and shows its caption.",
       "category": "Navigation",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2927,7 +3090,7 @@
       "name": "Optical lens",
       "description": "A circular lens follows the pointer and magnifies the photo 2.2 times.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Magic UI",
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
       "flagship": false,
@@ -2945,7 +3108,7 @@
       "name": "Slide to power off",
       "description": "A track with a knob you drag with resistance until power off confirms.",
       "category": "Inputs",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -2965,7 +3128,7 @@
       "name": "Scratch to reveal",
       "description": "A metallic layer you scratch with the pointer to reveal a badge.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Magic UI",
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
       "flagship": false,
@@ -2983,7 +3146,7 @@
       "name": "Orbiting border beam",
       "description": "A status card with a beam of light traveling its border; press to change speed.",
       "category": "Effects",
-      "origin": "Tacto",
+      "origin": "Magic UI / Motion Primitives",
       "license": "MIT",
       "author": "Magic UI & ibelick (adapted by Tacto)",
       "flagship": false,
@@ -3001,7 +3164,7 @@
       "name": "3D invites",
       "description": "Three fanned invites; pressing the front one springs it to the back.",
       "category": "Backgrounds",
-      "origin": "Tacto",
+      "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
@@ -3021,7 +3184,7 @@
       "name": "Text morph",
       "description": "One phrase morphs into another: each letter springs to its new place.",
       "category": "Text",
-      "origin": "Tacto",
+      "origin": "Motion Primitives",
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
       "flagship": false,

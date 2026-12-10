@@ -6,8 +6,7 @@
   "description": "A pill that morphs between idle, working and done.",
   "dependencies": [
     "lucide-react@1.88.0",
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

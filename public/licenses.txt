@@ -33,7 +33,7 @@ Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Fl
 MIT License
 Copyright (c) 2024 Eduardo Calvo
 
-Toolbar Dynamic and Text Morph:
+Toolbar Dynamic, Text Morph, and Border Beam:
 
 MIT License
 Copyright (c) 2024 ibelick

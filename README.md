@@ -13,7 +13,7 @@ Open-source interactive React blocks and a unified spring motion system, built f
 
 ## Quick start
 
-Install any block as editable source code in your React project:
+Install any block as editable source code in your React project. React and React DOM remain peer-provided by your application; only additional runtime packages are installed by the registry.
 
 ```bash
 npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json

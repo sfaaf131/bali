@@ -3183,6 +3183,10 @@ The context window as a stacked bar or a field of dots. Point at a type to highl
 - Registry bundle with styles & assets: [context-meter.json](https://bali-six-ebon.vercel.app/r/context-meter.json)
 - Usage: `import { ContextMeter } from '@/components/tacto/context-meter/ContextMeter'`
 - Dependencies besides React: framer-motion@15.0.1
+- When to use: For a compact, glanceable model-context or resource-composition meter in an agent interface.
+- When not to use: For precise analytics, billing meters, or any case where every segment must be read and compared exactly.
+- Motion: Segments and dots reorganize smoothly as the context compacts, and hovering highlights one type.
+- Accessibility: Compact is a real button and the summary uses aria-live; segment detail is primarily visual, so expose exact values elsewhere when they matter.
 
 ```tsx
 "use client";
@@ -3464,6 +3468,10 @@ Press Generate and an image resolves under the glass, big shapes first.
 - Registry bundle with styles & assets: [generate.json](https://bali-six-ebon.vercel.app/r/generate.json)
 - Usage: `import { Generate } from '@/components/tacto/generate/Generate'`
 - Dependencies besides React: none
+- When to use: For demonstrating progressive AI image generation or a staged loading result.
+- When not to use: As a real image generator, accurate job progress indicator, or replacement for an image alternative text workflow.
+- Motion: The image resolves progressively from large blurred shapes into detail while the percentage advances.
+- Accessibility: Generation starts from a keyboard-focusable button and progress is exposed as a status text; the visual result itself remains decorative.
 
 ```tsx
 "use client";
@@ -3744,6 +3752,10 @@ Hold to record a waveform, swipe left to discard it and release to play it back.
 - Registry bundle with styles & assets: [voice-note.json](https://bali-six-ebon.vercel.app/r/voice-note.json)
 - Usage: `import { VoiceNote } from '@/components/tacto/voice-note/VoiceNote'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For prototyping the feel of recording and reviewing short voice notes without microphone access.
+- When not to use: For production audio capture, transcription, accessibility-critical recording, or any flow that needs a non-gesture input method.
+- Motion: The pill expands into a waveform, then folds into playback with a playhead that lights the recorded bars.
+- Accessibility: Recording supports hold-to-record with keyboard keys, and playback/discard are real buttons; waveform scrubbing is primarily pointer-driven.
 
 ```tsx
 "use client";
@@ -4170,6 +4182,10 @@ Press play and each step fills like a bar before moving to the next point.
 - Registry bundle with styles & assets: [step-player.json](https://bali-six-ebon.vercel.app/r/step-player.json)
 - Usage: `import { StepPlayer } from '@/components/tacto/step-player/StepPlayer'`
 - Dependencies besides React: none
+- When to use: For guided walkthroughs, pipeline progress, or agent steps that benefit from automatic playback.
+- When not to use: For multi-step forms where users must freely navigate backwards and edit earlier steps.
+- Motion: Each step fills like a progress bar before attention advances to the next point.
+- Accessibility: Playback controls are buttons with visible focus and adequate target size; use the text content as the primary information.
 
 ```tsx
 "use client";
@@ -4716,6 +4732,10 @@ A single automation step as a card with its controls tucked into the corner. Hov
 - Registry bundle with styles & assets: [action-node.json](https://bali-six-ebon.vercel.app/r/action-node.json)
 - Usage: `import { ActionNode } from '@/components/tacto/action-node/ActionNode'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For compact automation or workflow nodes whose secondary controls can stay tucked away.
+- When not to use: For dense node editors, persistent toolbars, or actions users must see before interacting.
+- Motion: Hidden actions fan out of the node corner under hover or keyboard focus.
+- Accessibility: Keyboard focus opens the same fan as hover and every action is a reachable button.
 
 ```tsx
 "use client";
@@ -5536,6 +5556,10 @@ Six boxes that act as one field: paste, autofill and delete just work.
 - Registry bundle with styles & assets: [one-time-code.json](https://bali-six-ebon.vercel.app/r/one-time-code.json)
 - Usage: `import { Otp } from '@/components/tacto/one-time-code/Otp'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For short verification codes where segmented visual feedback improves confidence.
+- When not to use: For passwords, long secrets, or inputs that need per-cell browser semantics.
+- Motion: Cells respond as a single field while digits, paste, autofill, and deletion update the visual boxes.
+- Accessibility: The visually drawn boxes are backed by one focusable input, preserving typing, paste, and browser autofill behavior.
 
 ```tsx
 "use client";
@@ -5982,6 +6006,10 @@ A field whose label floats up to the top border when focused.
 - Registry bundle with styles & assets: [label-input.json](https://bali-six-ebon.vercel.app/r/label-input.json)
 - Usage: `import { LabelInput } from '@/components/tacto/label-input/LabelInput'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For compact forms that need a polished floating-label treatment.
+- When not to use: For complex validation-heavy forms where helper text and error placement are more important than the effect.
+- Motion: The label floats from inside the field onto the border when the field is focused or filled.
+- Accessibility: The floating label remains associated with the input instead of relying on placeholder-only labeling.
 
 ```tsx
 "use client";
@@ -6179,6 +6207,10 @@ Push the handle; past the mark it finishes the travel on its own. Enter, End or 
 - Registry bundle with styles & assets: [slide-confirm.json](https://bali-six-ebon.vercel.app/r/slide-confirm.json)
 - Usage: `import { SlideConfirm } from '@/components/tacto/slide-confirm/SlideConfirm'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For irreversible or high-friction confirmations where a deliberate gesture reduces accidental activation.
+- When not to use: For ordinary submits, frequent confirmations, or interfaces where the added friction would be annoying.
+- Motion: The handle stretches and completes its travel once it passes the confirmation threshold.
+- Accessibility: Enter, Space, End, and ArrowRight provide a keyboard confirmation path; Home and ArrowLeft reset it.
 
 ```tsx
 "use client";
@@ -6686,6 +6718,10 @@ A toggle whose droplet stretches as it crosses the track.
 - Registry bundle with styles & assets: [liq-toggle.json](https://bali-six-ebon.vercel.app/r/liq-toggle.json)
 - Usage: `import { Toggle } from '@/components/tacto/liq-toggle/Toggle'`
 - Dependencies besides React: framer-motion@15.0.1
+- When to use: For a small number of high-visibility binary settings.
+- When not to use: For dense settings forms, tri-state choices, or switches whose state is not immediately applied.
+- Motion: The thumb stretches like a droplet while crossing the track.
+- Accessibility: It is a native-focusable button with switch semantics and keyboard toggle behavior.
 
 ```tsx
 "use client";
@@ -7042,6 +7078,10 @@ A range made of thin bars, no handle; drag fast and the bars jump in a wake behi
 - Registry bundle with styles & assets: [wake-slider.json](https://bali-six-ebon.vercel.app/r/wake-slider.json)
 - Usage: `import { WakeSlider } from '@/components/tacto/wake-slider/WakeSlider'`
 - Dependencies besides React: none
+- When to use: For expressive continuous controls such as intensity, volume, or speed.
+- When not to use: For exact numeric entry, dense forms, or settings where the animated wake distracts from precision.
+- Motion: Thin bars jump in a trailing wake as the value moves quickly.
+- Accessibility: It exposes slider semantics with arrows, PageUp/PageDown, Home, and End.
 
 ```tsx
 "use client";
@@ -7233,6 +7273,10 @@ A number between minus and plus whose digits roll like an odometer: tap, hold to
 - Registry bundle with styles & assets: [rolling-counter.json](https://bali-six-ebon.vercel.app/r/rolling-counter.json)
 - Usage: `import { Counter } from '@/components/tacto/rolling-counter/Counter'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For small integer quantities where tactile feedback makes adjustment delightful.
+- When not to use: For large ranges, decimal entry, or productivity forms where direct typing is faster.
+- Motion: Digits roll like an odometer, with acceleration when controls are held or the value is flung.
+- Accessibility: Minus and plus are buttons and the value itself is a spinbutton with keyboard adjustment.
 
 ```tsx
 "use client";
@@ -7603,6 +7647,10 @@ Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.
 - Registry bundle with styles & assets: [time-scrubber.json](https://bali-six-ebon.vercel.app/r/time-scrubber.json)
 - Usage: `import { Scrub } from '@/components/tacto/time-scrubber/Scrub'`
 - Dependencies besides React: none
+- When to use: For scrubbing a compact timeline or choosing a time within a bounded range.
+- When not to use: For full calendar scheduling, timezone-aware entry, or precise timestamp editing.
+- Motion: The ruler glides under the pointer and settles physically at the selected time.
+- Accessibility: It exposes slider semantics with arrows, PageUp/PageDown, Home, and End.
 
 ```tsx
 "use client";
@@ -7937,6 +7985,10 @@ Pick an option and it grows while pushing the others aside. The radio group supp
 - Registry bundle with styles & assets: [magnet-select.json](https://bali-six-ebon.vercel.app/r/magnet-select.json)
 - Usage: `import { MagneticSelect } from '@/components/tacto/magnet-select/MagneticSelect'`
 - Dependencies besides React: framer-motion@15.0.1
+- When to use: For choosing among two to five visible options with strong tactile feedback.
+- When not to use: For long option lists or data-dependent choices that need search or typeahead.
+- Motion: The selected option grows magnetically while the neighboring choices yield space.
+- Accessibility: It is a radiogroup with roving tabindex and arrow, Home, and End navigation.
 
 ```tsx
 "use client";
@@ -8539,6 +8591,10 @@ Assign people from a list and their faces stack into the pill. The listbox suppo
 - Registry bundle with styles & assets: [picker.json](https://bali-six-ebon.vercel.app/r/picker.json)
 - Usage: `import { Picker } from '@/components/tacto/picker/Picker'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For assigning a small set of people or entities in a compact collaborative control.
+- When not to use: For large directories, permissions management, or selections needing search and bulk operations.
+- Motion: Selected faces stack into the trigger pill while the listbox opens from it.
+- Accessibility: The trigger opens a labeled listbox with arrow navigation, Home/End, Escape, and focus restoration.
 
 ```tsx
 "use client";
@@ -9043,6 +9099,10 @@ Check a task: the box fills, the tick draws itself and the text strikes through.
 - Registry bundle with styles & assets: [checklist.json](https://bali-six-ebon.vercel.app/r/checklist.json)
 - Usage: `import { Checklist } from '@/components/tacto/checklist/Checklist'`
 - Dependencies besides React: framer-motion@15.0.1
+- When to use: For small, satisfying task lists and completion flows.
+- When not to use: For deeply nested projects, bulk editing, or task systems requiring rich metadata.
+- Motion: The checkbox fills, the tick draws itself, and the task text strikes through.
+- Accessibility: Tasks are exposed as keyboard-operable controls; motion is feedback rather than the only state indicator.
 
 ```tsx
 "use client";
@@ -9857,6 +9917,10 @@ Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by st
 - Registry bundle with styles & assets: [signature.json](https://bali-six-ebon.vercel.app/r/signature.json)
 - Usage: `import { Signature } from '@/components/tacto/signature/Signature'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For playful signing prototypes or non-critical handwritten input demonstrations.
+- When not to use: For legally binding signatures, accessibility-critical forms, or identity verification without a robust alternative.
+- Motion: Ink thickness responds to drawing speed and Clear rewinds the strokes visibly.
+- Accessibility: Drawing is inherently pointer-first and has no typed-name alternative; Clear is keyboard-accessible.
 
 ```tsx
 "use client";
@@ -10175,6 +10239,10 @@ Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
 - Registry bundle with styles & assets: [aspect.json](https://bali-six-ebon.vercel.app/r/aspect.json)
 - Usage: `import { Aspect } from '@/components/tacto/aspect/Aspect'`
 - Dependencies besides React: none
+- When to use: For media cropping or preview tools with a small fixed set of aspect ratios.
+- When not to use: For arbitrary numeric crop dimensions or professional image-editing controls.
+- Motion: The crop changes ratio while preserving visual area, making the transition feel continuous.
+- Accessibility: Ratio choices form a radiogroup with roving tabindex and arrow-key navigation.
 
 ```tsx
 "use client";
@@ -10392,6 +10460,10 @@ Press the heart and it bursts while the counter ticks up a digit.
 - Registry bundle with styles & assets: [like.json](https://bali-six-ebon.vercel.app/r/like.json)
 - Usage: `import { Like } from '@/components/tacto/like/Like'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For lightweight appreciation or reaction feedback.
+- When not to use: For ratings, audit-sensitive votes, or social counts requiring strong consistency guarantees.
+- Motion: The heart bursts and the counter rolls upward when pressed.
+- Accessibility: It is a real button with a clear label; the count remains readable text.
 
 ```tsx
 "use client";
@@ -10581,6 +10653,10 @@ The message turns into a pill of emojis; pick one and it flies to its chip as th
 - Registry bundle with styles & assets: [emoji-reactions.json](https://bali-six-ebon.vercel.app/r/emoji-reactions.json)
 - Usage: `import { Reactions } from '@/components/tacto/emoji-reactions/Reactions'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For compact chat or annotation reactions with a small fixed emoji set.
+- When not to use: For large emoji pickers, threaded discussions, or reactions requiring rich labels and moderation.
+- Motion: The message compresses into an emoji menu and the chosen reaction flies into its counted chip.
+- Accessibility: The reaction menu supports arrow navigation, Home/End, Escape, and focus restoration after selection.
 
 ```tsx
 "use client";
@@ -11117,6 +11193,10 @@ Three toasts stacked at the edge; hover them and they fan out into a list.
 - Registry bundle with styles & assets: [toast-stack.json](https://bali-six-ebon.vercel.app/r/toast-stack.json)
 - Usage: `import { ToastStack } from '@/components/tacto/toast-stack/ToastStack'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For a small number of transient notifications in a compact surface.
+- When not to use: For critical alerts, long notification centers, or messages that must remain persistently visible.
+- Motion: Collapsed notifications fan into a readable stack under hover.
+- Accessibility: The region is labeled and actions are buttons, but hidden stacked actions are intentionally removed from tab order until exposed.
 
 ```tsx
 "use client";
@@ -11306,6 +11386,10 @@ Pull the card down and it stretches; release past the line to refresh.
 - Registry bundle with styles & assets: [pull.json](https://bali-six-ebon.vercel.app/r/pull.json)
 - Usage: `import { Balance } from '@/components/tacto/pull/Balance'`
 - Dependencies besides React: none
+- When to use: For touch-first feeds, portfolios, or dashboards where pull-to-refresh is a familiar gesture.
+- When not to use: As the only refresh mechanism in dense desktop productivity interfaces.
+- Motion: The card stretches with the pull and releases into a refresh when the threshold is crossed.
+- Accessibility: Enter provides a keyboard refresh path, while the elastic pull itself remains pointer-first.
 
 ```tsx
 "use client";
@@ -12375,6 +12459,10 @@ A voice room with two people. Join and your orb enters while the others make spa
 - Registry bundle with styles & assets: [huddle.json](https://bali-six-ebon.vercel.app/r/huddle.json)
 - Usage: `import { Huddle } from '@/components/tacto/huddle/Huddle'`
 - Dependencies besides React: @outpacelabs/avatars@0.6.0, @phosphor-icons/react@2.1.10, framer-motion@15.0.1
+- When to use: For lightweight voice-room or presence prototypes.
+- When not to use: For real audio conferencing, participant management, or accessibility-critical live communication.
+- Motion: Participant orbs make space and settle physically when someone joins or leaves.
+- Accessibility: Join and leave actions are real buttons; decorative presence motion is not required to understand the state.
 
 ```tsx
 "use client";
@@ -12517,6 +12605,10 @@ A dock whose icons grow toward the cursor; the nearest one grows the most.
 - Registry bundle with styles & assets: [dock.json](https://bali-six-ebon.vercel.app/r/dock.json)
 - Usage: `import { GlassDock } from '@/components/tacto/dock/GlassDock'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For a small launcher of memorable apps or actions.
+- When not to use: For primary navigation with many destinations or interfaces where stable hit target geometry matters most.
+- Motion: Icons magnify toward the pointer with the nearest item growing most.
+- Accessibility: Each item remains a labeled button; magnification is visual enhancement rather than the only affordance.
 
 ```tsx
 "use client";
@@ -12781,6 +12873,10 @@ Press the search icon and it opens into the field as a single object. Escape clo
 - Registry bundle with styles & assets: [seek.json](https://bali-six-ebon.vercel.app/r/seek.json)
 - Usage: `import { Seek } from '@/components/tacto/seek/Seek'`
 - Dependencies besides React: none
+- When to use: For secondary search in compact toolbars and navigation surfaces.
+- When not to use: For primary search experiences where the input should always be visible.
+- Motion: The search icon expands directly into the field as one continuous object.
+- Accessibility: The expanding input is labeled, Escape closes it, and focus returns to the trigger.
 
 ```tsx
 "use client";
@@ -13316,6 +13412,10 @@ Press the pill and it stretches into the create menu. Tab reaches every action a
 - Registry bundle with styles & assets: [liq-create.json](https://bali-six-ebon.vercel.app/r/liq-create.json)
 - Usage: `import { Create } from '@/components/tacto/liq-create/Create'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For a compact creation affordance with two or three equally important actions.
+- When not to use: For large menus, nested navigation, or actions users need to scan permanently.
+- Motion: The trigger stretches into a small create menu with liquid motion.
+- Accessibility: Hidden actions stay out of tab order until open, the trigger is keyboard-operable, Escape closes the menu, and focus returns to the trigger.
 
 ```tsx
 "use client";
@@ -13658,6 +13758,10 @@ A playback bar that opens into a full player and folds back down.
 - Registry bundle with styles & assets: [sound.json](https://bali-six-ebon.vercel.app/r/sound.json)
 - Usage: `import { Sound } from '@/components/tacto/sound/Sound'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For compact media playback or audio-state prototypes.
+- When not to use: For full media editing, playlists, or real audio products that need complete transport and volume semantics.
+- Motion: The compact playback bar unfolds into a full player and folds back into its resting shape.
+- Accessibility: Transport, like, and expansion controls are labeled buttons; collapsed-only controls leave tab order.
 
 ```tsx
 "use client";
@@ -14495,6 +14599,10 @@ Cards on a turntable that float, tilt under the cursor and spin when swiped.
 - Registry bundle with styles & assets: [carousel.json](https://bali-six-ebon.vercel.app/r/carousel.json)
 - Usage: `import { Carousel } from '@/components/tacto/carousel/Carousel'`
 - Dependencies besides React: none
+- When to use: For a small set of featured visual cards where exploration matters more than throughput.
+- When not to use: For critical ordered content, long lists, or data users must compare without rotation.
+- Motion: Cards float on a turntable, tilt beneath the cursor, and spin with swipe or keyboard input.
+- Accessibility: The carousel group is keyboard-focusable and supports directional keyboard rotation; cards remain visual content.
 
 ```tsx
 "use client";
@@ -15254,6 +15362,10 @@ A month of visits in stacked bars; sweep them and a day stays pinned with its de
 - Registry bundle with styles & assets: [stacked-bars.json](https://bali-six-ebon.vercel.app/r/stacked-bars.json)
 - Usage: `import { StackedBars } from '@/components/tacto/stacked-bars/StackedBars'`
 - Dependencies besides React: framer-motion@15.0.1
+- When to use: For compact exploratory traffic or activity visualization.
+- When not to use: For precise analytical charts, screen-reader-first data tables, or exact comparison-heavy reporting.
+- Motion: Bars respond to sweeping while the pinned day and detail panel update physically.
+- Accessibility: The Day/Week control is a keyboard-accessible radiogroup; exact bar values should also be exposed textually when they matter.
 
 ```tsx
 "use client";
@@ -15601,6 +15713,10 @@ Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog
 - Registry bundle with styles & assets: [asset-swap.json](https://bali-six-ebon.vercel.app/r/asset-swap.json)
 - Usage: `import { Swap } from '@/components/tacto/asset-swap/Swap'`
 - Dependencies besides React: framer-motion@15.0.1, lucide-react@1.88.0
+- When to use: For compact conversion or asset-selection prototypes.
+- When not to use: For real financial exchange, live rates, or trading workflows that need validation and safeguards.
+- Motion: The arrow spins the conversion direction and the selected asset swaps with physical feedback.
+- Accessibility: The picker dialog receives focus when opened and returns focus to the invoking coin when closed.
 
 ```tsx
 "use client";
@@ -16009,6 +16125,10 @@ A task list stacked like bricks; remove one and the rest fall.
 - Registry bundle with styles & assets: [todo-tower.json](https://bali-six-ebon.vercel.app/r/todo-tower.json)
 - Usage: `import { Tower } from '@/components/tacto/todo-tower/Tower'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For a small playful task list where physical motion reinforces progress.
+- When not to use: For large project management, dense nested tasks, or workflows requiring robust keyboard reordering.
+- Motion: Tasks fall like stacked bricks when lower items are removed or completed.
+- Accessibility: Completion controls are labeled buttons; complex drag behavior is supplemental rather than required for completion.
 
 ```tsx
 "use client";
@@ -17272,6 +17392,10 @@ A set of colors that work together; press for a fresh palette.
 - Registry bundle with styles & assets: [palette.json](https://bali-six-ebon.vercel.app/r/palette.json)
 - Usage: `import { Palette } from '@/components/tacto/palette/Palette'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For color inspiration, generative palettes, or visual exploration tools.
+- When not to use: For design-token governance or production theming without contrast validation.
+- Motion: A new palette arrives as a coordinated set rather than independent color changes.
+- Accessibility: Palette generation is a labeled keyboard-accessible button; colors should not be the only carrier of meaning.
 
 ```tsx
 "use client";
@@ -17900,6 +18024,10 @@ Dots that melt into a heatmap under the cursor; press, Enter or Space for the ne
 - Registry bundle with styles & assets: [heat-word.json](https://bali-six-ebon.vercel.app/r/heat-word.json)
 - Usage: `import { HeatWord } from '@/components/tacto/heat-word/HeatWord'`
 - Dependencies besides React: none
+- When to use: As a decorative interactive title or ambient background moment.
+- When not to use: For essential navigation, data communication, or content that must be understood from motion.
+- Motion: Dots melt into a heatmap under the cursor and morph into the next shape when activated.
+- Accessibility: The block exposes button behavior and can be activated with Enter or Space, though detailed motion remains visual.
 
 ```tsx
 "use client";
@@ -18370,6 +18498,10 @@ Dots flee the cursor and spring back home; press for a shockwave.
 - Registry bundle with styles & assets: [particles.json](https://bali-six-ebon.vercel.app/r/particles.json)
 - Usage: `import { Particles } from '@/components/tacto/particles/Particles'`
 - Dependencies besides React: none
+- When to use: For playful hero backgrounds and brand moments.
+- When not to use: For functional dashboards, low-power contexts, or users who need a static interface.
+- Motion: Particles flee the pointer, spring home, and emit a shockwave when pressed.
+- Accessibility: It is exposed as a decorative image-like interaction; do not place essential meaning or controls inside it.
 
 ```tsx
 "use client";
@@ -18674,6 +18806,10 @@ A cube drawn in ink dots: the cursor drags a wake of characters across it.
 - Registry bundle with styles & assets: [ascii-wake.json](https://bali-six-ebon.vercel.app/r/ascii-wake.json)
 - Usage: `import { AsciiWake } from '@/components/tacto/ascii-wake/AsciiWake'`
 - Dependencies besides React: none
+- When to use: For technical-brand backgrounds and experimental hero sections.
+- When not to use: For conveying content, controls, or state that users must perceive.
+- Motion: A dot-rendered cube drags a wake of ASCII-like characters behind the pointer.
+- Accessibility: It is exposed as a decorative image with a concise label; the wake is not essential information.
 
 ```tsx
 "use client";
@@ -19069,6 +19205,10 @@ A stack of cards in depth: press or fling the front one and it dives to the back
 - Registry bundle with styles & assets: [card-swap.json](https://bali-six-ebon.vercel.app/r/card-swap.json)
 - Usage: `import { CardSwap } from '@/components/tacto/card-swap/CardSwap'`
 - Dependencies besides React: none
+- When to use: For browsing a very small set of visual cards with a tactile stack metaphor.
+- When not to use: For large carousels, critical comparisons, or content requiring direct access to every card.
+- Motion: The front card dives through depth to the back while the next card rises forward.
+- Accessibility: The front card is keyboard-focusable and Enter, Space, or arrow keys advance the stack.
 
 ```tsx
 "use client";
@@ -19268,6 +19408,10 @@ Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End
 - Registry bundle with styles & assets: [image-compare.json](https://bali-six-ebon.vercel.app/r/image-compare.json)
 - Usage: `import { Compare } from '@/components/tacto/image-compare/Compare'`
 - Dependencies besides React: none
+- When to use: For before/after visual comparisons with two related images.
+- When not to use: For image diff analysis requiring exact measurements or more than two states.
+- Motion: The comparison line follows dragging smoothly across the two images.
+- Accessibility: It exposes slider semantics with horizontal and vertical arrows, PageUp/PageDown, Home, and End.
 
 ```tsx
 "use client";
@@ -19480,6 +19624,10 @@ Point at an image and it opens while its neighbors give way.
 - Registry bundle with styles & assets: [image-accordion.json](https://bali-six-ebon.vercel.app/r/image-accordion.json)
 - Usage: `import { Accordion } from '@/components/tacto/image-accordion/Accordion'`
 - Dependencies besides React: none
+- When to use: For visual editorial galleries or atmospheric feature strips.
+- When not to use: For essential navigation, image comparison, or content that keyboard and touch users must open reliably.
+- Motion: The hovered image expands while neighboring panels yield space.
+- Accessibility: Expansion is pointer-driven and decorative; provide the same images or content in a static alternative when they matter.
 
 ```tsx
 "use client";
@@ -19901,6 +20049,10 @@ A card that sinks under the cursor instead of lifting.
 - Registry bundle with styles & assets: [tilt.json](https://bali-six-ebon.vercel.app/r/tilt.json)
 - Usage: `import { Tilt } from '@/components/tacto/tilt/Tilt'`
 - Dependencies besides React: none
+- When to use: For premium cards and hero surfaces that benefit from tactile depth.
+- When not to use: Around dense controls, long-form reading, or contexts where motion should remain minimal.
+- Motion: The card sinks and tilts beneath the pointer rather than lifting conventionally.
+- Accessibility: The effect is decorative and does not alter semantic content; keep underlying content accessible without it.
 
 ```tsx
 "use client";
@@ -20249,6 +20401,10 @@ Drag a glass ball over an image and watch it bend.
 - Registry bundle with styles & assets: [glass-bubble.json](https://bali-six-ebon.vercel.app/r/glass-bubble.json)
 - Usage: `import { LiquidGlass } from '@/components/tacto/glass-bubble/LiquidGlass'`
 - Dependencies besides React: none
+- When to use: For showcase imagery, visual demos, and tactile brand moments.
+- When not to use: For functional cropping, inspection tools, or interactions whose result users must reproduce without a pointer.
+- Motion: A draggable glass sphere refracts and bends the image beneath it.
+- Accessibility: It is exposed as a decorative draggable visual; dragging has no keyboard equivalent because no functional state changes.
 
 ```tsx
 "use client";
@@ -20660,6 +20816,10 @@ Two eyes on a soft cube that track the cursor across the block.
 - Registry bundle with styles & assets: [eye-tracker.json](https://bali-six-ebon.vercel.app/r/eye-tracker.json)
 - Usage: `import { Watcher } from '@/components/tacto/eye-tracker/Watcher'`
 - Dependencies besides React: none
+- When to use: For playful empty states, mascots, and visual personality.
+- When not to use: Where motion tracking would distract from reading or imply surveillance in a serious workflow.
+- Motion: Two eyes track the cursor across the surface with a soft physical lag.
+- Accessibility: It is decorative image-like content with an accessible label and no required interaction.
 
 ```tsx
 "use client";
@@ -21188,6 +21348,10 @@ A ball you grab: it swells under the cursor and squashes while you hold it.
 - Registry bundle with styles & assets: [drag-ball.json](https://bali-six-ebon.vercel.app/r/drag-ball.json)
 - Usage: `import { Ball } from '@/components/tacto/drag-ball/Ball'`
 - Dependencies besides React: framer-motion@15.0.1, liquid-gooey@0.2.2
+- When to use: For physics demonstrations, playful loading spaces, or tactile brand moments.
+- When not to use: For controls, gestures with consequences, or interfaces needing keyboard-equivalent manipulation.
+- Motion: The ball swells under the cursor and squashes while held.
+- Accessibility: The toy is pointer-first and decorative; it should never carry essential functionality.
 
 ```tsx
 "use client";
@@ -21512,6 +21676,10 @@ Pull the ball and the band stretches; release and it flies, bounces off the wall
 - Registry bundle with styles & assets: [slingshot.json](https://bali-six-ebon.vercel.app/r/slingshot.json)
 - Usage: `import { Slingshot } from '@/components/tacto/slingshot/Slingshot'`
 - Dependencies besides React: lucide-react@1.88.0
+- When to use: For a memorable physics toy or playful illustration.
+- When not to use: For launch/confirm actions, destructive gestures, or functional input.
+- Motion: The elastic band stretches, releases the ball, and lets it bounce back into place.
+- Accessibility: The interaction is pointer-first and decorative; do not use it as the only path to an action.
 
 ```tsx
 "use client";
@@ -21907,7 +22075,11 @@ A bill you can grab, drag and fold.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [folding-bill.json](https://bali-six-ebon.vercel.app/r/folding-bill.json)
 - Usage: `import { FoldingBill } from '@/components/tacto/folding-bill/FoldingBill'`
-- Dependencies besides React: none
+- Dependencies besides React: three@0.187.0
+- When to use: For high-impact 3D showcases and experimental visual demonstrations.
+- When not to use: For payment forms, financial data, low-power devices, or accessibility-critical flows.
+- Motion: A three-dimensional bill folds and deforms as it is grabbed and dragged.
+- Accessibility: The WebGL interaction is pointer-first and visual; provide any payment or currency information separately.
 
 ```tsx
 "use client";
@@ -22492,6 +22664,10 @@ Biometric button: it scans with a spinning arc and the face turns into a green c
 - Registry bundle with styles & assets: [unlock-face-id.json](https://bali-six-ebon.vercel.app/r/unlock-face-id.json)
 - Usage: `import { UnlockFaceId } from '@/components/tacto/unlock-face-id/UnlockFaceId'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Identity confirmations or unlocks.
+- When not to use: Real authentication: it only shows the visual pattern.
+- Motion: An arc spins while scanning and the check draws itself with pathLength on verify.
+- Accessibility: State is announced in a status region and the button is disabled while scanning.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22538,6 +22714,10 @@ Three stacked cards; pick one and it springs to the front.
 - Registry bundle with styles & assets: [wallet-card.json](https://bali-six-ebon.vercel.app/r/wallet-card.json)
 - Usage: `import { WalletCard } from '@/components/tacto/wallet-card/WalletCard'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Payment method or account picker.
+- When not to use: Long lists of cards.
+- Motion: Each card shifts vertically and scales by depth on a spring.
+- Accessibility: Each card is a named button with aria-pressed for the front one.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22585,6 +22765,10 @@ A card with 3D tilt and a prismatic sheen that follows the pointer.
 - Registry bundle with styles & assets: [holographic-foil.json](https://bali-six-ebon.vercel.app/r/holographic-foil.json)
 - Usage: `import { HolographicFoil } from '@/components/tacto/holographic-foil/HolographicFoil'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Limited-edition cards, achievements or gifts.
+- When not to use: Content that must be keyboard-interactive.
+- Motion: Tilt and sheen follow the pointer on damped springs and return to center on leave.
+- Accessibility: It is decorative (img role with a name); the card text keeps AA contrast.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22636,6 +22820,10 @@ An orb of chromatic layers whose spin, glow and scale change with state.
 - Registry bundle with styles & assets: [siri-orb.json](https://bali-six-ebon.vercel.app/r/siri-orb.json)
 - Usage: `import { SiriOrb } from '@/components/tacto/siri-orb/SiriOrb'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Voice assistants and agents that listen or think.
+- When not to use: Text-heavy screens.
+- Motion: The layers loop faster or slower by mode and the scale uses a spring.
+- Accessibility: States are a roving radio group with arrow/Home/End selection, and the orb names the current state.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22692,6 +22880,10 @@ An avatar pin that expands into a thread where you can write a reply.
 - Registry bundle with styles & assets: [figma-comment.json](https://bali-six-ebon.vercel.app/r/figma-comment.json)
 - Usage: `import { FigmaComment } from '@/components/tacto/figma-comment/FigmaComment'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Comments on a design or a page.
+- When not to use: Long conversations.
+- Motion: The pin and card resize with a spring and a short fade.
+- Accessibility: The button exposes aria-expanded; keyboard opening focuses the field; Escape closes and restores focus.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22770,6 +22962,10 @@ Monthly and yearly switch with digits that roll vertically.
 - Registry bundle with styles & assets: [price-flow.json](https://bali-six-ebon.vercel.app/r/price-flow.json)
 - Usage: `import { PriceFlow } from '@/components/tacto/price-flow/PriceFlow'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Pricing pages.
+- When not to use: Figures that change several times per second.
+- Motion: Each digit exits and enters vertically on a spring following the direction of change.
+- Accessibility: The switch has role switch and the price is announced in accessible text.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22815,6 +23011,10 @@ A floating bar that springs open into a search field and folds back.
 - Registry bundle with styles & assets: [toolbar-dynamic.json](https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json)
 - Usage: `import { ToolbarDynamic } from '@/components/tacto/toolbar-dynamic/ToolbarDynamic'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Compact action bars.
+- When not to use: Primary navigation with many sections.
+- Motion: Button width and position animate with layout and a spring.
+- Accessibility: Roving toolbar buttons support arrows/Home/End; Escape collapses search and restores focus.
 
 ```tsx
 // Copyright (c) 2024 ibelick (MIT)
@@ -22884,6 +23084,10 @@ Four photo strips; the chosen one springs wider and shows its caption.
 - Registry bundle with styles & assets: [expandable-cards.json](https://bali-six-ebon.vercel.app/r/expandable-cards.json)
 - Usage: `import { ExpandableCards } from '@/components/tacto/expandable-cards/ExpandableCards'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Editorial galleries and image pickers.
+- When not to use: More than six items.
+- Motion: Each strip's flex growth follows a spring and the caption fades in.
+- Accessibility: Each strip is a button with aria-expanded; focus is visible.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -22921,6 +23125,10 @@ A circular lens follows the pointer and magnifies the photo 2.2 times.
 - Registry bundle with styles & assets: [lens-zoom.json](https://bali-six-ebon.vercel.app/r/lens-zoom.json)
 - Usage: `import { LensZoom } from '@/components/tacto/lens-zoom/LensZoom'`
 - Dependencies besides React: none
+- When to use: Product photography and image detail.
+- When not to use: Images that must be browsed by keyboard.
+- Motion: The lens tracks the pointer without lag and crops the same magnified image with background-position.
+- Accessibility: It is a descriptive image; the effect is decorative and the photo reads fine without it.
 
 ```tsx
 // Copyright (c) Magic UI (MIT)
@@ -22953,6 +23161,10 @@ A track with a knob you drag with resistance until power off confirms.
 - Registry bundle with styles & assets: [power-off-slide.json](https://bali-six-ebon.vercel.app/r/power-off-slide.json)
 - Usage: `import { PowerOffSlide } from '@/components/tacto/power-off-slide/PowerOffSlide'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Destructive actions that require intent.
+- When not to use: Frequent or reversible actions.
+- Motion: The knob follows the drag on a spring and springs back if it does not reach 80%.
+- Accessibility: The knob is a button: Enter or ArrowRight confirms; state is announced and Restart resets it.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -23001,6 +23213,10 @@ A metallic layer you scratch with the pointer to reveal a badge.
 - Registry bundle with styles & assets: [scratch-to-reveal.json](https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json)
 - Usage: `import { ScratchToReveal } from '@/components/tacto/scratch-to-reveal/ScratchToReveal'`
 - Dependencies besides React: none
+- When to use: Promotions and surprises.
+- When not to use: Essential information.
+- Motion: The canvas erases with destination-out on drag and fades away past 45% scratched.
+- Accessibility: The badge is always in the DOM; Reveal and Restart buttons cover keyboard users.
 
 ```tsx
 // Copyright (c) Magic UI (MIT)
@@ -23067,6 +23283,10 @@ A status card with a beam of light traveling its border; press to change speed.
 - Registry bundle with styles & assets: [border-beam.json](https://bali-six-ebon.vercel.app/r/border-beam.json)
 - Usage: `import { BorderBeam } from '@/components/tacto/border-beam/BorderBeam'`
 - Dependencies besides React: none
+- When to use: Live states and featured cards.
+- When not to use: Several cards at once.
+- Motion: A masked conic-gradient spins via a registered CSS property; speed changes on press.
+- Accessibility: It is a button with aria-pressed and a full name; without motion the beam stays fixed.
 
 ```tsx
 // Copyright (c) Magic UI & ibelick (MIT)
@@ -23101,6 +23321,10 @@ Three fanned invites; pressing the front one springs it to the back.
 - Registry bundle with styles & assets: [apple-invites.json](https://bali-six-ebon.vercel.app/r/apple-invites.json)
 - Usage: `import { AppleInvites } from '@/components/tacto/apple-invites/AppleInvites'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Events, tickets and announcements.
+- When not to use: Long lists.
+- Motion: Rotation, position and scale of each card follow a spring by depth.
+- Accessibility: Only the front card is focusable, announces how to advance, and retains focus after rotation.
 
 ```tsx
 // Copyright (c) 2024 Eduardo Calvo (MIT)
@@ -23154,6 +23378,10 @@ One phrase morphs into another: each letter springs to its new place.
 - Registry bundle with styles & assets: [text-morph.json](https://bali-six-ebon.vercel.app/r/text-morph.json)
 - Usage: `import { TextMorph } from '@/components/tacto/text-morph/TextMorph'`
 - Dependencies besides React: motion@15.0.1
+- When to use: Headlines that change message.
+- When not to use: Long phrases or copy read in sequence.
+- Motion: Each character has a layoutId and repositions on a spring.
+- Accessibility: It is a button named by the current phrase; the dots are decorative.
 
 ```tsx
 // Copyright (c) 2024 ibelick (MIT)

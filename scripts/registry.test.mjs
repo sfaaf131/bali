@@ -47,9 +47,16 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
     for (const [, css] of code.matchAll(/^import "(\.{1,2}\/[^"]+\.css)"/gm)) {
       assert.ok(files.has(posix.join(posix.dirname(component), css)))
     }
-    const packageNames = [...code.matchAll(/\bfrom "([^".][^"]+)"/g)].map(([, name]) => name).filter((name) => name !== 'react')
+    const packageNames = [
+      ...[...code.matchAll(/\bfrom "([^".][^"]+)"/g)].map(([, name]) => name),
+      ...[...code.matchAll(/\bimport\s*\(\s*["']([^"']+)["']\s*\)/g)].map(([, name]) => name),
+    ].filter((name) => name !== 'react')
     assert.deepEqual(item.dependencies, [...new Set(packageNames)].sort().map(spec))
   }
+  assert.deepEqual(registry('folding-bill').devDependencies, [spec('@types/three')])
+  assert.ok(registry('folding-bill').dependencies.includes(spec('three')))
+  assert.ok(!registry('prompt-box').dependencies.some((d) => d.startsWith('react-dom@')), 'react-dom is a consumer peer, not a registry dependency')
+  assert.ok(!registry('prompt-box').devDependencies?.some((d) => d.startsWith('@types/react-dom@')), 'React type packages belong to the consumer scaffold')
   assert.match(registry('image-compare').files[0].content, /data:image\/jpeg;base64,/)
 })
 
@@ -67,6 +74,7 @@ test('curated MIT blocks ship self-contained with a unified target and the licen
     assert.match(item.files[0].content, /\(MIT\)/)
   }
   assert.match(read('public/licenses.txt'), /Eduardo Calvo/)
+  assert.match(read('public/licenses.txt'), /Toolbar Dynamic, Text Morph, and Border Beam:[\s\S]*Copyright \(c\) 2024 ibelick/)
 })
 
 test('every CSS custom property referenced in own and curated bundles is defined in the same bundle', () => {
@@ -94,7 +102,7 @@ test('own blocks include the core and do not depend on localhost or another orig
     assert.equal(item.registryDependencies, undefined)
     assert.deepEqual(item.files.slice(1), core)
     const packageName = (dep) => dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0]
-    const packageNames = [...item.files.filter(({ target }) => /\.tsx?$/.test(target)).map(({ content }) => content).join('\n').matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react')
+    const packageNames = [...item.files.filter(({ target }) => /\.tsx?$/.test(target)).map(({ content }) => content).join('\n').matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react' && dep !== 'react-dom')
     const expected = [...new Set(['motion', ...packageNames])].sort()
     assert.deepEqual(item.dependencies, expected.map(spec), `${name} dependencies`)
   }
@@ -205,7 +213,15 @@ test('catalog.json is a structured manifest of the whole registry', () => {
   assert.equal(catalog.total, 111)
   assert.equal(catalog.items.length, catalog.total)
   assert.deepEqual(catalog.items.map(({ slug }) => slug).toSorted(), items.map(({ name }) => name).toSorted())
-  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider', 'wallet-card']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Tacto', slug)
+  for (const slug of ['context-meter', 'huddle', 'stacked-bars', 'wake-slider']) assert.equal(catalog.items.find((i) => i.slug === slug)?.origin, 'Bencho', slug)
+  assert.equal(catalog.items.find((i) => i.slug === 'wallet-card')?.origin, 'SmoothUI')
+  assert.equal(catalog.items.find((i) => i.slug === 'text-morph')?.origin, 'Motion Primitives')
+  assert.equal(catalog.items.find((i) => i.slug === 'lens-zoom')?.origin, 'Magic UI')
+  assert.equal(catalog.items.find((i) => i.slug === 'border-beam')?.origin, 'Magic UI / Motion Primitives')
+  for (const slug of ['slide-confirm', 'voice-note', 'folding-bill']) {
+    const item = catalog.items.find((i) => i.slug === slug)
+    assert.ok(item.use && item.avoid && item.motion && item.a11y, `${slug} usage constraints`)
+  }
   for (const slug of ['prompt-box']) {
     const item = catalog.items.find((i) => i.slug === slug)
     assert.ok(item, slug)

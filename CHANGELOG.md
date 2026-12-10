@@ -5,6 +5,9 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Fixed
+- Registry packaging now detects dynamic imports, ships the required `@types/three` dev dependency for folding-bill, and keeps `react`/`react-dom` as consumer-provided peer runtimes instead of forcing exact copies into applications.
+- Catalog and MCP origin filtering now report the real upstream origin of each block instead of labeling all 111 as Tacto; Bencho blocks now include complete usage, motion, accessibility, and avoidance guidance in structured metadata and `llms-full.txt`.
+- Third-party license grouping now preserves the combined Magic UI and ibelick attribution for border-beam.
 - Keyboard parity in vendored interactive blocks: slide-to-confirm, card-swap, heat-word, image-compare, magnetic-select, picker, emoji-reactions, stacked-bars, time-scrubber and wake-slider now expose complete focus, activation, arrow, Home/End and Escape behavior where applicable. This accessibility-only vendor correction is explicitly allowed by `AGENTS.md`.
 - Disclosure focus management in liquid-create, asset-swap, seek and action-node; removed an inert More options control from huddle; curated figma-comment and apple-invites now preserve or restore focus correctly.
 - Registry demo photography is embedded directly in installable bundles so copied blocks do not reference missing `/lab` or `/crowd` assets.

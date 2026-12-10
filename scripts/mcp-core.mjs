@@ -10,6 +10,7 @@ const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
 const SLUG = /^[a-z0-9-]+$/
 const HEX = /^#[0-9a-f]{6}$/i
 const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
+const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
 const COLOR_KEYS = ['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'lineStrong', 'accent', 'accentText', 'accentInk', 'ok', 'bad']
 const publicDir = new URL('../public/', import.meta.url)
 const cache = new Map()
@@ -86,7 +87,7 @@ export const TOOLS = [
   tool('search_components', 'Search components', 'Search across all 111 Tacto blocks by query, category, or origin. Accent-insensitive.', {
     query: { type: 'string', maxLength: 100 },
     category: { type: 'string', maxLength: 40 },
-    origin: { type: 'string', enum: ['Tacto'] },
+    origin: { type: 'string', enum: ORIGINS },
     flagshipOnly: { type: 'boolean' },
     limit: { type: 'integer', minimum: 1, maximum: 50, default: 12 },
   }),
@@ -152,7 +153,7 @@ const handlers = {
   search_components(args, ctx) {
     const query = fold(str(args, 'query', { max: 100 }) ?? '').trim()
     const category = str(args, 'category', { max: 40 })
-    const from = str(args, 'origin', { values: ['Tacto'] })
+    const from = str(args, 'origin', { values: ORIGINS })
     const flagshipOnly = bool(args, 'flagshipOnly', false)
     const limit = int(args, 'limit', { min: 1, max: 50, fallback: 12 })
     const words = query.split(/\s+/).filter(Boolean)

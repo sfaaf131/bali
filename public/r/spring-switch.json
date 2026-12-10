@@ -5,8 +5,7 @@
   "title": "Spring switch",
   "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
   "dependencies": [
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

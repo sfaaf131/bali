@@ -6,8 +6,7 @@
   "description": "A terminal window that types the command and releases the output line by line.",
   "dependencies": [
     "lucide-react@1.88.0",
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

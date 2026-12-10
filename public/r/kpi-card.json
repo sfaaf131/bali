@@ -6,8 +6,7 @@
   "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
   "dependencies": [
     "lucide-react@1.88.0",
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

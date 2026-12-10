@@ -6,8 +6,7 @@
   "description": "A table whose rows slide to their new position when the sort changes.",
   "dependencies": [
     "lucide-react@1.88.0",
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

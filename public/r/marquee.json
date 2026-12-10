@@ -5,8 +5,7 @@
   "title": "Marquee",
   "description": "Two rows of tags scrolling in opposite directions that pause on hover.",
   "dependencies": [
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

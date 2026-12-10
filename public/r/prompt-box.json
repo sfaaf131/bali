@@ -6,8 +6,7 @@
   "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
   "dependencies": [
     "lucide-react@1.88.0",
-    "motion@15.0.1",
-    "react-dom@19.3.1"
+    "motion@15.0.1"
   ],
   "files": [
     {

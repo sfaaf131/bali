@@ -10,7 +10,8 @@
       "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -20,7 +21,8 @@
       "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -30,7 +32,8 @@
       "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -40,7 +43,8 @@
       "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -50,7 +54,8 @@
       "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -60,7 +65,8 @@
       "description": "Button for destructive actions that confirms by holding it down while it fills.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -70,7 +76,8 @@
       "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -80,7 +87,8 @@
       "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -90,7 +98,8 @@
       "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -100,7 +109,8 @@
       "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -110,7 +120,8 @@
       "description": "A line that reveals itself character by character through random glyphs.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -120,7 +131,8 @@
       "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -130,7 +142,8 @@
       "description": "A button that lets itself be pulled toward the cursor when it is near.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -140,7 +153,8 @@
       "description": "Two rows of tags scrolling in opposite directions that pause on hover.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -150,7 +164,8 @@
       "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -160,7 +175,8 @@
       "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -170,7 +186,8 @@
       "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -180,7 +197,8 @@
       "description": "A table whose rows slide to their new position when the sort changes.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -190,7 +208,8 @@
       "description": "Agent changes per file, with accept or reject for each hunk.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -200,7 +219,8 @@
       "description": "A collapsible tree that marks the files the agent modified or created.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -210,7 +230,8 @@
       "description": "A terminal window that types the command and releases the output line by line.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -220,7 +241,8 @@
       "description": "A pill with stacked sources that opens into a numbered list.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -230,7 +252,8 @@
       "description": "Suggestions that enter staggered; the chosen one flies into the prompt box.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -240,7 +263,8 @@
       "description": "A field that turns typed text into tags and shakes on a duplicate.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -250,7 +274,8 @@
       "description": "A file drop area with drag feedback and per-file progress.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -260,7 +285,8 @@
       "description": "A dial you turn by dragging vertically, with marks that light up.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -270,7 +296,8 @@
       "description": "A list of questions where only one is open and the content rises as it appears.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -280,7 +307,8 @@
       "description": "A pill that morphs between idle, working and done.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -290,7 +318,8 @@
       "description": "A button that goes from idle to working to done without moving.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -300,7 +329,8 @@
       "description": "A command with a copy button that confirms with a check and a floating label.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -310,7 +340,8 @@
       "description": "A canvas confetti burst with gravity, spin and fade.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -320,7 +351,8 @@
       "description": "An alert with three tones that swaps in place and can be dismissed.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -330,7 +362,8 @@
       "description": "A tooltip with initial delay that vanishes when moving between buttons.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -340,7 +373,8 @@
       "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -350,7 +384,8 @@
       "description": "A chat bubble with three dots that becomes the message when it arrives.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -360,7 +395,8 @@
       "description": "A full conversation: type, send and the reply arrives word by word.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -370,7 +406,8 @@
       "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -380,7 +417,8 @@
       "description": "Code with per-file tabs, highlighted lines and a copy button.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -390,7 +428,8 @@
       "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -400,7 +439,8 @@
       "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -410,7 +450,8 @@
       "description": "Navigation between regenerated responses, with counter and dots.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -420,7 +461,8 @@
       "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -430,7 +472,8 @@
       "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -440,7 +483,8 @@
       "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -450,7 +494,8 @@
       "description": "Compact pagination with a sliding indicator and ellipses.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -460,7 +505,8 @@
       "description": "A sidebar that collapses to icons, with active indicator and counters.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -470,7 +516,8 @@
       "description": "A slider with two ends that never cross, for picking an interval.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -480,7 +527,8 @@
       "description": "A monthly calendar with months entering sideways and selection traveling between days.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -490,7 +538,8 @@
       "description": "A field that filters a list as you type, with keyboard support and an empty state.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -500,7 +549,8 @@
       "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -510,7 +560,8 @@
       "description": "Events that appear in order while the connecting line draws itself.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -520,7 +571,8 @@
       "description": "Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -530,7 +582,8 @@
       "description": "Four figures that count up from zero when scrolled into view.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -540,7 +593,8 @@
       "description": "A clearly marked sample row of fictional brands that appear staggered when scrolled into view.",
       "meta": {
         "license": "MIT",
-        "author": "Tacto"
+        "author": "Tacto",
+        "origin": "Tacto"
       }
     },
     {
@@ -551,7 +605,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -562,7 +617,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -573,7 +629,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -584,7 +641,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -595,7 +653,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -606,7 +665,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -617,7 +677,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -628,7 +689,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -639,7 +701,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -650,7 +713,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -661,7 +725,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -672,7 +737,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -683,7 +749,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -694,7 +761,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -705,7 +773,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -716,7 +785,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -727,7 +797,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -738,7 +809,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -749,7 +821,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -760,7 +833,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -771,7 +845,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -782,7 +857,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -793,7 +869,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -804,7 +881,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -815,7 +893,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -826,7 +905,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -837,7 +917,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -848,7 +929,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -859,7 +941,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -870,7 +953,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -881,7 +965,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -892,7 +977,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -903,7 +989,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -914,7 +1001,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -925,7 +1013,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -936,7 +1025,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -947,7 +1037,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -958,7 +1049,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -969,7 +1061,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -980,7 +1073,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -991,7 +1085,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -1002,7 +1097,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -1013,7 +1109,8 @@
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Bencho"
       }
     },
     {
@@ -1024,7 +1121,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1035,7 +1133,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1046,7 +1145,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1057,7 +1157,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1068,7 +1169,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1079,7 +1181,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1090,7 +1193,8 @@
       "meta": {
         "license": "MIT",
         "author": "ibelick (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Motion Primitives"
       }
     },
     {
@@ -1101,7 +1205,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1112,7 +1217,8 @@
       "meta": {
         "license": "MIT",
         "author": "Magic UI (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Magic UI"
       }
     },
     {
@@ -1123,7 +1229,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1134,7 +1241,8 @@
       "meta": {
         "license": "MIT",
         "author": "Magic UI (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Magic UI"
       }
     },
     {
@@ -1145,7 +1253,8 @@
       "meta": {
         "license": "MIT",
         "author": "Magic UI & ibelick (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Magic UI / Motion Primitives"
       }
     },
     {
@@ -1156,7 +1265,8 @@
       "meta": {
         "license": "MIT",
         "author": "Eduardo Calvo (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "SmoothUI"
       }
     },
     {
@@ -1167,7 +1277,8 @@
       "meta": {
         "license": "MIT",
         "author": "ibelick (adapted by Tacto)",
-        "notice": "components/tacto/LICENSES.txt"
+        "notice": "components/tacto/LICENSES.txt",
+        "origin": "Motion Primitives"
       }
     }
   ]

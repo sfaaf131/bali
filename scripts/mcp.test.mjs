@@ -72,7 +72,12 @@ test('stdio server runs a real MCP session', async () => {
 
   const search = JSON.parse(body(await call(s, 'search_components', { query: 'context' })))
   assert.ok(search.results.some((r) => r.slug === 'context-meter'))
-  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 111)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Tacto', limit: 50 }))).total, 54)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Bencho', limit: 50 }))).total, 43)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'SmoothUI', limit: 50 }))).total, 9)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Motion Primitives', limit: 50 }))).total, 2)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Magic UI', limit: 50 }))).total, 2)
+  assert.equal(JSON.parse(body(await call(s, 'search_components', { origin: 'Magic UI / Motion Primitives', limit: 50 }))).total, 1)
   assert.equal((await call(s, 'search_components', { limit: 500 })).isError, true)
   assert.ok(JSON.parse(body(await call(s, 'search_components', { query: 'code' }))).results.length >= 2)
 

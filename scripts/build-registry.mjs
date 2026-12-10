@@ -4,7 +4,7 @@ import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
 import { DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
 import { ownDefs } from '../src/blocks/own-data.ts'
-import { benchoRows } from '../src/blocks/bencho-data.ts'
+import { benchoDetails, benchoRows } from '../src/blocks/bencho-data.ts'
 import { curatedRows } from '../src/blocks/curated-data.ts'
 
 const out = 'public/r'
@@ -17,7 +17,10 @@ const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '
 const publicSite = base || 'https://bali-six-ebon.vercel.app'
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
 
-const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
+const importNames = (code) => [
+  ...[...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2]),
+  ...[...code.matchAll(/\bimport\s*\(\s*["']([^"']+)["']\s*\)/g)].map((m) => m[1]),
+]
 const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
 const lock = JSON.parse(read('package-lock.json'))
 const dependencySpec = (name) => {
@@ -25,7 +28,23 @@ const dependencySpec = (name) => {
   if (!version) throw new Error(`Cannot pin registry dependency ${name}: missing from package-lock.json`)
   return `${name}@${version}`
 }
-const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort().map(dependencySpec)
+const importedPackages = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react' && name !== 'react-dom').map(packageName))].sort()
+const dependenciesOf = (sources) => importedPackages(sources).map(dependencySpec)
+const devDependenciesOf = (sources) => importedPackages(sources).flatMap((name) => {
+  if (name.startsWith('@')) return []
+  const types = `@types/${name}`
+  if (!lock.packages?.[`node_modules/${types}`]?.version) return []
+  try {
+    const pkg = JSON.parse(read(`node_modules/${name}/package.json`))
+    return pkg.types || pkg.typings ? [] : [dependencySpec(types)]
+  } catch {
+    return []
+  }
+})
+const dependencyFields = (sources) => {
+  const devDependencies = devDependenciesOf(sources)
+  return devDependencies.length ? { devDependencies } : {}
+}
 
 const tactoTokens = file('src/blocks/tacto-tokens.css', read('src/blocks/tacto-tokens.css'), tacto('tacto-tokens.css'))
 const coreFiles = [
@@ -40,6 +59,7 @@ write('core', {
   name: 'core', type: 'registry:lib', title: 'Tacto: core',
   description: 'Global spring provider, base styles, and utilities shared by Tacto own blocks.',
   dependencies: dependenciesOf(coreFiles.map(({ content }) => content)),
+  ...dependencyFields(coreFiles.map(({ content }) => content)),
   files: coreFiles,
 })
 
@@ -69,8 +89,8 @@ for (const d of ownDefs) {
   const dependencies = dependenciesOf([read(`src/blocks/${f}`), ...coreFiles.map(({ content }) => content)])
   const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
   const meta = { license: 'MIT', author: 'Tacto' }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta })
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), ...dependencyFields([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles], meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta, origin: 'Tacto' })
 }
 
 const license = file('public/licenses.txt', read('public/licenses.txt'), tacto('LICENSES.txt'))
@@ -89,8 +109,10 @@ for (const [slug, component, exportName, title, category, description] of vendor
   const packagedCode = code.replace(/(["'])(\/(?:blocks|crowd|lab)\/[^"']+\.jpg)\1/g, (_, quote, asset) =>
     `${quote}data:image/jpeg;base64,${readFileSync(`public${asset}`).toString('base64')}${quote}`)
   const meta = { license: 'MIT', author: 'Lorenzo Cabra', notice: 'components/tacto/LICENSES.txt' }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, code: retarget(code), path, exportName, dependencies, meta })
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, ...dependencyFields([code]), files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
+  const { motion = '', a11y = '', use = '', avoid = '' } = benchoDetails[slug] ?? {}
+  const ai = `Copy it as-is: it is self-contained and preserves the original interaction. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}; keep the MIT notices.`
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, motion, a11y, ai, use, avoid, code: retarget(code), path, exportName, dependencies, meta, origin: 'Bencho' })
 }
 
 // curatedRows imported directly from src/blocks/curated-data.ts
@@ -106,17 +128,18 @@ for (const [slug, component, title, category, description, motion, a11y, use, av
   const styles = importNames(code).filter((name) => name.startsWith('.') && name.endsWith('.css')).map((name) => file(posix.join(dir, name), `@import '../tacto-tokens.css';\n\n${read(posix.join(dir, name))}`, targetOf(posix.join(dir, name), 'src/blocks/curated')))
   const holder = code.match(/^\/\/ Copyright \(c\) (?:\d{4} )?(.+?) \(MIT\)/)?.[1] ?? 'Upstream MIT authors'
   const meta = { license: 'MIT', author: `${holder} (adapted by Tacto)`, notice: 'components/tacto/LICENSES.txt' }
-  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, tactoTokens, license], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta })
+  const origin = holder.includes('&') ? 'Magic UI / Motion Primitives' : holder === 'ibelick' ? 'Motion Primitives' : holder === 'Magic UI' ? 'Magic UI' : 'SmoothUI'
+  write(slug, { name: slug, type: 'registry:block', title, description, dependencies, ...dependencyFields([code]), files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, tactoTokens, license], meta })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta, origin })
 }
 
-writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta }) => ({ name, type, title, description, meta })) }, null, 2))
+writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta, origin }) => ({ name, type, title, description, meta: { ...meta, origin } })) }, null, 2))
 
 writeFileSync(`${out}/catalog.json`, JSON.stringify({
   name: 'tacto', version: '2.0.0', homepage: publicSite, total: items.length,
   items: items.map((i) => ({
     slug: i.name, name: i.title, description: i.description, category: i.category,
-    origin: 'Tacto', license: 'MIT', author: i.meta?.author ?? 'Tacto', flagship: i.flagship,
+    origin: i.origin, license: 'MIT', author: i.meta?.author ?? 'Tacto', flagship: i.flagship,
     registryUrl: `${publicSite}/r/${i.name}.json`, pageUrl: `${publicSite}/b/${i.name}`, dependencies: i.dependencies,
     ...(i.controls ? { controls: i.controls, sounds: i.sounds } : {}),
     ...Object.fromEntries(['use', 'avoid', 'motion', 'a11y', 'ai'].filter((k) => i[k]).map((k) => [k, i[k]])),
@@ -176,7 +199,11 @@ ${i.description}
 ${i.path ? `- License: [MIT](${publicSite}/licenses.txt)
 - Registry bundle with styles & assets: [${i.name}.json](${publicSite}/r/${i.name}.json)
 - Usage: \`import { ${i.exportName} } from '@/components/tacto/${i.name}/${i.path.split('/').pop().replace(/\.tsx$/, '')}'\`
-- Dependencies besides React: ${i.dependencies.join(', ') || 'none'}` : `- When to use: ${i.use}
+- Dependencies besides React: ${i.dependencies.join(', ') || 'none'}
+- When to use: ${i.use}
+- When not to use: ${i.avoid}
+- Motion: ${i.motion}
+- Accessibility: ${i.a11y}` : `- When to use: ${i.use}
 - When not to use: ${i.avoid}
 - Motion: ${i.motion}
 - Accessibility: ${i.a11y}
