@@ -27,7 +27,7 @@ const resources = ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto:
 
 function clearTactoStorage() {
   try {
-    for (const key of Object.keys(window.localStorage)) if (key.startsWith('tacto-')) window.localStorage.removeItem(key)
+    for (const store of [window.localStorage, window.sessionStorage]) for (const key of Object.keys(store)) if (key.startsWith('tacto-')) store.removeItem(key)
   } catch { /* storage unavailable */ }
 }
 
@@ -74,7 +74,7 @@ function Privacy() {
       <div><IcoFile size={18} /><h3>100% auditable CLI</h3><p>Every <code>.json</code> under <code>/r/</code> is plain readable source code scanned in tests: zero <code>eval</code>, zero obfuscation, and zero outbound network calls.</p></div>
       <div><IcoPlug size={18} /><h3>Strict CSP & SRI</h3><p><code>script-src 'self'</code>, <code>sha384</code> SRI, <code>Referrer-Policy: no-referrer</code>, <a href="/.well-known/security.txt">security.txt</a>, rate limiting, and CSRF & prototype-pollution defenses on <code>/api/mcp</code>.</p></div>
       <div><IcoTerminal size={18} /><h3>Local browser control</h3>
-        <p>Only these keys are stored in <code>localStorage</code>:</p>
+        <p>Only these keys are stored in <code>localStorage</code> (a transient <code>tacto-chunk-reload</code> session key may also prevent reload loops after deployments):</p>
         <ul>{storageKeys.map((k) => <li key={k}><code>{k}</code></li>)}</ul>
         <button type="button" className="btn btn-sm" onClick={clear}>Clear local data</button>
         <p className="docs-status" role="status">{cleared}</p>

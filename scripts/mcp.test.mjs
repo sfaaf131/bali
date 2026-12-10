@@ -353,10 +353,10 @@ test('engine endpoint exposes capabilities without secrets', async () => {
     assert.equal(body.models.length, 5)
     assert.deepEqual(Object.keys(body.plans), ['community', 'creator', 'pro', 'studio'])
     assert.deepEqual(body.deterministicEndpoints, ['compile-spec', 'route-and-estimate', '/api/mcp'])
-    process.env.TACTO_AI_API_KEY = 'clave-secreta-de-prueba'
+    process.env.TACTO_AI_API_KEY = 'test-secret-key'
     const configured = await (await ask({ action: 'capabilities' })).text()
     assert.ok(configured.includes('"providerConfigured":true'))
-    assert.ok(!configured.includes('clave-secreta-de-prueba'))
+    assert.ok(!configured.includes('test-secret-key'))
     assert.equal((await ask({ action: 'generate', prompt: 'x' })).status, 501)
   } finally {
     if (saved === undefined) delete process.env.TACTO_AI_API_KEY

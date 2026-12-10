@@ -62,11 +62,11 @@ export default function Home() {
         <h2>Questions</h2>
         {faqs.map(([q, a], i) => (
           <div key={q} className="faq-item" data-open={faq === i}>
-            <button type="button" aria-expanded={faq === i} onClick={() => { setFaq(faq === i ? null : i) }}>
+            <button type="button" id={`faq-button-${i}`} aria-expanded={faq === i} aria-controls={`faq-panel-${i}`} onClick={() => { setFaq(faq === i ? null : i) }}>
               {q}<motion.span animate={{ rotate: faq === i ? 180 : 0 }}><ChevronDown size={16} /></motion.span>
             </button>
             <AnimatePresence initial={false}>
-              {faq === i && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><p>{a}</p></motion.div>}
+              {faq === i && <motion.div id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><p>{a}</p></motion.div>}
             </AnimatePresence>
           </div>
         ))}

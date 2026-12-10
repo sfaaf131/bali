@@ -38,7 +38,7 @@ function loadDna(dnaPath) {
 
 const OBSERVERS = () => {
   window.__vision = { lcp: 0, cls: 0, longTasks: [] }
-  const watch = (type, fn) => { try { new PerformanceObserver((list) => list.getEntries().forEach(fn)).observe({ type, buffered: true }) } catch { /* tipo no disponible */ } }
+  const watch = (type, fn) => { try { new PerformanceObserver((list) => list.getEntries().forEach(fn)).observe({ type, buffered: true }) } catch { /* type unavailable */ } }
   watch('largest-contentful-paint', (e) => { window.__vision.lcp = e.startTime })
   watch('layout-shift', (e) => { if (!e.hadRecentInput) window.__vision.cls += e.value })
   watch('longtask', (e) => { window.__vision.longTasks.push(Math.round(e.duration)) })

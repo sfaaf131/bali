@@ -90,8 +90,34 @@ await scenario('palette', async (page) => {
   await page.keyboard.press('Escape')
   await page.waitForSelector('.palette', { state: 'detached' })
   check('palette', await page.evaluate(() => document.activeElement?.classList.contains('search')), 'focus not restored to the search button')
+
+  await page.click('.search')
+  await page.waitForSelector('.palette input')
+  await page.waitForTimeout(80)
+  for (const key of ['Tab', 'Tab', 'Shift+Tab']) {
+    await page.keyboard.press(key)
+    check('palette focus trap', await page.evaluate(() => Boolean(document.activeElement?.closest('.palette'))), `${key} escaped the modal`)
+  }
+  await page.keyboard.press('End')
+  const endSelected = await page.evaluate(() => document.querySelector('.palette [aria-selected="true"]')?.textContent ?? '')
+  check('palette Home/End', endSelected.includes('Changelog'), `End selection: ${endSelected}`)
+  await page.keyboard.press('Home')
+  const homeSelected = await page.evaluate(() => document.querySelector('.palette [aria-selected="true"]')?.textContent ?? '')
+  check('palette Home/End', homeSelected.includes('Prompt box'), `Home selection: ${homeSelected}`)
+  await page.keyboard.press('Escape')
 })
 
+
+
+await scenario('mobile navigation closes on the active route', async (page) => {
+  await page.goto(`${base}/blocks`)
+  await page.waitForSelector('.nav-toggle')
+  await page.click('.nav-toggle')
+  await page.waitForSelector('.mobile-nav')
+  await page.click('.mobile-nav a:text-is("Blocks")')
+  await page.waitForSelector('.mobile-nav', { state: 'detached' })
+  check('mobile navigation', await page.evaluate(() => location.pathname === '/blocks' && !document.querySelector('.mobile-nav')), 'menu did not close on the active route')
+}, { viewport: { width: 390, height: 844 } })
 
 await scenario('reduced motion freezes CSS animations', async (page) => {
   await page.goto(`${base}/b/prompt-box`)

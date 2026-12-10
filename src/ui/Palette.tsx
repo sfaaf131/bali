@@ -53,17 +53,17 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         onKeyDown={(e) => {
           if (e.key === 'Escape') onClose()
           if (e.key === 'Tab') {
-            const focusable = [...(dialog.current?.querySelectorAll<HTMLElement>('input, button') ?? [])].filter((el) => !el.hasAttribute('disabled'))
+            const focusable = [...(dialog.current?.querySelectorAll<HTMLElement>('input, button, [tabindex]') ?? [])].filter((el) => !el.hasAttribute('disabled') && el.tabIndex >= 0)
             const first = focusable[0], last = focusable[focusable.length - 1]
-            if (first && last) {
-              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-            }
+            if (!first || !last) return
+            if (first === last) { e.preventDefault(); first.focus(); return }
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
           }
-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
             if (!items.length) return
             e.preventDefault()
-            const next = e.key === 'ArrowDown' ? Math.min(items.length - 1, at + 1) : Math.max(0, at - 1)
+            const next = e.key === 'ArrowDown' ? Math.min(items.length - 1, at + 1) : e.key === 'ArrowUp' ? Math.max(0, at - 1) : e.key === 'Home' ? 0 : items.length - 1
             setAt(next)
             play('tick')
             dialog.current?.querySelector(`#${CSS.escape(`palette-option-${items[next]?.to ?? ''}`)}`)?.scrollIntoView({ block: 'nearest' })
@@ -76,7 +76,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <input ref={input} role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-activedescendant={items[at] ? `palette-option-${items[at].to}` : undefined} value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} placeholder="Search blocks or pages…" aria-label="Search blocks and pages" />
           <kbd>Esc</kbd>
         </div>
-        <ul id="palette-list" role="listbox" data-lenis-prevent>
+        <ul id="palette-list" role="listbox" aria-label="Search results" tabIndex={0} data-lenis-prevent>
           {items.map((it, i) => (
             <li key={it.to} role="presentation">
               <button type="button" id={`palette-option-${it.to}`} role="option" aria-selected={i === at} tabIndex={-1} data-on={i === at} onPointerEnter={() => setAt(i)} onClick={() => pick(it.to)}>

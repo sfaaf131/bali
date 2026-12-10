@@ -6,7 +6,6 @@ import Footer from './ui/Footer'
 import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
-import { useFeel } from './lib/feel'
 import { isChunkError, reloadOnceForStaleChunk } from './lib/chunkReload'
 
 function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>) {
@@ -69,8 +68,6 @@ function syncMeta(attr: 'name' | 'property', key: string, content: string) {
 
 export default function App() {
   const { pathname } = useLocation()
-  const { theme } = useFeel()
-  useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark') }, [theme])
   useEffect(() => {
     const isBlockRoute = pathname.startsWith('/b/')
     const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
