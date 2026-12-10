@@ -2,6 +2,11 @@
 
 All notable changes to Tacto. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/). The published summary lives at `/changelog`.
 
+## [Unreleased]
+
+### Fixed
+- Keyboard parity in vendored interactive blocks: slide-to-confirm, card-swap, heat-word, image-compare, magnetic-select, picker, emoji-reactions, stacked-bars, time-scrubber and wake-slider now expose complete focus, activation, arrow, Home/End and Escape behavior where applicable. This accessibility-only vendor correction is explicitly allowed by `AGENTS.md`.
+
 ## [2.0.0] - 2026-12-09
 
 ### Added

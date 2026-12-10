@@ -312,7 +312,7 @@ export function Swap({
                 className="swp-coin"
                 onClick={() => open(i)}
                 tabIndex={pick === null ? 0 : -1}
-                aria-label={`${coin.name}. Choose another coin`}
+                aria-label={`${coin.sym} ${coin.name}. Choose another coin`}
               >
                 <Logo coin={coin} size={22} />
                 {coin.sym}

@@ -624,7 +624,7 @@
       "name": "slide-confirm",
       "type": "registry:block",
       "title": "Slide to confirm",
-      "description": "Push the handle; past the mark it finishes the travel on its own.",
+      "description": "Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -646,7 +646,7 @@
       "name": "wake-slider",
       "type": "registry:block",
       "title": "Wake slider",
-      "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.",
+      "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -668,7 +668,7 @@
       "name": "time-scrubber",
       "type": "registry:block",
       "title": "Time ruler",
-      "description": "Drag the ruler to set a time; fling it and it glides to the nearest step.",
+      "description": "Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -679,7 +679,7 @@
       "name": "magnet-select",
       "type": "registry:block",
       "title": "Magnetic select",
-      "description": "Pick an option and it grows while pushing the others aside.",
+      "description": "Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -690,7 +690,7 @@
       "name": "picker",
       "type": "registry:block",
       "title": "Assign people",
-      "description": "Assign people from a list and their faces stack into the pill.",
+      "description": "Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -745,7 +745,7 @@
       "name": "emoji-reactions",
       "type": "registry:block",
       "title": "Emoji reactions",
-      "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.",
+      "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -844,7 +844,7 @@
       "name": "stacked-bars",
       "type": "registry:block",
       "title": "Stacked bars",
-      "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.",
+      "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -888,7 +888,7 @@
       "name": "heat-word",
       "type": "registry:block",
       "title": "Heat word",
-      "description": "Dots that melt into a heatmap under the cursor; press for the next shape.",
+      "description": "Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -921,7 +921,7 @@
       "name": "card-swap",
       "type": "registry:block",
       "title": "Card swap",
-      "description": "A stack of cards in depth: press or fling the front one and it dives to the back.",
+      "description": "A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",
@@ -932,7 +932,7 @@
       "name": "image-compare",
       "type": "registry:block",
       "title": "Image compare",
-      "description": "Drag the line to compare two images; fling it and it glides to the edge.",
+      "description": "Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.",
       "meta": {
         "license": "MIT",
         "author": "Lorenzo Cabra",

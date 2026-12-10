@@ -52,7 +52,7 @@ function retryUrl(error: unknown) {
   return url.href
 }
 
-// Accessibility quirks in imported vendored markup are patched at runtime so src/vendor/bencho stays pristine.
+// Remaining accessibility quirks in imported vendored markup are patched at runtime where the site context requires it.
 const A11Y_SLUGS = new Set(['stacked-bars', 'asset-swap', 'picker'])
 export function useVendoredA11yFixes(block: Block, ref: RefObject<HTMLElement | null>, epoch?: unknown) {
   useEffect(() => {

@@ -6170,7 +6170,7 @@ export function LabelInput({
 
 ## Slide to confirm (slide-confirm)
 Category: Inputs · License: MIT
-Push the handle; past the mark it finishes the travel on its own.
+Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [slide-confirm.json](https://bali-six-ebon.vercel.app/r/slide-confirm.json)
 - Usage: `import { SlideConfirm } from '@/components/tacto/slide-confirm/SlideConfirm'`
@@ -6496,6 +6496,7 @@ export function SlideConfirm({
   };
 
   const finish = () => {
+    if (done) return;
     setDone(true);
     /* ── x goes to ZERO, and that is the whole morph ────────
        The handle is placed by `x` and sized by `width`, and on
@@ -6569,6 +6570,21 @@ export function SlideConfirm({
     x.set(next);
   };
 
+  const key = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (done) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "End") {
+      e.preventDefault();
+      /* a keyboard press is an explicit confirmation, so it lands at
+         the mark and follows the same unfurl as a completed drag */
+      x.set(TRAVEL);
+      finish();
+    }
+    if (e.key === "ArrowLeft" || e.key === "Home") {
+      e.preventDefault();
+      animate(x, 0, home);
+    }
+  };
+
   const up = (e: PointerEvent | React.PointerEvent) => {
     const g = grip.current;
     if (!g) return;
@@ -6617,6 +6633,7 @@ export function SlideConfirm({
           className="sld-grip"
           onPointerEnter={() => setHot(true)}
           onPointerLeave={() => setHot(false)}
+          onKeyDown={key}
           style={{
             x: seen,
             scaleX: sx,
@@ -6632,7 +6649,8 @@ export function SlideConfirm({
             borderRadius: gripR,
           }}
           transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }}
-          aria-label={done ? "Confirmed" : "Slide to confirm"}
+          aria-label={done ? "Confirmed" : "Slide to confirm, or press Enter"}
+          aria-keyshortcuts="Enter Space ArrowRight End"
         >
           <motion.span className="sld-arrow" style={{ opacity: arrow }} aria-hidden="true">
             <ArrowRight size={20} strokeWidth={2} />
@@ -7015,7 +7033,7 @@ export function Toggle({
 
 ## Wake slider (wake-slider)
 Category: Inputs · License: MIT
-A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.
+A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [wake-slider.json](https://bali-six-ebon.vercel.app/r/wake-slider.json)
 - Usage: `import { WakeSlider } from '@/components/tacto/wake-slider/WakeSlider'`
@@ -7178,6 +7196,8 @@ export function WakeSlider({
           let next: number | null = null;
           if (e.key === "ArrowRight" || e.key === "ArrowUp") next = value + step;
           if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = value - step;
+          if (e.key === "PageUp") next = value + 10;
+          if (e.key === "PageDown") next = value - 10;
           if (e.key === "Home") next = 0;
           if (e.key === "End") next = 100;
           if (next === null) return;
@@ -7574,7 +7594,7 @@ export function Counter({
 
 ## Time ruler (time-scrubber)
 Category: Inputs · License: MIT
-Drag the ruler to set a time; fling it and it glides to the nearest step.
+Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [time-scrubber.json](https://bali-six-ebon.vercel.app/r/time-scrubber.json)
 - Usage: `import { Scrub } from '@/components/tacto/time-scrubber/Scrub'`
@@ -7861,10 +7881,17 @@ export function Scrub({
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onKeyDown={(e) => {
-          const d = e.key === "ArrowRight" ? s : e.key === "ArrowLeft" ? -s : 0;
-          if (!d) return;
+          const now = Math.round(p.current.to / s) * s;
+          let next: number | null = null;
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") next = now + s;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = now - s;
+          if (e.key === "PageUp") next = now + 60;
+          if (e.key === "PageDown") next = now - 60;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = DAY - 1;
+          if (next === null) return;
           e.preventDefault();
-          goTo(Math.round(p.current.to / s) * s + d, 0);
+          goTo(next, 0);
         }}
       >
         <div className="tms-track">
@@ -7901,7 +7928,7 @@ export function Scrub({
 
 ## Magnetic select (magnet-select)
 Category: Inputs · License: MIT
-Pick an option and it grows while pushing the others aside.
+Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [magnet-select.json](https://bali-six-ebon.vercel.app/r/magnet-select.json)
 - Usage: `import { MagneticSelect } from '@/components/tacto/magnet-select/MagneticSelect'`
@@ -8380,13 +8407,25 @@ export function MagneticSelect({
     };
   }, [give, still, n]);
 
-  const choose = (i: number) => {
-    if (i === at) return;
-    setSel(i);
+  const chips = useRef<(HTMLButtonElement | null)[]>([]);
+  const choose = (i: number, focus = false) => {
+    if (i !== at) setSel(i);
+    if (focus) chips.current[i]?.focus();
+  };
+  const key = (e: React.KeyboardEvent) => {
+    const now = at ?? 0;
+    let next: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (now + 1) % n;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (now - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    choose(next, true);
   };
 
   return (
-    <div className="mag" ref={wrap} style={{ width: W, height: H }} role="radiogroup" aria-label="Shape">
+    <div className="mag" ref={wrap} style={{ width: W, height: H }} role="radiogroup" aria-label="Shape" onKeyDown={key}>
       {pts.map(([px, py], i) => {
         const on = i === at;
         const { far, fall, push, ux, uy } = field[i];
@@ -8397,10 +8436,12 @@ export function MagneticSelect({
         return (
           <motion.button
             key={i}
+            ref={(el) => { chips.current[i] = el; }}
             className="mag-chip"
             role="radio"
             aria-checked={on}
             aria-label={NAMES[i]}
+            tabIndex={i === (at ?? 0) ? 0 : -1}
             data-on={on || undefined}
             style={{
               left: px - minX + H_PAD,
@@ -8489,7 +8530,7 @@ export function MagneticSelect({
 
 ## Assign people (picker)
 Category: Inputs · License: MIT
-Assign people from a list and their faces stack into the pill.
+Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [picker.json](https://bali-six-ebon.vercel.app/r/picker.json)
 - Usage: `import { Picker } from '@/components/tacto/picker/Picker'`
@@ -8500,7 +8541,7 @@ Assign people from a list and their faces stack into the pill.
 
 import "./Picker.css";
 import "../tokens.css";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -8665,6 +8706,20 @@ export function Picker({
      why. */
   const [open, setOpen] = useState(true);
   const [picked, setPicked] = useState<string[]>(["kai", "mara"]);
+  const [active, setActive] = useState(0);
+  const listId = useId();
+  const pill = useRef<HTMLButtonElement | null>(null);
+  const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const focusOnOpen = useRef(false);
+
+  useEffect(() => {
+    if (!open || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const id = window.requestAnimationFrame(() => rows.current[active]?.focus());
+    return () => window.cancelAnimationFrame(id);
+    // the opening focus uses the active row from the moment it was opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const r = clamp(corner, 0, 26);
   const lap = clamp(overlap, 0, 22);
@@ -8738,11 +8793,32 @@ export function Picker({
       } as React.CSSProperties}
     >
       <button
+        ref={pill}
         className="pik-pill"
         style={{ borderRadius: r }}
-        onClick={() => { setOpen((v) => !v); }}
+        onClick={(e) => {
+          const opening = !open;
+          if (opening && e.detail === 0) focusOnOpen.current = true;
+          setOpen((v) => !v);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            focusOnOpen.current = true;
+            if (open) {
+              focusOnOpen.current = false;
+              rows.current[active]?.focus();
+            } else setOpen(true);
+          }
+          if (e.key === "Escape" && open) {
+            e.preventDefault();
+            setOpen(false);
+          }
+        }}
         aria-expanded={open}
+        aria-label={picked.length ? "Toggle assignees" : "Unassigned. Toggle assignees"}
         aria-haspopup="listbox"
+        aria-controls={open ? listId : undefined}
       >
         {/* ── the faces ─────────────────────────────────────
             Absolutely placed inside a rail whose width is the
@@ -8841,7 +8917,27 @@ export function Picker({
             className="pik-card"
             style={{ borderRadius: r }}
             role="listbox"
+            aria-label="Assign people"
+            id={listId}
             aria-multiselectable="true"
+            onKeyDown={(e) => {
+              let next: number | null = null;
+              if (e.key === "ArrowDown") next = (active + 1) % CAST.length;
+              if (e.key === "ArrowUp") next = (active - 1 + CAST.length) % CAST.length;
+              if (e.key === "Home") next = 0;
+              if (e.key === "End") next = CAST.length - 1;
+              if (next !== null) {
+                e.preventDefault();
+                setActive(next);
+                rows.current[next]?.focus();
+                return;
+              }
+              if (e.key === "Escape") {
+                e.preventDefault();
+                setOpen(false);
+                pill.current?.focus();
+              }
+            }}
             /* ── it unfolds OUT OF the pill ──────────────────
                The origin is the card's top-left, which is the
                pill's own left edge, so it opens down and out
@@ -8880,11 +8976,13 @@ export function Picker({
               return (
                 <motion.button
                   key={p.id}
+                  ref={(el) => { rows.current[CAST.indexOf(p)] = el; }}
                   className="pik-row"
                   role="option"
                   aria-selected={on}
+                  tabIndex={CAST.indexOf(p) === active ? 0 : -1}
                   data-on={on || undefined}
-                  onClick={() => toggle(p.id)}
+                  onClick={() => { setActive(CAST.indexOf(p)); toggle(p.id); }}
                   /* they deal out under the card rather than
                      arriving with it — four rows appearing at
                      once is a panel, four arriving in order is
@@ -10474,7 +10572,7 @@ export function Like({
 
 ## Emoji reactions (emoji-reactions)
 Category: Feedback · License: MIT
-The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.
+The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [emoji-reactions.json](https://bali-six-ebon.vercel.app/r/emoji-reactions.json)
 - Usage: `import { Reactions } from '@/components/tacto/emoji-reactions/Reactions'`
@@ -10643,6 +10741,9 @@ export function Reactions({
   const [open, setOpen] = useState(false);
   const [hx, setHx] = useState<number | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
+  const [active, setActive] = useState(0);
+  const addRef = useRef<HTMLButtonElement | null>(null);
+  const focusOnOpen = useRef(false);
   /* the chip that has just been landed on, for its squash */
   const [landed, setLanded] = useState<string | null>(null);
   const pending = useRef<{ e: string; fx: number; fy: number } | null>(null);
@@ -10672,6 +10773,22 @@ export function Reactions({
     shut.current = window.setTimeout(() => { setOpen(false); setHx(null); }, ms);
   };
   const pill = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const id = window.requestAnimationFrame(() => {
+      pill.current?.querySelectorAll<HTMLElement>(".rxn-emo")[active]?.focus();
+    });
+    return () => window.cancelAnimationFrame(id);
+    // opening focus uses the row active when the menu was opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  const closeAndFocus = () => {
+    clearTimeout(shut.current);
+    setOpen(false);
+    setHx(null);
+    addRef.current?.focus();
+  };
   /* the message's own width, so the pill can spring to and from it */
   const textRef = useRef<HTMLSpanElement>(null);
   const [textW, setTextW] = useState(0);
@@ -10750,6 +10867,7 @@ export function Reactions({
   const pick = (e: string, from: HTMLElement) => {
     const at = local(from.getBoundingClientRect());
     setOpen(false);
+    addRef.current?.focus();
     setHx(null);
     const had = chips.find((c) => c.e === e);
     if (had?.mine) { return; }
@@ -10835,6 +10953,25 @@ export function Reactions({
                 ref={pill}
                 className="rxn-pill"
                 role="menu"
+                aria-label="Reactions"
+                onKeyDown={(e) => {
+                  const items = [...(pill.current?.querySelectorAll<HTMLElement>(".rxn-emo") ?? [])];
+                  let next: number | null = null;
+                  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (active + 1) % emo.length;
+                  if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (active - 1 + emo.length) % emo.length;
+                  if (e.key === "Home") next = 0;
+                  if (e.key === "End") next = emo.length - 1;
+                  if (next !== null) {
+                    e.preventDefault();
+                    setActive(next);
+                    items[next]?.focus();
+                    return;
+                  }
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    closeAndFocus();
+                  }
+                }}
                 exit={{ opacity: 0, transition: { duration: 0.16 } }}
                 onPointerLeave={() => setHx(null)}
                 onPointerMove={(e) => {
@@ -10850,10 +10987,11 @@ export function Reactions({
                     role="menuitem"
                     className="rxn-emo"
                     aria-label={m.label}
+                    tabIndex={i === active ? 0 : -1}
                     initial={{ opacity: 0, y: 8, scale: 0.5, filter: "blur(3px)" }}
                     animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { ...quick, delay: 0.02 + i * 0.018 } }}
                     style={{ "--s": swell(i) } as React.CSSProperties}
-                    onClick={(e) => pick(m.e, e.currentTarget)}
+                    onClick={(e) => { setActive(i); pick(m.e, e.currentTarget); }}
                   >
                     <span><Emo e={m.e} play={i === on} /></span>
                   </motion.button>
@@ -10903,19 +11041,39 @@ export function Reactions({
           ))}
           <motion.span key="add" layout className="rxn-add-wrap">
             <button
+              ref={addRef}
               type="button"
               className="rxn-add"
               aria-label="Add a reaction"
               aria-expanded={open}
+              aria-haspopup="menu"
               onPointerDown={onAddDown}
               onPointerMove={onAddMove}
               onPointerUp={onAddUp}
               onPointerCancel={onAddUp}
               onContextMenu={(e) => e.preventDefault()}
-              onClick={() => {
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  focusOnOpen.current = true;
+                  if (open) {
+                    focusOnOpen.current = false;
+                    pill.current?.querySelectorAll<HTMLElement>(".rxn-emo")[active]?.focus();
+                  } else { setActive(e.key === "ArrowUp" ? emo.length - 1 : 0); show(); }
+                }
+                if (e.key === "Escape" && open) {
+                  e.preventDefault();
+                  closeAndFocus();
+                }
+              }}
+              onClick={(e) => {
                 /* a touch was handled on the way up */
                 if (hold.current.touch) { hold.current.touch = false; return; }
-                if (open) hide(); else show();
+                if (open) hide();
+                else {
+                  if (e.detail === 0) focusOnOpen.current = true;
+                  show();
+                }
               }}
             >
               <SmilePlus size={18} strokeWidth={2} />
@@ -15058,7 +15216,7 @@ function Card({
 
 ## Stacked bars (stacked-bars)
 Category: Data · License: MIT
-A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.
+A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [stacked-bars.json](https://bali-six-ebon.vercel.app/r/stacked-bars.json)
 - Usage: `import { StackedBars } from '@/components/tacto/stacked-bars/StackedBars'`
@@ -15274,14 +15432,33 @@ export function StackedBars({
               and Day / Week already say the span */}
           <div className="stb-title">Traffic</div>
         </div>
-        <div className="stb-seg-ctl" data-mode={mode} role="tablist">
+        <div
+          className="stb-seg-ctl"
+          data-mode={mode}
+          role="radiogroup"
+          aria-label="Traffic period"
+          onKeyDown={(e) => {
+            const modes: Mode[] = ["Day", "Week"];
+            const at = modes.indexOf(mode);
+            let next: number | null = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (at + 1) % modes.length;
+            if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (at - 1 + modes.length) % modes.length;
+            if (e.key === "Home") next = 0;
+            if (e.key === "End") next = modes.length - 1;
+            if (next === null) return;
+            e.preventDefault();
+            setMode(modes[next]);
+            (e.currentTarget.querySelectorAll('button')[next] as HTMLButtonElement | undefined)?.focus();
+          }}
+        >
           <span className="stb-thumb" aria-hidden />
           {(["Day", "Week"] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
-              role="tab"
-              aria-selected={mode === m}
+              role="radio"
+              aria-checked={mode === m}
+              tabIndex={mode === m ? 0 : -1}
               data-on={mode === m || undefined}
               className="stb-tab"
               onClick={() => { setMode(m); }}
@@ -15293,9 +15470,9 @@ export function StackedBars({
       </div>
 
       <div className="stb-figure">
-        <span className="stb-num" aria-label={fmt(total)}>
+        <span className="stb-num">
           {fmt(total).split("").map((ch, i) => (
-            <span key={`${gen}-${i}`} className="stb-digit" data-pop={gen > 0 || undefined} style={{ ["--i" as string]: i } as CSSProperties} aria-hidden>
+            <span key={`${gen}-${i}`} className="stb-digit" data-pop={gen > 0 || undefined} style={{ ["--i" as string]: i } as CSSProperties}>
               {ch}
             </span>
           ))}
@@ -15707,7 +15884,7 @@ export function Swap({
                 className="swp-coin"
                 onClick={() => open(i)}
                 tabIndex={pick === null ? 0 : -1}
-                aria-label={`${coin.name}. Choose another coin`}
+                aria-label={`${coin.sym} ${coin.name}. Choose another coin`}
               >
                 <Logo coin={coin} size={22} />
                 {coin.sym}
@@ -17664,7 +17841,7 @@ export function Palette({
 
 ## Heat word (heat-word)
 Category: Backgrounds · License: MIT
-Dots that melt into a heatmap under the cursor; press for the next shape.
+Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [heat-word.json](https://bali-six-ebon.vercel.app/r/heat-word.json)
 - Usage: `import { HeatWord } from '@/components/tacto/heat-word/HeatWord'`
@@ -18101,6 +18278,14 @@ export function HeatWord({
     s.ty = (e.clientY - r.top) / r.height;
   };
 
+  const advance = () => {
+    /* the next shape round, the dots and the asterisk dealt a
+       fresh arrangement as they come back */
+    const i = SHAPES.indexOf(shape as (typeof SHAPES)[number]);
+    setSeed((n) => n + 1);
+    setShape(SHAPES[(i + 1) % SHAPES.length]);
+  };
+
   return (
     <div
       className="heat"
@@ -18108,14 +18293,14 @@ export function HeatWord({
       onPointerEnter={(e) => { aim(e); const s = st.current; s.px = s.tx; s.py = s.ty; s.want = 1; run(); }}
       onPointerMove={(e) => { aim(e); st.current.want = 1; run(); }}
       onPointerLeave={() => { st.current.want = 0; run(); }}
-      onClick={() => {
-        /* the next shape round, the dots and the asterisk dealt a
-           fresh arrangement as they come back */
-        const i = SHAPES.indexOf(shape as (typeof SHAPES)[number]);
-        setSeed((n) => n + 1);
-        setShape(SHAPES[(i + 1) % SHAPES.length]);
+      onClick={advance}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        advance();
       }}
       role="button"
+      tabIndex={0}
       aria-label={shape === "Word" ? `${word}. Press for the next shape` : `${shape}. Press for the next shape`}
     >
       <canvas ref={shown} className="heat-canvas" style={{ width: W, height: H }} aria-hidden="true" />
@@ -18825,7 +19010,7 @@ function hash(k: number, n: number) {
 
 ## Card swap (card-swap)
 Category: Effects · License: MIT
-A stack of cards in depth: press or fling the front one and it dives to the back.
+A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [card-swap.json](https://bali-six-ebon.vercel.app/r/card-swap.json)
 - Usage: `import { CardSwap } from '@/components/tacto/card-swap/CardSwap'`
@@ -18900,6 +19085,21 @@ export function CardSwap({
   const swap = () => {
     settle();
     setOrder((o) => [...o.slice(1), o[0]]);
+  };
+
+  /* keyboard activation moves focus to the card that comes forward;
+     otherwise the card sent backward would carry tabindex away and
+     focus would fall back to the document */
+  const focusFront = useRef(false);
+  useEffect(() => {
+    if (!focusFront.current) return;
+    focusFront.current = false;
+    els.current[order[0]]?.focus();
+  }, [order]);
+  const swapFromKeyboard = () => {
+    if (st.current.drag) return;
+    focusFront.current = true;
+    swap();
   };
 
   /* ── the drag ────────────────────────────────────────────
@@ -18985,6 +19185,16 @@ export function CardSwap({
                 ["--t" as string]: slot(k),
               }}
               onPointerDown={(e) => grab(e, c.id, front)}
+              role={front ? "button" : undefined}
+              tabIndex={front ? 0 : -1}
+              aria-label={front ? `${c.title}. Press for the next card` : undefined}
+              onKeyDown={(e) => {
+                if (!front || st.current.drag) return;
+                if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  swapFromKeyboard();
+                }
+              }}
             >
               <img className="csw-photo" src={c.src} alt="" draggable={false} />
               <div className="csw-tag">{c.title}</div>
@@ -18999,7 +19209,7 @@ export function CardSwap({
 
 ## Image compare (image-compare)
 Category: Effects · License: MIT
-Drag the line to compare two images; fling it and it glides to the edge.
+Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.
 - License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [image-compare.json](https://bali-six-ebon.vercel.app/r/image-compare.json)
 - Usage: `import { Compare } from '@/components/tacto/image-compare/Compare'`
@@ -19163,8 +19373,17 @@ export function Compare({
       }}
       onPointerCancel={() => { drag.current = null; setHeld(false); }}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") { e.preventDefault(); glide(clamp((target.current ?? cur.current) - 0.1, 0, 1)); }
-        if (e.key === "ArrowRight") { e.preventDefault(); glide(clamp((target.current ?? cur.current) + 0.1, 0, 1)); }
+        const at = target.current ?? cur.current;
+        let next: number | null = null;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = at - 0.1;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") next = at + 0.1;
+        if (e.key === "PageDown") next = at - 0.25;
+        if (e.key === "PageUp") next = at + 0.25;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = 1;
+        if (next === null) return;
+        e.preventDefault();
+        glide(clamp(next, 0, 1));
       }}
     >
       {/* the edit underneath, drifting a little with the line */}

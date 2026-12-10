@@ -161,7 +161,8 @@
 
 .pik-row:focus-visible {
   outline: none;
-  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent);}
+  background: color-mix(in srgb, var(--bencho-fill-on, #17181a) 6%, transparent);
+  box-shadow: inset 0 0 0 2px var(--bencho-signal, #2231dd);}
 
 .pik-av {
   flex: none;

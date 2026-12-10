@@ -207,14 +207,33 @@ export function StackedBars({
               and Day / Week already say the span */}
           <div className="stb-title">Traffic</div>
         </div>
-        <div className="stb-seg-ctl" data-mode={mode} role="tablist">
+        <div
+          className="stb-seg-ctl"
+          data-mode={mode}
+          role="radiogroup"
+          aria-label="Traffic period"
+          onKeyDown={(e) => {
+            const modes: Mode[] = ["Day", "Week"];
+            const at = modes.indexOf(mode);
+            let next: number | null = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (at + 1) % modes.length;
+            if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (at - 1 + modes.length) % modes.length;
+            if (e.key === "Home") next = 0;
+            if (e.key === "End") next = modes.length - 1;
+            if (next === null) return;
+            e.preventDefault();
+            setMode(modes[next]);
+            (e.currentTarget.querySelectorAll('button')[next] as HTMLButtonElement | undefined)?.focus();
+          }}
+        >
           <span className="stb-thumb" aria-hidden />
           {(["Day", "Week"] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
-              role="tab"
-              aria-selected={mode === m}
+              role="radio"
+              aria-checked={mode === m}
+              tabIndex={mode === m ? 0 : -1}
               data-on={mode === m || undefined}
               className="stb-tab"
               onClick={() => { setMode(m); }}
@@ -226,9 +245,9 @@ export function StackedBars({
       </div>
 
       <div className="stb-figure">
-        <span className="stb-num" aria-label={fmt(total)}>
+        <span className="stb-num">
           {fmt(total).split("").map((ch, i) => (
-            <span key={`${gen}-${i}`} className="stb-digit" data-pop={gen > 0 || undefined} style={{ ["--i" as string]: i } as CSSProperties} aria-hidden>
+            <span key={`${gen}-${i}`} className="stb-digit" data-pop={gen > 0 || undefined} style={{ ["--i" as string]: i } as CSSProperties}>
               {ch}
             </span>
           ))}

@@ -154,6 +154,8 @@ export function WakeSlider({
           let next: number | null = null;
           if (e.key === "ArrowRight" || e.key === "ArrowUp") next = value + step;
           if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = value - step;
+          if (e.key === "PageUp") next = value + 10;
+          if (e.key === "PageDown") next = value - 10;
           if (e.key === "Home") next = 0;
           if (e.key === "End") next = 100;
           if (next === null) return;

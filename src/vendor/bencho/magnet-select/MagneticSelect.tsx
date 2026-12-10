@@ -470,13 +470,25 @@ export function MagneticSelect({
     };
   }, [give, still, n]);
 
-  const choose = (i: number) => {
-    if (i === at) return;
-    setSel(i);
+  const chips = useRef<(HTMLButtonElement | null)[]>([]);
+  const choose = (i: number, focus = false) => {
+    if (i !== at) setSel(i);
+    if (focus) chips.current[i]?.focus();
+  };
+  const key = (e: React.KeyboardEvent) => {
+    const now = at ?? 0;
+    let next: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (now + 1) % n;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (now - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    choose(next, true);
   };
 
   return (
-    <div className="mag" ref={wrap} style={{ width: W, height: H }} role="radiogroup" aria-label="Shape">
+    <div className="mag" ref={wrap} style={{ width: W, height: H }} role="radiogroup" aria-label="Shape" onKeyDown={key}>
       {pts.map(([px, py], i) => {
         const on = i === at;
         const { far, fall, push, ux, uy } = field[i];
@@ -487,10 +499,12 @@ export function MagneticSelect({
         return (
           <motion.button
             key={i}
+            ref={(el) => { chips.current[i] = el; }}
             className="mag-chip"
             role="radio"
             aria-checked={on}
             aria-label={NAMES[i]}
+            tabIndex={i === (at ?? 0) ? 0 : -1}
             data-on={on || undefined}
             style={{
               left: px - minX + H_PAD,

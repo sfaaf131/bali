@@ -428,6 +428,14 @@ export function HeatWord({
     s.ty = (e.clientY - r.top) / r.height;
   };
 
+  const advance = () => {
+    /* the next shape round, the dots and the asterisk dealt a
+       fresh arrangement as they come back */
+    const i = SHAPES.indexOf(shape as (typeof SHAPES)[number]);
+    setSeed((n) => n + 1);
+    setShape(SHAPES[(i + 1) % SHAPES.length]);
+  };
+
   return (
     <div
       className="heat"
@@ -435,14 +443,14 @@ export function HeatWord({
       onPointerEnter={(e) => { aim(e); const s = st.current; s.px = s.tx; s.py = s.ty; s.want = 1; run(); }}
       onPointerMove={(e) => { aim(e); st.current.want = 1; run(); }}
       onPointerLeave={() => { st.current.want = 0; run(); }}
-      onClick={() => {
-        /* the next shape round, the dots and the asterisk dealt a
-           fresh arrangement as they come back */
-        const i = SHAPES.indexOf(shape as (typeof SHAPES)[number]);
-        setSeed((n) => n + 1);
-        setShape(SHAPES[(i + 1) % SHAPES.length]);
+      onClick={advance}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        advance();
       }}
       role="button"
+      tabIndex={0}
       aria-label={shape === "Word" ? `${word}. Press for the next shape` : `${shape}. Press for the next shape`}
     >
       <canvas ref={shown} className="heat-canvas" style={{ width: W, height: H }} aria-hidden="true" />

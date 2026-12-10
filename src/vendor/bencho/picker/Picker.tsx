@@ -2,7 +2,7 @@
 
 import "./Picker.css";
 import "../bencho-tokens.css";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
@@ -167,6 +167,20 @@ export function Picker({
      why. */
   const [open, setOpen] = useState(true);
   const [picked, setPicked] = useState<string[]>(["kai", "mara"]);
+  const [active, setActive] = useState(0);
+  const listId = useId();
+  const pill = useRef<HTMLButtonElement | null>(null);
+  const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const focusOnOpen = useRef(false);
+
+  useEffect(() => {
+    if (!open || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const id = window.requestAnimationFrame(() => rows.current[active]?.focus());
+    return () => window.cancelAnimationFrame(id);
+    // the opening focus uses the active row from the moment it was opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const r = clamp(corner, 0, 26);
   const lap = clamp(overlap, 0, 22);
@@ -240,11 +254,32 @@ export function Picker({
       } as React.CSSProperties}
     >
       <button
+        ref={pill}
         className="pik-pill"
         style={{ borderRadius: r }}
-        onClick={() => { setOpen((v) => !v); }}
+        onClick={(e) => {
+          const opening = !open;
+          if (opening && e.detail === 0) focusOnOpen.current = true;
+          setOpen((v) => !v);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            focusOnOpen.current = true;
+            if (open) {
+              focusOnOpen.current = false;
+              rows.current[active]?.focus();
+            } else setOpen(true);
+          }
+          if (e.key === "Escape" && open) {
+            e.preventDefault();
+            setOpen(false);
+          }
+        }}
         aria-expanded={open}
+        aria-label={picked.length ? "Toggle assignees" : "Unassigned. Toggle assignees"}
         aria-haspopup="listbox"
+        aria-controls={open ? listId : undefined}
       >
         {/* ── the faces ─────────────────────────────────────
             Absolutely placed inside a rail whose width is the
@@ -343,7 +378,27 @@ export function Picker({
             className="pik-card"
             style={{ borderRadius: r }}
             role="listbox"
+            aria-label="Assign people"
+            id={listId}
             aria-multiselectable="true"
+            onKeyDown={(e) => {
+              let next: number | null = null;
+              if (e.key === "ArrowDown") next = (active + 1) % CAST.length;
+              if (e.key === "ArrowUp") next = (active - 1 + CAST.length) % CAST.length;
+              if (e.key === "Home") next = 0;
+              if (e.key === "End") next = CAST.length - 1;
+              if (next !== null) {
+                e.preventDefault();
+                setActive(next);
+                rows.current[next]?.focus();
+                return;
+              }
+              if (e.key === "Escape") {
+                e.preventDefault();
+                setOpen(false);
+                pill.current?.focus();
+              }
+            }}
             /* ── it unfolds OUT OF the pill ──────────────────
                The origin is the card's top-left, which is the
                pill's own left edge, so it opens down and out
@@ -382,11 +437,13 @@ export function Picker({
               return (
                 <motion.button
                   key={p.id}
+                  ref={(el) => { rows.current[CAST.indexOf(p)] = el; }}
                   className="pik-row"
                   role="option"
                   aria-selected={on}
+                  tabIndex={CAST.indexOf(p) === active ? 0 : -1}
                   data-on={on || undefined}
-                  onClick={() => toggle(p.id)}
+                  onClick={() => { setActive(CAST.indexOf(p)); toggle(p.id); }}
                   /* they deal out under the card rather than
                      arriving with it — four rows appearing at
                      once is a panel, four arriving in order is

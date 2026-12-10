@@ -155,8 +155,17 @@ export function Compare({
       }}
       onPointerCancel={() => { drag.current = null; setHeld(false); }}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") { e.preventDefault(); glide(clamp((target.current ?? cur.current) - 0.1, 0, 1)); }
-        if (e.key === "ArrowRight") { e.preventDefault(); glide(clamp((target.current ?? cur.current) + 0.1, 0, 1)); }
+        const at = target.current ?? cur.current;
+        let next: number | null = null;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = at - 0.1;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") next = at + 0.1;
+        if (e.key === "PageDown") next = at - 0.25;
+        if (e.key === "PageUp") next = at + 0.25;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = 1;
+        if (next === null) return;
+        e.preventDefault();
+        glide(clamp(next, 0, 1));
       }}
     >
       {/* the edit underneath, drifting a little with the line */}

@@ -14,7 +14,7 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 | Types | TypeScript `strict: true` across both configs: 0 errors |
 | Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
 | Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
-| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 111/111 block pages, keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
+| Browser QA | `npm run audit:blocks` under exact `vercel.json` CSP: 111/111 block pages, keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet and vendored composite-control keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
 | Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...`; the exact final `prompt-box` package was also installed into a clean Vite consumer and passed `tsc -b && vite build` with the shared `lib/roving.ts` core |
 
 ## Security & Privacy

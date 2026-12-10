@@ -278,10 +278,17 @@ export function Scrub({
         onPointerUp={onUp}
         onPointerCancel={onUp}
         onKeyDown={(e) => {
-          const d = e.key === "ArrowRight" ? s : e.key === "ArrowLeft" ? -s : 0;
-          if (!d) return;
+          const now = Math.round(p.current.to / s) * s;
+          let next: number | null = null;
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") next = now + s;
+          if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = now - s;
+          if (e.key === "PageUp") next = now + 60;
+          if (e.key === "PageDown") next = now - 60;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = DAY - 1;
+          if (next === null) return;
           e.preventDefault();
-          goTo(Math.round(p.current.to / s) * s + d, 0);
+          goTo(next, 0);
         }}
       >
         <div className="tms-track">

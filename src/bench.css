@@ -284,8 +284,8 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .resource-page .code .tk-c { color: #a5a091; }
 
 /* WCAG AA contrast for secondary labels inside imported blocks */
-.card .stb-tab:not([aria-selected='true']), .card .stb-unit, .card .stb-axis > span, .card .tst-text > span, .card .swp-label, .card .swp-fiat { color: #5c5f66; }
-[data-theme='dark'] .card .stb-tab:not([aria-selected='true']), [data-theme='dark'] .card .stb-unit, [data-theme='dark'] .card .stb-axis > span, [data-theme='dark'] .card .tst-text > span, [data-theme='dark'] .card .swp-label, [data-theme='dark'] .card .swp-fiat, [data-theme='oscuro'] .card .stb-tab:not([aria-selected='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
+.card .stb-tab:not([aria-checked='true']), .card .stb-unit, .card .stb-axis > span, .card .tst-text > span, .card .swp-label, .card .swp-fiat { color: #5c5f66; }
+[data-theme='dark'] .card .stb-tab:not([aria-checked='true']), [data-theme='dark'] .card .stb-unit, [data-theme='dark'] .card .stb-axis > span, [data-theme='dark'] .card .tst-text > span, [data-theme='dark'] .card .swp-label, [data-theme='dark'] .card .swp-fiat, [data-theme='oscuro'] .card .stb-tab:not([aria-checked='true']), [data-theme='oscuro'] .card .stb-unit, [data-theme='oscuro'] .card .stb-axis > span, [data-theme='oscuro'] .card .tst-text > span, [data-theme='oscuro'] .card .swp-label, [data-theme='oscuro'] .card .swp-fiat { color: #a9a9b0; }
 
 /* Unified transitions and tactile press feedback */
 .btn, .tool, .chip, .seg-item, .card-open, .card-lab, .card-name, .search, .faq-item button, .nav a { transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease); }

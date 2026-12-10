@@ -317,6 +317,7 @@ export function SlideConfirm({
   };
 
   const finish = () => {
+    if (done) return;
     setDone(true);
     /* ── x goes to ZERO, and that is the whole morph ────────
        The handle is placed by `x` and sized by `width`, and on
@@ -390,6 +391,21 @@ export function SlideConfirm({
     x.set(next);
   };
 
+  const key = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (done) return;
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "End") {
+      e.preventDefault();
+      /* a keyboard press is an explicit confirmation, so it lands at
+         the mark and follows the same unfurl as a completed drag */
+      x.set(TRAVEL);
+      finish();
+    }
+    if (e.key === "ArrowLeft" || e.key === "Home") {
+      e.preventDefault();
+      animate(x, 0, home);
+    }
+  };
+
   const up = (e: PointerEvent | React.PointerEvent) => {
     const g = grip.current;
     if (!g) return;
@@ -438,6 +454,7 @@ export function SlideConfirm({
           className="sld-grip"
           onPointerEnter={() => setHot(true)}
           onPointerLeave={() => setHot(false)}
+          onKeyDown={key}
           style={{
             x: seen,
             scaleX: sx,
@@ -453,7 +470,8 @@ export function SlideConfirm({
             borderRadius: gripR,
           }}
           transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }}
-          aria-label={done ? "Confirmed" : "Slide to confirm"}
+          aria-label={done ? "Confirmed" : "Slide to confirm, or press Enter"}
+          aria-keyshortcuts="Enter Space ArrowRight End"
         >
           <motion.span className="sld-arrow" style={{ opacity: arrow }} aria-hidden="true">
             <ArrowRight size={20} strokeWidth={2} />

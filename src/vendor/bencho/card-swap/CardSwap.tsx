@@ -68,6 +68,21 @@ export function CardSwap({
     setOrder((o) => [...o.slice(1), o[0]]);
   };
 
+  /* keyboard activation moves focus to the card that comes forward;
+     otherwise the card sent backward would carry tabindex away and
+     focus would fall back to the document */
+  const focusFront = useRef(false);
+  useEffect(() => {
+    if (!focusFront.current) return;
+    focusFront.current = false;
+    els.current[order[0]]?.focus();
+  }, [order]);
+  const swapFromKeyboard = () => {
+    if (st.current.drag) return;
+    focusFront.current = true;
+    swap();
+  };
+
   /* ── the drag ────────────────────────────────────────────
      Only the card that was grabbed moves, and the window hears the
      gesture, so it cannot be lost off the edge of the block or picked
@@ -151,6 +166,16 @@ export function CardSwap({
                 ["--t" as string]: slot(k),
               }}
               onPointerDown={(e) => grab(e, c.id, front)}
+              role={front ? "button" : undefined}
+              tabIndex={front ? 0 : -1}
+              aria-label={front ? `${c.title}. Press for the next card` : undefined}
+              onKeyDown={(e) => {
+                if (!front || st.current.drag) return;
+                if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  swapFromKeyboard();
+                }
+              }}
             >
               <img className="csw-photo" src={c.src} alt="" draggable={false} />
               <div className="csw-tag">{c.title}</div>

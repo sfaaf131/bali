@@ -34,6 +34,10 @@
 
 .csw-card[data-front]:active { cursor: grabbing; }
 
+.csw-card[data-front]:focus-visible {
+  outline: 2px solid var(--bencho-signal, #2231dd);
+  outline-offset: 4px;}
+
 .csw-photo {
   display: block;
   width: 100%;

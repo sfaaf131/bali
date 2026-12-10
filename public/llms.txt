@@ -52,13 +52,13 @@
 - [Password field](https://bali-six-ebon.vercel.app/b/password-field) (MIT): A password field with an eye toggle, strength meter and rules that check off as met.
 - [One-time code](https://bali-six-ebon.vercel.app/b/one-time-code) (MIT): Six boxes that act as one field: paste, autofill and delete just work.
 - [Label input](https://bali-six-ebon.vercel.app/b/label-input) (MIT): A field whose label floats up to the top border when focused.
-- [Slide to confirm](https://bali-six-ebon.vercel.app/b/slide-confirm) (MIT): Push the handle; past the mark it finishes the travel on its own.
+- [Slide to confirm](https://bali-six-ebon.vercel.app/b/slide-confirm) (MIT): Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.
 - [Liquid toggle](https://bali-six-ebon.vercel.app/b/liq-toggle) (MIT): A toggle whose droplet stretches as it crosses the track.
-- [Wake slider](https://bali-six-ebon.vercel.app/b/wake-slider) (MIT): A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.
+- [Wake slider](https://bali-six-ebon.vercel.app/b/wake-slider) (MIT): A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.
 - [Rolling counter](https://bali-six-ebon.vercel.app/b/rolling-counter) (MIT): A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.
-- [Time ruler](https://bali-six-ebon.vercel.app/b/time-scrubber) (MIT): Drag the ruler to set a time; fling it and it glides to the nearest step.
-- [Magnetic select](https://bali-six-ebon.vercel.app/b/magnet-select) (MIT): Pick an option and it grows while pushing the others aside.
-- [Assign people](https://bali-six-ebon.vercel.app/b/picker) (MIT): Assign people from a list and their faces stack into the pill.
+- [Time ruler](https://bali-six-ebon.vercel.app/b/time-scrubber) (MIT): Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.
+- [Magnetic select](https://bali-six-ebon.vercel.app/b/magnet-select) (MIT): Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.
+- [Assign people](https://bali-six-ebon.vercel.app/b/picker) (MIT): Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.
 - [Checklist](https://bali-six-ebon.vercel.app/b/checklist) (MIT): Check a task: the box fills, the tick draws itself and the text strikes through.
 - [Signature](https://bali-six-ebon.vercel.app/b/signature) (MIT): Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.
 - [Aspect ratio](https://bali-six-ebon.vercel.app/b/aspect) (MIT): Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
@@ -90,8 +90,8 @@
 ### Effects
 - [Magnetic button](https://bali-six-ebon.vercel.app/b/magnetic-button) (MIT): A button that lets itself be pulled toward the cursor when it is near.
 - [Marquee](https://bali-six-ebon.vercel.app/b/marquee) (MIT): Two rows of tags scrolling in opposite directions that pause on hover.
-- [Card swap](https://bali-six-ebon.vercel.app/b/card-swap) (MIT): A stack of cards in depth: press or fling the front one and it dives to the back.
-- [Image compare](https://bali-six-ebon.vercel.app/b/image-compare) (MIT): Drag the line to compare two images; fling it and it glides to the edge.
+- [Card swap](https://bali-six-ebon.vercel.app/b/card-swap) (MIT): A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.
+- [Image compare](https://bali-six-ebon.vercel.app/b/image-compare) (MIT): Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.
 - [Image accordion](https://bali-six-ebon.vercel.app/b/image-accordion) (MIT): Point at an image and it opens while its neighbors give way.
 - [Tilt card](https://bali-six-ebon.vercel.app/b/tilt) (MIT): A card that sinks under the cursor instead of lifting.
 - [Glass bubble](https://bali-six-ebon.vercel.app/b/glass-bubble) (MIT): Drag a glass ball over an image and watch it bend.
@@ -110,7 +110,7 @@
 - [Metric card](https://bali-six-ebon.vercel.app/b/kpi-card) (MIT): A headline figure that counts up to its value, with a delta and a sparkline per period.
 - [Sortable table](https://bali-six-ebon.vercel.app/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
 - [Timeline](https://bali-six-ebon.vercel.app/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
-- [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.
+- [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.
 - [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another.
 - [Task tower](https://bali-six-ebon.vercel.app/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
 - [Palette](https://bali-six-ebon.vercel.app/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
@@ -126,7 +126,7 @@
 - [Empty state](https://bali-six-ebon.vercel.app/b/empty-state) (MIT): An empty state with a floating illustration that yields to the list when the first item is created.
 - [Typing bubble](https://bali-six-ebon.vercel.app/b/typing-dots) (MIT): A chat bubble with three dots that becomes the message when it arrives.
 - [Like](https://bali-six-ebon.vercel.app/b/like) (MIT): Press the heart and it bursts while the counter ticks up a digit.
-- [Emoji reactions](https://bali-six-ebon.vercel.app/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.
+- [Emoji reactions](https://bali-six-ebon.vercel.app/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.
 - [Toast stack](https://bali-six-ebon.vercel.app/b/toast-stack) (MIT): Three toasts stacked at the edge; hover them and they fan out into a list.
 - [Pull to refresh](https://bali-six-ebon.vercel.app/b/pull) (MIT): Pull the card down and it stretches; release past the line to refresh.
 - [Voice room](https://bali-six-ebon.vercel.app/b/huddle) (MIT): A voice room with two people. Join and your orb enters while the others make space.
@@ -138,7 +138,7 @@
 - [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A clearly marked sample row of fictional brands that appear staggered when scrolled into view.
 
 ### Backgrounds
-- [Heat word](https://bali-six-ebon.vercel.app/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press for the next shape.
+- [Heat word](https://bali-six-ebon.vercel.app/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.
 - [Particles](https://bali-six-ebon.vercel.app/b/particles) (MIT): Dots flee the cursor and spring back home; press for a shockwave.
 - [ASCII wake](https://bali-six-ebon.vercel.app/b/ascii-wake) (MIT): A cube drawn in ink dots: the cursor drags a wake of characters across it.
 - [3D invites](https://bali-six-ebon.vercel.app/b/apple-invites) (MIT): Three fanned invites; pressing the front one springs it to the back.

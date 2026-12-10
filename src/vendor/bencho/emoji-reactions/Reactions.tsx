@@ -160,6 +160,9 @@ export function Reactions({
   const [open, setOpen] = useState(false);
   const [hx, setHx] = useState<number | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
+  const [active, setActive] = useState(0);
+  const addRef = useRef<HTMLButtonElement | null>(null);
+  const focusOnOpen = useRef(false);
   /* the chip that has just been landed on, for its squash */
   const [landed, setLanded] = useState<string | null>(null);
   const pending = useRef<{ e: string; fx: number; fy: number } | null>(null);
@@ -189,6 +192,22 @@ export function Reactions({
     shut.current = window.setTimeout(() => { setOpen(false); setHx(null); }, ms);
   };
   const pill = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open || !focusOnOpen.current) return;
+    focusOnOpen.current = false;
+    const id = window.requestAnimationFrame(() => {
+      pill.current?.querySelectorAll<HTMLElement>(".rxn-emo")[active]?.focus();
+    });
+    return () => window.cancelAnimationFrame(id);
+    // opening focus uses the row active when the menu was opened
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+  const closeAndFocus = () => {
+    clearTimeout(shut.current);
+    setOpen(false);
+    setHx(null);
+    addRef.current?.focus();
+  };
   /* the message's own width, so the pill can spring to and from it */
   const textRef = useRef<HTMLSpanElement>(null);
   const [textW, setTextW] = useState(0);
@@ -267,6 +286,7 @@ export function Reactions({
   const pick = (e: string, from: HTMLElement) => {
     const at = local(from.getBoundingClientRect());
     setOpen(false);
+    addRef.current?.focus();
     setHx(null);
     const had = chips.find((c) => c.e === e);
     if (had?.mine) { return; }
@@ -352,6 +372,25 @@ export function Reactions({
                 ref={pill}
                 className="rxn-pill"
                 role="menu"
+                aria-label="Reactions"
+                onKeyDown={(e) => {
+                  const items = [...(pill.current?.querySelectorAll<HTMLElement>(".rxn-emo") ?? [])];
+                  let next: number | null = null;
+                  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (active + 1) % emo.length;
+                  if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (active - 1 + emo.length) % emo.length;
+                  if (e.key === "Home") next = 0;
+                  if (e.key === "End") next = emo.length - 1;
+                  if (next !== null) {
+                    e.preventDefault();
+                    setActive(next);
+                    items[next]?.focus();
+                    return;
+                  }
+                  if (e.key === "Escape") {
+                    e.preventDefault();
+                    closeAndFocus();
+                  }
+                }}
                 exit={{ opacity: 0, transition: { duration: 0.16 } }}
                 onPointerLeave={() => setHx(null)}
                 onPointerMove={(e) => {
@@ -367,10 +406,11 @@ export function Reactions({
                     role="menuitem"
                     className="rxn-emo"
                     aria-label={m.label}
+                    tabIndex={i === active ? 0 : -1}
                     initial={{ opacity: 0, y: 8, scale: 0.5, filter: "blur(3px)" }}
                     animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { ...quick, delay: 0.02 + i * 0.018 } }}
                     style={{ "--s": swell(i) } as React.CSSProperties}
-                    onClick={(e) => pick(m.e, e.currentTarget)}
+                    onClick={(e) => { setActive(i); pick(m.e, e.currentTarget); }}
                   >
                     <span><Emo e={m.e} play={i === on} /></span>
                   </motion.button>
@@ -420,19 +460,39 @@ export function Reactions({
           ))}
           <motion.span key="add" layout className="rxn-add-wrap">
             <button
+              ref={addRef}
               type="button"
               className="rxn-add"
               aria-label="Add a reaction"
               aria-expanded={open}
+              aria-haspopup="menu"
               onPointerDown={onAddDown}
               onPointerMove={onAddMove}
               onPointerUp={onAddUp}
               onPointerCancel={onAddUp}
               onContextMenu={(e) => e.preventDefault()}
-              onClick={() => {
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault();
+                  focusOnOpen.current = true;
+                  if (open) {
+                    focusOnOpen.current = false;
+                    pill.current?.querySelectorAll<HTMLElement>(".rxn-emo")[active]?.focus();
+                  } else { setActive(e.key === "ArrowUp" ? emo.length - 1 : 0); show(); }
+                }
+                if (e.key === "Escape" && open) {
+                  e.preventDefault();
+                  closeAndFocus();
+                }
+              }}
+              onClick={(e) => {
                 /* a touch was handled on the way up */
                 if (hold.current.touch) { hold.current.touch = false; return; }
-                if (open) hide(); else show();
+                if (open) hide();
+                else {
+                  if (e.detail === 0) focusOnOpen.current = true;
+                  show();
+                }
               }}
             >
               <SmilePlus size={18} strokeWidth={2} />
