@@ -21,17 +21,26 @@ export default function RangeSlider({ max = 100, gap = 10 }: Props) {
     const n = fromPointer(e), i = Math.abs(n - v[0]) <= Math.abs(n - v[1]) ? 0 : 1
     e.currentTarget.setPointerCapture(e.pointerId); setHeld(i); set(i, n); play('lift')
   }
+  const release = () => { if (held !== null) play('drop'); setHeld(null) }
   const pct = (n: number) => `${(n / max) * 100}%`
   return (
     <div className="tb-range">
       <header><span>Token budget</span><output>{v[0]}k – {v[1]}k</output></header>
-      <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={() => { setHeld(null); play('drop') }}>
+      <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={release} onPointerCancel={() => setHeld(null)}>
         <i style={{ left: pct(v[0]), right: `${100 - (v[1] / max) * 100}%` }} />
         {v.map((n, i) => (
           <span key={i} className="tb-range-thumb" style={{ left: pct(n) }}>
-            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Minimum' : 'Maximum'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}
+            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Minimum token budget' : 'Maximum token budget'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n} aria-valuetext={`${n}k`}
               animate={{ scale: held === i ? 1.25 : 1 }} transition={spring}
-              onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(i, n + 1); if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(i, n - 1) }} />
+              onKeyDown={(e) => {
+                const next = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? n + 1
+                  : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? n - 1
+                  : e.key === 'PageUp' ? n + 10 : e.key === 'PageDown' ? n - 10
+                  : e.key === 'Home' ? 0 : e.key === 'End' ? max : null
+                if (next === null) return
+                e.preventDefault()
+                set(i, next)
+              }} />
           </span>
         ))}
       </div>

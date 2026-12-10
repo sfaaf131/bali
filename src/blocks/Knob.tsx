@@ -15,7 +15,16 @@ export default function Knob({ steps = 20, sweep = 270 }: Props) {
         onPointerDown={(e) => { start.current = { y: e.clientY, v }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={(e) => start.current && set(start.current.v + Math.round((start.current.y - e.clientY) / 6))}
         onPointerUp={() => (start.current = null)}
-        onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(v + 1); if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(v - 1) }}>
+        aria-valuetext={(v / steps).toFixed(2)}
+        onKeyDown={(e) => {
+          const next = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? v + 1
+            : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? v - 1
+            : e.key === 'PageUp' ? v + 5 : e.key === 'PageDown' ? v - 5
+            : e.key === 'Home' ? 0 : e.key === 'End' ? steps : null
+          if (next === null) return
+          e.preventDefault()
+          set(next)
+        }}>
         {Array.from({ length: steps + 1 }, (_, i) => (
           <i key={i} data-on={i <= v} style={{ transform: `rotate(${-sweep / 2 + (i / steps) * sweep}deg) translateY(-52px)` }} />
         ))}

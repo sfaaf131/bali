@@ -516,8 +516,14 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
         onPointerUp={end}
         onPointerCancel={end}
         onKeyDown={(e) => {
-          const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0
-          if (d) { e.preventDefault(); play('tick'); setValue((v) => Math.max(0, Math.min(100, v + d))) }
+          const next = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? value + 5
+            : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? value - 5
+            : e.key === 'PageUp' ? value + 20 : e.key === 'PageDown' ? value - 20
+            : e.key === 'Home' ? 0 : e.key === 'End' ? 100 : null
+          if (next === null) return
+          e.preventDefault()
+          const clamped = Math.max(0, Math.min(100, next))
+          if (clamped !== value) { lastStep.current = Math.round(clamped / 5); play('tick'); setValue(clamped) }
         }}
       >
         <motion.div className="tb-elastic-fill" animate={{ width: `${value}%` }} transition={active ? { duration: 0 } : spring} />
@@ -655,8 +661,15 @@ import { play } from './lib/sound'
 type Props = { lift?: number }
 const initial = ['Write the migration', 'Update the schema', 'Run the tests', 'Open the pull request']
 
-function Row({ item, index, lift }: { item: string; index: number; lift: number }) {
+function Row({ item, index, count, lift, onMove }: { item: string; index: number; count: number; lift: number; onMove: (from: number, to: number) => void }) {
   const controls = useDragControls()
+  const keyMove = (e: React.KeyboardEvent) => {
+    const target = e.key === 'ArrowUp' ? index - 1 : e.key === 'ArrowDown' ? index + 1 : e.key === 'Home' ? 0 : e.key === 'End' ? count - 1 : -1
+    if (target >= 0 && target < count && target !== index) {
+      e.preventDefault()
+      onMove(index, target)
+    }
+  }
   return (
     <Reorder.Item
       value={item}
@@ -669,17 +682,30 @@ function Row({ item, index, lift }: { item: string; index: number; lift: number 
     >
       <span className="tb-sort-num">{index + 1}</span>
       <span>{item}</span>
-      <button className="tb-sort-grip" aria-label={`Move ${item}`} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
+      <button className="tb-sort-grip" aria-label={`Move ${item}`} aria-keyshortcuts="ArrowUp ArrowDown Home End" onKeyDown={keyMove} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
     </Reorder.Item>
   )
 }
 
 export default function SortList({ lift = 1.04 }: Props) {
   const [items, setItems] = useState(initial)
+  const [announcement, setAnnouncement] = useState('')
+  const move = (from: number, to: number) => {
+    if (from < 0 || from >= items.length || to < 0 || to >= items.length || from === to) return
+    const next = [...items]
+    const [moved] = next.splice(from, 1)
+    next.splice(to, 0, moved)
+    setItems(next)
+    setAnnouncement(`${moved} moved to position ${to + 1} of ${next.length}`)
+    play('tick')
+  }
   return (
-    <Reorder.Group axis="y" values={items} onReorder={(v) => { play('tick'); setItems(v) }} className="tb-sort">
-      {items.map((it, i) => <Row key={it} item={it} index={i} lift={lift} />)}
-    </Reorder.Group>
+    <>
+      <Reorder.Group axis="y" values={items} onReorder={(v) => { play('tick'); setItems(v) }} className="tb-sort">
+        {items.map((it, i) => <Row key={it} item={it} index={i} count={items.length} lift={lift} onMove={move} />)}
+      </Reorder.Group>
+      <span className="tb-sr" role="status" aria-live="polite">{announcement}</span>
+    </>
   )
 }
 ```
@@ -853,7 +879,8 @@ import { Shuffle } from 'lucide-react'
 import { play } from './lib/sound'
 
 type Props = { bars?: number; round?: number }
-const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S', 'M', 'T', 'W', 'T', 'F']
+const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+const fullDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 const make = (n: number, seed: number) => Array.from({ length: n }, (_, i) => 18 + ((Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453) % 1 + 1) % 1 * 80)
 
 export default function BarChart({ bars = 7, round = 8 }: Props) {
@@ -873,10 +900,15 @@ export default function BarChart({ bars = 7, round = 8 }: Props) {
           <div key={i} className="tb-bar-col" onPointerEnter={() => { setHover(i); play('tick') }}>
             <motion.span className="tb-bar" data-on={i === active} style={{ borderRadius: `${round}px ${round}px 3px 3px` }}
               initial={{ height: '0%' }} animate={{ height: `${v}%` }} transition={{ delay: i * 0.03 }} />
-            <small>{days[i % days.length]}</small>
+            <small>{days[i % 7]}</small>
           </div>
         ))}
       </div>
+      <table className="tb-sr">
+        <caption>Requests per day</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Requests</th></tr></thead>
+        <tbody>{data.map((v, i) => <tr key={i}><th scope="row">{fullDays[i % fullDays.length]}</th><td>{Math.round(v * 124).toLocaleString('en-US')}</td></tr>)}</tbody>
+      </table>
     </div>
   )
 }
@@ -922,6 +954,11 @@ export default function LineChart({ points = 12, smooth = 35 }: Props) {
         <motion.line className="tb-line-guide" y1="0" y2={H} animate={{ x1: xy[i][0], x2: xy[i][0], opacity: hover === null ? 0 : 1 }} />
         <motion.circle r="4.5" className="tb-line-dot" animate={{ cx: xy[i][0], cy: xy[i][1] }} />
       </svg>
+      <table className="tb-sr">
+        <caption>Average latency samples</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Latency</th></tr></thead>
+        <tbody>{data.map((v, n) => <tr key={n}><th scope="row">{n + 1}</th><td>{Math.round(420 - v * 2.6)} ms</td></tr>)}</tbody>
+      </table>
     </div>
   )
 }
@@ -942,6 +979,7 @@ import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { TrendingDown, TrendingUp } from 'lucide-react'
 import { useFeel } from './lib/feel'
 import { play } from './lib/sound'
+import { onRovingKey } from './lib/roving'
 
 type Props = { value?: number; delta?: number }
 const ranges = ['7 d', '30 d', '90 d']
@@ -963,7 +1001,7 @@ export default function KpiCard({ value = 12840, delta = 12 }: Props) {
         <small>Revenue</small>
         <div className="tb-kpi-seg" role="radiogroup" aria-label="Period">
           {ranges.map((r, i) => (
-            <button key={r} role="radio" aria-checked={range === i} onClick={() => { setRange(i); play('tick') }}>
+            <button key={r} role="radio" aria-checked={range === i} tabIndex={range === i ? 0 : -1} onClick={() => { setRange(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, ranges, r, (next) => { setRange(ranges.indexOf(next)); play('tick') })}>
               {range === i && <motion.i layoutId="tb-kpi-on" />}<span>{r}</span>
             </button>
           ))}
@@ -1015,7 +1053,7 @@ export default function DataTable({ rows = 5 }: Props) {
     <table className="tb-table">
       <thead>
         <tr>{cols.map((c) => (
-          <th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+          <th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
             <button onClick={() => { play('tick'); setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 })) }}>
               {c.label}
               <motion.span animate={{ rotate: sort.dir === 1 ? 0 : 180, opacity: sort.key === c.key ? 1 : 0 }}><ArrowUp size={12} /></motion.span>
@@ -1093,13 +1131,24 @@ A collapsible tree that marks the files the agent modified or created.
 - Notes for agents: The M and N marks come from your real diff. Open the folder with changes by default.
 
 ```tsx
-import { useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronRight, FileCode, Folder } from 'lucide-react'
 import { play } from './lib/sound'
 
 type Props = { indent?: number }
 type Node = { name: string; mark?: 'M' | 'N'; children?: Node[] }
+type Entry = { id: string; node: Node; depth: number; parent?: string; pos: number; size: number }
+type Api = {
+  open: Record<string, boolean>
+  focusId: string
+  byId: Map<string, Entry>
+  visible: Entry[]
+  activate: (id: string) => void
+  keyMove: (e: React.KeyboardEvent, id: string) => void
+  register: (id: string, el: HTMLButtonElement | null) => void
+  setFocusId: (id: string) => void
+}
 const tree: Node[] = [
   { name: 'src', children: [
     { name: 'payments', children: [{ name: 'client.ts', mark: 'M' }, { name: 'session.ts', mark: 'M' }, { name: 'retry.ts', mark: 'N' }] },
@@ -1109,13 +1158,27 @@ const tree: Node[] = [
   { name: 'tests', children: [{ name: 'payments.test.ts', mark: 'N' }] },
   { name: 'package.json' },
 ]
+const idFor = (name: string, parent?: string) => parent ? `${parent}/${name}` : name
+const flatten = (nodes: Node[], open: Record<string, boolean>, depth = 0, parent?: string): Entry[] => nodes.flatMap((node, index) => {
+  const id = idFor(node.name, parent)
+  const entry = { id, node, depth, parent, pos: index + 1, size: nodes.length }
+  return [entry, ...(node.children && open[id] ? flatten(node.children, open, depth + 1, id) : [])]
+})
+const initialOpen = (nodes: Node[], depth = 0, parent?: string): Record<string, boolean> => Object.assign({}, ...nodes.flatMap((node) => {
+  if (!node.children) return []
+  const id = idFor(node.name, parent)
+  return [{ ...(depth < 1 || node.name === 'payments' ? { [id]: true } : {}), ...initialOpen(node.children, depth + 1, id) }]
+}))
 
-function Branch({ node, depth, indent }: { node: Node; depth: number; indent: number }) {
-  const [open, setOpen] = useState(depth < 1 || node.name === 'payments')
+function Branch({ node, depth, indent, parent, api }: { node: Node; depth: number; indent: number; parent?: string; api: Api }) {
+  const id = idFor(node.name, parent)
+  const entry = api.byId.get(id)
   const folder = !!node.children
+  const open = !!api.open[id]
+  if (!entry) return null
   return (
-    <li role="treeitem" aria-expanded={folder ? open : undefined}>
-      <button style={{ paddingLeft: 8 + depth * indent }} onClick={() => { if (folder) { setOpen(!open); play(open ? 'off' : 'on') } else play('tick') }}>
+    <li role="none">
+      <button type="button" role="treeitem" aria-expanded={folder ? open : undefined} aria-level={depth + 1} aria-setsize={entry.size} aria-posinset={entry.pos} tabIndex={api.focusId === id ? 0 : -1} ref={(el) => api.register(id, el)} style={{ paddingLeft: 8 + depth * indent }} onFocus={() => api.setFocusId(id)} onKeyDown={(e) => api.keyMove(e, id)} onClick={() => api.activate(id)}>
         {folder ? <motion.span animate={{ rotate: open ? 90 : 0 }}><ChevronRight size={13} /></motion.span> : <span className="tb-tree-pad" />}
         {folder ? <Folder size={14} /> : <FileCode size={14} />}
         <span>{node.name}</span>
@@ -1124,7 +1187,7 @@ function Branch({ node, depth, indent }: { node: Node; depth: number; indent: nu
       <AnimatePresence initial={false}>
         {folder && open && (
           <motion.ul role="group" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-            {node.children!.map((n) => <Branch key={n.name} node={n} depth={depth + 1} indent={indent} />)}
+            {node.children!.map((n) => <Branch key={n.name} node={n} depth={depth + 1} indent={indent} parent={id} api={api} />)}
           </motion.ul>
         )}
       </AnimatePresence>
@@ -1133,7 +1196,54 @@ function Branch({ node, depth, indent }: { node: Node; depth: number; indent: nu
 }
 
 export default function FileTree({ indent = 14 }: Props) {
-  return <ul className="tb-tree" role="tree" aria-label="Project files">{tree.map((n) => <Branch key={n.name} node={n} depth={0} indent={indent} />)}</ul>
+  const [open, setOpen] = useState(() => initialOpen(tree))
+  const [focusId, setFocusId] = useState('src')
+  const refs = useRef(new Map<string, HTMLButtonElement>())
+  const visible = useMemo(() => flatten(tree, open), [open])
+  const byId = useMemo(() => new Map(visible.map((entry) => [entry.id, entry])), [visible])
+  const focusIndex = (index: number) => {
+    const entry = visible[Math.max(0, Math.min(visible.length - 1, index))]
+    if (!entry) return
+    setFocusId(entry.id)
+    refs.current.get(entry.id)?.focus()
+  }
+  const activate = (id: string) => {
+    const entry = byId.get(id)
+    if (!entry) return
+    if (entry.node.children) {
+      const next = !open[id]
+      setOpen((current) => ({ ...current, [id]: next }))
+      play(next ? 'on' : 'off')
+    } else play('tick')
+  }
+  const keyMove = (e: React.KeyboardEvent, id: string) => {
+    const index = visible.findIndex((entry) => entry.id === id)
+    const entry = visible[index]
+    if (!entry) return
+    if (e.key === 'ArrowDown') { e.preventDefault(); focusIndex(index + 1) }
+    if (e.key === 'ArrowUp') { e.preventDefault(); focusIndex(index - 1) }
+    if (e.key === 'Home') { e.preventDefault(); focusIndex(0) }
+    if (e.key === 'End') { e.preventDefault(); focusIndex(visible.length - 1) }
+    if (e.key === 'ArrowRight' && entry.node.children) {
+      e.preventDefault()
+      if (!open[id]) setOpen((current) => ({ ...current, [id]: true }))
+      else focusIndex(index + 1)
+    }
+    if (e.key === 'ArrowLeft') {
+      if (entry.node.children && open[id]) {
+        e.preventDefault()
+        setOpen((current) => ({ ...current, [id]: false }))
+      } else if (entry.parent) {
+        e.preventDefault()
+        focusIndex(visible.findIndex((item) => item.id === entry.parent))
+      }
+    }
+  }
+  const api: Api = {
+    open, focusId, byId, visible, activate, keyMove, setFocusId,
+    register: (id, el) => { if (el) refs.current.set(id, el); else refs.current.delete(id) },
+  }
+  return <ul className="tb-tree" role="tree" aria-label="Project files">{tree.map((n) => <Branch key={n.name} node={n} depth={0} indent={indent} api={api} />)}</ul>
 }
 ```
 
@@ -1416,7 +1526,16 @@ export default function Knob({ steps = 20, sweep = 270 }: Props) {
         onPointerDown={(e) => { start.current = { y: e.clientY, v }; e.currentTarget.setPointerCapture(e.pointerId) }}
         onPointerMove={(e) => start.current && set(start.current.v + Math.round((start.current.y - e.clientY) / 6))}
         onPointerUp={() => (start.current = null)}
-        onKeyDown={(e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(v + 1); if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(v - 1) }}>
+        aria-valuetext={(v / steps).toFixed(2)}
+        onKeyDown={(e) => {
+          const next = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? v + 1
+            : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? v - 1
+            : e.key === 'PageUp' ? v + 5 : e.key === 'PageDown' ? v - 5
+            : e.key === 'Home' ? 0 : e.key === 'End' ? steps : null
+          if (next === null) return
+          e.preventDefault()
+          set(next)
+        }}>
         {Array.from({ length: steps + 1 }, (_, i) => (
           <i key={i} data-on={i <= v} style={{ transform: `rotate(${-sweep / 2 + (i / steps) * sweep}deg) translateY(-52px)` }} />
         ))}
@@ -1438,7 +1557,7 @@ A list of questions where only one is open and the content rises as it appears.
 - Notes for agents: Do not nest accordions.
 
 ```tsx
-import { useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { play } from './lib/sound'
@@ -1452,16 +1571,25 @@ const items = [
 
 export default function Accordion({ rise = 8 }: Props) {
   const [open, setOpen] = useState<number | null>(0)
+  const root = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const keyMove = (e: React.KeyboardEvent, i: number) => {
+    const delta = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : delta ? (i + delta + items.length) % items.length : -1
+    if (next < 0) return
+    e.preventDefault()
+    root.current?.querySelectorAll<HTMLButtonElement>('.tb-acc button')?.[next]?.focus()
+  }
   return (
-    <div className="tb-acc">
+    <div className="tb-acc" ref={root}>
       {items.map(([q, a], i) => (
         <div key={q} data-open={open === i}>
-          <button aria-expanded={open === i} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
+          <button id={`${id}-button-${i}`} aria-expanded={open === i} aria-controls={`${id}-panel-${i}`} onKeyDown={(e) => keyMove(e, i)} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
             {q}<motion.span animate={{ rotate: open === i ? 45 : 0 }}><Plus size={15} /></motion.span>
           </button>
           <AnimatePresence initial={false}>
             {open === i && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+              <motion.div id={`${id}-panel-${i}`} role="region" aria-labelledby={`${id}-button-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                 <motion.p initial={{ y: rise }} animate={{ y: 0 }} exit={{ y: rise }}>{a}</motion.p>
               </motion.div>
             )}
@@ -2589,17 +2717,26 @@ export default function RangeSlider({ max = 100, gap = 10 }: Props) {
     const n = fromPointer(e), i = Math.abs(n - v[0]) <= Math.abs(n - v[1]) ? 0 : 1
     e.currentTarget.setPointerCapture(e.pointerId); setHeld(i); set(i, n); play('lift')
   }
+  const release = () => { if (held !== null) play('drop'); setHeld(null) }
   const pct = (n: number) => `${(n / max) * 100}%`
   return (
     <div className="tb-range">
       <header><span>Token budget</span><output>{v[0]}k – {v[1]}k</output></header>
-      <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={() => { setHeld(null); play('drop') }}>
+      <div ref={track} className="tb-range-track" onPointerDown={down} onPointerMove={(e) => held !== null && set(held, fromPointer(e))} onPointerUp={release} onPointerCancel={() => setHeld(null)}>
         <i style={{ left: pct(v[0]), right: `${100 - (v[1] / max) * 100}%` }} />
         {v.map((n, i) => (
           <span key={i} className="tb-range-thumb" style={{ left: pct(n) }}>
-            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Minimum' : 'Maximum'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n}
+            <motion.b role="slider" tabIndex={0} aria-label={i === 0 ? 'Minimum token budget' : 'Maximum token budget'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={n} aria-valuetext={`${n}k`}
               animate={{ scale: held === i ? 1.25 : 1 }} transition={spring}
-              onKeyDown={(e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') set(i, n + 1); if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') set(i, n - 1) }} />
+              onKeyDown={(e) => {
+                const next = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? n + 1
+                  : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? n - 1
+                  : e.key === 'PageUp' ? n + 10 : e.key === 'PageDown' ? n - 10
+                  : e.key === 'Home' ? 0 : e.key === 'End' ? max : null
+                if (next === null) return
+                e.preventDefault()
+                set(i, next)
+              }} />
           </span>
         ))}
       </div>
@@ -2618,7 +2755,7 @@ A monthly calendar with months entering sideways and selection traveling between
 - Notes for agents: The week starts on Monday; adjust `lead` if your region uses Sunday.
 
 ```tsx
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2627,16 +2764,63 @@ import { play } from './lib/sound'
 type Props = { travel?: number }
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
+const monthStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1)
+const daysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate()
+const addMonths = (d: Date, delta: number) => {
+  const first = new Date(d.getFullYear(), d.getMonth() + delta, 1)
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), daysInMonth(first.getFullYear(), first.getMonth())))
+}
 
 export default function DatePicker({ travel = 22 }: Props) {
   const { spring } = useFeel()
   const [today] = useState(() => new Date())
-  const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1))
+  const [view, setView] = useState(monthStart(today))
   const [picked, setPicked] = useState(today)
+  const [focused, setFocused] = useState(today)
   const [dir, setDir] = useState(1)
-  const move = (d: number) => { setDir(d); setView(new Date(view.getFullYear(), view.getMonth() + d, 1)); play('tick') }
+  const refs = useRef(new Map<string, HTMLButtonElement>())
+  const pendingFocus = useRef(false)
+
+  useEffect(() => {
+    if (!pendingFocus.current) return
+    refs.current.get(key(focused))?.focus()
+    pendingFocus.current = false
+  }, [focused, view])
+
+  const move = (d: number) => {
+    const nextView = addMonths(view, d)
+    const nextFocus = new Date(nextView.getFullYear(), nextView.getMonth(), Math.min(focused.getDate(), daysInMonth(nextView.getFullYear(), nextView.getMonth())))
+    setDir(d); setView(monthStart(nextView)); setFocused(nextFocus); play('tick')
+  }
+  const focusDate = (d: Date) => {
+    if (d.getMonth() !== view.getMonth() || d.getFullYear() !== view.getFullYear()) {
+      const nextView = monthStart(d)
+      setDir(nextView > view ? 1 : -1)
+      setView(nextView)
+    }
+    pendingFocus.current = true
+    setFocused(d)
+  }
+  const keyMove = (e: React.KeyboardEvent) => {
+    let next: Date | null = null
+    if (e.key === 'ArrowRight') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() + 1)
+    if (e.key === 'ArrowLeft') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() - 1)
+    if (e.key === 'ArrowDown') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() + 7)
+    if (e.key === 'ArrowUp') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() - 7)
+    if (e.key === 'Home') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() - ((focused.getDay() + 6) % 7))
+    if (e.key === 'End') next = new Date(focused.getFullYear(), focused.getMonth(), focused.getDate() + (6 - ((focused.getDay() + 6) % 7)))
+    if (e.key === 'PageUp') next = addMonths(focused, -1)
+    if (e.key === 'PageDown') next = addMonths(focused, 1)
+    if (!next) return
+    e.preventDefault()
+    focusDate(next)
+  }
+
   const lead = (view.getDay() + 6) % 7 // week starts on Monday
-  const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()
+  const count = daysInMonth(view.getFullYear(), view.getMonth())
+  const cells = [...Array.from({ length: lead }, () => 0), ...Array.from({ length: count }, (_, i) => i + 1)]
+  while (cells.length % 7) cells.push(0)
+  const weeks = Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7))
   return (
     <div className="tb-date">
       <header>
@@ -2647,16 +2831,22 @@ export default function DatePicker({ travel = 22 }: Props) {
       <div className="tb-date-week" aria-hidden>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
       <div className="tb-date-clip">
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
-          <motion.div key={key(view)} className="tb-date-grid" custom={dir} variants={{ in: (d: number) => ({ x: d * travel, opacity: 0 }), on: { x: 0, opacity: 1 }, out: (d: number) => ({ x: d * -travel, opacity: 0 }) }} initial="in" animate="on" exit="out" transition={spring}>
-            {Array.from({ length: lead }, (_, i) => <span key={`p${i}`} />)}
-            {Array.from({ length: count }, (_, i) => {
-              const d = new Date(view.getFullYear(), view.getMonth(), i + 1), on = key(d) === key(picked)
-              return (
-                <button key={i} aria-pressed={on} data-today={key(d) === key(today)} aria-label={`${months[view.getMonth()]} ${i + 1}`} onClick={() => { setPicked(d); play('pop') }}>
-                  {on && <motion.i layoutId="tb-date-on" transition={spring} />}<span>{i + 1}</span>
-                </button>
-              )
-            })}
+          <motion.div key={key(view)} className="tb-date-grid" role="grid" aria-label={`${months[view.getMonth()]} ${view.getFullYear()}`} custom={dir} variants={{ in: (d: number) => ({ x: d * travel, opacity: 0 }), on: { x: 0, opacity: 1 }, out: (d: number) => ({ x: d * -travel, opacity: 0 }) }} initial="in" animate="on" exit="out" transition={spring}>
+            {weeks.map((week, w) => (
+              <div key={w} role="row" className="tb-date-row">
+                {week.map((day, c) => {
+                  if (!day) return <span key={`x${c}`} role="gridcell" className="tb-date-cell" />
+                  const d = new Date(view.getFullYear(), view.getMonth(), day), k = key(d), on = key(d) === key(picked), isToday = key(d) === key(today)
+                  return (
+                    <span key={k} role="gridcell" className="tb-date-cell" aria-selected={on}>
+                      <button ref={(el) => { if (el) refs.current.set(k, el); else refs.current.delete(k) }} tabIndex={key(focused) === k ? 0 : -1} aria-pressed={on} aria-current={isToday ? 'date' : undefined} data-today={isToday} aria-label={`${months[view.getMonth()]} ${day}, ${view.getFullYear()}`} onFocus={() => { if (key(focused) !== k) setFocused(d) }} onKeyDown={keyMove} onClick={() => { setPicked(d); setFocused(d); play('pop') }}>
+                        {on && <motion.i layoutId="tb-date-on" transition={spring} />}<span>{day}</span>
+                      </button>
+                    </span>
+                  )
+                })}
+              </div>
+            ))}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -4206,7 +4396,8 @@ const easeOut = (u: number) => 1 - Math.pow(1 - u, 3);
    anybody sees. */
 const DOT = 8;
 const BAR = 36;
-const GAP = 8;
+/* WCAG target spacing: 8px dots plus 16px gaps keep 24px clearance. */
+const GAP = 16;
 /* the slab's inset round the row. Its height is the dot plus
    twice this, and the button beside it is that same height,
    so the two pills are one height by construction. */
@@ -22182,7 +22373,17 @@ export function SiriOrb() {
         </span>
       </motion.div>
       <div className="cur-orb-modes" role="radiogroup" aria-label="Orb state">
-        {modes.map(([m, label]) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{label}</button>)}
+        {modes.map(([m, label], i) => (
+          <button key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => setMode(m)}
+            onKeyDown={(e) => {
+              const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+              const next = e.key === 'Home' ? 0 : e.key === 'End' ? modes.length - 1 : delta ? (i + delta + modes.length) % modes.length : -1
+              if (next < 0) return
+              e.preventDefault()
+              setMode(modes[next][0])
+              e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
+            }}>{label}</button>
+        ))}
       </div>
     </div>
   )

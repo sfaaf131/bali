@@ -548,3 +548,4 @@
   .tb-chat-wait i, .tb-reason [data-busy='true'] { animation: none; }
 
 }
+.tb-date-row, .tb-date-cell { display: contents; }

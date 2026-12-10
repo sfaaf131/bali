@@ -244,7 +244,8 @@ const easeOut = (u: number) => 1 - Math.pow(1 - u, 3);
    anybody sees. */
 const DOT = 8;
 const BAR = 36;
-const GAP = 8;
+/* WCAG target spacing: 8px dots plus 16px gaps keep 24px clearance. */
+const GAP = 16;
 /* the slab's inset round the row. Its height is the dot plus
    twice this, and the button beside it is that same height,
    so the two pills are one height by construction. */

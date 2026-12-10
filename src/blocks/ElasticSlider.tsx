@@ -47,8 +47,14 @@ export default function ElasticSlider({ stretch = 0.5, initial = 60 }: Props) {
         onPointerUp={end}
         onPointerCancel={end}
         onKeyDown={(e) => {
-          const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 5 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -5 : 0
-          if (d) { e.preventDefault(); play('tick'); setValue((v) => Math.max(0, Math.min(100, v + d))) }
+          const next = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? value + 5
+            : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? value - 5
+            : e.key === 'PageUp' ? value + 20 : e.key === 'PageDown' ? value - 20
+            : e.key === 'Home' ? 0 : e.key === 'End' ? 100 : null
+          if (next === null) return
+          e.preventDefault()
+          const clamped = Math.max(0, Math.min(100, next))
+          if (clamped !== value) { lastStep.current = Math.round(clamped / 5); play('tick'); setValue(clamped) }
         }}
       >
         <motion.div className="tb-elastic-fill" animate={{ width: `${value}%` }} transition={active ? { duration: 0 } : spring} />

@@ -28,7 +28,17 @@ export function SiriOrb() {
         </span>
       </motion.div>
       <div className="cur-orb-modes" role="radiogroup" aria-label="Orb state">
-        {modes.map(([m, label]) => <button key={m} type="button" role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>{label}</button>)}
+        {modes.map(([m, label], i) => (
+          <button key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => setMode(m)}
+            onKeyDown={(e) => {
+              const delta = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
+              const next = e.key === 'Home' ? 0 : e.key === 'End' ? modes.length - 1 : delta ? (i + delta + modes.length) % modes.length : -1
+              if (next < 0) return
+              e.preventDefault()
+              setMode(modes[next][0])
+              e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
+            }}>{label}</button>
+        ))}
       </div>
     </div>
   )

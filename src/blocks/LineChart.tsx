@@ -28,6 +28,11 @@ export default function LineChart({ points = 12, smooth = 35 }: Props) {
         <motion.line className="tb-line-guide" y1="0" y2={H} animate={{ x1: xy[i][0], x2: xy[i][0], opacity: hover === null ? 0 : 1 }} />
         <motion.circle r="4.5" className="tb-line-dot" animate={{ cx: xy[i][0], cy: xy[i][1] }} />
       </svg>
+      <table className="tb-sr">
+        <caption>Average latency samples</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Latency</th></tr></thead>
+        <tbody>{data.map((v, n) => <tr key={n}><th scope="row">{n + 1}</th><td>{Math.round(420 - v * 2.6)} ms</td></tr>)}</tbody>
+      </table>
     </div>
   )
 }
