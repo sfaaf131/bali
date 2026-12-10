@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "registry": "node scripts/build-registry.mjs",
+    "registry": "node --disable-warning=ExperimentalWarning scripts/build-registry.mjs",
     "dev": "vite",
     "typecheck": "tsc -b",
     "build": "tsc -b && vite build",

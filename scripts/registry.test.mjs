@@ -37,7 +37,7 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
     const files = new Map(item.files.map(({ target, content }) => [target, content]))
     const [component] = files.keys()
     assert.ok(component.startsWith(`components/tacto/${name}/`), component)
-    assert.equal(files.get('components/tacto/LICENSES.txt'), read('public/licencias.txt'))
+    assert.equal(files.get('components/tacto/LICENSES.txt'), read('public/licenses.txt'))
     assert.equal(files.get('components/tacto/tokens.css'), read('src/vendor/bencho/bencho-tokens.css').replaceAll('bencho-tokens.css', 'tokens.css'))
     assert.ok(![...files.keys()].some((t) => /vendor|bencho/i.test(t)), name)
     const code = files.get(component)
@@ -64,7 +64,7 @@ test('curated MIT blocks ship self-contained with a unified target and the licen
     assert.doesNotMatch(item.files[0].content, /(?:src|href)=["']https?:/)
     assert.match(item.files[0].content, /\(MIT\)/)
   }
-  assert.match(read('public/licencias.txt'), /Eduardo Calvo/)
+  assert.match(read('public/licenses.txt'), /Eduardo Calvo/)
 })
 
 test('every CSS custom property referenced in own and curated bundles is defined in the same bundle', () => {
@@ -158,7 +158,7 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   assert.ok(config.headers.some((h) => h.source === '/theme-init.js'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
-  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json']) {
+  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licenses.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
   for (const path of ['favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
@@ -190,7 +190,8 @@ test('MIT and font licenses ship with the site', () => {
   assert.match(read('LICENSE'), /MIT License/)
   assert.ok(!JSON.parse(read('package.json')).dependencies?.['@fontsource/inter'], '@fontsource/inter sigue en package.json')
   assert.throws(() => read('public/licenses/inter-OFL.txt'))
-  assert.ok(read('public/licencias.txt').length > 0)
+  assert.ok(read('public/licenses.txt').length > 0)
+  assert.equal(read('public/licencias.txt'), read('public/licenses.txt'), 'legacy /licencias.txt alias stays byte-identical')
   for (const file of ['geist-OFL.txt', 'geist-mono-OFL.txt', 'bricolage-grotesque-OFL.txt']) {
     assert.ok(read(`public/licenses/${file}`).length > 0, file)
   }

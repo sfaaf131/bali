@@ -2,7 +2,7 @@
 
 Open-source interactive React blocks and a unified spring motion system, built for developers and AI coding agents.
 
-- **111 MIT React blocks** with unified light/dark theming, ready to copy or install via shadcn CLI (third-party MIT copyright notices are preserved in `public/licencias.txt`).
+- **111 MIT React blocks** with unified light/dark theming, ready to copy or install via shadcn CLI (third-party MIT copyright notices are preserved in `public/licenses.txt`).
 - **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
 - **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
@@ -73,7 +73,7 @@ npm run mcp                  # read-only stdio MCP server
 ## Third-party notices & licenses
 
 - Tacto itself is published under the [MIT License](LICENSE).
-- Tacto ships **54 original React blocks** built by Tacto alongside **57 community MIT-licensed blocks** whose copyright notices and upstream sources are preserved in [`public/licencias.txt`](public/licencias.txt) and `src/vendor/bencho/LICENSE`; demo photography (CC0 1.0 / Unsplash) and self-hosted variable fonts (SIL OFL) are attributed there and in `public/licenses/`. Tacto is an independent project and is not affiliated with or endorsed by any upstream author or project.
+- Tacto ships **54 original React blocks** built by Tacto alongside **57 community MIT-licensed blocks** whose copyright notices and upstream sources are preserved in [`public/licenses.txt`](public/licenses.txt) and `src/vendor/bencho/LICENSE`; demo photography (CC0 1.0 / Unsplash) and self-hosted variable fonts (SIL OFL) are attributed there and in `public/licenses/`. Tacto is an independent project and is not affiliated with or endorsed by any upstream author or project.
 
 ## Documentation
 

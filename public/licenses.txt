@@ -1,0 +1,66 @@
+Third-Party MIT License Notices & Asset Attributions
+
+Tacto is an independent open-source project published under the MIT License.
+Certain standalone blocks incorporate MIT-licensed open-source code; the required
+copyright notices and permission texts are preserved in full below.
+
+Upstream sources:
+- Bencho blocks (Lorenzo Cabra): https://bencho.dev
+- SmoothUI blocks (Eduardo Calvo): https://github.com/educlopez/smoothui
+- Motion Primitives blocks (ibelick): https://github.com/ibelick/motion-primitives
+- Magic UI blocks: https://github.com/magicuidesign/magicui
+
+Tacto is an independent project and is not affiliated with or endorsed by any upstream author or project.
+
+----------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2026 Lorenzo Cabra
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+----------------------------------------------------------------------
+
+Additional Standalone MIT Blocks
+
+Unlock Face ID, Wallet Card, Holographic Foil, Siri Orb, Figma Comment, Price Flow, Expandable Cards, Power Off Slide, and Apple Invites:
+
+MIT License
+Copyright (c) 2024 Eduardo Calvo
+
+Toolbar Dynamic and Text Morph:
+
+MIT License
+Copyright (c) 2024 ibelick
+
+Lens Zoom, Scratch to Reveal, and Border Beam:
+
+MIT License
+Copyright (c) Magic UI
+
+Permission is hereby granted, free of charge, to use, copy, modify, and distribute these blocks under the MIT License reproduced above, provided these copyright notices are retained.
+
+----------------------------------------------------------------------
+
+Demo Photography
+
+Images in public/crowd, public/lab, and public/blocks are cropped and recompressed locally with zero third-party network requests.
+
+Public Domain (CC0 1.0 Universal), sourced from Wikimedia Commons:
+- public/lab/mount.jpg: "Icy Mountains", Roman Pohorecki.
+- public/lab/flower.jpg: "Water droplets on a delicate white flower", Gabriele Motter.
+- public/lab/scratch-mountain.jpg: "Clouds over a snowy mountain pass", Theresa Ma.
+- public/lab/butterfly.jpg: "White monarch butterfly", Boris Smokrovic.
+- public/blocks/yak.jpg: "Peaceful mountain woods", Chris Abney.
+- public/blocks/xray-2.jpg: grayscale derivative of yak.jpg created for this project.
+
+Unsplash License (https://unsplash.com/license):
+- public/crowd/four.jpg: photo-1534528741775-53994a69daeb.
+- public/crowd/one.jpg: photo-1507003211169-0a1dd7228f2d.
+
+The Unsplash License grants free commercial and non-commercial use without attribution, excluding reselling unmodified photos or building a competing stock-photo service. Photographs are not covered by the MIT code license.

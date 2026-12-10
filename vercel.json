@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|r/|assets/|\\.well-known/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|theme-init\\.js|favicon\\.ico|icon\\.svg|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png).*)",
+      "source": "/((?!api/|r/|assets/|\\.well-known/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|licencias\\.txt|licenses\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|theme-init\\.js|favicon\\.ico|icon\\.svg|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ],

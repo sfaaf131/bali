@@ -31,10 +31,10 @@ const ownDependencies = (code: string) => {
 const prompt = (b: Block, src: Source) => b.dir ? `Add the "${b.name}" block to this project.
 
 What it is: ${b.desc}
-License: MIT. Keep the license notice alongside the code.${b.origin === 'Bencho' ? '' : ' Copyright notices for the original authors are in /licencias.txt.'}
+License: MIT. Keep the license notice alongside the code.${b.origin === 'Bencho' ? '' : ' Copyright notices for the original authors are in /licenses.txt.'}
 
 Install (includes dependencies and assets): ${install(b)}
-If copying manually, save the .tsx and .css files in components/tacto/${b.dir}/${b.origin === 'Bencho' ? '' : ' and keep components/tacto/tacto-tokens.css alongside them'}. ${b.origin === 'Bencho' ? `Keep this license notice in components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Keep the license notices from https://' + window.location.host + '/licencias.txt in components/tacto/LICENSES.txt.'}
+If copying manually, save the .tsx and .css files in components/tacto/${b.dir}/${b.origin === 'Bencho' ? '' : ' and keep components/tacto/tacto-tokens.css alongside them'}. ${b.origin === 'Bencho' ? `Keep this license notice in components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Keep the license notices from https://' + window.location.host + '/licenses.txt in components/tacto/LICENSES.txt.'}
 
 Usage: import { ${b.exportName} } from '@/components/tacto/${b.dir}/${b.file}'
 
@@ -200,7 +200,7 @@ function BlockBench({ block }: { block: Block }) {
       <div className="panel">
         <motion.h1 key={block.slug} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.h1>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licencias.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} lines` : 'Loading…'}</span></div>
+        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} lines` : 'Loading…'}</span></div>
         <div className="facts-grid">
           {([['When to use', block.use, CircleCheck, 'ok'], ['When not to use', block.avoid, Ban, 'bad'], ['Motion', block.motion, Waves, ''], ['Accessibility', block.a11y, Accessibility, ''], ['Notes for agents', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>

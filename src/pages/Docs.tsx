@@ -166,7 +166,7 @@ export default function Docs() {
           <section id="license">
             <h2>MIT license & attributions</h2>
             <p><IcoScale size={16} /> Tacto is published under the MIT license: use it in personal, commercial, and client projects, copy it, and modify it freely. Keep copyright notices when redistributing source files.</p>
-            <p>Adapted and imported MIT blocks keep their attribution in <a href="/licencias.txt">/licencias.txt</a>. To report a security issue, use <a href="https://github.com/sfaaf131/bali/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private security advisories</a> (<a href="https://github.com/sfaaf131/bali/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>).</p>
+            <p>Adapted and imported MIT blocks keep their attribution in <a href="/licenses.txt">/licenses.txt</a>. To report a security issue, use <a href="https://github.com/sfaaf131/bali/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private security advisories</a> (<a href="https://github.com/sfaaf131/bali/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>).</p>
           </section>
         </div>
       </div>

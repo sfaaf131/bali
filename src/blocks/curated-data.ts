@@ -1,6 +1,6 @@
 import type { Category } from './types.ts'
 
-// Standalone MIT blocks with copyright notices preserved in headers and public/licencias.txt.
+// Standalone MIT blocks with copyright notices preserved in headers and public/licenses.txt.
 export const curatedRows: [slug: string, name: string, title: string, category: Category, desc: string, motion: string, a11y: string, use: string, avoid: string][] = [
   ['unlock-face-id', 'UnlockFaceId', 'Face ID unlock', 'Feedback', 'Biometric button: it scans with a spinning arc and the face turns into a green check.', 'An arc spins while scanning and the check draws itself with pathLength on verify.', 'State is announced in a status region and the button is disabled while scanning.', 'Identity confirmations or unlocks.', 'Real authentication: it only shows the visual pattern.'],
   ['wallet-card', 'WalletCard', 'Card wallet', 'Data', 'Three stacked cards; pick one and it springs to the front.', 'Each card shifts vertically and scales by depth on a spring.', 'Each card is a named button with aria-pressed for the front one.', 'Payment method or account picker.', 'Long lists of cards.'],

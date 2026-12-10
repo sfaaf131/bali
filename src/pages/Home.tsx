@@ -28,7 +28,7 @@ const faqs = [
   ['What is Tacto?', `An open-source collection of ${blocks.length} interactive React blocks and a unified spring motion system. Copy the code into your repo and own it—no runtime package to lock you in.`],
   ['How do I install a block or connect my coding agent?', 'Install any block with one shadcn CLI command (npx shadcn@latest add <origin>/r/<block>.json) or use the "Copy for agent" button on any block page. Coding agents can read /llms.txt and /r/catalog.json, or connect to the read-only MCP server at /api/mcp (9 tools, also over stdio via scripts/mcp-server.mjs).'],
   ['What dependencies are required?', 'React 19 and motion. Some own blocks also use lucide-react for icons; every registry bundle declares the exact packages it needs and the CLI installs them automatically.'],
-  ['Can I use it in commercial projects?', 'Yes. Tacto is published under the MIT license—use it freely in personal, commercial, and client projects. Third-party adapted blocks keep their MIT notices in /licencias.txt.'],
+  ['Can I use it in commercial projects?', 'Yes. Tacto is published under the MIT license—use it freely in personal, commercial, and client projects. Third-party adapted blocks keep their MIT notices in /licenses.txt.'],
   ['Does it respect reduced motion preferences?', 'Yes. Motion runs through a shared configuration that disables transforms and scales whenever the system requests prefers-reduced-motion.'],
   ['Can I customize how everything moves?', 'Yes. Three presets—Calm, Elastic, and Snappy—plus live stiffness, damping, and mass sliders tune every spring together, alongside light and dark CSS variables.'],
 ]

@@ -1,6 +1,6 @@
 # Tacto
 
-> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licencias.txt.
+> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licenses.txt.
 
 ## Installation
 - Via registry: `npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<block>.json`. Every bundle includes its shared files and npm dependencies.
@@ -149,6 +149,6 @@
 - [Structured catalog manifest](https://bali-six-ebon.vercel.app/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](https://bali-six-ebon.vercel.app/r/dna.json)
 - [Layout recipes](https://bali-six-ebon.vercel.app/r/recipes.json)
-- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licencias.txt)
+- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licenses.txt)
 - Read-only MCP server: `node scripts/mcp-server.mjs` (stdio) or `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP).
 - Deterministic visual auditor: `npm run vision -- --url <url>`.

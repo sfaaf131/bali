@@ -1,6 +1,6 @@
 # Tacto
 
-> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licencias.txt.
+> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licenses.txt.
 
 ## Installation
 - Via registry: `npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<block>.json`. Every bundle includes its shared files and npm dependencies.
@@ -2875,7 +2875,7 @@ export default function SectionLogos({ stagger = 60 }: Props) {
 ## Context meter (context-meter)
 Category: Agents · License: MIT
 The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [context-meter.json](https://bali-six-ebon.vercel.app/r/context-meter.json)
 - Usage: `import { ContextMeter } from '@/components/tacto/context-meter/ContextMeter'`
 - Dependencies besides React: framer-motion
@@ -3156,7 +3156,7 @@ export function ContextMeter({
 ## Generate image (generate)
 Category: Agents · License: MIT
 Press Generate and an image resolves under the glass, big shapes first.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [generate.json](https://bali-six-ebon.vercel.app/r/generate.json)
 - Usage: `import { Generate } from '@/components/tacto/generate/Generate'`
 - Dependencies besides React: none
@@ -3436,7 +3436,7 @@ export function Generate({
 ## Voice note (voice-note)
 Category: Agents · License: MIT
 Hold to record a waveform, swipe left to discard it and release to play it back.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [voice-note.json](https://bali-six-ebon.vercel.app/r/voice-note.json)
 - Usage: `import { VoiceNote } from '@/components/tacto/voice-note/VoiceNote'`
 - Dependencies besides React: lucide-react
@@ -3862,7 +3862,7 @@ export function VoiceNote({
 ## Step player (step-player)
 Category: Agents · License: MIT
 Press play and each step fills like a bar before moving to the next point.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [step-player.json](https://bali-six-ebon.vercel.app/r/step-player.json)
 - Usage: `import { StepPlayer } from '@/components/tacto/step-player/StepPlayer'`
 - Dependencies besides React: none
@@ -4407,7 +4407,7 @@ export function StepPlayer({
 ## Action node (action-node)
 Category: Agents · License: MIT
 A single automation step as a card with its controls tucked into the corner.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [action-node.json](https://bali-six-ebon.vercel.app/r/action-node.json)
 - Usage: `import { ActionNode } from '@/components/tacto/action-node/ActionNode'`
 - Dependencies besides React: lucide-react
@@ -5223,7 +5223,7 @@ export function ActionNode({
 ## One-time code (one-time-code)
 Category: Inputs · License: MIT
 Six boxes that act as one field: paste, autofill and delete just work.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [one-time-code.json](https://bali-six-ebon.vercel.app/r/one-time-code.json)
 - Usage: `import { Otp } from '@/components/tacto/one-time-code/Otp'`
 - Dependencies besides React: lucide-react
@@ -5669,7 +5669,7 @@ export function Otp({
 ## Label input (label-input)
 Category: Inputs · License: MIT
 A field whose label floats up to the top border when focused.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [label-input.json](https://bali-six-ebon.vercel.app/r/label-input.json)
 - Usage: `import { LabelInput } from '@/components/tacto/label-input/LabelInput'`
 - Dependencies besides React: lucide-react
@@ -5866,7 +5866,7 @@ export function LabelInput({
 ## Slide to confirm (slide-confirm)
 Category: Inputs · License: MIT
 Push the handle; past the mark it finishes the travel on its own.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [slide-confirm.json](https://bali-six-ebon.vercel.app/r/slide-confirm.json)
 - Usage: `import { SlideConfirm } from '@/components/tacto/slide-confirm/SlideConfirm'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -6355,7 +6355,7 @@ export function SlideConfirm({
 ## Liquid toggle (liq-toggle)
 Category: Inputs · License: MIT
 A toggle whose droplet stretches as it crosses the track.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [liq-toggle.json](https://bali-six-ebon.vercel.app/r/liq-toggle.json)
 - Usage: `import { Toggle } from '@/components/tacto/liq-toggle/Toggle'`
 - Dependencies besides React: framer-motion
@@ -6711,7 +6711,7 @@ export function Toggle({
 ## Wake slider (wake-slider)
 Category: Inputs · License: MIT
 A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [wake-slider.json](https://bali-six-ebon.vercel.app/r/wake-slider.json)
 - Usage: `import { WakeSlider } from '@/components/tacto/wake-slider/WakeSlider'`
 - Dependencies besides React: none
@@ -6900,7 +6900,7 @@ export function WakeSlider({
 ## Rolling counter (rolling-counter)
 Category: Inputs · License: MIT
 A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [rolling-counter.json](https://bali-six-ebon.vercel.app/r/rolling-counter.json)
 - Usage: `import { Counter } from '@/components/tacto/rolling-counter/Counter'`
 - Dependencies besides React: lucide-react
@@ -7270,7 +7270,7 @@ export function Counter({
 ## Time ruler (time-scrubber)
 Category: Inputs · License: MIT
 Drag the ruler to set a time; fling it and it glides to the nearest step.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [time-scrubber.json](https://bali-six-ebon.vercel.app/r/time-scrubber.json)
 - Usage: `import { Scrub } from '@/components/tacto/time-scrubber/Scrub'`
 - Dependencies besides React: none
@@ -7597,7 +7597,7 @@ export function Scrub({
 ## Magnetic select (magnet-select)
 Category: Inputs · License: MIT
 Pick an option and it grows while pushing the others aside.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [magnet-select.json](https://bali-six-ebon.vercel.app/r/magnet-select.json)
 - Usage: `import { MagneticSelect } from '@/components/tacto/magnet-select/MagneticSelect'`
 - Dependencies besides React: framer-motion
@@ -8185,7 +8185,7 @@ export function MagneticSelect({
 ## Assign people (picker)
 Category: Inputs · License: MIT
 Assign people from a list and their faces stack into the pill.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [picker.json](https://bali-six-ebon.vercel.app/r/picker.json)
 - Usage: `import { Picker } from '@/components/tacto/picker/Picker'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -8632,7 +8632,7 @@ export function Picker({
 ## Checklist (checklist)
 Category: Inputs · License: MIT
 Check a task: the box fills, the tick draws itself and the text strikes through.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [checklist.json](https://bali-six-ebon.vercel.app/r/checklist.json)
 - Usage: `import { Checklist } from '@/components/tacto/checklist/Checklist'`
 - Dependencies besides React: framer-motion
@@ -9446,7 +9446,7 @@ function Row({
 ## Signature (signature)
 Category: Inputs · License: MIT
 Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [signature.json](https://bali-six-ebon.vercel.app/r/signature.json)
 - Usage: `import { Signature } from '@/components/tacto/signature/Signature'`
 - Dependencies besides React: lucide-react
@@ -9764,7 +9764,7 @@ export function Signature({
 ## Aspect ratio (aspect)
 Category: Inputs · License: MIT
 Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [aspect.json](https://bali-six-ebon.vercel.app/r/aspect.json)
 - Usage: `import { Aspect } from '@/components/tacto/aspect/Aspect'`
 - Dependencies besides React: none
@@ -9981,7 +9981,7 @@ export function Aspect({
 ## Like (like)
 Category: Feedback · License: MIT
 Press the heart and it bursts while the counter ticks up a digit.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [like.json](https://bali-six-ebon.vercel.app/r/like.json)
 - Usage: `import { Like } from '@/components/tacto/like/Like'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -10170,7 +10170,7 @@ export function Like({
 ## Emoji reactions (emoji-reactions)
 Category: Feedback · License: MIT
 The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [emoji-reactions.json](https://bali-six-ebon.vercel.app/r/emoji-reactions.json)
 - Usage: `import { Reactions } from '@/components/tacto/emoji-reactions/Reactions'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -10646,7 +10646,7 @@ export function Reactions({
 ## Toast stack (toast-stack)
 Category: Feedback · License: MIT
 Three toasts stacked at the edge; hover them and they fan out into a list.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [toast-stack.json](https://bali-six-ebon.vercel.app/r/toast-stack.json)
 - Usage: `import { ToastStack } from '@/components/tacto/toast-stack/ToastStack'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -10835,7 +10835,7 @@ export function ToastStack({
 ## Pull to refresh (pull)
 Category: Feedback · License: MIT
 Pull the card down and it stretches; release past the line to refresh.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [pull.json](https://bali-six-ebon.vercel.app/r/pull.json)
 - Usage: `import { Balance } from '@/components/tacto/pull/Balance'`
 - Dependencies besides React: none
@@ -11904,7 +11904,7 @@ export function Balance({
 ## Voice room (huddle)
 Category: Feedback · License: MIT
 A voice room with two people. Join and your orb enters while the others make space.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [huddle.json](https://bali-six-ebon.vercel.app/r/huddle.json)
 - Usage: `import { Huddle } from '@/components/tacto/huddle/Huddle'`
 - Dependencies besides React: @outpacelabs/avatars, @phosphor-icons/react, framer-motion
@@ -12051,7 +12051,7 @@ export function Huddle() {
 ## Magnifying dock (dock)
 Category: Navigation · License: MIT
 A dock whose icons grow toward the cursor; the nearest one grows the most.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [dock.json](https://bali-six-ebon.vercel.app/r/dock.json)
 - Usage: `import { GlassDock } from '@/components/tacto/dock/GlassDock'`
 - Dependencies besides React: lucide-react
@@ -12315,7 +12315,7 @@ function DockTip({ bar, at }: { bar: React.RefObject<HTMLElement | null>; at: nu
 ## Expanding search (seek)
 Category: Navigation · License: MIT
 Press the search icon and it opens into the field as a single object.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [seek.json](https://bali-six-ebon.vercel.app/r/seek.json)
 - Usage: `import { Seek } from '@/components/tacto/seek/Seek'`
 - Dependencies besides React: none
@@ -12841,7 +12841,7 @@ export function Seek({
 ## Create menu (liq-create)
 Category: Navigation · License: MIT
 Press the pill and it stretches into the create menu.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [liq-create.json](https://bali-six-ebon.vercel.app/r/liq-create.json)
 - Usage: `import { Create } from '@/components/tacto/liq-create/Create'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -13158,7 +13158,7 @@ export function Create({ corner = CRT_CORNER }: { corner?: number } = {}) {
 ## Now playing (sound)
 Category: Navigation · License: MIT
 A playback bar that opens into a full player and folds back down.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [sound.json](https://bali-six-ebon.vercel.app/r/sound.json)
 - Usage: `import { Sound } from '@/components/tacto/sound/Sound'`
 - Dependencies besides React: lucide-react
@@ -13995,7 +13995,7 @@ export function Sound({
 ## Carousel (carousel)
 Category: Navigation · License: MIT
 Cards on a turntable that float, tilt under the cursor and spin when swiped.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [carousel.json](https://bali-six-ebon.vercel.app/r/carousel.json)
 - Usage: `import { Carousel } from '@/components/tacto/carousel/Carousel'`
 - Dependencies besides React: none
@@ -14754,7 +14754,7 @@ function Card({
 ## Stacked bars (stacked-bars)
 Category: Data · License: MIT
 A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [stacked-bars.json](https://bali-six-ebon.vercel.app/r/stacked-bars.json)
 - Usage: `import { StackedBars } from '@/components/tacto/stacked-bars/StackedBars'`
 - Dependencies besides React: framer-motion
@@ -15082,7 +15082,7 @@ export function StackedBars({
 ## Asset swap (asset-swap)
 Category: Data · License: MIT
 Spin the arrow to invert the swap; tap a coin to pick another.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [asset-swap.json](https://bali-six-ebon.vercel.app/r/asset-swap.json)
 - Usage: `import { Swap } from '@/components/tacto/asset-swap/Swap'`
 - Dependencies besides React: framer-motion, lucide-react
@@ -15469,7 +15469,7 @@ export function Swap({
 ## Task tower (todo-tower)
 Category: Data · License: MIT
 A task list stacked like bricks; remove one and the rest fall.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [todo-tower.json](https://bali-six-ebon.vercel.app/r/todo-tower.json)
 - Usage: `import { Tower } from '@/components/tacto/todo-tower/Tower'`
 - Dependencies besides React: lucide-react
@@ -16732,7 +16732,7 @@ export function Tower({
 ## Palette (palette)
 Category: Data · License: MIT
 A set of colors that work together; press for a fresh palette.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [palette.json](https://bali-six-ebon.vercel.app/r/palette.json)
 - Usage: `import { Palette } from '@/components/tacto/palette/Palette'`
 - Dependencies besides React: lucide-react
@@ -17360,7 +17360,7 @@ export function Palette({
 ## Heat word (heat-word)
 Category: Backgrounds · License: MIT
 Dots that melt into a heatmap under the cursor; press for the next shape.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [heat-word.json](https://bali-six-ebon.vercel.app/r/heat-word.json)
 - Usage: `import { HeatWord } from '@/components/tacto/heat-word/HeatWord'`
 - Dependencies besides React: none
@@ -17822,7 +17822,7 @@ export function HeatWord({
 ## Particles (particles)
 Category: Backgrounds · License: MIT
 Dots flee the cursor and spring back home; press for a shockwave.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [particles.json](https://bali-six-ebon.vercel.app/r/particles.json)
 - Usage: `import { Particles } from '@/components/tacto/particles/Particles'`
 - Dependencies besides React: none
@@ -18126,7 +18126,7 @@ export function Particles({
 ## ASCII wake (ascii-wake)
 Category: Backgrounds · License: MIT
 A cube drawn in ink dots: the cursor drags a wake of characters across it.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [ascii-wake.json](https://bali-six-ebon.vercel.app/r/ascii-wake.json)
 - Usage: `import { AsciiWake } from '@/components/tacto/ascii-wake/AsciiWake'`
 - Dependencies besides React: none
@@ -18521,7 +18521,7 @@ function hash(k: number, n: number) {
 ## Card swap (card-swap)
 Category: Effects · License: MIT
 A stack of cards in depth: press or fling the front one and it dives to the back.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [card-swap.json](https://bali-six-ebon.vercel.app/r/card-swap.json)
 - Usage: `import { CardSwap } from '@/components/tacto/card-swap/CardSwap'`
 - Dependencies besides React: none
@@ -18695,7 +18695,7 @@ export function CardSwap({
 ## Image compare (image-compare)
 Category: Effects · License: MIT
 Drag the line to compare two images; fling it and it glides to the edge.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [image-compare.json](https://bali-six-ebon.vercel.app/r/image-compare.json)
 - Usage: `import { Compare } from '@/components/tacto/image-compare/Compare'`
 - Dependencies besides React: none
@@ -18898,7 +18898,7 @@ export function Compare({
 ## Image accordion (image-accordion)
 Category: Effects · License: MIT
 Point at an image and it opens while its neighbors give way.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [image-accordion.json](https://bali-six-ebon.vercel.app/r/image-accordion.json)
 - Usage: `import { Accordion } from '@/components/tacto/image-accordion/Accordion'`
 - Dependencies besides React: none
@@ -19319,7 +19319,7 @@ export function Accordion({
 ## Tilt card (tilt)
 Category: Effects · License: MIT
 A card that sinks under the cursor instead of lifting.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [tilt.json](https://bali-six-ebon.vercel.app/r/tilt.json)
 - Usage: `import { Tilt } from '@/components/tacto/tilt/Tilt'`
 - Dependencies besides React: none
@@ -19667,7 +19667,7 @@ export function Tilt({
 ## Glass bubble (glass-bubble)
 Category: Effects · License: MIT
 Drag a glass ball over an image and watch it bend.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [glass-bubble.json](https://bali-six-ebon.vercel.app/r/glass-bubble.json)
 - Usage: `import { LiquidGlass } from '@/components/tacto/glass-bubble/LiquidGlass'`
 - Dependencies besides React: none
@@ -20078,7 +20078,7 @@ export function LiquidGlass({
 ## Following eyes (eye-tracker)
 Category: Effects · License: MIT
 Two eyes on a soft cube that track the cursor across the block.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [eye-tracker.json](https://bali-six-ebon.vercel.app/r/eye-tracker.json)
 - Usage: `import { Watcher } from '@/components/tacto/eye-tracker/Watcher'`
 - Dependencies besides React: none
@@ -20606,7 +20606,7 @@ export function Watcher({
 ## Draggable ball (drag-ball)
 Category: Effects · License: MIT
 A ball you grab: it swells under the cursor and squashes while you hold it.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [drag-ball.json](https://bali-six-ebon.vercel.app/r/drag-ball.json)
 - Usage: `import { Ball } from '@/components/tacto/drag-ball/Ball'`
 - Dependencies besides React: framer-motion, liquid-gooey
@@ -20930,7 +20930,7 @@ export function Ball({
 ## Slingshot (slingshot)
 Category: Effects · License: MIT
 Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [slingshot.json](https://bali-six-ebon.vercel.app/r/slingshot.json)
 - Usage: `import { Slingshot } from '@/components/tacto/slingshot/Slingshot'`
 - Dependencies besides React: lucide-react
@@ -21326,7 +21326,7 @@ export function Slingshot({
 ## Folding bill (folding-bill)
 Category: Effects · License: MIT
 A bill you can grab, drag and fold.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [folding-bill.json](https://bali-six-ebon.vercel.app/r/folding-bill.json)
 - Usage: `import { FoldingBill } from '@/components/tacto/folding-bill/FoldingBill'`
 - Dependencies besides React: none
@@ -21910,7 +21910,7 @@ export function FoldingBill({
 ## Face ID unlock (unlock-face-id)
 Category: Feedback · License: MIT
 Biometric button: it scans with a spinning arc and the face turns into a green check.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [unlock-face-id.json](https://bali-six-ebon.vercel.app/r/unlock-face-id.json)
 - Usage: `import { UnlockFaceId } from '@/components/tacto/unlock-face-id/UnlockFaceId'`
 - Dependencies besides React: motion
@@ -21956,7 +21956,7 @@ export function UnlockFaceId() {
 ## Card wallet (wallet-card)
 Category: Data · License: MIT
 Three stacked cards; pick one and it springs to the front.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [wallet-card.json](https://bali-six-ebon.vercel.app/r/wallet-card.json)
 - Usage: `import { WalletCard } from '@/components/tacto/wallet-card/WalletCard'`
 - Dependencies besides React: motion
@@ -22003,7 +22003,7 @@ export function WalletCard() {
 ## Holographic card (holographic-foil)
 Category: Effects · License: MIT
 A card with 3D tilt and a prismatic sheen that follows the pointer.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [holographic-foil.json](https://bali-six-ebon.vercel.app/r/holographic-foil.json)
 - Usage: `import { HolographicFoil } from '@/components/tacto/holographic-foil/HolographicFoil'`
 - Dependencies besides React: motion
@@ -22054,7 +22054,7 @@ export function HolographicFoil() {
 ## Fluid AI orb (siri-orb)
 Category: Agents · License: MIT
 An orb of chromatic layers whose spin, glow and scale change with state.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [siri-orb.json](https://bali-six-ebon.vercel.app/r/siri-orb.json)
 - Usage: `import { SiriOrb } from '@/components/tacto/siri-orb/SiriOrb'`
 - Dependencies besides React: motion
@@ -22100,7 +22100,7 @@ export function SiriOrb() {
 ## Contextual comment (figma-comment)
 Category: Agents · License: MIT
 An avatar pin that expands into a thread where you can write a reply.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [figma-comment.json](https://bali-six-ebon.vercel.app/r/figma-comment.json)
 - Usage: `import { FigmaComment } from '@/components/tacto/figma-comment/FigmaComment'`
 - Dependencies besides React: motion
@@ -22168,7 +22168,7 @@ export function FigmaComment() {
 ## Animated pricing (price-flow)
 Category: Data · License: MIT
 Monthly and yearly switch with digits that roll vertically.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [price-flow.json](https://bali-six-ebon.vercel.app/r/price-flow.json)
 - Usage: `import { PriceFlow } from '@/components/tacto/price-flow/PriceFlow'`
 - Dependencies besides React: motion
@@ -22213,7 +22213,7 @@ export function PriceFlow() {
 ## Elastic toolbar (toolbar-dynamic)
 Category: Navigation · License: MIT
 A floating bar that springs open into a search field and folds back.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [toolbar-dynamic.json](https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json)
 - Usage: `import { ToolbarDynamic } from '@/components/tacto/toolbar-dynamic/ToolbarDynamic'`
 - Dependencies besides React: motion
@@ -22269,7 +22269,7 @@ export function ToolbarDynamic() {
 ## Expandable cards (expandable-cards)
 Category: Navigation · License: MIT
 Four photo strips; the chosen one springs wider and shows its caption.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [expandable-cards.json](https://bali-six-ebon.vercel.app/r/expandable-cards.json)
 - Usage: `import { ExpandableCards } from '@/components/tacto/expandable-cards/ExpandableCards'`
 - Dependencies besides React: motion
@@ -22306,7 +22306,7 @@ export function ExpandableCards() {
 ## Optical lens (lens-zoom)
 Category: Effects · License: MIT
 A circular lens follows the pointer and magnifies the photo 2.2 times.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [lens-zoom.json](https://bali-six-ebon.vercel.app/r/lens-zoom.json)
 - Usage: `import { LensZoom } from '@/components/tacto/lens-zoom/LensZoom'`
 - Dependencies besides React: none
@@ -22338,7 +22338,7 @@ export function LensZoom() {
 ## Slide to power off (power-off-slide)
 Category: Inputs · License: MIT
 A track with a knob you drag with resistance until power off confirms.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [power-off-slide.json](https://bali-six-ebon.vercel.app/r/power-off-slide.json)
 - Usage: `import { PowerOffSlide } from '@/components/tacto/power-off-slide/PowerOffSlide'`
 - Dependencies besides React: motion
@@ -22386,7 +22386,7 @@ export function PowerOffSlide() {
 ## Scratch to reveal (scratch-to-reveal)
 Category: Effects · License: MIT
 A metallic layer you scratch with the pointer to reveal a badge.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [scratch-to-reveal.json](https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json)
 - Usage: `import { ScratchToReveal } from '@/components/tacto/scratch-to-reveal/ScratchToReveal'`
 - Dependencies besides React: none
@@ -22452,7 +22452,7 @@ export function ScratchToReveal() {
 ## Orbiting border beam (border-beam)
 Category: Effects · License: MIT
 A status card with a beam of light traveling its border; press to change speed.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [border-beam.json](https://bali-six-ebon.vercel.app/r/border-beam.json)
 - Usage: `import { BorderBeam } from '@/components/tacto/border-beam/BorderBeam'`
 - Dependencies besides React: none
@@ -22486,7 +22486,7 @@ export function BorderBeam() {
 ## 3D invites (apple-invites)
 Category: Backgrounds · License: MIT
 Three fanned invites; pressing the front one springs it to the back.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [apple-invites.json](https://bali-six-ebon.vercel.app/r/apple-invites.json)
 - Usage: `import { AppleInvites } from '@/components/tacto/apple-invites/AppleInvites'`
 - Dependencies besides React: motion
@@ -22529,7 +22529,7 @@ export function AppleInvites() {
 ## Text morph (text-morph)
 Category: Text · License: MIT
 One phrase morphs into another: each letter springs to its new place.
-- License: [MIT](https://bali-six-ebon.vercel.app/licencias.txt)
+- License: [MIT](https://bali-six-ebon.vercel.app/licenses.txt)
 - Registry bundle with styles & assets: [text-morph.json](https://bali-six-ebon.vercel.app/r/text-morph.json)
 - Usage: `import { TextMorph } from '@/components/tacto/text-morph/TextMorph'`
 - Dependencies besides React: motion

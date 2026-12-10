@@ -66,7 +66,7 @@ for (const d of ownDefs) {
   items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta })
 }
 
-const license = file('public/licencias.txt', read('public/licencias.txt'), tacto('LICENSES.txt'))
+const license = file('public/licenses.txt', read('public/licenses.txt'), tacto('LICENSES.txt'))
 const targetOf = (path, root) => tacto(posix.relative(root, path).replace('bencho-tokens.css', 'tokens.css'))
 const retarget = (code) => code.replaceAll('bencho-tokens.css', 'tokens.css')
 
@@ -132,7 +132,7 @@ writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipe
 
 const head = `# Tacto
 
-> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licencias.txt.
+> Open-source library of interactive React blocks under the MIT license. Third-party license notices live at /licenses.txt.
 
 ## Installation
 - Via registry: \`npx shadcn@latest add ${publicSite}/r/<block>.json\`. Every bundle includes its shared files and npm dependencies.
@@ -157,7 +157,7 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Structured catalog manifest](${publicSite}/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](${publicSite}/r/dna.json)
 - [Layout recipes](${publicSite}/r/recipes.json)
-- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licencias.txt)
+- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licenses.txt)
 - Read-only MCP server: \`node scripts/mcp-server.mjs\` (stdio) or \`POST ${publicSite}/api/mcp\` (Streamable HTTP).
 - Deterministic visual auditor: \`npm run vision -- --url <url>\`.
 `)
@@ -166,7 +166,7 @@ writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
 Category: ${i.category} · License: MIT
 ${i.description}
-${i.path ? `- License: [MIT](${publicSite}/licencias.txt)
+${i.path ? `- License: [MIT](${publicSite}/licenses.txt)
 - Registry bundle with styles & assets: [${i.name}.json](${publicSite}/r/${i.name}.json)
 - Usage: \`import { ${i.exportName} } from '@/components/tacto/${i.name}/${i.path.split('/').pop().replace(/\.tsx$/, '')}'\`
 - Dependencies besides React: ${i.dependencies.join(', ') || 'none'}` : `- When to use: ${i.use}

@@ -1,11 +1,12 @@
 const entries = [
   { v: '2.0.0', iso: '2026-12-09', date: 'December 9, 2026', title: 'Tacto 2.0: 111 polished MIT blocks, 100% English & flush grid', items: [
-    'Curated catalog refined to 111 high-craft MIT React blocks with unified theming and complete third-party notices in /licencias.txt.',
+    'Curated catalog refined to 111 high-craft MIT React blocks with unified theming and complete third-party notices in /licenses.txt.',
     '100% English interface, live block demos, documentation, llms.txt, catalog.json, MCP server, and Open Graph card.',
     'Ordered, flush 3-column desktop CSS Grid (37 × 3 exact) eliminating uneven column endings and orphan cards.',
     'Editorial typography pairing Bricolage Grotesque for headings with Geist for body copy, left-aligned asymmetric hero, custom geometric site icons, Lenis smooth scroll, and View Transitions theme switching.',
     'Redesigned /docs with sticky scroll-spy navigation, WAI-ARIA keyboard controls, interactive spring workbench, and dedicated #privacy section with one-click local storage wipe.',
     'Automated static security scanner across all registry bundles plus hardened HTTP and stdio MCP endpoints (32 KB cap, prototype-pollution and nesting guards, exact origin validation, API CSP).',
+    'Canonical English design-system values (light/dark, calm/elastic/snappy, compact/balanced/spacious) across public DNA, compiler, MCP, and preference storage, while continuing to accept legacy Spanish aliases for backward compatibility.',
     'Strict TypeScript (strict: true), zero-warning oxlint (--deny-warnings), critical font preloads, JSON-LD structured data, dynamic per-route SEO metadata, and continuous 111/111 Chromium CSP & WCAG 2.2 AA verification.',
   ] },
   { v: '1.0.0', iso: '2026-12-08', date: 'December 8, 2026', title: 'Open-source MIT release', items: [
