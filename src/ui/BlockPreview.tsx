@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useState, type ReactNode } from 'react'
+import { Component, Suspense, lazy, useEffect, useState, type RefObject, type ReactNode } from 'react'
 import type { Block, BlockModule } from '../blocks'
 import { isChunkError, reloadOnceForStaleChunk } from '../lib/chunkReload'
 
@@ -50,6 +50,33 @@ function retryUrl(error: unknown) {
   if (url.origin !== window.location.origin) return
   url.searchParams.set('preview-retry', String(++retries))
   return url.href
+}
+
+// Accessibility quirks in imported vendored markup are patched at runtime so src/vendor/bencho stays pristine.
+const A11Y_SLUGS = new Set(['stacked-bars', 'asset-swap', 'picker'])
+export function useVendoredA11yFixes(block: Block, ref: RefObject<HTMLElement | null>, epoch?: unknown) {
+  useEffect(() => {
+    const root = ref.current
+    if (!root || !A11Y_SLUGS.has(block.slug)) return
+    const fix = () => {
+      root.querySelectorAll('.stb-num[aria-label]').forEach((el) => el.removeAttribute('aria-label'))
+      root.querySelectorAll<HTMLElement>('.swp-coin[aria-label]').forEach((el) => {
+        const label = el.getAttribute('aria-label') ?? ''
+        const text = (el.textContent ?? '').trim()
+        if (text && !label.includes(text)) el.setAttribute('aria-label', `${text}: ${label}`)
+      })
+      root.querySelectorAll<HTMLElement>('.pik-card[role="listbox"]').forEach((el) => {
+        if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) el.setAttribute('aria-label', 'Assign people')
+      })
+      root.querySelectorAll<HTMLElement>('.pik-pill').forEach((el) => {
+        if (!el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby') && !(el.textContent ?? '').trim()) el.setAttribute('aria-label', 'Toggle assignees')
+      })
+    }
+    fix()
+    const observer = new MutationObserver(fix)
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] })
+    return () => observer.disconnect()
+  }, [block, ref, epoch])
 }
 
 export default function BlockPreview({ block, children }: { block: Block; children: (Demo: BlockModule[string]) => ReactNode }) {

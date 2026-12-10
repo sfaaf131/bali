@@ -32,7 +32,7 @@ function clearTactoStorage() {
 }
 
 function CopyLine({ text, prompt }: { text: string; prompt?: boolean }) {
-  return <div className="command">{prompt && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
+  return <div className="command">{prompt && <span className="command-prompt">$</span>}<code tabIndex={0}>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
 }
 
 function QuickStart() {

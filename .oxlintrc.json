@@ -21,7 +21,8 @@
   "overrides": [
     {
       "files": [
-        "src/lib/feel.tsx"
+        "src/lib/feel.tsx",
+        "src/ui/BlockPreview.tsx"
       ],
       "rules": {
         "react/only-export-components": "off"

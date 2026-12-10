@@ -30,7 +30,7 @@ export default function ToolApproval({ runMs = 1800, command = 'npm run migrate 
           <span>Terminal · affects production</span>
         </div>
       </motion.div>
-      <motion.code layout="position" className="tb-approval-cmd"><Terminal size={13} /> {command}</motion.code>
+      <motion.code layout="position" className="tb-approval-cmd" tabIndex={0}><Terminal size={13} /> {command}</motion.code>
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'ask' ? (
           <motion.div key="actions" className="tb-approval-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>

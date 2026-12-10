@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoA11y as Accessibility, IcoArrowLeft as ArrowLeft, IcoArrowRight as ArrowRight, IcoBan as Ban, IcoBot as Bot, IcoCheckCircle as CircleCheck, IcoMonitor as Monitor, IcoMoon as Moon, IcoRotate as RotateCcw, IcoPhone as Smartphone, IcoSun as Sun, IcoTablet as Tablet, IcoWave as Waves } from '../ui/icons'
@@ -9,7 +9,7 @@ import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import { onRovingKey } from '../ui/roving'
 import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
-import BlockPreview from '../ui/BlockPreview'
+import BlockPreview, { useVendoredA11yFixes } from '../ui/BlockPreview'
 import { useFeel, type SpringConfig } from '../lib/feel'
 import { isChunkError, reloadOnceForStaleChunk } from '../lib/chunkReload'
 import benchoLicense from '../vendor/bencho/LICENSE?raw'
@@ -92,6 +92,8 @@ function BlockBench({ block }: { block: Block }) {
   const [dark, setDark] = useState(false)
   const [props, setProps] = useState<Record<string, number>>(() => defaults(block))
   const [run, setRun] = useState(0)
+  const previewRef = useRef<HTMLDivElement>(null)
+  useVendoredA11yFixes(block, previewRef, run)
   const [src, setSrc] = useState<Source>({ code: '' })
   const [srcError, setSrcError] = useState(false)
   useEffect(() => {
@@ -132,7 +134,7 @@ function BlockBench({ block }: { block: Block }) {
             {tab === 'preview' ? (
               <motion.div key="preview" role="tabpanel" id="bench-panel-preview" aria-labelledby="bench-tab-preview" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>
-                  <motion.div key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
+                  <motion.div ref={previewRef} key={run} initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}><BlockPreview key={block.slug} block={block}>{(Demo) => <Demo {...props} />}</BlockPreview></motion.div>
                 </motion.div>
                 {width > 0 && <span className="stage-size">{width} px</span>}
               </motion.div>

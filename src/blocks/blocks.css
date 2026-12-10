@@ -84,7 +84,7 @@
 .tb-approval[data-state='done'] .tb-approval-icon { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
 .tb-approval[data-state='denied'] .tb-approval-icon { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
 .tb-approval[data-state='running'] .tb-approval-icon { background: var(--sunken); color: var(--ink); }
-.tb-approval-cmd { display: flex; align-items: center; gap: 8px; font-size: 12px; background: var(--sunken); border-radius: 10px; padding: 10px 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tb-approval-cmd { display: flex; align-items: center; gap: 8px; font-size: 12px; background: var(--sunken); border-radius: 10px; padding: 10px 12px; max-width: 100%; overflow-x: auto; white-space: nowrap; }
 .tb-approval-cmd svg { flex: none; color: var(--muted); }
 .tb-approval-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
 .tb-approval .tb-link { justify-self: start; }
@@ -446,7 +446,7 @@
 .tb-side nav button > i { position: absolute; inset: 0; border-radius: 9px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); z-index: -1; }
 .tb-side nav button svg { flex: none; }
 .tb-side nav button span { flex: 1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
-.tb-side nav button b { font: 500 10.5px var(--mono); padding: 1px 6px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.tb-side nav button b { font: 500 10.5px var(--mono); padding: 1px 6px; border-radius: 99px; background: var(--ink); color: var(--bg); }
 .tb-side-toggle { margin-bottom: 6px; }
 .tb-side-main { flex: 1; min-width: 0; padding: 18px; display: grid; align-content: start; gap: 9px; }
 .tb-side-main strong { font: 650 17px var(--display); letter-spacing: -0.02em; margin-bottom: 4px; }
