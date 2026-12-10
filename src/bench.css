@@ -42,7 +42,7 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .btn:hover { box-shadow: none; background: var(--sunken); }
 .btn-solid:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
 .btn-sm { height: 36px; padding: 0 15px; font-size: 14px; }
-/* portada */
+/* home */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; text-align: center; padding: 58px 20px 44px; overflow: hidden; }
 .hero > * { max-width: 100%; }
 .hero-sm { padding: 96px 20px 44px; }

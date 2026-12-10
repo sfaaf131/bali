@@ -27,7 +27,7 @@ After editing blocks, core files, or catalog metadata, run `npm run registry` to
 
 ## Third-party notices
 
-`src/vendor/bencho/` preserves unmodified third-party MIT blocks. Keep `src/vendor/bencho/LICENSE` and `public/licencias.txt` intact, avoid modifying vendored files except for documented bug or accessibility fixes.
+`src/vendor/bencho/` preserves unmodified third-party MIT blocks. Keep `src/vendor/bencho/LICENSE` and `public/licenses.txt` intact, avoid modifying vendored files except for documented bug or accessibility fixes.
 
 ## Before opening a pull request
 

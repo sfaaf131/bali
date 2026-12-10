@@ -17,7 +17,10 @@ export default function ChatThread({ thinkMs = 900, wordMs = 45 }: Props) {
   const list = useRef<HTMLDivElement>(null)
   const timers = useRef<number[]>([])
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
-  useEffect(() => { list.current?.scrollTo({ top: list.current.scrollHeight, behavior: 'smooth' }) }, [msgs, busy])
+  useEffect(() => {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    list.current?.scrollTo({ top: list.current.scrollHeight, behavior })
+  }, [msgs, busy])
 
   const send = () => {
     const t = text.trim()

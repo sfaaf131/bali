@@ -109,6 +109,19 @@ await scenario('palette', async (page) => {
 
 
 
+
+await scenario('prompt box model menu keyboard interaction', async (page) => {
+  await page.goto(`${base}/b/prompt-box`)
+  await page.waitForSelector('.tb-prompt')
+  await page.click('.tb-prompt-model > button')
+  await page.waitForSelector('.tb-menu')
+  check('prompt menu', await page.evaluate(() => document.activeElement?.getAttribute('aria-checked') === 'true'), 'selected model did not receive initial focus')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Escape')
+  check('prompt menu', await page.evaluate(() => document.activeElement?.classList.contains('tb-ghost') && document.activeElement?.getAttribute('aria-expanded') === 'false'), 'Escape did not restore trigger focus and collapse state')
+  await page.waitForSelector('.tb-menu', { state: 'detached' })
+})
+
 await scenario('mobile navigation closes on the active route', async (page) => {
   await page.goto(`${base}/blocks`)
   await page.waitForSelector('.nav-toggle')
