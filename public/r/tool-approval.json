@@ -5,9 +5,9 @@
   "title": "Tool approval",
   "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Liquid toggle",
   "description": "A toggle whose droplet stretches as it crosses the track.",
   "dependencies": [
-    "framer-motion"
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

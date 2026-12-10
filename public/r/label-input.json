@@ -5,7 +5,7 @@
   "title": "Label input",
   "description": "A field whose label floats up to the top border when focused.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Rolling counter",
   "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

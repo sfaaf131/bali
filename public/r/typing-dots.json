@@ -5,8 +5,8 @@
   "title": "Typing bubble",
   "description": "A chat bubble with three dots that becomes the message when it arrives.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

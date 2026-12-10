@@ -5,7 +5,7 @@
   "title": "Task tower",
   "description": "A task list stacked like bricks; remove one and the rest fall.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Expandable cards",
   "description": "Four photo strips; the chosen one springs wider and shows its caption.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

@@ -5,9 +5,9 @@
   "title": "Empty state",
   "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

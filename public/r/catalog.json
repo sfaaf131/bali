@@ -16,9 +16,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -55,9 +55,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -93,9 +93,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/stream-text.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/stream-text",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -139,9 +139,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/agent-steps.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/agent-steps",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -176,8 +176,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -221,9 +221,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/hold-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/hold-button",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -258,9 +258,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -293,8 +293,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -329,8 +329,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-tabs.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-tabs",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -364,9 +364,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/sort-list.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sort-list",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -402,8 +402,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/scramble-text.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/scramble-text",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -445,9 +445,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/shimmer-text.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/shimmer-text",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -488,9 +488,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/magnetic-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/magnetic-button",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -533,8 +533,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/marquee.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/marquee",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -575,9 +575,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/bar-chart.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -620,8 +620,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/line-chart.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/line-chart",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -661,9 +661,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/kpi-card.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/kpi-card",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -705,9 +705,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/data-table.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/data-table",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -740,9 +740,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/diff-view.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -778,9 +778,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/file-tree.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/file-tree",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -816,9 +816,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/terminal.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -862,8 +862,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/sources.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sources",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -898,9 +898,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/suggestions.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/suggestions",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -935,9 +935,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tags-input.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tags-input",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -972,9 +972,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/dropzone.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dropzone",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1009,8 +1009,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/knob.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/knob",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1052,9 +1052,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/accordion.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/accordion",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1089,9 +1089,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/activity-pill.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/activity-pill",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1127,9 +1127,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/progress-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/progress-button",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1173,9 +1173,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/copy-field.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/copy-field",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1209,9 +1209,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/confetti.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/confetti",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1252,9 +1252,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/alert-banner.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/alert-banner",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1291,9 +1291,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tooltip.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tooltip",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1334,9 +1334,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/empty-state.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/empty-state",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1380,8 +1380,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/typing-dots.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/typing-dots",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1424,9 +1424,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/chat-thread.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1470,9 +1470,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/reasoning.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/reasoning",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1508,9 +1508,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/code-block.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/code-block",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1545,9 +1545,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/model-picker.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/model-picker",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1582,9 +1582,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/feedback-bar.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/feedback-bar",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1621,9 +1621,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/response-pager.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/response-pager",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1657,9 +1657,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/dialog.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dialog",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1704,9 +1704,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/drawer.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/drawer",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1741,9 +1741,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/dropdown-menu.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dropdown-menu",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1779,9 +1779,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/pagination.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/pagination",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1814,9 +1814,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/sidebar.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sidebar",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1861,8 +1861,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/range-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/range-slider",
       "dependencies": [
-        "motion",
-        "react-dom"
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1905,9 +1905,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/date-picker.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/date-picker",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1942,9 +1942,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/combobox.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/combobox",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -1978,9 +1978,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/password-field.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/password-field",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -2013,9 +2013,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/timeline.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/timeline",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -2049,9 +2049,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/section-testimonials.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -2085,9 +2085,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/section-stats.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-stats",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -2121,9 +2121,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/section-logos.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/section-logos",
       "dependencies": [
-        "lucide-react",
-        "motion",
-        "react-dom"
+        "lucide-react@1.88.0",
+        "motion@15.0.1",
+        "react-dom@19.3.1"
       ],
       "controls": [
         {
@@ -2155,7 +2155,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/context-meter.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/context-meter",
       "dependencies": [
-        "framer-motion"
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2183,7 +2183,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-note.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-note",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2211,7 +2211,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/action-node.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/action-node",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2226,7 +2226,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/one-time-code.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/one-time-code",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2241,7 +2241,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/label-input.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/label-input",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2256,8 +2256,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-confirm.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-confirm",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2272,7 +2272,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/liq-toggle.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/liq-toggle",
       "dependencies": [
-        "framer-motion"
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2300,7 +2300,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/rolling-counter.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/rolling-counter",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2328,7 +2328,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/magnet-select.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/magnet-select",
       "dependencies": [
-        "framer-motion"
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2343,8 +2343,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/picker.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/picker",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2359,7 +2359,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/checklist.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/checklist",
       "dependencies": [
-        "framer-motion"
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2374,7 +2374,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/signature.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/signature",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2402,8 +2402,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/like.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/like",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2418,8 +2418,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/emoji-reactions.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/emoji-reactions",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2434,8 +2434,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/toast-stack.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/toast-stack",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2463,9 +2463,9 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/huddle.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/huddle",
       "dependencies": [
-        "@outpacelabs/avatars",
-        "@phosphor-icons/react",
-        "framer-motion"
+        "@outpacelabs/avatars@0.6.0",
+        "@phosphor-icons/react@2.1.10",
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2480,7 +2480,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/dock.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/dock",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2508,8 +2508,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/liq-create.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/liq-create",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2524,7 +2524,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/sound.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/sound",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2552,7 +2552,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/stacked-bars.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/stacked-bars",
       "dependencies": [
-        "framer-motion"
+        "framer-motion@15.0.1"
       ]
     },
     {
@@ -2567,8 +2567,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/asset-swap.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/asset-swap",
       "dependencies": [
-        "framer-motion",
-        "lucide-react"
+        "framer-motion@15.0.1",
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2583,7 +2583,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/todo-tower.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/todo-tower",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2598,7 +2598,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/palette.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/palette",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2730,8 +2730,8 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/drag-ball.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/drag-ball",
       "dependencies": [
-        "framer-motion",
-        "liquid-gooey"
+        "framer-motion@15.0.1",
+        "liquid-gooey@0.2.2"
       ]
     },
     {
@@ -2746,7 +2746,7 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/slingshot.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/slingshot",
       "dependencies": [
-        "lucide-react"
+        "lucide-react@1.88.0"
       ]
     },
     {
@@ -2774,13 +2774,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/unlock-face-id.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/unlock-face-id",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Identity confirmations or unlocks.",
       "avoid": "Real authentication: it only shows the visual pattern.",
       "motion": "An arc spins while scanning and the check draws itself with pathLength on verify.",
       "a11y": "State is announced in a status region and the button is disabled while scanning.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "wallet-card",
@@ -2794,13 +2794,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/wallet-card.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/wallet-card",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Payment method or account picker.",
       "avoid": "Long lists of cards.",
       "motion": "Each card shifts vertically and scales by depth on a spring.",
       "a11y": "Each card is a named button with aria-pressed for the front one.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "holographic-foil",
@@ -2814,13 +2814,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/holographic-foil.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/holographic-foil",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Limited-edition cards, achievements or gifts.",
       "avoid": "Content that must be keyboard-interactive.",
       "motion": "Tilt and sheen follow the pointer on damped springs and return to center on leave.",
       "a11y": "It is decorative (img role with a name); the card text keeps AA contrast.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "siri-orb",
@@ -2834,13 +2834,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/siri-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/siri-orb",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Voice assistants and agents that listen or think.",
       "avoid": "Text-heavy screens.",
       "motion": "The layers loop faster or slower by mode and the scale uses a spring.",
       "a11y": "States are a radio group and the orb has a name with the current state.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "figma-comment",
@@ -2854,13 +2854,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/figma-comment.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/figma-comment",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Comments on a design or a page.",
       "avoid": "Long conversations.",
       "motion": "The pin and card resize with a spring and a short fade.",
       "a11y": "The button exposes aria-expanded; Escape and outside click close it; the field is labeled.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "price-flow",
@@ -2874,13 +2874,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/price-flow.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/price-flow",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Pricing pages.",
       "avoid": "Figures that change several times per second.",
       "motion": "Each digit exits and enters vertically on a spring following the direction of change.",
       "a11y": "The switch has role switch and the price is announced in accessible text.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "toolbar-dynamic",
@@ -2894,13 +2894,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/toolbar-dynamic",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Compact action bars.",
       "avoid": "Primary navigation with many sections.",
       "motion": "Button width and position animate with layout and a spring.",
       "a11y": "It is a toolbar with named buttons; Escape collapses the search.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "expandable-cards",
@@ -2914,13 +2914,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/expandable-cards.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/expandable-cards",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Editorial galleries and image pickers.",
       "avoid": "More than six items.",
       "motion": "Each strip's flex growth follows a spring and the caption fades in.",
       "a11y": "Each strip is a button with aria-expanded; focus is visible.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "lens-zoom",
@@ -2952,13 +2952,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/power-off-slide.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/power-off-slide",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Destructive actions that require intent.",
       "avoid": "Frequent or reversible actions.",
       "motion": "The knob follows the drag on a spring and springs back if it does not reach 80%.",
       "a11y": "The knob is a button: Enter or ArrowRight confirms; state is announced and Restart resets it.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "scratch-to-reveal",
@@ -3008,13 +3008,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/apple-invites.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/apple-invites",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Events, tickets and announcements.",
       "avoid": "Long lists.",
       "motion": "Rotation, position and scale of each card follow a spring by depth.",
       "a11y": "Only the front card is focusable and announces how to advance.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     },
     {
       "slug": "text-morph",
@@ -3028,13 +3028,13 @@
       "registryUrl": "https://bali-six-ebon.vercel.app/r/text-morph.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/text-morph",
       "dependencies": [
-        "motion"
+        "motion@15.0.1"
       ],
       "use": "Headlines that change message.",
       "avoid": "Long phrases or copy read in sequence.",
       "motion": "Each character has a layoutId and repositions on a spring.",
       "a11y": "It is a button named by the current phrase; the dots are decorative.",
-      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion."
+      "ai": "Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, it uses motion@15.0.1."
     }
   ]
 }

@@ -7,6 +7,8 @@ import { test } from 'node:test'
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const registry = (name) => JSON.parse(read(`public/r/${name}.json`))
 const { items } = registry('registry')
+const lock = JSON.parse(read('package-lock.json'))
+const spec = (name) => `${name}@${lock.packages[`node_modules/${name}`].version}`
 
 test('registry and agent indexes publish the same catalog without retired or duplicate slugs', () => {
   const slugs = items.map(({ name }) => name)
@@ -46,7 +48,7 @@ test('Bencho bundles ship the correct component, CSS imports, packages, and MIT 
       assert.ok(files.has(posix.join(posix.dirname(component), css)))
     }
     const packageNames = [...code.matchAll(/\bfrom "([^".][^"]+)"/g)].map(([, name]) => name).filter((name) => name !== 'react')
-    assert.deepEqual(item.dependencies, [...new Set(packageNames)].sort())
+    assert.deepEqual(item.dependencies, [...new Set(packageNames)].sort().map(spec))
   }
   assert.match(registry('image-compare').files[0].content, /data:image\/jpeg;base64,/)
 })
@@ -94,7 +96,7 @@ test('own blocks include the core and do not depend on localhost or another orig
     const packageName = (dep) => dep.startsWith('@') ? dep.split('/').slice(0, 2).join('/') : dep.split('/')[0]
     const packageNames = [...item.files.filter(({ target }) => /\.tsx?$/.test(target)).map(({ content }) => content).join('\n').matchAll(/\bfrom ['"]([^'".][^'"]+)['"]/g)].map(([, dep]) => packageName(dep)).filter((dep) => dep !== 'react')
     const expected = [...new Set(['motion', ...packageNames])].sort()
-    assert.deepEqual(item.dependencies, expected, `${name} dependencies`)
+    assert.deepEqual(item.dependencies, expected.map(spec), `${name} dependencies`)
   }
 })
 

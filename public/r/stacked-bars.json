@@ -5,7 +5,7 @@
   "title": "Stacked bars",
   "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside.",
   "dependencies": [
-    "framer-motion"
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

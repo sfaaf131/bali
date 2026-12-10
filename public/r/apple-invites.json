@@ -5,7 +5,7 @@
   "title": "3D invites",
   "description": "Three fanned invites; pressing the front one springs it to the back.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

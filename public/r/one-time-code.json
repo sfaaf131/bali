@@ -5,7 +5,7 @@
   "title": "One-time code",
   "description": "Six boxes that act as one field: paste, autofill and delete just work.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

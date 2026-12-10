@@ -5,9 +5,9 @@
   "title": "Hold button",
   "description": "Button for destructive actions that confirms by holding it down while it fills.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

@@ -5,9 +5,9 @@
   "title": "Live terminal",
   "description": "A terminal window that types the command and releases the output line by line.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

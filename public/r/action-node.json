@@ -5,7 +5,7 @@
   "title": "Action node",
   "description": "A single automation step as a card with its controls tucked into the corner.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

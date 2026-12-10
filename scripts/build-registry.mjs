@@ -19,7 +19,13 @@ const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringif
 
 const importNames = (code) => [...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2])
 const packageName = (name) => name.startsWith('@') ? name.split('/').slice(0, 2).join('/') : name.split('/')[0]
-const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort()
+const lock = JSON.parse(read('package-lock.json'))
+const dependencySpec = (name) => {
+  const version = lock.packages?.[`node_modules/${name}`]?.version
+  if (!version) throw new Error(`Cannot pin registry dependency ${name}: missing from package-lock.json`)
+  return `${name}@${version}`
+}
+const dependenciesOf = (sources) => [...new Set(sources.flatMap(importNames).filter((name) => !name.startsWith('.') && name !== 'react').map(packageName))].sort().map(dependencySpec)
 
 const tactoTokens = file('src/blocks/tacto-tokens.css', read('src/blocks/tacto-tokens.css'), tacto('tacto-tokens.css'))
 const coreFiles = [

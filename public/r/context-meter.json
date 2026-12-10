@@ -5,7 +5,7 @@
   "title": "Context meter",
   "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
   "dependencies": [
-    "framer-motion"
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Card wallet",
   "description": "Three stacked cards; pick one and it springs to the front.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

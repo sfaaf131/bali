@@ -5,7 +5,7 @@
   "title": "Text morph",
   "description": "One phrase morphs into another: each letter springs to its new place.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

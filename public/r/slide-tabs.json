@@ -5,8 +5,8 @@
   "title": "Sliding tabs",
   "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

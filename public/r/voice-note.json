@@ -5,7 +5,7 @@
   "title": "Voice note",
   "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

@@ -5,7 +5,7 @@
   "title": "Palette",
   "description": "A set of colors that work together; press for a fresh palette.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

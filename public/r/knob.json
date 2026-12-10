@@ -5,8 +5,8 @@
   "title": "Knob",
   "description": "A dial you turn by dragging vertically, with marks that light up.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

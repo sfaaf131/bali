@@ -5,9 +5,9 @@
   "title": "Sortable list",
   "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

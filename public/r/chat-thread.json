@@ -5,9 +5,9 @@
   "title": "Chat thread",
   "description": "A full conversation: type, send and the reply arrives word by word.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

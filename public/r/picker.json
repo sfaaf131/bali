@@ -5,8 +5,8 @@
   "title": "Assign people",
   "description": "Assign people from a list and their faces stack into the pill.",
   "dependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion@15.0.1",
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

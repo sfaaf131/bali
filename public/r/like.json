@@ -5,8 +5,8 @@
   "title": "Like",
   "description": "Press the heart and it bursts while the counter ticks up a digit.",
   "dependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion@15.0.1",
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

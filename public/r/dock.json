@@ -5,7 +5,7 @@
   "title": "Magnifying dock",
   "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

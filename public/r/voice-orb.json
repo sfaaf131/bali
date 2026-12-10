@@ -5,8 +5,8 @@
   "title": "Voice orb",
   "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

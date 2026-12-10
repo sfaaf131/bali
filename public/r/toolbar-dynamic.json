@@ -5,7 +5,7 @@
   "title": "Elastic toolbar",
   "description": "A floating bar that springs open into a search field and folds back.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

@@ -5,9 +5,9 @@
   "title": "Confetti",
   "description": "A canvas confetti burst with gravity, spin and fade.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

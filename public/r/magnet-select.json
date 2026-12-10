@@ -5,7 +5,7 @@
   "title": "Magnetic select",
   "description": "Pick an option and it grows while pushing the others aside.",
   "dependencies": [
-    "framer-motion"
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

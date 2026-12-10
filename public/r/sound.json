@@ -5,7 +5,7 @@
   "title": "Now playing",
   "description": "A playback bar that opens into a full player and folds back down.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

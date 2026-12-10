@@ -5,9 +5,9 @@
   "title": "Prompt suggestions",
   "description": "Suggestions that enter staggered; the chosen one flies into the prompt box.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

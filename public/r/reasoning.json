@@ -5,9 +5,9 @@
   "title": "Collapsible reasoning",
   "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
   "dependencies": [
-    "lucide-react",
-    "motion",
-    "react-dom"
+    "lucide-react@1.88.0",
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

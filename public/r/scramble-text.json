@@ -5,8 +5,8 @@
   "title": "Scramble text",
   "description": "A line that reveals itself character by character through random glyphs.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

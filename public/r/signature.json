@@ -5,7 +5,7 @@
   "title": "Signature",
   "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

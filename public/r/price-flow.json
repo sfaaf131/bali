@@ -5,7 +5,7 @@
   "title": "Animated pricing",
   "description": "Monthly and yearly switch with digits that roll vertically.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

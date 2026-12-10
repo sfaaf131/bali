@@ -5,8 +5,8 @@
   "title": "Emoji reactions",
   "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises.",
   "dependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion@15.0.1",
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

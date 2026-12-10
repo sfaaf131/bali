@@ -5,7 +5,7 @@
   "title": "Contextual comment",
   "description": "An avatar pin that expands into a thread where you can write a reply.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

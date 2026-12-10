@@ -5,7 +5,7 @@
   "title": "Fluid AI orb",
   "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

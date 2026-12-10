@@ -5,7 +5,7 @@
   "title": "Slingshot",
   "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
   "dependencies": [
-    "lucide-react"
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

@@ -5,8 +5,8 @@
   "title": "Cited sources",
   "description": "A pill with stacked sources that opens into a numbered list.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

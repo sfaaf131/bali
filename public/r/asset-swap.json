@@ -5,8 +5,8 @@
   "title": "Asset swap",
   "description": "Spin the arrow to invert the swap; tap a coin to pick another.",
   "dependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion@15.0.1",
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

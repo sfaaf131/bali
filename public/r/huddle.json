@@ -5,9 +5,9 @@
   "title": "Voice room",
   "description": "A voice room with two people. Join and your orb enters while the others make space.",
   "dependencies": [
-    "@outpacelabs/avatars",
-    "@phosphor-icons/react",
-    "framer-motion"
+    "@outpacelabs/avatars@0.6.0",
+    "@phosphor-icons/react@2.1.10",
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

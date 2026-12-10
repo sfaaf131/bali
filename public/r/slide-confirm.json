@@ -5,8 +5,8 @@
   "title": "Slide to confirm",
   "description": "Push the handle; past the mark it finishes the travel on its own.",
   "dependencies": [
-    "framer-motion",
-    "lucide-react"
+    "framer-motion@15.0.1",
+    "lucide-react@1.88.0"
   ],
   "files": [
     {

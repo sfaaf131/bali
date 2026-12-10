@@ -5,7 +5,7 @@
   "title": "Slide to power off",
   "description": "A track with a knob you drag with resistance until power off confirms.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

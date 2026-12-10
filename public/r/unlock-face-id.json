@@ -5,7 +5,7 @@
   "title": "Face ID unlock",
   "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {

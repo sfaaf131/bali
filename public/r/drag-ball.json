@@ -5,8 +5,8 @@
   "title": "Draggable ball",
   "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
   "dependencies": [
-    "framer-motion",
-    "liquid-gooey"
+    "framer-motion@15.0.1",
+    "liquid-gooey@0.2.2"
   ],
   "files": [
     {

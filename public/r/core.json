@@ -5,8 +5,8 @@
   "title": "Tacto: core",
   "description": "Global spring provider, base styles, and utilities shared by Tacto own blocks.",
   "dependencies": [
-    "motion",
-    "react-dom"
+    "motion@15.0.1",
+    "react-dom@19.3.1"
   ],
   "files": [
     {

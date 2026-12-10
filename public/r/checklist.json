@@ -5,7 +5,7 @@
   "title": "Checklist",
   "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
   "dependencies": [
-    "framer-motion"
+    "framer-motion@15.0.1"
   ],
   "files": [
     {

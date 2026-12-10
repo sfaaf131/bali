@@ -5,7 +5,7 @@
   "title": "Holographic card",
   "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
   "dependencies": [
-    "motion"
+    "motion@15.0.1"
   ],
   "files": [
     {
