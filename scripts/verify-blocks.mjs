@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
+import { checkHoldButton } from './check-hold-button.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -667,6 +668,9 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
   check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Escape did not restore focus to the menu toggle')
 }, { viewport: { width: 390, height: 844 } })
+
+await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))
+await scenario('hold cancellation reduced', (page) => checkHoldButton(page, base), { reducedMotion: true })
 
 await scenario('reduced motion freezes CSS animations', async (page) => {
   await page.goto(`${base}/b/prompt-box`)

@@ -393,13 +393,14 @@ Button for destructive actions that confirms by holding it down while it fills.
 - Notes for agents: Call your action inside `onComplete`. Do not go below 600 ms for irreversible actions.
 
 ```tsx
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { Check, Trash2 } from 'lucide-react'
 import { useFeel } from './lib/feel'
 import { play } from './lib/sound'
 
 type Props = { duration?: number; label?: string; doneLabel?: string }
+type Hold = { kind: 'pointer'; id: number } | { kind: 'key'; key: ' ' | 'Enter' }
 
 export default function HoldButton({ duration = 1200, label = 'Hold to delete', doneLabel = 'Deleted' }: Props) {
   const { spring } = useFeel()
@@ -408,16 +409,42 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
   const clip = useTransform(progress, (p) => `inset(0 ${100 - p * 100}% 0 0)`)
   const run = useRef<ReturnType<typeof animate> | null>(null)
   const timer = useRef(0)
-  useEffect(() => () => { run.current?.stop(); clearTimeout(timer.current) }, [])
+  const active = useRef<Hold | null>(null)
+  useEffect(() => () => { active.current = null; run.current?.stop(); clearTimeout(timer.current) }, [])
 
-  const press = () => {
-    if (done) return
-    play('lift')
+  const cancel = useCallback(() => {
+    if (!active.current) return
+    active.current = null
     run.current?.stop()
+    if (progress.get() !== 0) run.current = animate(progress, 0, spring)
+  }, [progress, spring])
+
+  useEffect(() => {
+    const onVisibility = () => { if (document.hidden) cancel() }
+    const onEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') cancel() }
+    window.addEventListener('blur', cancel)
+    window.addEventListener('keydown', onEscape, true)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('blur', cancel)
+      window.removeEventListener('keydown', onEscape, true)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [cancel])
+
+  const press = (hold: Hold) => {
+    if (done || active.current) return
+    run.current?.stop()
+    progress.set(0)
+    active.current = hold
+    play('lift')
     run.current = animate(progress, 1, {
-      duration: (duration / 1000) * (1 - progress.get()),
+      duration: duration / 1000,
       ease: 'linear',
       onComplete: () => {
+        // A cancelled hold and its replacement can share the same pointer ID.
+        if (active.current !== hold) return
+        active.current = null
         setDone(true)
         play('success')
         clearTimeout(timer.current)
@@ -425,11 +452,8 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
       },
     })
   }
-  const release = () => {
-    if (done || progress.get() === 0) return
-    run.current?.stop()
-    run.current = animate(progress, 0, spring)
-  }
+  const ownsPointer = (e: PointerEvent<HTMLButtonElement>) => active.current?.kind === 'pointer' && active.current.id === e.pointerId
+  const releasePointer = (e: PointerEvent<HTMLButtonElement>) => { if (ownsPointer(e)) cancel() }
 
   const face = (
     <span className="tb-hold-face">
@@ -444,11 +468,28 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
       className="tb-hold"
       data-done={done}
       whileTap={{ scale: 0.97 }}
-      onPointerDown={press}
-      onPointerUp={release}
-      onPointerLeave={release}
-      onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) press() }}
-      onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') release() }}
+      onPointerDown={(e) => { if (e.isPrimary && e.button === 0) press({ kind: 'pointer', id: e.pointerId }) }}
+      onPointerMove={(e) => {
+        if (!ownsPointer(e)) return
+        // Touch can implicitly capture the pointer, suppressing pointerleave.
+        const { left, right, top, bottom } = e.currentTarget.getBoundingClientRect()
+        if (e.clientX < left || e.clientX >= right || e.clientY < top || e.clientY >= bottom) cancel()
+      }}
+      onPointerUp={releasePointer}
+      onPointerLeave={releasePointer}
+      onPointerCancel={releasePointer}
+      onLostPointerCapture={releasePointer}
+      onBlur={cancel}
+      onKeyDown={(e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return
+        e.preventDefault()
+        if (!e.repeat) press({ kind: 'key', key: e.key })
+      }}
+      onKeyUp={(e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return
+        e.preventDefault()
+        if (active.current?.kind === 'key' && active.current.key === e.key) cancel()
+      }}
       aria-label={done ? doneLabel : label}
     >
       {face}
