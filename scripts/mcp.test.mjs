@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -596,9 +596,23 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   const dir = mkdtempSync(join(tmpdir(), 'tacto-cli-'))
   try {
     assert.equal(run(['skill', '--target', 'agents', '--dir', dir]).status, 0)
-    assert.match(readFileSync(join(dir, '.agents/skills/tacto/SKILL.md'), 'utf8'), /^---\nname: tacto\n/)
+    const installed = join(dir, '.agents/skills/tacto/SKILL.md')
+    assert.match(readFileSync(installed, 'utf8'), /^---\nname: tacto\n/)
+    writeFileSync(installed, '# custom\n', 'utf8')
+    assert.notEqual(run(['skill', '--target', 'agents', '--dir', dir]).status, 0)
+    assert.equal(readFileSync(installed, 'utf8'), '# custom\n')
+    assert.equal(run(['skill', '--target', 'agents', '--dir', dir, '--force']).status, 0)
+    assert.match(readFileSync(installed, 'utf8'), /^---\nname: tacto\n/)
     assert.equal(run(['skill', '--target', 'cursor', '--dir', dir]).status, 0)
     assert.match(readFileSync(join(dir, '.cursor/rules/tacto.mdc'), 'utf8'), /alwaysApply: false/)
+    const outside = mkdtempSync(join(tmpdir(), 'tacto-outside-'))
+    try {
+      let linked = false
+      try { symlinkSync(outside, join(dir, '.claude'), 'junction'); linked = true } catch { /* symlink unavailable */ }
+      if (linked) assert.notEqual(run(['skill', '--target', 'claude', '--dir', dir]).status, 0)
+    } finally {
+      rmSync(outside, { recursive: true, force: true })
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

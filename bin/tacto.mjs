@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Tacto CLI: zero-dependency entrypoint for MCP stdio, block discovery, shadcn install, tokens, skill, and static audit.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DNA_PRESETS, analyzeSpring, toCssTokens, toDtcgJson, toTailwindTheme } from '../scripts/dna-runtime.mjs'
 import { auditProjectDir } from '../scripts/tacto-upgrade.mjs'
@@ -28,7 +28,7 @@ function parseFlags(argv) {
   for (let i = 0; i < argv.length; i++) {
     const token = argv[i]
     if (!token.startsWith('-')) { positionals.push(token); continue }
-    if (token === '--json' || token === '--dry-run' || token === '--flagship') { flags[token.slice(2)] = true; continue }
+    if (token === '--json' || token === '--dry-run' || token === '--flagship' || token === '--force') { flags[token.slice(2)] = true; continue }
     if (token.startsWith('--')) {
       const eq = token.indexOf('=')
       if (eq > 2) { flags[token.slice(2, eq)] = token.slice(eq + 1); continue }
@@ -52,7 +52,7 @@ Usage:
   tacto info <slug> [--json]              Inspect metadata, rules, and install command
   tacto add <slug...> [--dry-run]         Install blocks via shadcn CLI
   tacto dna [skin] [--format <fmt>]       Export tokens (dtcg | css | tailwind | summary)
-  tacto skill [--target <t>] [--dir <d>]  Install SKILL.md (agents | claude | cursor | print)
+  tacto skill [--target <t>] [--dir <d>]  Install SKILL.md (agents | claude | cursor | print; --force to overwrite)
   tacto audit [dir] [--skin <skin>]       Read-only static CSS/TSX audit
 
 Options:
@@ -167,6 +167,20 @@ function runDna(positionals, flags) {
   process.stdout.write(`${JSON.stringify(toDtcgJson(dna), null, 2)}\n`)
 }
 
+function assertNoSymlinkPath(baseDir, relativePath) {
+  let current = baseDir
+  for (const segment of relativePath.split('/')) {
+    current = join(current, segment)
+    if (!existsSync(current)) continue
+    if (lstatSync(current).isSymbolicLink()) fail(`Refusing to follow symbolic link at ${current}.`)
+  }
+}
+
+function isInside(parent, child) {
+  const rel = relative(parent, child)
+  return rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)
+}
+
 function runSkill(flags) {
   const target = flags.target ? String(flags.target) : 'agents'
   const content = readSkill()
@@ -177,10 +191,19 @@ function runSkill(flags) {
     cursor: '.cursor/rules/tacto.mdc',
   }[target]
   if (!relativePath) fail('Invalid --target. Use: agents, claude, cursor, or print.')
-  const baseDir = resolve(flags.dir ? String(flags.dir) : process.cwd())
+  const requestedDir = resolve(flags.dir ? String(flags.dir) : process.cwd())
+  if (!existsSync(requestedDir)) fail(`Target directory does not exist: ${requestedDir}`)
+  const baseDir = realpathSync(requestedDir)
+  assertNoSymlinkPath(baseDir, relativePath)
   const dest = resolve(baseDir, relativePath)
-  if (!dest.startsWith(baseDir)) fail('Refusing to write outside target directory.')
+  if (!isInside(baseDir, dest)) fail('Refusing to write outside target directory.')
+  if (existsSync(dest)) {
+    if (lstatSync(dest).isSymbolicLink()) fail(`Refusing to follow symbolic link at ${dest}.`)
+    if (!flags.force) fail(`Skill file already exists at ${dest}. Pass --force to overwrite.`)
+  }
   mkdirSync(dirname(dest), { recursive: true })
+  const realParent = realpathSync(dirname(dest))
+  if (!isInside(baseDir, realParent) && realParent !== baseDir) fail('Refusing to write outside target directory.')
   const body = target === 'cursor'
     ? content.replace(/^---\n[\s\S]*?\n---\n*/, '---\ndescription: Tacto 111 MIT React blocks, FeelProvider spring motion, and W3C DTCG tokens\nalwaysApply: false\n---\n\n')
     : content
