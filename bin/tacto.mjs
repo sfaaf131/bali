@@ -192,7 +192,7 @@ function runSkill(flags) {
   }[target]
   if (!relativePath) fail('Invalid --target. Use: agents, claude, cursor, or print.')
   const requestedDir = resolve(flags.dir ? String(flags.dir) : process.cwd())
-  if (!existsSync(requestedDir)) fail(`Target directory does not exist: ${requestedDir}`)
+  if (!existsSync(requestedDir)) mkdirSync(requestedDir, { recursive: true })
   const baseDir = realpathSync(requestedDir)
   assertNoSymlinkPath(baseDir, relativePath)
   const dest = resolve(baseDir, relativePath)

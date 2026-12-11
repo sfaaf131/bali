@@ -605,6 +605,9 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
     assert.match(readFileSync(installed, 'utf8'), /^---\nname: tacto\n/)
     assert.equal(run(['skill', '--target', 'cursor', '--dir', dir]).status, 0)
     assert.match(readFileSync(join(dir, '.cursor/rules/tacto.mdc'), 'utf8'), /alwaysApply: false/)
+    const fresh = join(dir, 'fresh-workspace')
+    assert.equal(run(['skill', '--target', 'agents', '--dir', fresh]).status, 0)
+    assert.match(readFileSync(join(fresh, '.agents/skills/tacto/SKILL.md'), 'utf8'), /^---\nname: tacto\n/)
     const outside = mkdtempSync(join(tmpdir(), 'tacto-outside-'))
     try {
       let linked = false
