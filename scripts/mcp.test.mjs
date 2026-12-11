@@ -613,6 +613,9 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
     } finally {
       rmSync(outside, { recursive: true, force: true })
     }
+    writeFileSync(join(dir, 'bad.tsx'), 'export const X = () => <div dangerouslySetInnerHTML={{ __html: a }} />', 'utf8')
+    assert.equal(run(['audit', dir]).status, 1)
+    assert.equal(run(['audit', dir, '--json']).status, 1)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

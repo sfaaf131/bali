@@ -215,6 +215,7 @@ function runAudit(positionals, flags) {
   const dir = positionals[0] || process.cwd()
   const skin = flags.skin ? String(flags.skin) : 'tacto'
   const report = auditProjectDir({ dir, skin })
+  if (report.summary.errors > 0) process.exitCode = 1
   if (flags.json) { process.stdout.write(`${JSON.stringify(report, null, 2)}\n`); return }
   process.stdout.write(`Tacto audit (${report.skin}): ${report.filesScanned} files, ${report.summary.errors} errors, ${report.summary.warnings} warnings\n`)
   for (const finding of report.findings.slice(0, 20)) {
