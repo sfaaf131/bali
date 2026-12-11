@@ -219,6 +219,26 @@ test('MIT and font licenses ship with the site', () => {
   }
 })
 
+
+test('catalog import metadata matches installed targets', () => {
+  const { items } = registry('catalog')
+  for (const { slug, file, dir, exportName, origin } of items) {
+    const standalone = origin !== 'Tacto'
+    assert.equal(dir, standalone ? slug : undefined, slug)
+    if (standalone) assert.ok(exportName, slug)
+    else assert.equal(exportName, undefined, slug)
+    const target = `components/tacto/${standalone ? `${slug}/` : ''}${file}.tsx`
+    const entries = registry(slug).files.filter((f) => f.target.endsWith('.tsx') && !f.target.includes('/lib/'))
+    assert.deepEqual(entries.map((f) => f.target), [target], slug)
+    const signature = standalone ? `export function ${exportName}(` : `export default function ${file}(`
+    assert.ok(entries[0].content.includes(signature), slug)
+  }
+  assert.equal(items.filter((i) => !i.dir).length, 54)
+  assert.equal(items.filter((i) => i.dir).length, 57)
+  const swap = items.find((i) => i.slug === 'asset-swap')
+  assert.deepEqual([swap.dir, swap.file, swap.exportName], ['asset-swap', 'Swap', 'Swap'])
+})
+
 test('catalog.json is a structured manifest of the whole registry', () => {
   const catalog = registry('catalog')
   assert.equal(catalog.name, 'tacto')

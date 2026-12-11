@@ -260,6 +260,7 @@ test('runBoundedRepairLoop is honest and bounded', async () => {
 })
 
 const catalogSlugs = () => new Set(JSON.parse(read('public/r/registry.json')).items.map(({ name }) => name))
+const catalogMeta = () => Object.fromEntries(JSON.parse(read('public/r/catalog.json')).items.map((i) => [i.slug, i]))
 const stamp = '2026-12-09T00:00:00.000Z'
 
 test('inferArchetype classifies Spanish and English intents', () => {
@@ -376,10 +377,11 @@ test('validateSpec catches structural, catalog and accessibility defects', () =>
 
 test('compileSpecToFiles emits a portable five-file bundle', () => {
   const spec = applySpecPatch(compileIntentToSpec({ prompt: 'Un dashboard de métricas', name: 'Panel "Norte"', createdAt: stamp }), { op: 'update-section', sectionId: 'settings-panel-4', visible: false })
-  const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: { 'kpi-card': { file: 'KpiCard', name: 'Tarjeta de métrica', use: 'Métricas' } } })
+  const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: catalogMeta() })
   assert.deepEqual(Object.keys(files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
   const app = files['src/App.tsx']
-  for (const part of ["import { FeelProvider } from '@/components/tacto/lib/feel'", "import '@/components/tacto/blocks.css'", "import './tokens.css'", "import KpiCard from '@/components/tacto/KpiCard'", "import WakeSlider from '@/components/tacto/WakeSlider'", '<KpiCard />', 'data-columns={2}', '<h1>{"Panel \\"Norte\\": live metrics"}</h1>']) assert.ok(app.includes(part), part)
+  for (const part of ["import { FeelProvider } from '@/components/tacto/lib/feel'", "import '@/components/tacto/blocks.css'", "import './tokens.css'", "import KpiCard from '@/components/tacto/KpiCard'", "import { WakeSlider } from '@/components/tacto/wake-slider/WakeSlider'", "import { StackedBars } from '@/components/tacto/stacked-bars/StackedBars'", '<KpiCard />', 'data-columns={2}', '<h1>{"Panel \\"Norte\\": live metrics"}</h1>']) assert.ok(app.includes(part), part)
+  assert.ok(!app.includes("import WakeSlider from '@/components/tacto/WakeSlider'"), 'el fallback plano no aparece con metadata')
   assert.ok(!app.includes('SpringSwitch') && !app.includes('HoldButton'), 'las secciones ocultas no se emiten')
   assert.ok(files['src/tokens.css'].includes(":root {") && files['src/tokens.css'].includes('.tacto-grid[data-columns=') && files['src/tokens.css'].includes("[data-theme='dark']"))
   assert.deepEqual(JSON.parse(files['tacto.spec.json']), spec)
@@ -520,12 +522,17 @@ test('auditProjectDir reads a project without executing it', () => {
 
 test('generated runtimes match their TypeScript sources', () => {
   const stamp2 = '2026-12-09T00:00:00.000Z'
+  const blockMeta = catalogMeta()
   for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
     const input = { prompt: `intención ${archetype}`, archetype, createdAt: stamp2 }
     const spec = compileIntentToSpec(input)
     assert.deepEqual(compilerRuntime.compileIntentToSpec(input), spec)
     assert.deepEqual(compilerRuntime.validateSpec(spec, catalogSlugs()), validateSpec(spec, catalogSlugs()))
     assert.deepEqual(compilerRuntime.compileSpecToFiles(spec), compileSpecToFiles(spec))
+    const options = { origin: 'https://ejemplo.dev', blockMeta }
+    const files = compileSpecToFiles(spec, options)
+    assert.deepEqual(compilerRuntime.compileSpecToFiles(spec, options), files, archetype)
+    assert.deepEqual(compileSpecToFiles(spec, options), files, archetype)
   }
   assert.equal(compilerRuntime.inferArchetype('una tienda'), inferArchetype('una tienda'))
   assert.deepEqual(upgradeRuntime.auditCssAndMarkup({ css: FLAWED_CSS, tsx: FLAWED_TSX }), auditCssAndMarkup({ css: FLAWED_CSS, tsx: FLAWED_TSX }))

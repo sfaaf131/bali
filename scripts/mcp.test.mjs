@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { createRateLimiter as createLimiter, hasForbiddenKeys, inspectPayload } from '../api/_guard.mjs'
 import engine from '../api/engine.mjs'
 import handler, { createRateLimiter } from '../api/mcp.mjs'
+import { advertisedSlugs, checkConsumer } from './compiler-consumer.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 
@@ -346,6 +347,38 @@ test('createRateLimiter uses a sliding window', () => {
 })
 
 const rpc = async (payload) => (await (await post(payload)).json())
+
+
+test('MCP scaffolds build from the advertised registry bundles', async (t) => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const http = async (args) => {
+      const reply = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'compile_design_spec', arguments: args } })
+      assert.equal(reply.error, undefined)
+      return reply.result
+    }
+    assert.equal(Object.hasOwn(JSON.parse(body(await http({ prompt: 'Build a sample', includeFiles: false }))), 'files'), false)
+    for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
+      await t.test(archetype, async () => {
+        const args = { prompt: 'Build a sample', archetype, includeFiles: true }
+        const responses = [await call(s, 'compile_design_spec', args), await http(args)]
+        const [stdio, web] = responses.map((reply) => {
+          assert.ok(reply && !reply.isError)
+          const out = JSON.parse(body(reply))
+          assert.equal(out.spec.archetype, archetype)
+          assert.equal(out.validation.valid, true)
+          assert.deepEqual(Object.keys(out.files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
+          return out
+        })
+        assert.equal(web.files['src/App.tsx'], stdio.files['src/App.tsx'])
+        assert.deepEqual(advertisedSlugs(web), advertisedSlugs(stdio))
+        await checkConsumer(stdio, archetype)
+      })
+    }
+  } finally { await s.close() }
+})
 
 test('http endpoint serves the new compiler and audit tools', async () => {
   const tools = (await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' })).result.tools

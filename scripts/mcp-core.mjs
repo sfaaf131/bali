@@ -240,8 +240,15 @@ handlers.compile_design_spec = (args, ctx) => {
   const mode = str(args, 'mode', { values: ['light', 'dark', 'claro', 'oscuro'] })
   const includeFiles = bool(args, 'includeFiles', false)
   const spec = compileIntentToSpec({ prompt, name, archetype, skin, mode })
-  const validation = validateSpec(spec, catalogSlugs())
-  return json({ spec, validation, ...(includeFiles ? { files: compileSpecToFiles(spec, { origin: ctx.origin }) } : {}) })
+  const { items } = catalog()
+  const validation = validateSpec(spec, new Set(items.map((i) => i.slug)))
+  if (!includeFiles) return json({ spec, validation })
+  const blockMeta = Object.fromEntries(items.map((i) => [i.slug, i]))
+  for (const slug of spec.pages[0].sections.filter((s) => s.visible).flatMap((s) => s.blocks)) {
+    const item = blockMeta[slug]
+    if (!item?.file || (item.origin !== 'Tacto' && (item.dir !== slug || !item.exportName))) bad(`Missing import metadata for "${slug}".`)
+  }
+  return json({ spec, validation, files: compileSpecToFiles(spec, { origin: ctx.origin, blockMeta }) })
 }
 handlers.validate_design_spec = (args) => {
   if (!isObject(args.spec)) bad('"spec" must be a TactoSpec object.')

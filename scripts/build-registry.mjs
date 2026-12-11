@@ -92,7 +92,7 @@ for (const d of ownDefs) {
   const own = file(`src/blocks/${f}`, read(`src/blocks/${f}`).replaceAll("'../lib/", "'./lib/"), tacto(f))
   const meta = { license: 'MIT', author: 'Tacto' }
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies: dependenciesOf([own.content, ...coreFiles.map(({ content }) => content)]), ...dependencyFields([own.content, ...coreFiles.map(({ content }) => content)]), files: [own, ...coreFiles], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, code: own.content, meta, origin: 'Tacto' })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier, motion, a11y, ai, use, avoid, flagship, controls, sounds, dependencies, file: d.file, code: own.content, meta, origin: 'Tacto' })
 }
 
 const targetOf = (path, root) => tacto(posix.relative(root, path).replace('bencho-tokens.css', 'tokens.css'))
@@ -113,7 +113,7 @@ for (const [slug, component, exportName, title, category, description] of vendor
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, ...dependencyFields([code]), files: [file(path, retarget(packagedCode), targetOf(path, vendor)), ...styles, license], meta })
   const { motion = '', a11y = '', use = '', avoid = '' } = benchoDetails[slug] ?? {}
   const ai = `Copy it as-is: it is self-contained and preserves the original interaction. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}; keep the MIT notices.`
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, motion, a11y, ai, use, avoid, code: retarget(code), path, exportName, dependencies, meta, origin: 'Bencho' })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, motion, a11y, ai, use, avoid, file: component, dir: slug, code: retarget(code), path, exportName, dependencies, meta, origin: 'Bencho' })
 }
 
 // curatedRows imported directly from src/blocks/curated-data.ts
@@ -131,7 +131,7 @@ for (const [slug, component, title, category, description, motion, a11y, use, av
   const meta = { license: 'MIT', author: `${holder} (adapted by Tacto)`, notice: 'components/tacto/LICENSES.txt' }
   const origin = holder.includes('&') ? 'Magic UI / Motion Primitives' : holder === 'ibelick' ? 'Motion Primitives' : holder === 'Magic UI' ? 'Magic UI' : 'SmoothUI'
   write(slug, { name: slug, type: 'registry:block', title, description, dependencies, ...dependencyFields([code]), files: [file(path, packagedCode, targetOf(path, 'src/blocks/curated')), ...styles, tactoTokens, license], meta })
-  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta, origin })
+  items.push({ name: slug, type: 'registry:block', title, description, category, tier: 'free', flagship: false, exportName: component, file: component, dir: slug, motion, a11y, use, avoid, ai: `Copy it as-is: it is self-contained, inherits the active spring inside FeelProvider, and reads colors from CSS theme variables. Besides React, ${dependencies.length ? `it uses ${dependencies.join(' and ')}` : 'it needs no extra dependencies'}.`, code, path, dependencies, meta, origin })
 }
 
 writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta, origin }) => ({ name, type, title, description, meta: { ...meta, origin } })) }, null, 2))
@@ -139,7 +139,9 @@ writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shad
 writeFileSync(`${out}/catalog.json`, JSON.stringify({
   name: 'tacto', version: '2.0.0', homepage: publicSite, total: items.length,
   items: items.map((i) => ({
-    slug: i.name, name: i.title, description: i.description, category: i.category,
+    slug: i.name, name: i.title, file: i.file,
+    ...(i.dir ? { dir: i.dir, exportName: i.exportName } : {}),
+    description: i.description, category: i.category,
     origin: i.origin, license: 'MIT', author: i.meta?.author ?? 'Tacto', flagship: i.flagship,
     registryUrl: `${publicSite}/r/${i.name}.json`, pageUrl: `${publicSite}/b/${i.name}`, dependencies: i.dependencies,
     ...(i.controls ? { controls: i.controls, sounds: i.sounds } : {}),

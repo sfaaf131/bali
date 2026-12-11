@@ -7,6 +7,7 @@
     {
       "slug": "prompt-box",
       "name": "Prompt box",
+      "file": "PromptBox",
       "description": "Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.",
       "category": "Agents",
       "origin": "Tacto",
@@ -45,6 +46,7 @@
     {
       "slug": "tool-approval",
       "name": "Tool approval",
+      "file": "ToolApproval",
       "description": "Card where the agent asks permission before running a command, with pending, running, done and denied states.",
       "category": "Agents",
       "origin": "Tacto",
@@ -82,6 +84,7 @@
     {
       "slug": "stream-text",
       "name": "Streaming text",
+      "file": "StreamText",
       "description": "Answer that appears word by word with a blur, preceded by an expandable \"Thinking\" state.",
       "category": "Agents",
       "origin": "Tacto",
@@ -127,6 +130,7 @@
     {
       "slug": "agent-steps",
       "name": "Agent steps",
+      "file": "AgentSteps",
       "description": "Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.",
       "category": "Agents",
       "origin": "Tacto",
@@ -163,6 +167,7 @@
     {
       "slug": "voice-orb",
       "name": "Voice orb",
+      "file": "VoiceOrb",
       "description": "Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.",
       "category": "Agents",
       "origin": "Tacto",
@@ -207,6 +212,7 @@
     {
       "slug": "hold-button",
       "name": "Hold button",
+      "file": "HoldButton",
       "description": "Button for destructive actions that confirms by holding it down while it fills.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -243,6 +249,7 @@
     {
       "slug": "elastic-slider",
       "name": "Elastic slider",
+      "file": "ElasticSlider",
       "description": "Handleless slider that thickens when touched and stretches when dragged past the limit.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -277,6 +284,7 @@
     {
       "slug": "spring-switch",
       "name": "Spring switch",
+      "file": "SpringSwitch",
       "description": "Switch whose knob widens when pressed and travels to the other side on a spring.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -312,6 +320,7 @@
     {
       "slug": "slide-tabs",
       "name": "Sliding tabs",
+      "file": "SlideTabs",
       "description": "Tabs with an indicator that travels between options and content that enters from the direction you move.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -346,6 +355,7 @@
     {
       "slug": "sort-list",
       "name": "Sortable list",
+      "file": "SortList",
       "description": "List that reorders by dragging from the handle; the row lifts and the others make way.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -383,6 +393,7 @@
     {
       "slug": "scramble-text",
       "name": "Scramble text",
+      "file": "ScrambleText",
       "description": "A line that reveals itself character by character through random glyphs.",
       "category": "Text",
       "origin": "Tacto",
@@ -425,6 +436,7 @@
     {
       "slug": "shimmer-text",
       "name": "Thinking state",
+      "file": "ShimmerText",
       "description": "Status line with a shimmer that sweeps the text and changes phrase with a blur.",
       "category": "Text",
       "origin": "Tacto",
@@ -467,6 +479,7 @@
     {
       "slug": "magnetic-button",
       "name": "Magnetic button",
+      "file": "MagneticButton",
       "description": "A button that lets itself be pulled toward the cursor when it is near.",
       "category": "Effects",
       "origin": "Tacto",
@@ -511,6 +524,7 @@
     {
       "slug": "marquee",
       "name": "Marquee",
+      "file": "Marquee",
       "description": "Two rows of tags scrolling in opposite directions that pause on hover.",
       "category": "Effects",
       "origin": "Tacto",
@@ -552,6 +566,7 @@
     {
       "slug": "bar-chart",
       "name": "Animated bars",
+      "file": "BarChart",
       "description": "Bar chart that grows on a spring, highlights the active bar and swaps datasets.",
       "category": "Data",
       "origin": "Tacto",
@@ -596,6 +611,7 @@
     {
       "slug": "line-chart",
       "name": "Line with cursor",
+      "file": "LineChart",
       "description": "A curve that draws itself, with a gradient area and a point that follows the cursor.",
       "category": "Data",
       "origin": "Tacto",
@@ -636,6 +652,7 @@
     {
       "slug": "kpi-card",
       "name": "Metric card",
+      "file": "KpiCard",
       "description": "A headline figure that counts up to its value, with a delta and a sparkline per period.",
       "category": "Data",
       "origin": "Tacto",
@@ -679,6 +696,7 @@
     {
       "slug": "data-table",
       "name": "Sortable table",
+      "file": "DataTable",
       "description": "A table whose rows slide to their new position when the sort changes.",
       "category": "Data",
       "origin": "Tacto",
@@ -713,6 +731,7 @@
     {
       "slug": "diff-view",
       "name": "Change review",
+      "file": "DiffView",
       "description": "Agent changes per file, with accept or reject for each hunk.",
       "category": "Agents",
       "origin": "Tacto",
@@ -750,6 +769,7 @@
     {
       "slug": "file-tree",
       "name": "File tree",
+      "file": "FileTree",
       "description": "A collapsible tree that marks the files the agent modified or created.",
       "category": "Agents",
       "origin": "Tacto",
@@ -787,6 +807,7 @@
     {
       "slug": "terminal",
       "name": "Live terminal",
+      "file": "Terminal",
       "description": "A terminal window that types the command and releases the output line by line.",
       "category": "Agents",
       "origin": "Tacto",
@@ -832,6 +853,7 @@
     {
       "slug": "sources",
       "name": "Cited sources",
+      "file": "Sources",
       "description": "A pill with stacked sources that opens into a numbered list.",
       "category": "Agents",
       "origin": "Tacto",
@@ -867,6 +889,7 @@
     {
       "slug": "suggestions",
       "name": "Prompt suggestions",
+      "file": "Suggestions",
       "description": "Suggestions that enter staggered; the chosen one flies into the prompt box.",
       "category": "Agents",
       "origin": "Tacto",
@@ -903,6 +926,7 @@
     {
       "slug": "tags-input",
       "name": "Tags input",
+      "file": "TagsInput",
       "description": "A field that turns typed text into tags and shakes on a duplicate.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -939,6 +963,7 @@
     {
       "slug": "dropzone",
       "name": "Dropzone",
+      "file": "Dropzone",
       "description": "A file drop area with drag feedback and per-file progress.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -975,6 +1000,7 @@
     {
       "slug": "knob",
       "name": "Knob",
+      "file": "Knob",
       "description": "A dial you turn by dragging vertically, with marks that light up.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -1017,6 +1043,7 @@
     {
       "slug": "accordion",
       "name": "Accordion",
+      "file": "Accordion",
       "description": "A list of questions where only one is open and the content rises as it appears.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1053,6 +1080,7 @@
     {
       "slug": "activity-pill",
       "name": "Activity pill",
+      "file": "ActivityPill",
       "description": "A pill that morphs between idle, working and done.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1090,6 +1118,7 @@
     {
       "slug": "progress-button",
       "name": "Progress button",
+      "file": "ProgressButton",
       "description": "A button that goes from idle to working to done without moving.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1135,6 +1164,7 @@
     {
       "slug": "copy-field",
       "name": "Copy field",
+      "file": "CopyField",
       "description": "A command with a copy button that confirms with a check and a floating label.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1170,6 +1200,7 @@
     {
       "slug": "confetti",
       "name": "Confetti",
+      "file": "Confetti",
       "description": "A canvas confetti burst with gravity, spin and fade.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1212,6 +1243,7 @@
     {
       "slug": "alert-banner",
       "name": "Inline alert",
+      "file": "AlertBanner",
       "description": "An alert with three tones that swaps in place and can be dismissed.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1250,6 +1282,7 @@
     {
       "slug": "tooltip",
       "name": "Tooltip",
+      "file": "Tooltip",
       "description": "A tooltip with initial delay that vanishes when moving between buttons.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1292,6 +1325,7 @@
     {
       "slug": "empty-state",
       "name": "Empty state",
+      "file": "EmptyState",
       "description": "An empty state with a floating illustration that yields to the list when the first item is created.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1337,6 +1371,7 @@
     {
       "slug": "typing-dots",
       "name": "Typing bubble",
+      "file": "TypingDots",
       "description": "A chat bubble with three dots that becomes the message when it arrives.",
       "category": "Feedback",
       "origin": "Tacto",
@@ -1380,6 +1415,7 @@
     {
       "slug": "chat-thread",
       "name": "Chat thread",
+      "file": "ChatThread",
       "description": "A full conversation: type, send and the reply arrives word by word.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1425,6 +1461,7 @@
     {
       "slug": "reasoning",
       "name": "Collapsible reasoning",
+      "file": "Reasoning",
       "description": "A \"Thinking…\" block that shows steps as they arrive and collapses itself when done.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1462,6 +1499,7 @@
     {
       "slug": "code-block",
       "name": "Code block",
+      "file": "CodeBlock",
       "description": "Code with per-file tabs, highlighted lines and a copy button.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1498,6 +1536,7 @@
     {
       "slug": "model-picker",
       "name": "Model picker",
+      "file": "ModelPicker",
       "description": "A dropdown of models with description, traveling highlight and full keyboard support.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1534,6 +1573,7 @@
     {
       "slug": "feedback-bar",
       "name": "Response actions",
+      "file": "FeedbackBar",
       "description": "Copy, rate and regenerate under a response, with reasons when voting down.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1572,6 +1612,7 @@
     {
       "slug": "response-pager",
       "name": "Response versions",
+      "file": "ResponsePager",
       "description": "Navigation between regenerated responses, with counter and dots.",
       "category": "Agents",
       "origin": "Tacto",
@@ -1607,6 +1648,7 @@
     {
       "slug": "dialog",
       "name": "Confirmation dialog",
+      "file": "Dialog",
       "description": "A modal dialog with blurred backdrop, trapped focus and Escape to close.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1653,6 +1695,7 @@
     {
       "slug": "drawer",
       "name": "Bottom sheet",
+      "file": "Drawer",
       "description": "A sheet that rises from the bottom and closes by dragging, with gesture velocity.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1689,6 +1732,7 @@
     {
       "slug": "dropdown-menu",
       "name": "Action menu",
+      "file": "DropdownMenu",
       "description": "A context menu with shortcuts, staggered entry and a separated destructive action.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1726,6 +1770,7 @@
     {
       "slug": "pagination",
       "name": "Pagination",
+      "file": "Pagination",
       "description": "Compact pagination with a sliding indicator and ellipses.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1760,6 +1805,7 @@
     {
       "slug": "sidebar",
       "name": "Collapsible sidebar",
+      "file": "Sidebar",
       "description": "A sidebar that collapses to icons, with active indicator and counters.",
       "category": "Navigation",
       "origin": "Tacto",
@@ -1806,6 +1852,7 @@
     {
       "slug": "range-slider",
       "name": "Range slider",
+      "file": "RangeSlider",
       "description": "A slider with two ends that never cross, for picking an interval.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -1849,6 +1896,7 @@
     {
       "slug": "date-picker",
       "name": "Date picker",
+      "file": "DatePicker",
       "description": "A monthly calendar with months entering sideways and selection traveling between days.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -1885,6 +1933,7 @@
     {
       "slug": "combobox",
       "name": "Combobox",
+      "file": "Combobox",
       "description": "A field that filters a list as you type, with keyboard support and an empty state.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -1920,6 +1969,7 @@
     {
       "slug": "password-field",
       "name": "Password field",
+      "file": "PasswordField",
       "description": "A password field with an eye toggle, strength meter and rules that check off as met.",
       "category": "Inputs",
       "origin": "Tacto",
@@ -1954,6 +2004,7 @@
     {
       "slug": "timeline",
       "name": "Timeline",
+      "file": "Timeline",
       "description": "Events that appear in order while the connecting line draws itself.",
       "category": "Data",
       "origin": "Tacto",
@@ -1989,6 +2040,7 @@
     {
       "slug": "section-testimonials",
       "name": "Testimonials",
+      "file": "SectionTestimonials",
       "description": "Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.",
       "category": "Sections",
       "origin": "Tacto",
@@ -2024,6 +2076,7 @@
     {
       "slug": "section-stats",
       "name": "Stats band",
+      "file": "SectionStats",
       "description": "Four figures that count up from zero when scrolled into view.",
       "category": "Sections",
       "origin": "Tacto",
@@ -2059,6 +2112,7 @@
     {
       "slug": "section-logos",
       "name": "Logo band",
+      "file": "SectionLogos",
       "description": "A clearly marked sample row of fictional brands that appear staggered when scrolled into view.",
       "category": "Sections",
       "origin": "Tacto",
@@ -2092,6 +2146,9 @@
     {
       "slug": "context-meter",
       "name": "Context meter",
+      "file": "ContextMeter",
+      "dir": "context-meter",
+      "exportName": "ContextMeter",
       "description": "The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.",
       "category": "Agents",
       "origin": "Bencho",
@@ -2112,6 +2169,9 @@
     {
       "slug": "generate",
       "name": "Generate image",
+      "file": "Generate",
+      "dir": "generate",
+      "exportName": "Generate",
       "description": "Press Generate and an image resolves under the glass, big shapes first.",
       "category": "Agents",
       "origin": "Bencho",
@@ -2130,6 +2190,9 @@
     {
       "slug": "voice-note",
       "name": "Voice note",
+      "file": "VoiceNote",
+      "dir": "voice-note",
+      "exportName": "VoiceNote",
       "description": "Hold to record a waveform, swipe left to discard it and release to play it back.",
       "category": "Agents",
       "origin": "Bencho",
@@ -2150,6 +2213,9 @@
     {
       "slug": "step-player",
       "name": "Step player",
+      "file": "StepPlayer",
+      "dir": "step-player",
+      "exportName": "StepPlayer",
       "description": "Press play and each step fills like a bar before moving to the next point.",
       "category": "Agents",
       "origin": "Bencho",
@@ -2168,6 +2234,9 @@
     {
       "slug": "action-node",
       "name": "Action node",
+      "file": "ActionNode",
+      "dir": "action-node",
+      "exportName": "ActionNode",
       "description": "A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.",
       "category": "Agents",
       "origin": "Bencho",
@@ -2188,6 +2257,9 @@
     {
       "slug": "one-time-code",
       "name": "One-time code",
+      "file": "Otp",
+      "dir": "one-time-code",
+      "exportName": "Otp",
       "description": "Six boxes that act as one field: paste, autofill and delete just work.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2208,6 +2280,9 @@
     {
       "slug": "label-input",
       "name": "Label input",
+      "file": "LabelInput",
+      "dir": "label-input",
+      "exportName": "LabelInput",
       "description": "A field whose label floats up to the top border when focused.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2228,6 +2303,9 @@
     {
       "slug": "slide-confirm",
       "name": "Slide to confirm",
+      "file": "SlideConfirm",
+      "dir": "slide-confirm",
+      "exportName": "SlideConfirm",
       "description": "Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2249,6 +2327,9 @@
     {
       "slug": "liq-toggle",
       "name": "Liquid toggle",
+      "file": "Toggle",
+      "dir": "liq-toggle",
+      "exportName": "Toggle",
       "description": "A toggle whose droplet stretches as it crosses the track.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2269,6 +2350,9 @@
     {
       "slug": "wake-slider",
       "name": "Wake slider",
+      "file": "WakeSlider",
+      "dir": "wake-slider",
+      "exportName": "WakeSlider",
       "description": "A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2287,6 +2371,9 @@
     {
       "slug": "rolling-counter",
       "name": "Rolling counter",
+      "file": "Counter",
+      "dir": "rolling-counter",
+      "exportName": "Counter",
       "description": "A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2307,6 +2394,9 @@
     {
       "slug": "time-scrubber",
       "name": "Time ruler",
+      "file": "Scrub",
+      "dir": "time-scrubber",
+      "exportName": "Scrub",
       "description": "Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2325,6 +2415,9 @@
     {
       "slug": "magnet-select",
       "name": "Magnetic select",
+      "file": "MagneticSelect",
+      "dir": "magnet-select",
+      "exportName": "MagneticSelect",
       "description": "Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2345,6 +2438,9 @@
     {
       "slug": "picker",
       "name": "Assign people",
+      "file": "Picker",
+      "dir": "picker",
+      "exportName": "Picker",
       "description": "Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2366,6 +2462,9 @@
     {
       "slug": "checklist",
       "name": "Checklist",
+      "file": "Checklist",
+      "dir": "checklist",
+      "exportName": "Checklist",
       "description": "Check a task: the box fills, the tick draws itself and the text strikes through.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2386,6 +2485,9 @@
     {
       "slug": "signature",
       "name": "Signature",
+      "file": "Signature",
+      "dir": "signature",
+      "exportName": "Signature",
       "description": "Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2406,6 +2508,9 @@
     {
       "slug": "aspect",
       "name": "Aspect ratio",
+      "file": "Aspect",
+      "dir": "aspect",
+      "exportName": "Aspect",
       "description": "Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.",
       "category": "Inputs",
       "origin": "Bencho",
@@ -2424,6 +2529,9 @@
     {
       "slug": "like",
       "name": "Like",
+      "file": "Like",
+      "dir": "like",
+      "exportName": "Like",
       "description": "Press the heart and it bursts while the counter ticks up a digit.",
       "category": "Feedback",
       "origin": "Bencho",
@@ -2445,6 +2553,9 @@
     {
       "slug": "emoji-reactions",
       "name": "Emoji reactions",
+      "file": "Reactions",
+      "dir": "emoji-reactions",
+      "exportName": "Reactions",
       "description": "The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.",
       "category": "Feedback",
       "origin": "Bencho",
@@ -2466,6 +2577,9 @@
     {
       "slug": "toast-stack",
       "name": "Toast stack",
+      "file": "ToastStack",
+      "dir": "toast-stack",
+      "exportName": "ToastStack",
       "description": "Three toasts stacked at the edge; hover them and they fan out into a list.",
       "category": "Feedback",
       "origin": "Bencho",
@@ -2487,6 +2601,9 @@
     {
       "slug": "pull",
       "name": "Pull to refresh",
+      "file": "Balance",
+      "dir": "pull",
+      "exportName": "Balance",
       "description": "Pull the card down and it stretches; release past the line to refresh.",
       "category": "Feedback",
       "origin": "Bencho",
@@ -2505,6 +2622,9 @@
     {
       "slug": "huddle",
       "name": "Voice room",
+      "file": "Huddle",
+      "dir": "huddle",
+      "exportName": "Huddle",
       "description": "A voice room with two people. Join and your orb enters while the others make space.",
       "category": "Feedback",
       "origin": "Bencho",
@@ -2527,6 +2647,9 @@
     {
       "slug": "dock",
       "name": "Magnifying dock",
+      "file": "GlassDock",
+      "dir": "dock",
+      "exportName": "GlassDock",
       "description": "A dock whose icons grow toward the cursor; the nearest one grows the most.",
       "category": "Navigation",
       "origin": "Bencho",
@@ -2547,6 +2670,9 @@
     {
       "slug": "seek",
       "name": "Expanding search",
+      "file": "Seek",
+      "dir": "seek",
+      "exportName": "Seek",
       "description": "Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.",
       "category": "Navigation",
       "origin": "Bencho",
@@ -2565,6 +2691,9 @@
     {
       "slug": "liq-create",
       "name": "Create menu",
+      "file": "Create",
+      "dir": "liq-create",
+      "exportName": "Create",
       "description": "Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.",
       "category": "Navigation",
       "origin": "Bencho",
@@ -2586,6 +2715,9 @@
     {
       "slug": "sound",
       "name": "Now playing",
+      "file": "Sound",
+      "dir": "sound",
+      "exportName": "Sound",
       "description": "A playback bar that opens into a full player and folds back down.",
       "category": "Navigation",
       "origin": "Bencho",
@@ -2606,6 +2738,9 @@
     {
       "slug": "carousel",
       "name": "Carousel",
+      "file": "Carousel",
+      "dir": "carousel",
+      "exportName": "Carousel",
       "description": "Cards on a turntable that float, tilt under the cursor and spin when swiped.",
       "category": "Navigation",
       "origin": "Bencho",
@@ -2624,6 +2759,9 @@
     {
       "slug": "stacked-bars",
       "name": "Stacked bars",
+      "file": "StackedBars",
+      "dir": "stacked-bars",
+      "exportName": "StackedBars",
       "description": "A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.",
       "category": "Data",
       "origin": "Bencho",
@@ -2644,6 +2782,9 @@
     {
       "slug": "asset-swap",
       "name": "Asset swap",
+      "file": "Swap",
+      "dir": "asset-swap",
+      "exportName": "Swap",
       "description": "Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.",
       "category": "Data",
       "origin": "Bencho",
@@ -2665,6 +2806,9 @@
     {
       "slug": "todo-tower",
       "name": "Task tower",
+      "file": "Tower",
+      "dir": "todo-tower",
+      "exportName": "Tower",
       "description": "A task list stacked like bricks; remove one and the rest fall.",
       "category": "Data",
       "origin": "Bencho",
@@ -2685,6 +2829,9 @@
     {
       "slug": "palette",
       "name": "Palette",
+      "file": "Palette",
+      "dir": "palette",
+      "exportName": "Palette",
       "description": "A set of colors that work together; press for a fresh palette.",
       "category": "Data",
       "origin": "Bencho",
@@ -2705,6 +2852,9 @@
     {
       "slug": "heat-word",
       "name": "Heat word",
+      "file": "HeatWord",
+      "dir": "heat-word",
+      "exportName": "HeatWord",
       "description": "Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.",
       "category": "Backgrounds",
       "origin": "Bencho",
@@ -2723,6 +2873,9 @@
     {
       "slug": "particles",
       "name": "Particles",
+      "file": "Particles",
+      "dir": "particles",
+      "exportName": "Particles",
       "description": "Dots flee the cursor and spring back home; press for a shockwave.",
       "category": "Backgrounds",
       "origin": "Bencho",
@@ -2741,6 +2894,9 @@
     {
       "slug": "ascii-wake",
       "name": "ASCII wake",
+      "file": "AsciiWake",
+      "dir": "ascii-wake",
+      "exportName": "AsciiWake",
       "description": "A cube drawn in ink dots: the cursor drags a wake of characters across it.",
       "category": "Backgrounds",
       "origin": "Bencho",
@@ -2759,6 +2915,9 @@
     {
       "slug": "card-swap",
       "name": "Card swap",
+      "file": "CardSwap",
+      "dir": "card-swap",
+      "exportName": "CardSwap",
       "description": "A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2777,6 +2936,9 @@
     {
       "slug": "image-compare",
       "name": "Image compare",
+      "file": "Compare",
+      "dir": "image-compare",
+      "exportName": "Compare",
       "description": "Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2795,6 +2957,9 @@
     {
       "slug": "image-accordion",
       "name": "Image accordion",
+      "file": "Accordion",
+      "dir": "image-accordion",
+      "exportName": "Accordion",
       "description": "Point at an image and it opens while its neighbors give way.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2813,6 +2978,9 @@
     {
       "slug": "tilt",
       "name": "Tilt card",
+      "file": "Tilt",
+      "dir": "tilt",
+      "exportName": "Tilt",
       "description": "A card that sinks under the cursor instead of lifting.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2831,6 +2999,9 @@
     {
       "slug": "glass-bubble",
       "name": "Glass bubble",
+      "file": "LiquidGlass",
+      "dir": "glass-bubble",
+      "exportName": "LiquidGlass",
       "description": "Drag a glass ball over an image and watch it bend.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2849,6 +3020,9 @@
     {
       "slug": "eye-tracker",
       "name": "Following eyes",
+      "file": "Watcher",
+      "dir": "eye-tracker",
+      "exportName": "Watcher",
       "description": "Two eyes on a soft cube that track the cursor across the block.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2867,6 +3041,9 @@
     {
       "slug": "drag-ball",
       "name": "Draggable ball",
+      "file": "Ball",
+      "dir": "drag-ball",
+      "exportName": "Ball",
       "description": "A ball you grab: it swells under the cursor and squashes while you hold it.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2888,6 +3065,9 @@
     {
       "slug": "slingshot",
       "name": "Slingshot",
+      "file": "Slingshot",
+      "dir": "slingshot",
+      "exportName": "Slingshot",
       "description": "Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2908,6 +3088,9 @@
     {
       "slug": "folding-bill",
       "name": "Folding bill",
+      "file": "FoldingBill",
+      "dir": "folding-bill",
+      "exportName": "FoldingBill",
       "description": "A bill you can grab, drag and fold.",
       "category": "Effects",
       "origin": "Bencho",
@@ -2928,6 +3111,9 @@
     {
       "slug": "unlock-face-id",
       "name": "Face ID unlock",
+      "file": "UnlockFaceId",
+      "dir": "unlock-face-id",
+      "exportName": "UnlockFaceId",
       "description": "Biometric button: it scans with a spinning arc and the face turns into a green check.",
       "category": "Feedback",
       "origin": "SmoothUI",
@@ -2948,6 +3134,9 @@
     {
       "slug": "wallet-card",
       "name": "Card wallet",
+      "file": "WalletCard",
+      "dir": "wallet-card",
+      "exportName": "WalletCard",
       "description": "Three stacked cards; pick one and it springs to the front.",
       "category": "Data",
       "origin": "SmoothUI",
@@ -2968,6 +3157,9 @@
     {
       "slug": "holographic-foil",
       "name": "Holographic card",
+      "file": "HolographicFoil",
+      "dir": "holographic-foil",
+      "exportName": "HolographicFoil",
       "description": "A card with 3D tilt and a prismatic sheen that follows the pointer.",
       "category": "Effects",
       "origin": "SmoothUI",
@@ -2988,6 +3180,9 @@
     {
       "slug": "siri-orb",
       "name": "Fluid AI orb",
+      "file": "SiriOrb",
+      "dir": "siri-orb",
+      "exportName": "SiriOrb",
       "description": "An orb of chromatic layers whose spin, glow and scale change with state.",
       "category": "Agents",
       "origin": "SmoothUI",
@@ -3008,6 +3203,9 @@
     {
       "slug": "figma-comment",
       "name": "Contextual comment",
+      "file": "FigmaComment",
+      "dir": "figma-comment",
+      "exportName": "FigmaComment",
       "description": "An avatar pin that expands into a thread where you can write a reply.",
       "category": "Agents",
       "origin": "SmoothUI",
@@ -3028,6 +3226,9 @@
     {
       "slug": "price-flow",
       "name": "Animated pricing",
+      "file": "PriceFlow",
+      "dir": "price-flow",
+      "exportName": "PriceFlow",
       "description": "Monthly and yearly switch with digits that roll vertically.",
       "category": "Data",
       "origin": "SmoothUI",
@@ -3048,6 +3249,9 @@
     {
       "slug": "toolbar-dynamic",
       "name": "Elastic toolbar",
+      "file": "ToolbarDynamic",
+      "dir": "toolbar-dynamic",
+      "exportName": "ToolbarDynamic",
       "description": "A floating bar that springs open into a search field and folds back.",
       "category": "Navigation",
       "origin": "Motion Primitives",
@@ -3068,6 +3272,9 @@
     {
       "slug": "expandable-cards",
       "name": "Expandable cards",
+      "file": "ExpandableCards",
+      "dir": "expandable-cards",
+      "exportName": "ExpandableCards",
       "description": "Four photo strips; the chosen one springs wider and shows its caption.",
       "category": "Navigation",
       "origin": "SmoothUI",
@@ -3088,6 +3295,9 @@
     {
       "slug": "lens-zoom",
       "name": "Optical lens",
+      "file": "LensZoom",
+      "dir": "lens-zoom",
+      "exportName": "LensZoom",
       "description": "A circular lens follows the pointer and magnifies the photo 2.2 times.",
       "category": "Effects",
       "origin": "Magic UI",
@@ -3106,6 +3316,9 @@
     {
       "slug": "power-off-slide",
       "name": "Slide to power off",
+      "file": "PowerOffSlide",
+      "dir": "power-off-slide",
+      "exportName": "PowerOffSlide",
       "description": "A track with a knob you drag with resistance until power off confirms.",
       "category": "Inputs",
       "origin": "SmoothUI",
@@ -3126,6 +3339,9 @@
     {
       "slug": "scratch-to-reveal",
       "name": "Scratch to reveal",
+      "file": "ScratchToReveal",
+      "dir": "scratch-to-reveal",
+      "exportName": "ScratchToReveal",
       "description": "A metallic layer you scratch with the pointer to reveal a badge.",
       "category": "Effects",
       "origin": "Magic UI",
@@ -3144,6 +3360,9 @@
     {
       "slug": "border-beam",
       "name": "Orbiting border beam",
+      "file": "BorderBeam",
+      "dir": "border-beam",
+      "exportName": "BorderBeam",
       "description": "A status card with a beam of light traveling its border; press to change speed.",
       "category": "Effects",
       "origin": "Magic UI / Motion Primitives",
@@ -3162,6 +3381,9 @@
     {
       "slug": "apple-invites",
       "name": "3D invites",
+      "file": "AppleInvites",
+      "dir": "apple-invites",
+      "exportName": "AppleInvites",
       "description": "Three fanned invites; pressing the front one springs it to the back.",
       "category": "Backgrounds",
       "origin": "SmoothUI",
@@ -3182,6 +3404,9 @@
     {
       "slug": "text-morph",
       "name": "Text morph",
+      "file": "TextMorph",
+      "dir": "text-morph",
+      "exportName": "TextMorph",
       "description": "One phrase morphs into another: each letter springs to its new place.",
       "category": "Text",
       "origin": "Motion Primitives",
