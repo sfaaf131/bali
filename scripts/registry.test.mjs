@@ -327,6 +327,7 @@ test('agent skill, MCP server card, and CLI package metadata stay in sync', () =
   assert.match(card.remotes[0].url, /\/api\/mcp$/)
   assert.deepEqual(card.capabilities, { tools: 9, resources: 9, resourceTemplates: 2, prompts: 3, readOnly: true })
   const pkg = JSON.parse(read('package.json'))
+  assert.equal(pkg.bin['tacto-ui'], 'bin/tacto.mjs')
   assert.equal(pkg.bin.tacto, 'bin/tacto.mjs')
   assert.equal(pkg.bin['tacto-mcp'], 'scripts/mcp-server.mjs')
   assert.ok(Array.isArray(pkg.files) && pkg.files.includes('bin/tacto.mjs') && pkg.files.includes('skills/tacto/SKILL.md'))

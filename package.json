@@ -4,6 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "bin": {
+    "tacto-ui": "bin/tacto.mjs",
     "tacto": "bin/tacto.mjs",
     "tacto-mcp": "scripts/mcp-server.mjs"
   },
