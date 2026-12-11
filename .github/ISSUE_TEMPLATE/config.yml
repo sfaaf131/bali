@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/sfaaf131/bali/security/advisories/new
     about: Use a private GitHub security advisory. Do not open a public issue.
   - name: Usage questions
-    url: https://bali-six-ebon.vercel.app/docs
+    url: https://usetacto.dev/docs
     about: Check the documentation before opening an issue.

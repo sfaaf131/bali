@@ -412,7 +412,7 @@ ${block(dna.dark, '  ')}
 export type AgentBlock = { slug: string; name: string; use?: string; avoid?: string; a11y?: string; ai?: string }
 
 export function toAgentContext(dna: DnaConfig, options: { origin?: string; recipeId?: string; blocks?: AgentBlock[] } = {}): string {
-  const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+  const origin = (options.origin ?? 'https://usetacto.dev').replace(/\/$/, '')
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)
   const blocks = options.blocks ?? []
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)

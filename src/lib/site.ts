@@ -1,6 +1,6 @@
 export const site = {
   name: 'Tacto',
-  url: 'https://bali-six-ebon.vercel.app',
+  url: 'https://usetacto.dev',
   repo: 'https://github.com/sfaaf131/bali',
   repoName: 'sfaaf131/bali',
 } as const

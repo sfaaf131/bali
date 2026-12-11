@@ -47,7 +47,7 @@ test('the SSRF guard rejects unsafe targets before launching a browser', async (
   assert.equal(assertAllowedTargetUrl('http://127.0.0.1:4173/').hostname, '127.0.0.1')
   assert.equal(assertAllowedTargetUrl('http://localhost:5173/').hostname, 'localhost')
   assert.equal(assertAllowedTargetUrl('http://[::1]:4173/').hostname, '[::1]')
-  assert.ok(assertAllowedTargetUrl('https://bali-six-ebon.vercel.app/'))
+  assert.ok(assertAllowedTargetUrl('https://usetacto.dev/'))
   assert.ok(assertAllowedTargetUrl('https://ejemplo.dev/', ['https://ejemplo.dev']))
   assert.ok(assertAllowedTargetUrl('http://10.0.0.5:3000/', ['http://10.0.0.5:3000']))
   await assert.rejects(auditUrl({ url: 'http://169.254.169.254/latest/meta-data/' }), /Blocked host/)

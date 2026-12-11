@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium } from 'playwright'
 
-const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', 'bali-six-ebon.vercel.app']
+const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', 'usetacto.dev']
 const vercelHost = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? process.env.VERCEL_URL.toLowerCase() : null)
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, isMobile: false, hasTouch: false },

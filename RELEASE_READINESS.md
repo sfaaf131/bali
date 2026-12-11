@@ -1,6 +1,6 @@
 # Tacto `v2.0.0`: Launch Readiness Report
 
-Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on December 10, 2026).
+Production URL: https://usetacto.dev/ (verified locally and live on December 10, 2026).
 
 ## Verified Quality Gates
 

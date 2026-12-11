@@ -5,20 +5,20 @@
   "version": "2.0.0",
   "description": "Read-only MCP for Tacto: 111 MIT React blocks, W3C DTCG tokens, layout recipes, and CSS audit.",
   "license": "MIT",
-  "homepage": "https://bali-six-ebon.vercel.app",
+  "homepage": "https://usetacto.dev",
   "repository": {
     "url": "https://github.com/sfaaf131/bali",
     "source": "github"
   },
-  "documentation": "https://bali-six-ebon.vercel.app/docs#agents",
-  "skill": "https://bali-six-ebon.vercel.app/skill.md",
+  "documentation": "https://usetacto.dev/docs#agents",
+  "skill": "https://usetacto.dev/skill.md",
   "authentication": {
     "required": false
   },
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://bali-six-ebon.vercel.app/api/mcp"
+      "url": "https://usetacto.dev/api/mcp"
     }
   ],
   "capabilities": {

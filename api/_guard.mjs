@@ -20,7 +20,7 @@ export function inspectPayload(value, { maxDepth = 16, maxNodes = 250 } = {}) {
   return { ok: true }
 }
 export const hasForbiddenKeys = (value) => inspectPayload(value, { maxDepth: Infinity, maxNodes: Infinity }).reason === 'keys'
-const ALLOWED = [/^https:\/\/bali-six-ebon\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
+const ALLOWED = [/^https:\/\/usetacto\.dev$/, /^https:\/\/bali-six-ebon\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
 const vercelOrigin = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? `https://${process.env.VERCEL_URL}` : null)
 
 export function createRateLimiter({ limit = 60, windowMs = 60_000, maxBuckets = 4096, now = () => Date.now() } = {}) {

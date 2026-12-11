@@ -3,7 +3,7 @@
 > Open-source library of interactive React blocks under the MIT license. The MIT license and third-party notices live at /licenses.txt.
 
 ## Installation
-- Via registry: `npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<block>.json`. Every bundle includes its shared files and npm dependencies.
+- Via registry: `npx shadcn@latest add https://usetacto.dev/r/<block>.json`. Every bundle includes its shared files and npm dependencies.
 - Own blocks: import `components/tacto/blocks.css` and wrap your app once in `<FeelProvider>` from `components/tacto/lib/feel.tsx`. Styles use Tacto CSS variables and `tb-` class prefixes.
 - Self-contained blocks: installed under `components/tacto/<block>/` with dependencies, styles, the MIT notice (`components/tacto/LICENSES.txt`), and demo assets. Use `class="dark"` or `data-theme="dark"` for dark mode.
 
@@ -15,142 +15,142 @@
 
 ## Blocks
 ### Agents
-- [Prompt box](https://bali-six-ebon.vercel.app/b/prompt-box) (MIT): Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.
-- [Tool approval](https://bali-six-ebon.vercel.app/b/tool-approval) (MIT): Card where the agent asks permission before running a command, with pending, running, done and denied states.
-- [Streaming text](https://bali-six-ebon.vercel.app/b/stream-text) (MIT): Answer that appears word by word with a blur, preceded by an expandable "Thinking" state.
-- [Agent steps](https://bali-six-ebon.vercel.app/b/agent-steps) (MIT): Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.
-- [Voice orb](https://bali-six-ebon.vercel.app/b/voice-orb) (MIT): Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.
-- [Change review](https://bali-six-ebon.vercel.app/b/diff-view) (MIT): Agent changes per file, with accept or reject for each hunk.
-- [File tree](https://bali-six-ebon.vercel.app/b/file-tree) (MIT): A collapsible tree that marks the files the agent modified or created.
-- [Live terminal](https://bali-six-ebon.vercel.app/b/terminal) (MIT): A terminal window that types the command and releases the output line by line.
-- [Cited sources](https://bali-six-ebon.vercel.app/b/sources) (MIT): A pill with stacked sources that opens into a numbered list.
-- [Prompt suggestions](https://bali-six-ebon.vercel.app/b/suggestions) (MIT): Suggestions that enter staggered; the chosen one flies into the prompt box.
-- [Chat thread](https://bali-six-ebon.vercel.app/b/chat-thread) (MIT): A full conversation: type, send and the reply arrives word by word.
-- [Collapsible reasoning](https://bali-six-ebon.vercel.app/b/reasoning) (MIT): A "Thinking…" block that shows steps as they arrive and collapses itself when done.
-- [Code block](https://bali-six-ebon.vercel.app/b/code-block) (MIT): Code with per-file tabs, highlighted lines and a copy button.
-- [Model picker](https://bali-six-ebon.vercel.app/b/model-picker) (MIT): A dropdown of models with description, traveling highlight and full keyboard support.
-- [Response actions](https://bali-six-ebon.vercel.app/b/feedback-bar) (MIT): Copy, rate and regenerate under a response, with reasons when voting down.
-- [Response versions](https://bali-six-ebon.vercel.app/b/response-pager) (MIT): Navigation between regenerated responses, with counter and dots.
-- [Context meter](https://bali-six-ebon.vercel.app/b/context-meter) (MIT): The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.
-- [Generate image](https://bali-six-ebon.vercel.app/b/generate) (MIT): Press Generate and an image resolves under the glass, big shapes first.
-- [Voice note](https://bali-six-ebon.vercel.app/b/voice-note) (MIT): Hold to record a waveform, swipe left to discard it and release to play it back.
-- [Step player](https://bali-six-ebon.vercel.app/b/step-player) (MIT): Press play and each step fills like a bar before moving to the next point.
-- [Action node](https://bali-six-ebon.vercel.app/b/action-node) (MIT): A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.
-- [Fluid AI orb](https://bali-six-ebon.vercel.app/b/siri-orb) (MIT): An orb of chromatic layers whose spin, glow and scale change with state.
-- [Contextual comment](https://bali-six-ebon.vercel.app/b/figma-comment) (MIT): An avatar pin that expands into a thread where you can write a reply.
+- [Prompt box](https://usetacto.dev/b/prompt-box) (MIT): Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.
+- [Tool approval](https://usetacto.dev/b/tool-approval) (MIT): Card where the agent asks permission before running a command, with pending, running, done and denied states.
+- [Streaming text](https://usetacto.dev/b/stream-text) (MIT): Answer that appears word by word with a blur, preceded by an expandable "Thinking" state.
+- [Agent steps](https://usetacto.dev/b/agent-steps) (MIT): Work plan that advances on its own: each step goes from pending to in progress to done with a check that draws itself.
+- [Voice orb](https://usetacto.dev/b/voice-orb) (MIT): Abstract avatar for voice agents with four states: idle, listening, thinking and speaking.
+- [Change review](https://usetacto.dev/b/diff-view) (MIT): Agent changes per file, with accept or reject for each hunk.
+- [File tree](https://usetacto.dev/b/file-tree) (MIT): A collapsible tree that marks the files the agent modified or created.
+- [Live terminal](https://usetacto.dev/b/terminal) (MIT): A terminal window that types the command and releases the output line by line.
+- [Cited sources](https://usetacto.dev/b/sources) (MIT): A pill with stacked sources that opens into a numbered list.
+- [Prompt suggestions](https://usetacto.dev/b/suggestions) (MIT): Suggestions that enter staggered; the chosen one flies into the prompt box.
+- [Chat thread](https://usetacto.dev/b/chat-thread) (MIT): A full conversation: type, send and the reply arrives word by word.
+- [Collapsible reasoning](https://usetacto.dev/b/reasoning) (MIT): A "Thinking…" block that shows steps as they arrive and collapses itself when done.
+- [Code block](https://usetacto.dev/b/code-block) (MIT): Code with per-file tabs, highlighted lines and a copy button.
+- [Model picker](https://usetacto.dev/b/model-picker) (MIT): A dropdown of models with description, traveling highlight and full keyboard support.
+- [Response actions](https://usetacto.dev/b/feedback-bar) (MIT): Copy, rate and regenerate under a response, with reasons when voting down.
+- [Response versions](https://usetacto.dev/b/response-pager) (MIT): Navigation between regenerated responses, with counter and dots.
+- [Context meter](https://usetacto.dev/b/context-meter) (MIT): The context window as a stacked bar or a field of dots. Point at a type to highlight it; Compact shrinks the chat.
+- [Generate image](https://usetacto.dev/b/generate) (MIT): Press Generate and an image resolves under the glass, big shapes first.
+- [Voice note](https://usetacto.dev/b/voice-note) (MIT): Hold to record a waveform, swipe left to discard it and release to play it back.
+- [Step player](https://usetacto.dev/b/step-player) (MIT): Press play and each step fills like a bar before moving to the next point.
+- [Action node](https://usetacto.dev/b/action-node) (MIT): A single automation step as a card with its controls tucked into the corner. Hover or keyboard focus opens the fan.
+- [Fluid AI orb](https://usetacto.dev/b/siri-orb) (MIT): An orb of chromatic layers whose spin, glow and scale change with state.
+- [Contextual comment](https://usetacto.dev/b/figma-comment) (MIT): An avatar pin that expands into a thread where you can write a reply.
 
 ### Inputs
-- [Hold button](https://bali-six-ebon.vercel.app/b/hold-button) (MIT): Button for destructive actions that confirms by holding it down while it fills.
-- [Elastic slider](https://bali-six-ebon.vercel.app/b/elastic-slider) (MIT): Handleless slider that thickens when touched and stretches when dragged past the limit.
-- [Spring switch](https://bali-six-ebon.vercel.app/b/spring-switch) (MIT): Switch whose knob widens when pressed and travels to the other side on a spring.
-- [Tags input](https://bali-six-ebon.vercel.app/b/tags-input) (MIT): A field that turns typed text into tags and shakes on a duplicate.
-- [Dropzone](https://bali-six-ebon.vercel.app/b/dropzone) (MIT): A file drop area with drag feedback and per-file progress.
-- [Knob](https://bali-six-ebon.vercel.app/b/knob) (MIT): A dial you turn by dragging vertically, with marks that light up.
-- [Range slider](https://bali-six-ebon.vercel.app/b/range-slider) (MIT): A slider with two ends that never cross, for picking an interval.
-- [Date picker](https://bali-six-ebon.vercel.app/b/date-picker) (MIT): A monthly calendar with months entering sideways and selection traveling between days.
-- [Combobox](https://bali-six-ebon.vercel.app/b/combobox) (MIT): A field that filters a list as you type, with keyboard support and an empty state.
-- [Password field](https://bali-six-ebon.vercel.app/b/password-field) (MIT): A password field with an eye toggle, strength meter and rules that check off as met.
-- [One-time code](https://bali-six-ebon.vercel.app/b/one-time-code) (MIT): Six boxes that act as one field: paste, autofill and delete just work.
-- [Label input](https://bali-six-ebon.vercel.app/b/label-input) (MIT): A field whose label floats up to the top border when focused.
-- [Slide to confirm](https://bali-six-ebon.vercel.app/b/slide-confirm) (MIT): Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.
-- [Liquid toggle](https://bali-six-ebon.vercel.app/b/liq-toggle) (MIT): A toggle whose droplet stretches as it crosses the track.
-- [Wake slider](https://bali-six-ebon.vercel.app/b/wake-slider) (MIT): A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.
-- [Rolling counter](https://bali-six-ebon.vercel.app/b/rolling-counter) (MIT): A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.
-- [Time ruler](https://bali-six-ebon.vercel.app/b/time-scrubber) (MIT): Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.
-- [Magnetic select](https://bali-six-ebon.vercel.app/b/magnet-select) (MIT): Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.
-- [Assign people](https://bali-six-ebon.vercel.app/b/picker) (MIT): Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.
-- [Checklist](https://bali-six-ebon.vercel.app/b/checklist) (MIT): Check a task: the box fills, the tick draws itself and the text strikes through.
-- [Signature](https://bali-six-ebon.vercel.app/b/signature) (MIT): Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.
-- [Aspect ratio](https://bali-six-ebon.vercel.app/b/aspect) (MIT): Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
-- [Slide to power off](https://bali-six-ebon.vercel.app/b/power-off-slide) (MIT): A track with a knob you drag with resistance until power off confirms.
+- [Hold button](https://usetacto.dev/b/hold-button) (MIT): Button for destructive actions that confirms by holding it down while it fills.
+- [Elastic slider](https://usetacto.dev/b/elastic-slider) (MIT): Handleless slider that thickens when touched and stretches when dragged past the limit.
+- [Spring switch](https://usetacto.dev/b/spring-switch) (MIT): Switch whose knob widens when pressed and travels to the other side on a spring.
+- [Tags input](https://usetacto.dev/b/tags-input) (MIT): A field that turns typed text into tags and shakes on a duplicate.
+- [Dropzone](https://usetacto.dev/b/dropzone) (MIT): A file drop area with drag feedback and per-file progress.
+- [Knob](https://usetacto.dev/b/knob) (MIT): A dial you turn by dragging vertically, with marks that light up.
+- [Range slider](https://usetacto.dev/b/range-slider) (MIT): A slider with two ends that never cross, for picking an interval.
+- [Date picker](https://usetacto.dev/b/date-picker) (MIT): A monthly calendar with months entering sideways and selection traveling between days.
+- [Combobox](https://usetacto.dev/b/combobox) (MIT): A field that filters a list as you type, with keyboard support and an empty state.
+- [Password field](https://usetacto.dev/b/password-field) (MIT): A password field with an eye toggle, strength meter and rules that check off as met.
+- [One-time code](https://usetacto.dev/b/one-time-code) (MIT): Six boxes that act as one field: paste, autofill and delete just work.
+- [Label input](https://usetacto.dev/b/label-input) (MIT): A field whose label floats up to the top border when focused.
+- [Slide to confirm](https://usetacto.dev/b/slide-confirm) (MIT): Push the handle; past the mark it finishes the travel on its own. Enter, End or ArrowRight confirms from the keyboard.
+- [Liquid toggle](https://usetacto.dev/b/liq-toggle) (MIT): A toggle whose droplet stretches as it crosses the track.
+- [Wake slider](https://usetacto.dev/b/wake-slider) (MIT): A range made of thin bars, no handle; drag fast and the bars jump in a wake behind your hand. Arrows, PageUp/PageDown and Home/End work from the keyboard.
+- [Rolling counter](https://usetacto.dev/b/rolling-counter) (MIT): A number between minus and plus whose digits roll like an odometer: tap, hold to speed up, or drag and fling.
+- [Time ruler](https://usetacto.dev/b/time-scrubber) (MIT): Drag the ruler to set a time, or use arrows, PageUp/PageDown and Home/End.
+- [Magnetic select](https://usetacto.dev/b/magnet-select) (MIT): Pick an option and it grows while pushing the others aside. The radio group supports arrows, Home and End.
+- [Assign people](https://usetacto.dev/b/picker) (MIT): Assign people from a list and their faces stack into the pill. The listbox supports arrows, Home/End and Escape.
+- [Checklist](https://usetacto.dev/b/checklist) (MIT): Check a task: the box fills, the tick draws itself and the text strikes through.
+- [Signature](https://usetacto.dev/b/signature) (MIT): Sign with the cursor; the ink thins with speed and Clear rewinds it stroke by stroke.
+- [Aspect ratio](https://usetacto.dev/b/aspect) (MIT): Switch the crop between 4:3, 1:1 and 3:4 while keeping the same area.
+- [Slide to power off](https://usetacto.dev/b/power-off-slide) (MIT): A track with a knob you drag with resistance until power off confirms.
 
 ### Navigation
-- [Sliding tabs](https://bali-six-ebon.vercel.app/b/slide-tabs) (MIT): Tabs with an indicator that travels between options and content that enters from the direction you move.
-- [Sortable list](https://bali-six-ebon.vercel.app/b/sort-list) (MIT): List that reorders by dragging from the handle; the row lifts and the others make way.
-- [Accordion](https://bali-six-ebon.vercel.app/b/accordion) (MIT): A list of questions where only one is open and the content rises as it appears.
-- [Activity pill](https://bali-six-ebon.vercel.app/b/activity-pill) (MIT): A pill that morphs between idle, working and done.
-- [Confirmation dialog](https://bali-six-ebon.vercel.app/b/dialog) (MIT): A modal dialog with blurred backdrop, trapped focus and Escape to close.
-- [Bottom sheet](https://bali-six-ebon.vercel.app/b/drawer) (MIT): A sheet that rises from the bottom and closes by dragging, with gesture velocity.
-- [Action menu](https://bali-six-ebon.vercel.app/b/dropdown-menu) (MIT): A context menu with shortcuts, staggered entry and a separated destructive action.
-- [Pagination](https://bali-six-ebon.vercel.app/b/pagination) (MIT): Compact pagination with a sliding indicator and ellipses.
-- [Collapsible sidebar](https://bali-six-ebon.vercel.app/b/sidebar) (MIT): A sidebar that collapses to icons, with active indicator and counters.
-- [Magnifying dock](https://bali-six-ebon.vercel.app/b/dock) (MIT): A dock whose icons grow toward the cursor; the nearest one grows the most.
-- [Expanding search](https://bali-six-ebon.vercel.app/b/seek) (MIT): Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.
-- [Create menu](https://bali-six-ebon.vercel.app/b/liq-create) (MIT): Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.
-- [Now playing](https://bali-six-ebon.vercel.app/b/sound) (MIT): A playback bar that opens into a full player and folds back down.
-- [Carousel](https://bali-six-ebon.vercel.app/b/carousel) (MIT): Cards on a turntable that float, tilt under the cursor and spin when swiped.
-- [Elastic toolbar](https://bali-six-ebon.vercel.app/b/toolbar-dynamic) (MIT): A floating bar that springs open into a search field and folds back.
-- [Expandable cards](https://bali-six-ebon.vercel.app/b/expandable-cards) (MIT): Four photo strips; the chosen one springs wider and shows its caption.
+- [Sliding tabs](https://usetacto.dev/b/slide-tabs) (MIT): Tabs with an indicator that travels between options and content that enters from the direction you move.
+- [Sortable list](https://usetacto.dev/b/sort-list) (MIT): List that reorders by dragging from the handle; the row lifts and the others make way.
+- [Accordion](https://usetacto.dev/b/accordion) (MIT): A list of questions where only one is open and the content rises as it appears.
+- [Activity pill](https://usetacto.dev/b/activity-pill) (MIT): A pill that morphs between idle, working and done.
+- [Confirmation dialog](https://usetacto.dev/b/dialog) (MIT): A modal dialog with blurred backdrop, trapped focus and Escape to close.
+- [Bottom sheet](https://usetacto.dev/b/drawer) (MIT): A sheet that rises from the bottom and closes by dragging, with gesture velocity.
+- [Action menu](https://usetacto.dev/b/dropdown-menu) (MIT): A context menu with shortcuts, staggered entry and a separated destructive action.
+- [Pagination](https://usetacto.dev/b/pagination) (MIT): Compact pagination with a sliding indicator and ellipses.
+- [Collapsible sidebar](https://usetacto.dev/b/sidebar) (MIT): A sidebar that collapses to icons, with active indicator and counters.
+- [Magnifying dock](https://usetacto.dev/b/dock) (MIT): A dock whose icons grow toward the cursor; the nearest one grows the most.
+- [Expanding search](https://usetacto.dev/b/seek) (MIT): Press the search icon and it opens into the field as a single object. Escape closes it and restores focus.
+- [Create menu](https://usetacto.dev/b/liq-create) (MIT): Press the pill and it stretches into the create menu. Tab reaches every action and Escape closes with focus restored.
+- [Now playing](https://usetacto.dev/b/sound) (MIT): A playback bar that opens into a full player and folds back down.
+- [Carousel](https://usetacto.dev/b/carousel) (MIT): Cards on a turntable that float, tilt under the cursor and spin when swiped.
+- [Elastic toolbar](https://usetacto.dev/b/toolbar-dynamic) (MIT): A floating bar that springs open into a search field and folds back.
+- [Expandable cards](https://usetacto.dev/b/expandable-cards) (MIT): Four photo strips; the chosen one springs wider and shows its caption.
 
 ### Text
-- [Scramble text](https://bali-six-ebon.vercel.app/b/scramble-text) (MIT): A line that reveals itself character by character through random glyphs.
-- [Thinking state](https://bali-six-ebon.vercel.app/b/shimmer-text) (MIT): Status line with a shimmer that sweeps the text and changes phrase with a blur.
-- [Text morph](https://bali-six-ebon.vercel.app/b/text-morph) (MIT): One phrase morphs into another: each letter springs to its new place.
+- [Scramble text](https://usetacto.dev/b/scramble-text) (MIT): A line that reveals itself character by character through random glyphs.
+- [Thinking state](https://usetacto.dev/b/shimmer-text) (MIT): Status line with a shimmer that sweeps the text and changes phrase with a blur.
+- [Text morph](https://usetacto.dev/b/text-morph) (MIT): One phrase morphs into another: each letter springs to its new place.
 
 ### Effects
-- [Magnetic button](https://bali-six-ebon.vercel.app/b/magnetic-button) (MIT): A button that lets itself be pulled toward the cursor when it is near.
-- [Marquee](https://bali-six-ebon.vercel.app/b/marquee) (MIT): Two rows of tags scrolling in opposite directions that pause on hover.
-- [Card swap](https://bali-six-ebon.vercel.app/b/card-swap) (MIT): A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.
-- [Image compare](https://bali-six-ebon.vercel.app/b/image-compare) (MIT): Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.
-- [Image accordion](https://bali-six-ebon.vercel.app/b/image-accordion) (MIT): Point at an image and it opens while its neighbors give way.
-- [Tilt card](https://bali-six-ebon.vercel.app/b/tilt) (MIT): A card that sinks under the cursor instead of lifting.
-- [Glass bubble](https://bali-six-ebon.vercel.app/b/glass-bubble) (MIT): Drag a glass ball over an image and watch it bend.
-- [Following eyes](https://bali-six-ebon.vercel.app/b/eye-tracker) (MIT): Two eyes on a soft cube that track the cursor across the block.
-- [Draggable ball](https://bali-six-ebon.vercel.app/b/drag-ball) (MIT): A ball you grab: it swells under the cursor and squashes while you hold it.
-- [Slingshot](https://bali-six-ebon.vercel.app/b/slingshot) (MIT): Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.
-- [Folding bill](https://bali-six-ebon.vercel.app/b/folding-bill) (MIT): A bill you can grab, drag and fold.
-- [Holographic card](https://bali-six-ebon.vercel.app/b/holographic-foil) (MIT): A card with 3D tilt and a prismatic sheen that follows the pointer.
-- [Optical lens](https://bali-six-ebon.vercel.app/b/lens-zoom) (MIT): A circular lens follows the pointer and magnifies the photo 2.2 times.
-- [Scratch to reveal](https://bali-six-ebon.vercel.app/b/scratch-to-reveal) (MIT): A metallic layer you scratch with the pointer to reveal a badge.
-- [Orbiting border beam](https://bali-six-ebon.vercel.app/b/border-beam) (MIT): A status card with a beam of light traveling its border; press to change speed.
+- [Magnetic button](https://usetacto.dev/b/magnetic-button) (MIT): A button that lets itself be pulled toward the cursor when it is near.
+- [Marquee](https://usetacto.dev/b/marquee) (MIT): Two rows of tags scrolling in opposite directions that pause on hover.
+- [Card swap](https://usetacto.dev/b/card-swap) (MIT): A stack of cards in depth: press or fling the front one and it dives to the back. Enter, Space or the arrows advance it from the keyboard.
+- [Image compare](https://usetacto.dev/b/image-compare) (MIT): Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End.
+- [Image accordion](https://usetacto.dev/b/image-accordion) (MIT): Point at an image and it opens while its neighbors give way.
+- [Tilt card](https://usetacto.dev/b/tilt) (MIT): A card that sinks under the cursor instead of lifting.
+- [Glass bubble](https://usetacto.dev/b/glass-bubble) (MIT): Drag a glass ball over an image and watch it bend.
+- [Following eyes](https://usetacto.dev/b/eye-tracker) (MIT): Two eyes on a soft cube that track the cursor across the block.
+- [Draggable ball](https://usetacto.dev/b/drag-ball) (MIT): A ball you grab: it swells under the cursor and squashes while you hold it.
+- [Slingshot](https://usetacto.dev/b/slingshot) (MIT): Pull the ball and the band stretches; release and it flies, bounces off the walls and comes back.
+- [Folding bill](https://usetacto.dev/b/folding-bill) (MIT): A bill you can grab, drag and fold.
+- [Holographic card](https://usetacto.dev/b/holographic-foil) (MIT): A card with 3D tilt and a prismatic sheen that follows the pointer.
+- [Optical lens](https://usetacto.dev/b/lens-zoom) (MIT): A circular lens follows the pointer and magnifies the photo 2.2 times.
+- [Scratch to reveal](https://usetacto.dev/b/scratch-to-reveal) (MIT): A metallic layer you scratch with the pointer to reveal a badge.
+- [Orbiting border beam](https://usetacto.dev/b/border-beam) (MIT): A status card with a beam of light traveling its border; press to change speed.
 
 ### Data
-- [Animated bars](https://bali-six-ebon.vercel.app/b/bar-chart) (MIT): Bar chart that grows on a spring, highlights the active bar and swaps datasets.
-- [Line with cursor](https://bali-six-ebon.vercel.app/b/line-chart) (MIT): A curve that draws itself, with a gradient area and a point that follows the cursor.
-- [Metric card](https://bali-six-ebon.vercel.app/b/kpi-card) (MIT): A headline figure that counts up to its value, with a delta and a sparkline per period.
-- [Sortable table](https://bali-six-ebon.vercel.app/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
-- [Timeline](https://bali-six-ebon.vercel.app/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
-- [Stacked bars](https://bali-six-ebon.vercel.app/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.
-- [Asset swap](https://bali-six-ebon.vercel.app/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.
-- [Task tower](https://bali-six-ebon.vercel.app/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
-- [Palette](https://bali-six-ebon.vercel.app/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
-- [Card wallet](https://bali-six-ebon.vercel.app/b/wallet-card) (MIT): Three stacked cards; pick one and it springs to the front.
-- [Animated pricing](https://bali-six-ebon.vercel.app/b/price-flow) (MIT): Monthly and yearly switch with digits that roll vertically.
+- [Animated bars](https://usetacto.dev/b/bar-chart) (MIT): Bar chart that grows on a spring, highlights the active bar and swaps datasets.
+- [Line with cursor](https://usetacto.dev/b/line-chart) (MIT): A curve that draws itself, with a gradient area and a point that follows the cursor.
+- [Metric card](https://usetacto.dev/b/kpi-card) (MIT): A headline figure that counts up to its value, with a delta and a sparkline per period.
+- [Sortable table](https://usetacto.dev/b/data-table) (MIT): A table whose rows slide to their new position when the sort changes.
+- [Timeline](https://usetacto.dev/b/timeline) (MIT): Events that appear in order while the connecting line draws itself.
+- [Stacked bars](https://usetacto.dev/b/stacked-bars) (MIT): A month of visits in stacked bars; sweep them and a day stays pinned with its detail alongside. Day/Week is a keyboard-accessible radio group.
+- [Asset swap](https://usetacto.dev/b/asset-swap) (MIT): Spin the arrow to invert the swap; tap a coin to pick another. The picker dialog receives focus and returns it when closed.
+- [Task tower](https://usetacto.dev/b/todo-tower) (MIT): A task list stacked like bricks; remove one and the rest fall.
+- [Palette](https://usetacto.dev/b/palette) (MIT): A set of colors that work together; press for a fresh palette.
+- [Card wallet](https://usetacto.dev/b/wallet-card) (MIT): Three stacked cards; pick one and it springs to the front.
+- [Animated pricing](https://usetacto.dev/b/price-flow) (MIT): Monthly and yearly switch with digits that roll vertically.
 
 ### Feedback
-- [Progress button](https://bali-six-ebon.vercel.app/b/progress-button) (MIT): A button that goes from idle to working to done without moving.
-- [Copy field](https://bali-six-ebon.vercel.app/b/copy-field) (MIT): A command with a copy button that confirms with a check and a floating label.
-- [Confetti](https://bali-six-ebon.vercel.app/b/confetti) (MIT): A canvas confetti burst with gravity, spin and fade.
-- [Inline alert](https://bali-six-ebon.vercel.app/b/alert-banner) (MIT): An alert with three tones that swaps in place and can be dismissed.
-- [Tooltip](https://bali-six-ebon.vercel.app/b/tooltip) (MIT): A tooltip with initial delay that vanishes when moving between buttons.
-- [Empty state](https://bali-six-ebon.vercel.app/b/empty-state) (MIT): An empty state with a floating illustration that yields to the list when the first item is created.
-- [Typing bubble](https://bali-six-ebon.vercel.app/b/typing-dots) (MIT): A chat bubble with three dots that becomes the message when it arrives.
-- [Like](https://bali-six-ebon.vercel.app/b/like) (MIT): Press the heart and it bursts while the counter ticks up a digit.
-- [Emoji reactions](https://bali-six-ebon.vercel.app/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.
-- [Toast stack](https://bali-six-ebon.vercel.app/b/toast-stack) (MIT): Three toasts stacked at the edge; hover them and they fan out into a list.
-- [Pull to refresh](https://bali-six-ebon.vercel.app/b/pull) (MIT): Pull the card down and it stretches; release past the line to refresh.
-- [Voice room](https://bali-six-ebon.vercel.app/b/huddle) (MIT): A voice room with two people. Join and your orb enters while the others make space.
-- [Face ID unlock](https://bali-six-ebon.vercel.app/b/unlock-face-id) (MIT): Biometric button: it scans with a spinning arc and the face turns into a green check.
+- [Progress button](https://usetacto.dev/b/progress-button) (MIT): A button that goes from idle to working to done without moving.
+- [Copy field](https://usetacto.dev/b/copy-field) (MIT): A command with a copy button that confirms with a check and a floating label.
+- [Confetti](https://usetacto.dev/b/confetti) (MIT): A canvas confetti burst with gravity, spin and fade.
+- [Inline alert](https://usetacto.dev/b/alert-banner) (MIT): An alert with three tones that swaps in place and can be dismissed.
+- [Tooltip](https://usetacto.dev/b/tooltip) (MIT): A tooltip with initial delay that vanishes when moving between buttons.
+- [Empty state](https://usetacto.dev/b/empty-state) (MIT): An empty state with a floating illustration that yields to the list when the first item is created.
+- [Typing bubble](https://usetacto.dev/b/typing-dots) (MIT): A chat bubble with three dots that becomes the message when it arrives.
+- [Like](https://usetacto.dev/b/like) (MIT): Press the heart and it bursts while the counter ticks up a digit.
+- [Emoji reactions](https://usetacto.dev/b/emoji-reactions) (MIT): The message turns into a pill of emojis; pick one and it flies to its chip as the count rises. The menu supports arrows and Escape.
+- [Toast stack](https://usetacto.dev/b/toast-stack) (MIT): Three toasts stacked at the edge; hover them and they fan out into a list.
+- [Pull to refresh](https://usetacto.dev/b/pull) (MIT): Pull the card down and it stretches; release past the line to refresh.
+- [Voice room](https://usetacto.dev/b/huddle) (MIT): A voice room with two people. Join and your orb enters while the others make space.
+- [Face ID unlock](https://usetacto.dev/b/unlock-face-id) (MIT): Biometric button: it scans with a spinning arc and the face turns into a green check.
 
 ### Sections
-- [Testimonials](https://bali-six-ebon.vercel.app/b/section-testimonials) (MIT): Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.
-- [Stats band](https://bali-six-ebon.vercel.app/b/section-stats) (MIT): Four figures that count up from zero when scrolled into view.
-- [Logo band](https://bali-six-ebon.vercel.app/b/section-logos) (MIT): A clearly marked sample row of fictional brands that appear staggered when scrolled into view.
+- [Testimonials](https://usetacto.dev/b/section-testimonials) (MIT): Testimonials that auto-rotate with a time bar, honest sample copy, and an explicit pause control.
+- [Stats band](https://usetacto.dev/b/section-stats) (MIT): Four figures that count up from zero when scrolled into view.
+- [Logo band](https://usetacto.dev/b/section-logos) (MIT): A clearly marked sample row of fictional brands that appear staggered when scrolled into view.
 
 ### Backgrounds
-- [Heat word](https://bali-six-ebon.vercel.app/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.
-- [Particles](https://bali-six-ebon.vercel.app/b/particles) (MIT): Dots flee the cursor and spring back home; press for a shockwave.
-- [ASCII wake](https://bali-six-ebon.vercel.app/b/ascii-wake) (MIT): A cube drawn in ink dots: the cursor drags a wake of characters across it.
-- [3D invites](https://bali-six-ebon.vercel.app/b/apple-invites) (MIT): Three fanned invites; pressing the front one springs it to the back.
+- [Heat word](https://usetacto.dev/b/heat-word) (MIT): Dots that melt into a heatmap under the cursor; press, Enter or Space for the next shape.
+- [Particles](https://usetacto.dev/b/particles) (MIT): Dots flee the cursor and spring back home; press for a shockwave.
+- [ASCII wake](https://usetacto.dev/b/ascii-wake) (MIT): A cube drawn in ink dots: the cursor drags a wake of characters across it.
+- [3D invites](https://usetacto.dev/b/apple-invites) (MIT): Three fanned invites; pressing the front one springs it to the back.
 
 ## More
-- [Full reference of all blocks with source code](https://bali-six-ebon.vercel.app/llms-full.txt)
-- [Registry index](https://bali-six-ebon.vercel.app/r/registry.json)
-- [Structured catalog manifest](https://bali-six-ebon.vercel.app/r/catalog.json)
-- [Design identity in W3C DTCG 2025.10](https://bali-six-ebon.vercel.app/r/dna.json)
-- [Layout recipes](https://bali-six-ebon.vercel.app/r/recipes.json)
-- [Agent Skill (SKILL.md)](https://bali-six-ebon.vercel.app/skill.md) — install via `npx skills add sfaaf131/bali`
-- [MCP Server Card](https://bali-six-ebon.vercel.app/.well-known/mcp/server-card.json)
-- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licenses.txt)
-- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP).
+- [Full reference of all blocks with source code](https://usetacto.dev/llms-full.txt)
+- [Registry index](https://usetacto.dev/r/registry.json)
+- [Structured catalog manifest](https://usetacto.dev/r/catalog.json)
+- [Design identity in W3C DTCG 2025.10](https://usetacto.dev/r/dna.json)
+- [Layout recipes](https://usetacto.dev/r/recipes.json)
+- [Agent Skill (SKILL.md)](https://usetacto.dev/skill.md) — install via `npx skills add sfaaf131/bali`
+- [MCP Server Card](https://usetacto.dev/.well-known/mcp/server-card.json)
+- [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://usetacto.dev/licenses.txt)
+- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST https://usetacto.dev/api/mcp` (Streamable HTTP).
 - Deterministic visual auditor: `npm run vision -- --url <url>`.

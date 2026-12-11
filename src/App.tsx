@@ -47,7 +47,7 @@ function RedirectWithSearch({ to }: { to: string }) {
   return <Navigate to={`${to}${search}`} replace />
 }
 
-const CANONICAL = 'https://bali-six-ebon.vercel.app'
+const CANONICAL = 'https://usetacto.dev'
 
 const pageMeta: [RegExp, string, string][] = [
   [/^\/$/, 'Tacto — Open-source React blocks for coding agents', `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.`],

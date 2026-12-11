@@ -413,7 +413,7 @@ ${block(dna.dark, '  ')}
                                                                                                                  
 
 export function toAgentContext(dna           , options                                                                = {})         {
-  const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+  const origin = (options.origin ?? 'https://usetacto.dev').replace(/\/$/, '')
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)
   const blocks = options.blocks ?? []
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)

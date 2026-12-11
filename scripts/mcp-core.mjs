@@ -387,7 +387,7 @@ export async function handleMcpMessage(msg, options = {}) {
   const { id, method } = msg
   if (typeof id !== 'string' && typeof id !== 'number') return rpcError(null, -32600, 'Request id must be a string or number.')
   const params = isObject(msg.params) ? msg.params : {}
-  const ctx = { origin: (options.origin ?? catalog().homepage ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '') }
+  const ctx = { origin: (options.origin ?? catalog().homepage ?? 'https://usetacto.dev').replace(/\/$/, '') }
   try {
     switch (method) {
       case 'initialize': {

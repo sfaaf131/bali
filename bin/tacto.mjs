@@ -9,7 +9,7 @@ import { auditProjectDir } from '../scripts/tacto-upgrade.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
-const DEFAULT_ORIGIN = (process.env.TACTO_ORIGIN || 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+const DEFAULT_ORIGIN = (process.env.TACTO_ORIGIN || 'https://usetacto.dev').replace(/\/$/, '')
 const SLUG = /^[a-z0-9-]+$/
 const ORIGIN = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?$/
 const SAFE_BUNDLE_URL = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?\/r\/[a-z0-9-]+\.json$/

@@ -14,7 +14,7 @@ const file = (path, content = read(path), target = path) => ({ path, type: 'regi
 const tacto = (path) => posix.join('components/tacto', path)
 const deployment = process.env.VERCEL_ENV === 'production' ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : ''
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
-const publicSite = base || 'https://bali-six-ebon.vercel.app'
+const publicSite = base || 'https://usetacto.dev'
 const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
 
 const importNames = (code) => [

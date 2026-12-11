@@ -5,21 +5,21 @@ description: Discover, select, install, and style Tacto's 111 MIT-licensed inter
 
 # Tacto
 
-Use this skill when building or refining React UI with [Tacto](https://bali-six-ebon.vercel.app) — 111 open-source (MIT) interactive React blocks and a unified spring motion system (`FeelProvider`).
+Use this skill when building or refining React UI with [Tacto](https://usetacto.dev) — 111 open-source (MIT) interactive React blocks and a unified spring motion system (`FeelProvider`).
 
 ## 1. Discovery (pick before installing)
 
 Prefer the Tacto MCP server when connected; otherwise use the CLI or public JSON manifests.
 
-- **MCP HTTP (recommended, zero install)**: `https://bali-six-ebon.vercel.app/api/mcp`
+- **MCP HTTP (recommended, zero install)**: `https://usetacto.dev/api/mcp`
 - **MCP stdio**: `npx -y github:sfaaf131/bali mcp`
 - **CLI search**: `npx -y github:sfaaf131/bali search "<query>"`
 - **CLI inspect**: `npx -y github:sfaaf131/bali info <slug>`
 - **Static indexes**:
-  - `https://bali-six-ebon.vercel.app/llms.txt` (concise catalog)
-  - `https://bali-six-ebon.vercel.app/r/catalog.json` (structured metadata, `use`, `avoid`, `motion`, `a11y`, dependencies)
-  - `https://bali-six-ebon.vercel.app/r/recipes.json` (5 curated layout recipes)
-  - `https://bali-six-ebon.vercel.app/r/dna.json` (W3C DTCG 2025.10 tokens)
+  - `https://usetacto.dev/llms.txt` (concise catalog)
+  - `https://usetacto.dev/r/catalog.json` (structured metadata, `use`, `avoid`, `motion`, `a11y`, dependencies)
+  - `https://usetacto.dev/r/recipes.json` (5 curated layout recipes)
+  - `https://usetacto.dev/r/dna.json` (W3C DTCG 2025.10 tokens)
 
 Always check each block's `use` and `avoid` guidance before installing.
 
@@ -28,7 +28,7 @@ Always check each block's `use` and `avoid` guidance before installing.
 Install any block as editable source code via the shadcn CLI (or Tacto CLI wrapper):
 
 ```bash
-npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<slug>.json
+npx shadcn@latest add https://usetacto.dev/r/<slug>.json
 ```
 
 Or with the Tacto CLI (validates slugs against the catalog first):

@@ -1,7 +1,7 @@
 {
   "name": "tacto",
   "version": "2.0.0",
-  "homepage": "https://bali-six-ebon.vercel.app",
+  "homepage": "https://usetacto.dev",
   "total": 111,
   "items": [
     {
@@ -14,8 +14,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
+      "registryUrl": "https://usetacto.dev/r/prompt-box.json",
+      "pageUrl": "https://usetacto.dev/b/prompt-box",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -53,8 +53,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
+      "registryUrl": "https://usetacto.dev/r/tool-approval.json",
+      "pageUrl": "https://usetacto.dev/b/tool-approval",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -91,8 +91,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/stream-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/stream-text",
+      "registryUrl": "https://usetacto.dev/r/stream-text.json",
+      "pageUrl": "https://usetacto.dev/b/stream-text",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -137,8 +137,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/agent-steps.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/agent-steps",
+      "registryUrl": "https://usetacto.dev/r/agent-steps.json",
+      "pageUrl": "https://usetacto.dev/b/agent-steps",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -174,8 +174,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
+      "registryUrl": "https://usetacto.dev/r/voice-orb.json",
+      "pageUrl": "https://usetacto.dev/b/voice-orb",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -219,8 +219,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/hold-button.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/hold-button",
+      "registryUrl": "https://usetacto.dev/r/hold-button.json",
+      "pageUrl": "https://usetacto.dev/b/hold-button",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -256,8 +256,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
+      "registryUrl": "https://usetacto.dev/r/elastic-slider.json",
+      "pageUrl": "https://usetacto.dev/b/elastic-slider",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -291,8 +291,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
+      "registryUrl": "https://usetacto.dev/r/spring-switch.json",
+      "pageUrl": "https://usetacto.dev/b/spring-switch",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -327,8 +327,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-tabs.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-tabs",
+      "registryUrl": "https://usetacto.dev/r/slide-tabs.json",
+      "pageUrl": "https://usetacto.dev/b/slide-tabs",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -362,8 +362,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sort-list.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sort-list",
+      "registryUrl": "https://usetacto.dev/r/sort-list.json",
+      "pageUrl": "https://usetacto.dev/b/sort-list",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -400,8 +400,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/scramble-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/scramble-text",
+      "registryUrl": "https://usetacto.dev/r/scramble-text.json",
+      "pageUrl": "https://usetacto.dev/b/scramble-text",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -443,8 +443,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/shimmer-text.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/shimmer-text",
+      "registryUrl": "https://usetacto.dev/r/shimmer-text.json",
+      "pageUrl": "https://usetacto.dev/b/shimmer-text",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -486,8 +486,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/magnetic-button.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/magnetic-button",
+      "registryUrl": "https://usetacto.dev/r/magnetic-button.json",
+      "pageUrl": "https://usetacto.dev/b/magnetic-button",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -531,8 +531,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/marquee.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/marquee",
+      "registryUrl": "https://usetacto.dev/r/marquee.json",
+      "pageUrl": "https://usetacto.dev/b/marquee",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -573,8 +573,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/bar-chart.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/bar-chart",
+      "registryUrl": "https://usetacto.dev/r/bar-chart.json",
+      "pageUrl": "https://usetacto.dev/b/bar-chart",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -618,8 +618,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/line-chart.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/line-chart",
+      "registryUrl": "https://usetacto.dev/r/line-chart.json",
+      "pageUrl": "https://usetacto.dev/b/line-chart",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -659,8 +659,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/kpi-card.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/kpi-card",
+      "registryUrl": "https://usetacto.dev/r/kpi-card.json",
+      "pageUrl": "https://usetacto.dev/b/kpi-card",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -703,8 +703,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/data-table.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/data-table",
+      "registryUrl": "https://usetacto.dev/r/data-table.json",
+      "pageUrl": "https://usetacto.dev/b/data-table",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -738,8 +738,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/diff-view.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
+      "registryUrl": "https://usetacto.dev/r/diff-view.json",
+      "pageUrl": "https://usetacto.dev/b/diff-view",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -776,8 +776,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/file-tree.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/file-tree",
+      "registryUrl": "https://usetacto.dev/r/file-tree.json",
+      "pageUrl": "https://usetacto.dev/b/file-tree",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -814,8 +814,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/terminal.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
+      "registryUrl": "https://usetacto.dev/r/terminal.json",
+      "pageUrl": "https://usetacto.dev/b/terminal",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -860,8 +860,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sources.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sources",
+      "registryUrl": "https://usetacto.dev/r/sources.json",
+      "pageUrl": "https://usetacto.dev/b/sources",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -896,8 +896,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/suggestions.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/suggestions",
+      "registryUrl": "https://usetacto.dev/r/suggestions.json",
+      "pageUrl": "https://usetacto.dev/b/suggestions",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -933,8 +933,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tags-input.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tags-input",
+      "registryUrl": "https://usetacto.dev/r/tags-input.json",
+      "pageUrl": "https://usetacto.dev/b/tags-input",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -970,8 +970,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropzone.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropzone",
+      "registryUrl": "https://usetacto.dev/r/dropzone.json",
+      "pageUrl": "https://usetacto.dev/b/dropzone",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1007,8 +1007,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/knob.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/knob",
+      "registryUrl": "https://usetacto.dev/r/knob.json",
+      "pageUrl": "https://usetacto.dev/b/knob",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -1050,8 +1050,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/accordion.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/accordion",
+      "registryUrl": "https://usetacto.dev/r/accordion.json",
+      "pageUrl": "https://usetacto.dev/b/accordion",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1087,8 +1087,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/activity-pill.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/activity-pill",
+      "registryUrl": "https://usetacto.dev/r/activity-pill.json",
+      "pageUrl": "https://usetacto.dev/b/activity-pill",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1125,8 +1125,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/progress-button.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/progress-button",
+      "registryUrl": "https://usetacto.dev/r/progress-button.json",
+      "pageUrl": "https://usetacto.dev/b/progress-button",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1171,8 +1171,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/copy-field.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/copy-field",
+      "registryUrl": "https://usetacto.dev/r/copy-field.json",
+      "pageUrl": "https://usetacto.dev/b/copy-field",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1207,8 +1207,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/confetti.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/confetti",
+      "registryUrl": "https://usetacto.dev/r/confetti.json",
+      "pageUrl": "https://usetacto.dev/b/confetti",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1250,8 +1250,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/alert-banner.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/alert-banner",
+      "registryUrl": "https://usetacto.dev/r/alert-banner.json",
+      "pageUrl": "https://usetacto.dev/b/alert-banner",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1289,8 +1289,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tooltip.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tooltip",
+      "registryUrl": "https://usetacto.dev/r/tooltip.json",
+      "pageUrl": "https://usetacto.dev/b/tooltip",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1332,8 +1332,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/empty-state.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/empty-state",
+      "registryUrl": "https://usetacto.dev/r/empty-state.json",
+      "pageUrl": "https://usetacto.dev/b/empty-state",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1378,8 +1378,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/typing-dots.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/typing-dots",
+      "registryUrl": "https://usetacto.dev/r/typing-dots.json",
+      "pageUrl": "https://usetacto.dev/b/typing-dots",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -1422,8 +1422,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/chat-thread.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
+      "registryUrl": "https://usetacto.dev/r/chat-thread.json",
+      "pageUrl": "https://usetacto.dev/b/chat-thread",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1468,8 +1468,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/reasoning.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/reasoning",
+      "registryUrl": "https://usetacto.dev/r/reasoning.json",
+      "pageUrl": "https://usetacto.dev/b/reasoning",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1506,8 +1506,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/code-block.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/code-block",
+      "registryUrl": "https://usetacto.dev/r/code-block.json",
+      "pageUrl": "https://usetacto.dev/b/code-block",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1543,8 +1543,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/model-picker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/model-picker",
+      "registryUrl": "https://usetacto.dev/r/model-picker.json",
+      "pageUrl": "https://usetacto.dev/b/model-picker",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1580,8 +1580,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/feedback-bar.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/feedback-bar",
+      "registryUrl": "https://usetacto.dev/r/feedback-bar.json",
+      "pageUrl": "https://usetacto.dev/b/feedback-bar",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1619,8 +1619,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/response-pager.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/response-pager",
+      "registryUrl": "https://usetacto.dev/r/response-pager.json",
+      "pageUrl": "https://usetacto.dev/b/response-pager",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1655,8 +1655,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dialog.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dialog",
+      "registryUrl": "https://usetacto.dev/r/dialog.json",
+      "pageUrl": "https://usetacto.dev/b/dialog",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1702,8 +1702,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/drawer.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/drawer",
+      "registryUrl": "https://usetacto.dev/r/drawer.json",
+      "pageUrl": "https://usetacto.dev/b/drawer",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1739,8 +1739,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dropdown-menu.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dropdown-menu",
+      "registryUrl": "https://usetacto.dev/r/dropdown-menu.json",
+      "pageUrl": "https://usetacto.dev/b/dropdown-menu",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1777,8 +1777,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/pagination.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/pagination",
+      "registryUrl": "https://usetacto.dev/r/pagination.json",
+      "pageUrl": "https://usetacto.dev/b/pagination",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1812,8 +1812,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sidebar.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sidebar",
+      "registryUrl": "https://usetacto.dev/r/sidebar.json",
+      "pageUrl": "https://usetacto.dev/b/sidebar",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1859,8 +1859,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/range-slider.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/range-slider",
+      "registryUrl": "https://usetacto.dev/r/range-slider.json",
+      "pageUrl": "https://usetacto.dev/b/range-slider",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -1903,8 +1903,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/date-picker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/date-picker",
+      "registryUrl": "https://usetacto.dev/r/date-picker.json",
+      "pageUrl": "https://usetacto.dev/b/date-picker",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1940,8 +1940,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/combobox.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/combobox",
+      "registryUrl": "https://usetacto.dev/r/combobox.json",
+      "pageUrl": "https://usetacto.dev/b/combobox",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -1976,8 +1976,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/password-field.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/password-field",
+      "registryUrl": "https://usetacto.dev/r/password-field.json",
+      "pageUrl": "https://usetacto.dev/b/password-field",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -2011,8 +2011,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/timeline.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/timeline",
+      "registryUrl": "https://usetacto.dev/r/timeline.json",
+      "pageUrl": "https://usetacto.dev/b/timeline",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -2047,8 +2047,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-testimonials.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-testimonials",
+      "registryUrl": "https://usetacto.dev/r/section-testimonials.json",
+      "pageUrl": "https://usetacto.dev/b/section-testimonials",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -2083,8 +2083,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-stats.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-stats",
+      "registryUrl": "https://usetacto.dev/r/section-stats.json",
+      "pageUrl": "https://usetacto.dev/b/section-stats",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -2119,8 +2119,8 @@
       "license": "MIT",
       "author": "Tacto",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/section-logos.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/section-logos",
+      "registryUrl": "https://usetacto.dev/r/section-logos.json",
+      "pageUrl": "https://usetacto.dev/b/section-logos",
       "dependencies": [
         "lucide-react@1.88.0",
         "motion@15.0.1"
@@ -2155,8 +2155,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/context-meter.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/context-meter",
+      "registryUrl": "https://usetacto.dev/r/context-meter.json",
+      "pageUrl": "https://usetacto.dev/b/context-meter",
       "dependencies": [
         "framer-motion@15.0.1"
       ],
@@ -2178,8 +2178,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/generate.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/generate",
+      "registryUrl": "https://usetacto.dev/r/generate.json",
+      "pageUrl": "https://usetacto.dev/b/generate",
       "dependencies": [],
       "use": "For demonstrating progressive AI image generation or a staged loading result.",
       "avoid": "As a real image generator, accurate job progress indicator, or replacement for an image alternative text workflow.",
@@ -2199,8 +2199,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-note.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-note",
+      "registryUrl": "https://usetacto.dev/r/voice-note.json",
+      "pageUrl": "https://usetacto.dev/b/voice-note",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2222,8 +2222,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/step-player.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/step-player",
+      "registryUrl": "https://usetacto.dev/r/step-player.json",
+      "pageUrl": "https://usetacto.dev/b/step-player",
       "dependencies": [],
       "use": "For guided walkthroughs, pipeline progress, or agent steps that benefit from automatic playback.",
       "avoid": "For multi-step forms where users must freely navigate backwards and edit earlier steps.",
@@ -2243,8 +2243,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/action-node.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/action-node",
+      "registryUrl": "https://usetacto.dev/r/action-node.json",
+      "pageUrl": "https://usetacto.dev/b/action-node",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2266,8 +2266,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/one-time-code.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/one-time-code",
+      "registryUrl": "https://usetacto.dev/r/one-time-code.json",
+      "pageUrl": "https://usetacto.dev/b/one-time-code",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2289,8 +2289,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/label-input.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/label-input",
+      "registryUrl": "https://usetacto.dev/r/label-input.json",
+      "pageUrl": "https://usetacto.dev/b/label-input",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2312,8 +2312,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/slide-confirm.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/slide-confirm",
+      "registryUrl": "https://usetacto.dev/r/slide-confirm.json",
+      "pageUrl": "https://usetacto.dev/b/slide-confirm",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2336,8 +2336,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/liq-toggle.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/liq-toggle",
+      "registryUrl": "https://usetacto.dev/r/liq-toggle.json",
+      "pageUrl": "https://usetacto.dev/b/liq-toggle",
       "dependencies": [
         "framer-motion@15.0.1"
       ],
@@ -2359,8 +2359,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/wake-slider.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/wake-slider",
+      "registryUrl": "https://usetacto.dev/r/wake-slider.json",
+      "pageUrl": "https://usetacto.dev/b/wake-slider",
       "dependencies": [],
       "use": "For expressive continuous controls such as intensity, volume, or speed.",
       "avoid": "For exact numeric entry, dense forms, or settings where the animated wake distracts from precision.",
@@ -2380,8 +2380,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/rolling-counter.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/rolling-counter",
+      "registryUrl": "https://usetacto.dev/r/rolling-counter.json",
+      "pageUrl": "https://usetacto.dev/b/rolling-counter",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2403,8 +2403,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/time-scrubber.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/time-scrubber",
+      "registryUrl": "https://usetacto.dev/r/time-scrubber.json",
+      "pageUrl": "https://usetacto.dev/b/time-scrubber",
       "dependencies": [],
       "use": "For scrubbing a compact timeline or choosing a time within a bounded range.",
       "avoid": "For full calendar scheduling, timezone-aware entry, or precise timestamp editing.",
@@ -2424,8 +2424,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/magnet-select.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/magnet-select",
+      "registryUrl": "https://usetacto.dev/r/magnet-select.json",
+      "pageUrl": "https://usetacto.dev/b/magnet-select",
       "dependencies": [
         "framer-motion@15.0.1"
       ],
@@ -2447,8 +2447,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/picker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/picker",
+      "registryUrl": "https://usetacto.dev/r/picker.json",
+      "pageUrl": "https://usetacto.dev/b/picker",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2471,8 +2471,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/checklist.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/checklist",
+      "registryUrl": "https://usetacto.dev/r/checklist.json",
+      "pageUrl": "https://usetacto.dev/b/checklist",
       "dependencies": [
         "framer-motion@15.0.1"
       ],
@@ -2494,8 +2494,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/signature.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/signature",
+      "registryUrl": "https://usetacto.dev/r/signature.json",
+      "pageUrl": "https://usetacto.dev/b/signature",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2517,8 +2517,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/aspect.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/aspect",
+      "registryUrl": "https://usetacto.dev/r/aspect.json",
+      "pageUrl": "https://usetacto.dev/b/aspect",
       "dependencies": [],
       "use": "For media cropping or preview tools with a small fixed set of aspect ratios.",
       "avoid": "For arbitrary numeric crop dimensions or professional image-editing controls.",
@@ -2538,8 +2538,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/like.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/like",
+      "registryUrl": "https://usetacto.dev/r/like.json",
+      "pageUrl": "https://usetacto.dev/b/like",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2562,8 +2562,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/emoji-reactions.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/emoji-reactions",
+      "registryUrl": "https://usetacto.dev/r/emoji-reactions.json",
+      "pageUrl": "https://usetacto.dev/b/emoji-reactions",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2586,8 +2586,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/toast-stack.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/toast-stack",
+      "registryUrl": "https://usetacto.dev/r/toast-stack.json",
+      "pageUrl": "https://usetacto.dev/b/toast-stack",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2610,8 +2610,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/pull.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/pull",
+      "registryUrl": "https://usetacto.dev/r/pull.json",
+      "pageUrl": "https://usetacto.dev/b/pull",
       "dependencies": [],
       "use": "For touch-first feeds, portfolios, or dashboards where pull-to-refresh is a familiar gesture.",
       "avoid": "As the only refresh mechanism in dense desktop productivity interfaces.",
@@ -2631,8 +2631,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/huddle.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/huddle",
+      "registryUrl": "https://usetacto.dev/r/huddle.json",
+      "pageUrl": "https://usetacto.dev/b/huddle",
       "dependencies": [
         "@outpacelabs/avatars@0.6.0",
         "@phosphor-icons/react@2.1.10",
@@ -2656,8 +2656,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/dock.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/dock",
+      "registryUrl": "https://usetacto.dev/r/dock.json",
+      "pageUrl": "https://usetacto.dev/b/dock",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2679,8 +2679,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/seek.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/seek",
+      "registryUrl": "https://usetacto.dev/r/seek.json",
+      "pageUrl": "https://usetacto.dev/b/seek",
       "dependencies": [],
       "use": "For secondary search in compact toolbars and navigation surfaces.",
       "avoid": "For primary search experiences where the input should always be visible.",
@@ -2700,8 +2700,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/liq-create.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/liq-create",
+      "registryUrl": "https://usetacto.dev/r/liq-create.json",
+      "pageUrl": "https://usetacto.dev/b/liq-create",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2724,8 +2724,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/sound.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/sound",
+      "registryUrl": "https://usetacto.dev/r/sound.json",
+      "pageUrl": "https://usetacto.dev/b/sound",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2747,8 +2747,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/carousel.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/carousel",
+      "registryUrl": "https://usetacto.dev/r/carousel.json",
+      "pageUrl": "https://usetacto.dev/b/carousel",
       "dependencies": [],
       "use": "For a small set of featured visual cards where exploration matters more than throughput.",
       "avoid": "For critical ordered content, long lists, or data users must compare without rotation.",
@@ -2768,8 +2768,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/stacked-bars.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/stacked-bars",
+      "registryUrl": "https://usetacto.dev/r/stacked-bars.json",
+      "pageUrl": "https://usetacto.dev/b/stacked-bars",
       "dependencies": [
         "framer-motion@15.0.1"
       ],
@@ -2791,8 +2791,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/asset-swap.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/asset-swap",
+      "registryUrl": "https://usetacto.dev/r/asset-swap.json",
+      "pageUrl": "https://usetacto.dev/b/asset-swap",
       "dependencies": [
         "framer-motion@15.0.1",
         "lucide-react@1.88.0"
@@ -2815,8 +2815,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/todo-tower.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/todo-tower",
+      "registryUrl": "https://usetacto.dev/r/todo-tower.json",
+      "pageUrl": "https://usetacto.dev/b/todo-tower",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2838,8 +2838,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/palette.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/palette",
+      "registryUrl": "https://usetacto.dev/r/palette.json",
+      "pageUrl": "https://usetacto.dev/b/palette",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -2861,8 +2861,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/heat-word.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/heat-word",
+      "registryUrl": "https://usetacto.dev/r/heat-word.json",
+      "pageUrl": "https://usetacto.dev/b/heat-word",
       "dependencies": [],
       "use": "As a decorative interactive title or ambient background moment.",
       "avoid": "For essential navigation, data communication, or content that must be understood from motion.",
@@ -2882,8 +2882,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/particles.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/particles",
+      "registryUrl": "https://usetacto.dev/r/particles.json",
+      "pageUrl": "https://usetacto.dev/b/particles",
       "dependencies": [],
       "use": "For playful hero backgrounds and brand moments.",
       "avoid": "For functional dashboards, low-power contexts, or users who need a static interface.",
@@ -2903,8 +2903,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/ascii-wake.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/ascii-wake",
+      "registryUrl": "https://usetacto.dev/r/ascii-wake.json",
+      "pageUrl": "https://usetacto.dev/b/ascii-wake",
       "dependencies": [],
       "use": "For technical-brand backgrounds and experimental hero sections.",
       "avoid": "For conveying content, controls, or state that users must perceive.",
@@ -2924,8 +2924,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/card-swap.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/card-swap",
+      "registryUrl": "https://usetacto.dev/r/card-swap.json",
+      "pageUrl": "https://usetacto.dev/b/card-swap",
       "dependencies": [],
       "use": "For browsing a very small set of visual cards with a tactile stack metaphor.",
       "avoid": "For large carousels, critical comparisons, or content requiring direct access to every card.",
@@ -2945,8 +2945,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/image-compare.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/image-compare",
+      "registryUrl": "https://usetacto.dev/r/image-compare.json",
+      "pageUrl": "https://usetacto.dev/b/image-compare",
       "dependencies": [],
       "use": "For before/after visual comparisons with two related images.",
       "avoid": "For image diff analysis requiring exact measurements or more than two states.",
@@ -2966,8 +2966,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/image-accordion.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/image-accordion",
+      "registryUrl": "https://usetacto.dev/r/image-accordion.json",
+      "pageUrl": "https://usetacto.dev/b/image-accordion",
       "dependencies": [],
       "use": "For visual editorial galleries or atmospheric feature strips.",
       "avoid": "For essential navigation, image comparison, or content that keyboard and touch users must open reliably.",
@@ -2987,8 +2987,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/tilt.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/tilt",
+      "registryUrl": "https://usetacto.dev/r/tilt.json",
+      "pageUrl": "https://usetacto.dev/b/tilt",
       "dependencies": [],
       "use": "For premium cards and hero surfaces that benefit from tactile depth.",
       "avoid": "Around dense controls, long-form reading, or contexts where motion should remain minimal.",
@@ -3008,8 +3008,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/glass-bubble.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/glass-bubble",
+      "registryUrl": "https://usetacto.dev/r/glass-bubble.json",
+      "pageUrl": "https://usetacto.dev/b/glass-bubble",
       "dependencies": [],
       "use": "For showcase imagery, visual demos, and tactile brand moments.",
       "avoid": "For functional cropping, inspection tools, or interactions whose result users must reproduce without a pointer.",
@@ -3029,8 +3029,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/eye-tracker.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/eye-tracker",
+      "registryUrl": "https://usetacto.dev/r/eye-tracker.json",
+      "pageUrl": "https://usetacto.dev/b/eye-tracker",
       "dependencies": [],
       "use": "For playful empty states, mascots, and visual personality.",
       "avoid": "Where motion tracking would distract from reading or imply surveillance in a serious workflow.",
@@ -3050,8 +3050,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/drag-ball.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/drag-ball",
+      "registryUrl": "https://usetacto.dev/r/drag-ball.json",
+      "pageUrl": "https://usetacto.dev/b/drag-ball",
       "dependencies": [
         "framer-motion@15.0.1",
         "liquid-gooey@0.2.2"
@@ -3074,8 +3074,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/slingshot.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/slingshot",
+      "registryUrl": "https://usetacto.dev/r/slingshot.json",
+      "pageUrl": "https://usetacto.dev/b/slingshot",
       "dependencies": [
         "lucide-react@1.88.0"
       ],
@@ -3097,8 +3097,8 @@
       "license": "MIT",
       "author": "Lorenzo Cabra",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/folding-bill.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/folding-bill",
+      "registryUrl": "https://usetacto.dev/r/folding-bill.json",
+      "pageUrl": "https://usetacto.dev/b/folding-bill",
       "dependencies": [
         "three@0.187.0"
       ],
@@ -3120,8 +3120,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/unlock-face-id.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/unlock-face-id",
+      "registryUrl": "https://usetacto.dev/r/unlock-face-id.json",
+      "pageUrl": "https://usetacto.dev/b/unlock-face-id",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3143,8 +3143,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/wallet-card.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/wallet-card",
+      "registryUrl": "https://usetacto.dev/r/wallet-card.json",
+      "pageUrl": "https://usetacto.dev/b/wallet-card",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3166,8 +3166,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/holographic-foil.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/holographic-foil",
+      "registryUrl": "https://usetacto.dev/r/holographic-foil.json",
+      "pageUrl": "https://usetacto.dev/b/holographic-foil",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3189,8 +3189,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/siri-orb.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/siri-orb",
+      "registryUrl": "https://usetacto.dev/r/siri-orb.json",
+      "pageUrl": "https://usetacto.dev/b/siri-orb",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3212,8 +3212,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/figma-comment.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/figma-comment",
+      "registryUrl": "https://usetacto.dev/r/figma-comment.json",
+      "pageUrl": "https://usetacto.dev/b/figma-comment",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3235,8 +3235,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/price-flow.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/price-flow",
+      "registryUrl": "https://usetacto.dev/r/price-flow.json",
+      "pageUrl": "https://usetacto.dev/b/price-flow",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3258,8 +3258,8 @@
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/toolbar-dynamic",
+      "registryUrl": "https://usetacto.dev/r/toolbar-dynamic.json",
+      "pageUrl": "https://usetacto.dev/b/toolbar-dynamic",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3281,8 +3281,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/expandable-cards.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/expandable-cards",
+      "registryUrl": "https://usetacto.dev/r/expandable-cards.json",
+      "pageUrl": "https://usetacto.dev/b/expandable-cards",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3304,8 +3304,8 @@
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/lens-zoom.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/lens-zoom",
+      "registryUrl": "https://usetacto.dev/r/lens-zoom.json",
+      "pageUrl": "https://usetacto.dev/b/lens-zoom",
       "dependencies": [],
       "use": "Product photography and image detail.",
       "avoid": "Images that must be browsed by keyboard.",
@@ -3325,8 +3325,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/power-off-slide.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/power-off-slide",
+      "registryUrl": "https://usetacto.dev/r/power-off-slide.json",
+      "pageUrl": "https://usetacto.dev/b/power-off-slide",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3348,8 +3348,8 @@
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/scratch-to-reveal",
+      "registryUrl": "https://usetacto.dev/r/scratch-to-reveal.json",
+      "pageUrl": "https://usetacto.dev/b/scratch-to-reveal",
       "dependencies": [],
       "use": "Promotions and surprises.",
       "avoid": "Essential information.",
@@ -3369,8 +3369,8 @@
       "license": "MIT",
       "author": "Magic UI & ibelick (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/border-beam.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/border-beam",
+      "registryUrl": "https://usetacto.dev/r/border-beam.json",
+      "pageUrl": "https://usetacto.dev/b/border-beam",
       "dependencies": [],
       "use": "Live states and featured cards.",
       "avoid": "Several cards at once.",
@@ -3390,8 +3390,8 @@
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/apple-invites.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/apple-invites",
+      "registryUrl": "https://usetacto.dev/r/apple-invites.json",
+      "pageUrl": "https://usetacto.dev/b/apple-invites",
       "dependencies": [
         "motion@15.0.1"
       ],
@@ -3413,8 +3413,8 @@
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
       "flagship": false,
-      "registryUrl": "https://bali-six-ebon.vercel.app/r/text-morph.json",
-      "pageUrl": "https://bali-six-ebon.vercel.app/b/text-morph",
+      "registryUrl": "https://usetacto.dev/r/text-morph.json",
+      "pageUrl": "https://usetacto.dev/b/text-morph",
       "dependencies": [
         "motion@15.0.1"
       ],

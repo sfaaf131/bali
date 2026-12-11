@@ -372,7 +372,7 @@ test('registry bundles pass the static security scan', () => {
       }
       if (!/\.(tsx?|css)$/.test(file.target)) continue
       for (const re of forbidden) assert.doesNotMatch(file.content, re, `${name}/${file.target}: ${re}`)
-      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg' && !u.startsWith('https://bali-six-ebon.vercel.app/'))
+      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg' && !u.startsWith('https://usetacto.dev/'))
       assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
     }
   }

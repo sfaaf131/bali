@@ -16,7 +16,7 @@ Open-source interactive React blocks and a unified spring motion system, built f
 Install any block as editable source code in your React project. React and React DOM remain peer-provided by your application; only additional runtime packages are installed by the registry.
 
 ```bash
-npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json
+npx shadcn@latest add https://usetacto.dev/r/prompt-box.json
 ```
 
 Own blocks share a core installed under `components/tacto/` (`lib/feel.tsx`, `lib/sound.ts`, `lib/roving.ts`, `blocks.css`). Wrap your app once and import the styles:
@@ -35,8 +35,8 @@ Self-contained blocks under `components/tacto/<block>/` ship with their own styl
 ### With coding agents
 
 - **Install the Agent Skill**: `npx skills add sfaaf131/bali` (or fetch `/skill.md`).
-- **Claude Code (MCP HTTP)**: `claude mcp add --transport http tacto https://bali-six-ebon.vercel.app/api/mcp`.
-- **Cursor / Windsurf / Codex / Devin (MCP HTTP)**: `{ "mcpServers": { "tacto": { "url": "https://bali-six-ebon.vercel.app/api/mcp" } } }`.
+- **Claude Code (MCP HTTP)**: `claude mcp add --transport http tacto https://usetacto.dev/api/mcp`.
+- **Cursor / Windsurf / Codex / Devin (MCP HTTP)**: `{ "mcpServers": { "tacto": { "url": "https://usetacto.dev/api/mcp" } } }`.
 - **Local stdio MCP via `npx`**: `{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`.
 - **CLI**: `npx -y github:sfaaf131/bali search "prompt"`, `info prompt-box`, `add prompt-box`, `dna tacto --format css`, `skill --target agents`, `audit`.
 - **Static indexes**: `/llms.txt`, `/llms-full.txt`, `/r/catalog.json`, `/.well-known/mcp/server-card.json`, and [`AGENTS.md`](AGENTS.md).
