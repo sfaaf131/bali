@@ -22,6 +22,8 @@ const readSkill = () => {
   return readFileSync(existsSync(source) ? source : join(ROOT, 'public/skill.md'), 'utf8').replaceAll('\r\n', '\n')
 }
 
+const VALUE_FLAGS = new Set(['dir', 'target', 'origin', 'category', 'limit', 'format', 'skin'])
+
 function parseFlags(argv) {
   const positionals = []
   const flags = {}
@@ -31,10 +33,18 @@ function parseFlags(argv) {
     if (token === '--json' || token === '--dry-run' || token === '--flagship' || token === '--force') { flags[token.slice(2)] = true; continue }
     if (token.startsWith('--')) {
       const eq = token.indexOf('=')
-      if (eq > 2) { flags[token.slice(2, eq)] = token.slice(eq + 1); continue }
+      if (eq > 2) {
+        const key = token.slice(2, eq)
+        const value = token.slice(eq + 1)
+        if (VALUE_FLAGS.has(key) && !value) fail(`Missing value for --${key}.`)
+        flags[key] = value
+        continue
+      }
+      const key = token.slice(2)
       const next = argv[i + 1]
-      if (next !== undefined && !next.startsWith('-')) { flags[token.slice(2)] = next; i++; continue }
-      flags[token.slice(2)] = true
+      if (next !== undefined && !next.startsWith('-')) { flags[key] = next; i++; continue }
+      if (VALUE_FLAGS.has(key)) fail(`Missing value for --${key}.`)
+      flags[key] = true
       continue
     }
     if (token === '-h') flags.help = true
