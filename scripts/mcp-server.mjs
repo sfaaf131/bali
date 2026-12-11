@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Tacto Connect over stdio: one JSON-RPC object per line. Nothing else is written to stdout.
 import { createInterface } from 'node:readline'
 import { handleMcpMessage } from './mcp-core.mjs'

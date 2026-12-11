@@ -3,6 +3,26 @@
   "private": true,
   "version": "2.0.0",
   "type": "module",
+  "bin": {
+    "tacto": "bin/tacto.mjs",
+    "tacto-mcp": "scripts/mcp-server.mjs"
+  },
+  "files": [
+    "bin/tacto.mjs",
+    "scripts/mcp-core.mjs",
+    "scripts/mcp-server.mjs",
+    "scripts/tacto-upgrade.mjs",
+    "scripts/*-runtime.mjs",
+    "api/_guard.mjs",
+    "public/r",
+    "public/llms.txt",
+    "public/skill.md",
+    "public/licenses.txt",
+    "skills/tacto/SKILL.md",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "registry": "node --disable-warning=ExperimentalWarning scripts/build-registry.mjs",
     "dev": "vite",

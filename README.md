@@ -6,8 +6,8 @@ Open-source interactive React blocks and a unified spring motion system, built f
 - **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
 - **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
-- **Built for coding agents**: `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
-- **Tacto Connect (MCP)**: read-only Model Context Protocol server with 9 tools and 8 resources over stdio (`npm run mcp`) and Streamable HTTP (`/api/mcp`).
+- **Built for coding agents**: installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`), `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, zero-dependency CLI (`bin/tacto.mjs`), one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
+- **Tacto Connect (MCP)**: read-only Model Context Protocol server with 9 tools, 9 resources (+ 2 templates), and 3 prompts over stdio (`npx -y github:sfaaf131/bali mcp`) and Streamable HTTP (`/api/mcp`), plus `/.well-known/mcp/server-card.json`.
 - **Tacto DNA & Vision**: W3C DTCG 2025.10 tokens (`/r/dna.json`), deterministic Chromium auditor (`npm run vision`), and static CSS/TSX auditor (`npm run upgrade-audit`).
 - **Privacy & security first**: 0 cookies, 0 telemetry, 0 third-party network calls, strict CSP, `sha384` SRI, static registry security scanner, and MIT license.
 
@@ -34,9 +34,12 @@ Self-contained blocks under `components/tacto/<block>/` ship with their own styl
 
 ### With coding agents
 
-- `/llms.txt` lists every block; `/llms-full.txt` includes full source code; `/r/catalog.json` provides structured metadata for all 111 blocks.
-- Connect over MCP: `{ "mcpServers": { "tacto": { "url": "https://bali-six-ebon.vercel.app/api/mcp" } } }`.
-- [`AGENTS.md`](AGENTS.md) summarizes conventions for agents consuming or contributing to Tacto.
+- **Install the Agent Skill**: `npx skills add sfaaf131/bali` (or fetch `/skill.md`).
+- **Claude Code (MCP HTTP)**: `claude mcp add --transport http tacto https://bali-six-ebon.vercel.app/api/mcp`.
+- **Cursor / Windsurf / Codex / Devin (MCP HTTP)**: `{ "mcpServers": { "tacto": { "url": "https://bali-six-ebon.vercel.app/api/mcp" } } }`.
+- **Local stdio MCP via `npx`**: `{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`.
+- **CLI**: `npx -y github:sfaaf131/bali search "prompt"`, `info prompt-box`, `add prompt-box`, `dna tacto --format css`, `skill --target agents`, `audit`.
+- **Static indexes**: `/llms.txt`, `/llms-full.txt`, `/r/catalog.json`, `/.well-known/mcp/server-card.json`, and [`AGENTS.md`](AGENTS.md).
 
 ## Development
 

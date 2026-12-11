@@ -264,8 +264,109 @@ const RESOURCES = [
   { uri: 'tacto://catalog', name: 'Block catalog', description: 'Structured manifest of all 111 blocks.', mimeType: 'application/json', path: 'r/catalog.json' },
   { uri: 'tacto://recipes', name: 'Layout recipes', description: 'Five curated Tacto layout recipes.', mimeType: 'application/json', path: 'r/recipes.json' },
   { uri: 'tacto://llms', name: 'llms.txt index', description: 'Agent-readable catalog index.', mimeType: 'text/markdown', path: 'llms.txt' },
+  { uri: 'tacto://skill', name: 'Tacto Agent Skill', description: 'Installable SKILL.md guide for coding agents using Tacto.', mimeType: 'text/markdown', path: 'skill.md' },
   ...SKINS.map((skin) => ({ uri: `tacto://dna/${skin}`, name: `Identity ${skin}`, description: `Design identity "${skin}" in W3C DTCG 2025.10.`, mimeType: 'application/json', skin })),
 ]
+
+export const RESOURCE_TEMPLATES = [
+  { uriTemplate: 'tacto://block/{slug}', name: 'Block bundle', description: 'Metadata, usage rules, CLI install command, and source code for any Tacto block.', mimeType: 'application/json' },
+  { uriTemplate: 'tacto://dna/{skin}', name: 'Design identity', description: `W3C DTCG 2025.10 design tokens for one of: ${SKINS.join(', ')}.`, mimeType: 'application/json' },
+]
+
+export const PROMPTS = [
+  {
+    name: 'pick-block',
+    title: 'Pick and install a Tacto block',
+    description: 'Search the 111-block Tacto catalog, verify use/avoid and accessibility rules, and produce the exact install command.',
+    arguments: [
+      { name: 'need', description: 'UI interaction or component you need (e.g. "destructive hold confirmation", "AI prompt input").', required: true },
+      { name: 'category', description: 'Optional category filter (Agents, Inputs, Feedback, Navigation, Data, Text, Backgrounds, Effects, Sections).', required: false },
+    ],
+  },
+  {
+    name: 'build-page',
+    title: 'Plan and build a Tacto page',
+    description: 'Compile a TactoSpec, choose a layout recipe, export design tokens, and assemble real Tacto blocks with FeelProvider.',
+    arguments: [
+      { name: 'prompt', description: 'What the screen or app should do.', required: true },
+      { name: 'archetype', description: 'Optional archetype: dashboard, agent-console, landing, or storefront.', required: false },
+      { name: 'skin', description: `Optional skin: ${SKINS.join(', ')}.`, required: false },
+    ],
+  },
+  {
+    name: 'audit-ui',
+    title: 'Audit CSS & TSX against Tacto DNA',
+    description: 'Run static CSS/TSX audit and WCAG 2.2 AA / spring physics validation against a Tacto skin.',
+    arguments: [
+      { name: 'skin', description: `Target skin (${SKINS.join(', ')}); defaults to tacto.`, required: false },
+    ],
+  },
+]
+
+function buildPrompt(name, args, ctx) {
+  const safe = isObject(args) ? args : {}
+  if (name === 'pick-block') {
+    const need = str(safe, 'need', { required: true, max: 300 })
+    const category = str(safe, 'category', { max: 40 })
+    return {
+      description: 'Search Tacto blocks, check usage rules, and install the best match.',
+      messages: [{
+        role: 'user',
+        content: {
+          type: 'text',
+          text: [
+            `Find the best Tacto block for: ${need}.`,
+            category ? `Filter by category: ${category}.` : '',
+            '1. Call `search_components` to shortlist candidates.',
+            '2. Call `get_component` on the top match and verify `use`, `avoid`, `motion`, and `a11y`.',
+            `3. Provide the exact \`npx shadcn@latest add ${ctx.origin}/r/<slug>.json\` command and confirm whether <FeelProvider> + blocks.css are needed.`,
+          ].filter(Boolean).join('\n'),
+        },
+      }],
+    }
+  }
+  if (name === 'build-page') {
+    const promptText = str(safe, 'prompt', { required: true, max: 600 })
+    const archetype = str(safe, 'archetype', { values: ['dashboard', 'agent-console', 'landing', 'storefront'] })
+    const skin = str(safe, 'skin', { values: SKINS })
+    return {
+      description: 'Compile a TactoSpec and assemble a page with verified blocks and tokens.',
+      messages: [{
+        role: 'user',
+        content: {
+          type: 'text',
+          text: [
+            `Build a React screen using Tacto for: ${promptText}.`,
+            archetype ? `Use archetype "${archetype}".` : '',
+            skin ? `Use skin "${skin}".` : '',
+            '1. Call `compile_design_spec` (with `includeFiles: true` if scaffolding).',
+            '2. Call `get_layout_recipe` for the chosen recipe and `export_design_context` for the selected block slugs.',
+            '3. Install the blocks via `npx shadcn@latest add`, wrap the app once in `<FeelProvider>`, keep CSS theme variables, and respect `prefers-reduced-motion`.',
+          ].filter(Boolean).join('\n'),
+        },
+      }],
+    }
+  }
+  if (name === 'audit-ui') {
+    const skin = str(safe, 'skin', { values: SKINS }) ?? 'tacto'
+    return {
+      description: 'Audit existing CSS and TSX for Tacto DNA consistency and WCAG 2.2 AA compliance.',
+      messages: [{
+        role: 'user',
+        content: {
+          type: 'text',
+          text: [
+            `Audit my UI styles and components against the "${skin}" Tacto skin.`,
+            '1. Call `audit_existing_css` with the relevant CSS and TSX snippets.',
+            '2. Call `inspect_design_consistency` for any custom color, radius, or spring overrides.',
+            '3. Replace hardcoded hex colors with Tacto CSS variables, remove custom conflicting springs, and ensure `prefers-reduced-motion` is respected.',
+          ].join('\n'),
+        },
+      }],
+    }
+  }
+  return null
+}
 
 const rpcError = (id, code, message, data) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message, ...(data !== undefined ? { data } : {}) } })
 const result = (id, value) => ({ jsonrpc: '2.0', id, result: value })
@@ -286,9 +387,9 @@ export async function handleMcpMessage(msg, options = {}) {
         const asked = params.protocolVersion
         return result(id, {
           protocolVersion: SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0],
-          capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false } },
+          capabilities: { tools: { listChanged: false }, resources: { subscribe: false, listChanged: false }, prompts: { listChanged: false } },
           serverInfo: SERVER_INFO,
-          instructions: 'Tacto Connect: catalog of 111 MIT React blocks, W3C DTCG design tokens, and layout recipes. All tools are read-only.',
+          instructions: 'Tacto Connect: catalog of 111 MIT React blocks, W3C DTCG design tokens, layout recipes, and agent skill. All tools are read-only.',
         })
       }
       case 'ping': return result(id, {})
@@ -308,11 +409,36 @@ export async function handleMcpMessage(msg, options = {}) {
         }
       }
       case 'resources/list': return result(id, { resources: RESOURCES.map(({ uri, name, description, mimeType }) => ({ uri, name, description, mimeType })) })
+      case 'resources/templates/list': return result(id, { resourceTemplates: RESOURCE_TEMPLATES })
       case 'resources/read': {
-        const resource = typeof params.uri === 'string' ? RESOURCES.find((r) => r.uri === params.uri) : undefined
-        if (!resource) return rpcError(id, -32002, 'Resource not found.', { uri: params.uri })
-        const body = resource.skin ? JSON.stringify(toDtcgJson(preset(resource.skin)), null, 2) : readPublic(resource.path)
-        return result(id, { contents: [{ uri: resource.uri, mimeType: resource.mimeType, text: body }] })
+        if (typeof params.uri !== 'string') return rpcError(id, -32002, 'Resource not found.', { uri: params.uri })
+        const resource = RESOURCES.find((r) => r.uri === params.uri)
+        if (resource) {
+          const body = resource.skin ? JSON.stringify(toDtcgJson(preset(resource.skin)), null, 2) : readPublic(resource.path)
+          return result(id, { contents: [{ uri: resource.uri, mimeType: resource.mimeType, text: body }] })
+        }
+        const blockMatch = params.uri.match(/^tacto:\/\/block\/([a-z0-9-]+)$/)
+        if (blockMatch) {
+          try {
+            const payload = handlers.get_component({ slug: blockMatch[1], includeCode: true }, ctx)
+            return result(id, { contents: [{ uri: params.uri, mimeType: 'application/json', text: payload.content[0].text }] })
+          } catch {
+            return rpcError(id, -32002, 'Resource not found.', { uri: params.uri })
+          }
+        }
+        return rpcError(id, -32002, 'Resource not found.', { uri: params.uri })
+      }
+      case 'prompts/list': return result(id, { prompts: PROMPTS })
+      case 'prompts/get': {
+        if (typeof params.name !== 'string') return rpcError(id, -32602, 'Missing prompt name.')
+        try {
+          const prompt = buildPrompt(params.name, params.arguments, ctx)
+          if (!prompt) return rpcError(id, -32602, `Unknown prompt: ${params.name}.`)
+          return result(id, prompt)
+        } catch (error) {
+          if (error instanceof ToolInputError) return rpcError(id, -32602, error.message)
+          return rpcError(id, -32603, 'Could not build prompt.')
+        }
       }
       default: return rpcError(id, -32601, `Method not found: ${method}.`)
     }

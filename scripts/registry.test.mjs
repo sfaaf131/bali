@@ -180,7 +180,7 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   assert.ok(config.headers.some((h) => h.source === '/theme-init.js'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
   assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
-  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'licenses.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json']) {
+  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'skill.md', 'licenses.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json', '.well-known/mcp/server-card.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
   for (const path of ['favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
@@ -194,12 +194,12 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   for (const key of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy']) {
     assert.ok(global[key], key)
   }
-  for (const source of ['/r/(.*)', '/llms.txt', '/llms-full.txt']) assert.equal(headers(source)['Access-Control-Allow-Origin'], '*', source)
+  for (const source of ['/r/(.*)', '/llms.txt', '/llms-full.txt', '/skill.md', '/.well-known/mcp/server-card.json']) assert.equal(headers(source)['Access-Control-Allow-Origin'], '*', source)
   for (const part of ["style-src-elem 'self' 'unsafe-inline'", "worker-src 'none'", "object-src 'none'", "frame-ancestors 'none'", "script-src 'self';", 'upgrade-insecure-requests']) assert.ok(global['Content-Security-Policy'].includes(part), part)
   assert.ok(!/script-src[^;]*unsafe/.test(global['Content-Security-Policy']))
   for (const key of ['Cross-Origin-Resource-Policy', 'X-Permitted-Cross-Domain-Policies', 'Origin-Agent-Cluster']) assert.ok(global[key], key)
   assert.equal(global['Cross-Origin-Resource-Policy'], 'same-origin')
-  for (const source of ['/og.png', '/r/(.*)', '/llms.txt', '/llms-full.txt', '/api/(.*)']) assert.equal(headers(source)['Cross-Origin-Resource-Policy'], 'cross-origin', source)
+  for (const source of ['/og.png', '/r/(.*)', '/llms.txt', '/llms-full.txt', '/skill.md', '/.well-known/mcp/server-card.json', '/api/(.*)']) assert.equal(headers(source)['Cross-Origin-Resource-Policy'], 'cross-origin', source)
   assert.match(global['Permissions-Policy'], /browsing-topics=\(\)/)
 })
 
@@ -314,4 +314,20 @@ test('registry bundles pass the static security scan', () => {
       assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
     }
   }
+})
+
+test('agent skill, MCP server card, and CLI package metadata stay in sync', () => {
+  const skill = read('skills/tacto/SKILL.md').replaceAll('\r\n', '\n')
+  assert.match(skill, /^---\nname: tacto\ndescription: /m)
+  assert.equal(read('public/skill.md').replaceAll('\r\n', '\n'), skill)
+  const card = JSON.parse(read('public/.well-known/mcp/server-card.json'))
+  assert.equal(card.name, 'io.github.sfaaf131/tacto')
+  assert.equal(card.authentication.required, false)
+  assert.equal(card.remotes[0].type, 'streamable-http')
+  assert.match(card.remotes[0].url, /\/api\/mcp$/)
+  assert.deepEqual(card.capabilities, { tools: 9, resources: 9, resourceTemplates: 2, prompts: 3, readOnly: true })
+  const pkg = JSON.parse(read('package.json'))
+  assert.equal(pkg.bin.tacto, 'bin/tacto.mjs')
+  assert.equal(pkg.bin['tacto-mcp'], 'scripts/mcp-server.mjs')
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('bin/tacto.mjs') && pkg.files.includes('skills/tacto/SKILL.md'))
 })

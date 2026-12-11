@@ -149,6 +149,8 @@
 - [Structured catalog manifest](https://bali-six-ebon.vercel.app/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](https://bali-six-ebon.vercel.app/r/dna.json)
 - [Layout recipes](https://bali-six-ebon.vercel.app/r/recipes.json)
+- [Agent Skill (SKILL.md)](https://bali-six-ebon.vercel.app/skill.md) — install via `npx skills add sfaaf131/bali`
+- [MCP Server Card](https://bali-six-ebon.vercel.app/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licenses.txt)
-- Read-only MCP server: `node scripts/mcp-server.mjs` (stdio) or `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP).
+- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP).
 - Deterministic visual auditor: `npm run vision -- --url <url>`.

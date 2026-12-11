@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run registry
       - name: Check generated files are in sync
-        run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs public/llms.txt public/llms-full.txt public/robots.txt public/sitemap.xml
+        run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs public/llms.txt public/llms-full.txt public/skill.md public/.well-known/mcp/server-card.json public/robots.txt public/sitemap.xml
       - run: npm test
       - run: npm run typecheck
       - run: npm run lint

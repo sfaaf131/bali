@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sfaaf131/tacto",
+  "title": "Tacto Connect",
+  "version": "2.0.0",
+  "description": "Read-only MCP server for Tacto: 111 MIT React blocks, W3C DTCG 2025.10 design tokens, layout recipes, design compiler, and static CSS/TSX auditor.",
+  "license": "MIT",
+  "homepage": "https://bali-six-ebon.vercel.app",
+  "repository": {
+    "url": "https://github.com/sfaaf131/bali",
+    "source": "github"
+  },
+  "documentation": "https://bali-six-ebon.vercel.app/docs#agents",
+  "skill": "https://bali-six-ebon.vercel.app/skill.md",
+  "authentication": {
+    "required": false
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bali-six-ebon.vercel.app/api/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": 9,
+    "resources": 9,
+    "resourceTemplates": 2,
+    "prompts": 3,
+    "readOnly": true
+  }
+}

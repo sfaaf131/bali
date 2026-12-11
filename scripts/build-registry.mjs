@@ -9,7 +9,7 @@ import { curatedRows } from '../src/blocks/curated-data.ts'
 
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
-const read = (p) => readFileSync(p, 'utf8')
+const read = (p) => readFileSync(p, 'utf8').replaceAll('\r\n', '\n')
 const file = (path, content = read(path), target = path) => ({ path, type: 'registry:file', target, content })
 const tacto = (path) => posix.join('components/tacto', path)
 const deployment = process.env.VERCEL_ENV === 'production' ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : ''
@@ -188,10 +188,38 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Structured catalog manifest](${publicSite}/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](${publicSite}/r/dna.json)
 - [Layout recipes](${publicSite}/r/recipes.json)
+- [Agent Skill (SKILL.md)](${publicSite}/skill.md) — install via \`npx skills add sfaaf131/bali\`
+- [MCP Server Card](${publicSite}/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licenses.txt)
-- Read-only MCP server: \`node scripts/mcp-server.mjs\` (stdio) or \`POST ${publicSite}/api/mcp\` (Streamable HTTP).
+- Read-only MCP server: \`npx -y github:sfaaf131/bali mcp\` (stdio) or \`POST ${publicSite}/api/mcp\` (Streamable HTTP).
 - Deterministic visual auditor: \`npm run vision -- --url <url>\`.
 `)
+
+writeFileSync('public/skill.md', read('skills/tacto/SKILL.md'))
+mkdirSync('public/.well-known/mcp', { recursive: true })
+writeFileSync('public/.well-known/mcp/server-card.json', JSON.stringify({
+  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+  name: 'io.github.sfaaf131/tacto',
+  title: 'Tacto Connect',
+  version: '2.0.0',
+  description: 'Read-only MCP server for Tacto: 111 MIT React blocks, W3C DTCG 2025.10 design tokens, layout recipes, design compiler, and static CSS/TSX auditor.',
+  license: 'MIT',
+  homepage: publicSite,
+  repository: { url: 'https://github.com/sfaaf131/bali', source: 'github' },
+  documentation: `${publicSite}/docs#agents`,
+  skill: `${publicSite}/skill.md`,
+  authentication: { required: false },
+  remotes: [
+    { type: 'streamable-http', url: `${publicSite}/api/mcp` },
+  ],
+  capabilities: {
+    tools: 9,
+    resources: 9,
+    resourceTemplates: 2,
+    prompts: 3,
+    readOnly: true,
+  },
+}, null, 2) + '\n')
 
 writeFileSync('public/llms-full.txt', `${head}
 ${items.map((i) => `## ${i.title} (${i.name})
@@ -215,7 +243,7 @@ ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
 
-const routes = ['/', '/blocks', '/docs', '/changelog', '/llms.txt', ...items.map((item) => `/b/${item.name}`)]
+const routes = ['/', '/blocks', '/docs', '/changelog', '/llms.txt', '/skill.md', ...items.map((item) => `/b/${item.name}`)]
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
 

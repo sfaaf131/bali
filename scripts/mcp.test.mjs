@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { DNA_PRESETS, toAgentContext, toCssTokens, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import * as runtime from './dna-runtime.mjs'
 import { readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { createRateLimiter as createLimiter, hasForbiddenKeys, inspectPayload } from '../api/_guard.mjs'
 import engine from '../api/engine.mjs'
 import handler, { createRateLimiter } from '../api/mcp.mjs'
 
-const root = new URL('..', import.meta.url).pathname
+const root = fileURLToPath(new URL('..', import.meta.url))
 
 function startStdio() {
   const child = spawn(process.execPath, ['scripts/mcp-server.mjs'], { cwd: root, stdio: ['pipe', 'pipe', 'pipe'] })
@@ -142,14 +146,36 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await s.send('tools/call', { name: 'borrar_todo', arguments: {} })).error.code, -32602)
 
   const list = (await s.send('resources/list')).result.resources
-  assert.deepEqual(list.map((r) => r.uri), ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima'])
+  assert.deepEqual(list.map((r) => r.uri), ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://skill', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima'])
   const catalog = (await s.send('resources/read', { uri: 'tacto://catalog' })).result.contents[0]
   assert.equal(catalog.mimeType, 'application/json')
   assert.equal(JSON.parse(catalog.text).total, 111)
   assert.equal((await s.send('resources/read', { uri: 'tacto://llms' })).result.contents[0].mimeType, 'text/markdown')
+  const skillRes = (await s.send('resources/read', { uri: 'tacto://skill' })).result.contents[0]
+  assert.equal(skillRes.mimeType, 'text/markdown')
+  assert.match(skillRes.text, /^---\nname: tacto\n/)
+  const templates = (await s.send('resources/templates/list')).result.resourceTemplates
+  assert.deepEqual(templates.map((t) => t.uriTemplate), ['tacto://block/{slug}', 'tacto://dna/{skin}'])
+  const blockRes = (await s.send('resources/read', { uri: 'tacto://block/prompt-box' })).result.contents[0]
+  assert.equal(blockRes.mimeType, 'application/json')
+  assert.equal(JSON.parse(blockRes.text).slug, 'prompt-box')
+  assert.equal((await s.send('resources/read', { uri: 'tacto://block/no-existe' })).error.code, -32002)
+  assert.equal((await s.send('resources/read', { uri: 'tacto://block/../../package.json' })).error.code, -32002)
   assert.equal(JSON.parse((await s.send('resources/read', { uri: 'tacto://dna/tacto' })).result.contents[0].text).$extensions['dev.tacto'].id, 'tacto')
   assert.equal((await s.send('resources/read', { uri: 'tacto://secreto' })).error.code, -32002)
   assert.equal((await s.send('resources/read', { uri: 'file:///etc/passwd' })).error.code, -32002)
+
+  const promptsList = (await s.send('prompts/list')).result.prompts
+  assert.deepEqual(promptsList.map((p) => p.name), ['pick-block', 'build-page', 'audit-ui'])
+  const picked = (await s.send('prompts/get', { name: 'pick-block', arguments: { need: 'destructive confirm' } })).result
+  assert.equal(picked.messages[0].role, 'user')
+  assert.match(picked.messages[0].content.text, /destructive confirm/)
+  const built = (await s.send('prompts/get', { name: 'build-page', arguments: { prompt: 'AI workspace', archetype: 'agent-console', skin: 'lima' } })).result
+  assert.match(built.messages[0].content.text, /agent-console/)
+  const audited = (await s.send('prompts/get', { name: 'audit-ui', arguments: { skin: 'cobalto' } })).result
+  assert.match(audited.messages[0].content.text, /cobalto/)
+  assert.equal((await s.send('prompts/get', { name: 'pick-block', arguments: {} })).error.code, -32602)
+  assert.equal((await s.send('prompts/get', { name: 'unknown-prompt', arguments: {} })).error.code, -32602)
   assert.equal((await s.send('nada/nada')).error.code, -32601)
 
   const parse = new Promise((resolve) => { const t = setInterval(() => { const last = s.lines.at(-1); if (last && JSON.parse(last).error?.code === -32700) { clearInterval(t); resolve(JSON.parse(last)) } }, 10) })
@@ -535,5 +561,45 @@ test('the API never logs or sets cookies', () => {
     const code = readFileSync(new URL(`../api/${file}`, import.meta.url), 'utf8')
     assert.doesNotMatch(code, /console\.(log|info|warn|error|debug)/, file)
     assert.doesNotMatch(code, /set-cookie/i, file)
+  }
+})
+
+test('tacto CLI handles discovery, dry-run install, tokens, skill installation, and rejects bad input', () => {
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const version = run(['--version'])
+  assert.equal(version.status, 0)
+  assert.equal(version.stdout.trim(), '2.0.0')
+  assert.match(run(['--help']).stdout, /tacto mcp/)
+
+  const listed = JSON.parse(run(['list', '--json']).stdout)
+  assert.equal(listed.total, 111)
+  const found = JSON.parse(run(['search', 'prompt', '--json']).stdout)
+  assert.ok(found.results.some((r) => r.slug === 'prompt-box'))
+  const info = JSON.parse(run(['info', 'prompt-box', '--json']).stdout)
+  assert.equal(info.slug, 'prompt-box')
+  assert.match(info.install, /\/r\/prompt-box\.json$/)
+
+  const dry = run(['add', 'prompt-box', 'tool-approval', '--dry-run'])
+  assert.equal(dry.status, 0)
+  assert.match(dry.stdout.trim(), /^npx shadcn@latest add https:\/\/.+\/r\/prompt-box\.json https:\/\/.+\/r\/tool-approval\.json$/)
+  assert.notEqual(run(['add', '../etc/passwd', '--dry-run']).status, 0)
+  assert.notEqual(run(['add', 'prompt-box', '--origin', 'javascript:alert(1)', '--dry-run']).status, 0)
+
+  const css = run(['dna', 'cobalto', '--format', 'css'])
+  assert.equal(css.status, 0)
+  assert.match(css.stdout, /--accent: #2f5bff/)
+
+  const printed = run(['skill', '--target', 'print'])
+  assert.equal(printed.status, 0)
+  assert.match(printed.stdout, /^---\nname: tacto\n/)
+
+  const dir = mkdtempSync(join(tmpdir(), 'tacto-cli-'))
+  try {
+    assert.equal(run(['skill', '--target', 'agents', '--dir', dir]).status, 0)
+    assert.match(readFileSync(join(dir, '.agents/skills/tacto/SKILL.md'), 'utf8'), /^---\nname: tacto\n/)
+    assert.equal(run(['skill', '--target', 'cursor', '--dir', dir]).status, 0)
+    assert.match(readFileSync(join(dir, '.cursor/rules/tacto.mdc'), 'utf8'), /alwaysApply: false/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
   }
 })

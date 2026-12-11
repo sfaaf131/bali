@@ -6,13 +6,13 @@ This roadmap separates what ships and is verified today from work in progress or
 
 - 111 polished MIT React blocks with a shadcn-compatible registry (`/r/*.json`) and 1-click CLI copy.
 - Unified spring motion system (`FeelProvider`, `useFeel()`, Calm/Elastic/Snappy presets) with `prefers-reduced-motion`.
-- Tacto Connect: read-only MCP server with 9 tools and 8 resources over stdio and HTTP (`/api/mcp`).
+- Tacto Connect: read-only MCP server with 9 tools, 9 resources (+ templates), 3 prompts, and `/.well-known/mcp/server-card.json` over stdio (`npx -y github:sfaaf131/bali mcp`) and HTTP (`/api/mcp`).
+- Installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`, `npx skills add sfaaf131/bali`) and zero-dependency CLI (`bin/tacto.mjs`).
 - Tacto DNA (`/r/dna.json`), deterministic design compiler (`src/platform/compiler.ts`), Tacto Vision (`npm run vision`), and Tacto Upgrade (`npm run upgrade-audit`).
 - `AGENTS.md`, `/llms.txt`, `/llms-full.txt`, and `/r/catalog.json` for coding agents.
 
 ## In progress
 
-- Installable editor skill to search and install Tacto blocks directly from coding editors.
 - Tailwind utility variants for every block.
 - Optional server-side LLM provider adapter for `/api/engine` (`generate` currently returns `503 unconfigured` without `TACTO_AI_API_KEY`).
 

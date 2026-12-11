@@ -4,12 +4,15 @@ Guide for coding agents consuming or contributing to Tacto 2.0: 111 open-source 
 
 ## Discovery
 
+- `/skill.md` and `skills/tacto/SKILL.md`: installable Agent Skill (`npx skills add sfaaf131/bali`).
 - `/r/catalog.json`: structured manifest of all 111 blocks (category, license, dependencies, controls, and usage constraints).
 - `/r/registry.json`: shadcn-compatible registry index.
 - `/r/<slug>.json`: self-contained block bundle with files and exact npm dependencies.
 - `/llms.txt`: concise agent index. `/llms-full.txt`: complete block reference with full source code.
 - `/r/dna.json` (W3C DTCG 2025.10), `/r/dna-presets.json`, and `/r/recipes.json`: portable design tokens and layout recipes.
-- Read-only MCP server: `node scripts/mcp-server.mjs` (stdio) or `POST /api/mcp` (Streamable HTTP). Nine tools: `search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`, `compile_design_spec`, `validate_design_spec`, `audit_existing_css`.
+- `/.well-known/mcp/server-card.json`: MCP Server Card discovery manifest.
+- Zero-dependency CLI: `npx -y github:sfaaf131/bali <mcp|list|search|info|add|dna|skill|audit>`.
+- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST /api/mcp` (Streamable HTTP). Nine tools (`search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`, `compile_design_spec`, `validate_design_spec`, `audit_existing_css`), 9 resources (+ `tacto://block/{slug}` and `tacto://dna/{skin}` templates), and 3 prompts (`pick-block`, `build-page`, `audit-ui`).
 
 ## Installation
 
