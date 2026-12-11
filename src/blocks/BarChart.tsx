@@ -18,7 +18,7 @@ export default function BarChart({ bars = 7, round = 8 }: Props) {
     <div className="tb-chart">
       <header>
         <div><small>Requests per day</small><strong>{Math.round(data[active] * 124).toLocaleString('en-US')}</strong></div>
-        <button className="tb-icon-btn" aria-label="Shuffle data" onClick={() => { play('whoosh'); setSeed((s) => s + 1) }}><Shuffle size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Shuffle data" onClick={() => { play('whoosh'); setSeed((s) => s + 1) }}><Shuffle size={15} /></button>
       </header>
       <div className="tb-bars" role="img" aria-label="Bar chart of requests per day" onPointerLeave={() => setHover(null)}>
         {data.map((v, i) => (

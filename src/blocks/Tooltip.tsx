@@ -25,7 +25,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
     <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">
-          <button tabIndex={focusIndex === i ? 0 : -1} aria-describedby={open === i ? id : undefined} aria-label={tip} onKeyDown={onToolbarKey} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => { setFocusIndex(i); enter(i) }} onBlur={leave}><Icon size={16} /></button>
+          <button type="button" tabIndex={focusIndex === i ? 0 : -1} aria-describedby={open === i ? id : undefined} aria-label={tip} onKeyDown={onToolbarKey} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => { setFocusIndex(i); enter(i) }} onBlur={leave}><Icon size={16} /></button>
           <AnimatePresence>
             {open === i && (
               <motion.span id={id} role="tooltip" className="tb-tip" style={{ bottom: `calc(100% + ${offset}px)`, x: '-50%' }} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.1 } }} transition={spring}>

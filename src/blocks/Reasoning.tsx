@@ -19,7 +19,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
   }, [n, done, stepMs])
   return (
     <div className="tb-reason">
-      <button aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
+      <button type="button" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
         <Brain size={14} />
         <span data-busy={!done}>{done ? `Thought for ${((thoughts.length * stepMs) / 1000).toFixed(1)} s` : 'Thinking…'}</span>
         <motion.i animate={{ rotate: open ? 180 : 0 }} transition={spring}><ChevronDown size={14} /></motion.i>
@@ -33,7 +33,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
       </AnimatePresence>
       {done && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-          The session was expiring because the cache kept the old token. <button className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Replay</button>
+          The session was expiring because the cache kept the old token. <button type="button" className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Replay</button>
         </motion.p>
       )}
     </div>

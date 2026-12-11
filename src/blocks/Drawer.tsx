@@ -35,7 +35,7 @@ export default function Drawer({ closeAt = 70 }: Props) {
   }
   return (
     <div className="tb-drawer-host">
-      <button ref={trigger} data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
+      <button type="button" ref={trigger} data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
       <AnimatePresence>
         {open && (
           <>
@@ -43,10 +43,10 @@ export default function Drawer({ closeAt = 70 }: Props) {
             <motion.div ref={panel} className="tb-drawer" role="dialog" aria-modal="true" aria-label="Session actions" onKeyDown={keys} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
               drag="y" dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.8 }}
               onDragEnd={(_, info) => (info.offset.y > closeAt || info.velocity.y > 500) && close()}>
-              <button className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={() => close()}><i /></button>
+              <button type="button" className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={() => close()}><i /></button>
               <ul>{actions.map(({ Icon, text }, i) => (
                 <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
-                  <button onClick={() => close()}><Icon size={15} />{text}</button>
+                  <button type="button" onClick={() => close()}><Icon size={15} />{text}</button>
                 </motion.li>
               ))}</ul>
             </motion.div>

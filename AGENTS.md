@@ -40,7 +40,7 @@ npm test
 npm run test:vision
 npm run lint           # oxlint --deny-warnings
 npm run build          # strict TypeScript + Vite
-npm run audit:blocks   # browser audit of all 111 blocks + axe WCAG 2.2 AA
+npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 7 routes per theme (3 block pages), light and dark
 ```
 
 After changing blocks, core files, or catalog metadata, run `npm run registry` and confirm generated files are in sync. Do not modify `src/vendor/bencho/` except for documented bug or accessibility fixes.

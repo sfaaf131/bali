@@ -22,7 +22,7 @@ export default function Dropzone({ uploadMs = 1400 }: Props) {
   }, [files, uploadMs])
   return (
     <div className="tb-drop">
-      <motion.button className="tb-drop-zone" data-over={over} animate={{ scale: over ? 1.03 : 1 }} onClick={() => add()}
+      <motion.button type="button" className="tb-drop-zone" data-over={over} animate={{ scale: over ? 1.03 : 1 }} onClick={() => add()}
         onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files[0]?.name) }}>
         <motion.span animate={{ y: over ? -5 : 0 }}><UploadCloud size={22} /></motion.span>

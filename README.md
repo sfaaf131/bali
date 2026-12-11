@@ -55,7 +55,7 @@ npm run test:vision          # Tacto Vision SSRF & Chromium verification
 npm run typecheck            # strict TypeScript check (tsc -b)
 npm run lint                 # oxlint --deny-warnings (0 warnings)
 npm run build                # strict TypeScript + Vite production build
-npm run audit:blocks         # real browser check of all 111 block pages + axe WCAG 2.2 AA
+npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 7 routes per theme (3 block pages), light and dark
 npm run audit:browser        # multi-viewport route & axe screenshot audit
 npm run benchmark:consistency # controlled 3-condition Chromium visual consistency benchmark
 npm run mcp                  # read-only stdio MCP server

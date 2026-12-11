@@ -1,6 +1,8 @@
+import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
-import { chromium } from 'playwright'
+import { chromium, errors } from 'playwright'
+import { ownDefs } from '../src/blocks/own-data.ts'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -23,57 +25,193 @@ const report = (where, seen) => { for (const [k, v] of Object.entries(seen)) che
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const newPage = async (context) => { const page = await context.newPage(); return [page, watch(page)] }
 
+// Runs in the browser; related cards may still be suspended after the main demo mounts.
+function previewState({ slug, wait = false }) {
+  const host = document.querySelector(`.stage-frame[data-slug="${slug}"] > div`)
+  const rendered = (el) => {
+    if (getComputedStyle(el).display === 'contents') return [...el.children].some(rendered)
+    const rect = el.getBoundingClientRect()
+    return rect.width > 0 && rect.height > 0 && el.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+  }
+  let state = 'missing'
+  if (host) {
+    if (host.querySelector(':scope > .center-note [role="alert"]')) state = 'failed'
+    else if (host.querySelector(':scope > .preview-wait')) state = 'loading'
+    else state = [...host.children].some(rendered) ? 'ready' : 'empty'
+  }
+  return wait && state !== 'ready' && state !== 'failed' ? false : state
+}
+
+async function waitForPreview(page, slug, timeoutMs = 5000) {
+  try {
+    const result = await page.waitForFunction(previewState, { slug, wait: true }, { timeout: timeoutMs })
+    const state = await result.jsonValue()
+    await result.dispose()
+    if (state !== 'ready') throw new Error(`preview ${slug}: ${state}`)
+  } catch (error) {
+    if (!(error instanceof errors.TimeoutError)) throw error
+    const state = await page.evaluate(previewState, { slug })
+    throw new Error(`preview ${slug}: timeout (${state})`, { cause: error })
+  }
+}
+
+const ownSlugs = new Set(ownDefs.map((d) => d.slug))
+const checkedForms = new Set()
+async function checkHostForm(page, slug) {
+  const frame = page.locator(`.stage-frame[data-slug="${slug}"]`)
+  if (slug === 'chat-thread') {
+    const form = frame.locator('.tb-chat-form')
+    await form.evaluate((el) => {
+      el.dataset.submits = '0'
+      el.addEventListener('submit', (e) => {
+        if (e.submitter === el.querySelector('button[type="submit"][aria-label="Send"]')) el.dataset.submits = String(Number(el.dataset.submits) + 1)
+        else el.dataset.submits = 'invalid'
+      })
+    })
+    const input = form.getByLabel('Message')
+    for (const [i, text] of ['First test message', 'Second test message'].entries()) {
+      await input.fill(text)
+      if (i === 0) await input.press('Enter')
+      else await form.getByRole('button', { name: 'Send' }).click()
+      const message = frame.getByRole('log').getByText(text, { exact: true })
+      await message.waitFor({ state: 'visible', timeout: 5000 })
+      assert.equal(await message.count(), 1)
+      assert.equal(await input.inputValue(), '')
+      assert.equal(await form.getAttribute('data-submits'), String(i + 1))
+    }
+    return
+  }
+  await frame.evaluate((el) => {
+    if (el.closest('form') || el.querySelector('form')) throw new Error('Unexpected demo form')
+    const form = document.createElement('form')
+    form.noValidate = true
+    form.dataset.submits = '0'
+    form.addEventListener('submit', (event) => { event.preventDefault(); form.dataset.submits = String(Number(form.dataset.submits) + 1) })
+    el.before(form)
+    form.append(el)
+  })
+  try {
+    await frame.evaluate((el) => {
+      const form = el.parentElement
+      const probe = document.createElement('button')
+      probe.type = 'submit'
+      form.append(probe)
+      probe.click()
+      probe.remove()
+      if (form.dataset.submits !== '1') throw new Error('Host form submit control failed')
+      form.dataset.submits = '0'
+      for (const button of el.querySelectorAll('button')) {
+        if (button.form !== form || button.getAttribute('type') !== 'button') throw new Error(`Wrong form ownership/type: ${button.outerHTML.slice(0, 120)}`)
+        if (button.disabled) continue
+        // Native activation without invoking demo callbacks (e.g. clipboard or file picker).
+        const clone = button.cloneNode(false)
+        form.append(clone)
+        clone.click()
+        clone.remove()
+      }
+    })
+    if (slug === 'spring-switch') {
+      const button = frame.getByRole('switch').first()
+      const initial = await button.getAttribute('aria-checked')
+      await button.click()
+      assert.notEqual(await button.getAttribute('aria-checked'), initial)
+      await button.press('Space')
+      assert.equal(await button.getAttribute('aria-checked'), initial)
+    } else if (slug === 'slide-tabs') {
+      const diff = frame.getByRole('tab', { name: 'Diff' })
+      await diff.click()
+      assert.equal(await diff.getAttribute('aria-selected'), 'true')
+    } else if (slug === 'prompt-box') {
+      const button = (name) => frame.getByRole('button', { name, exact: true })
+      await button('Attach file').click()
+      await button('Remove file').click()
+      await button('Remove file').waitFor({ state: 'detached' })
+      const model = frame.locator('.tb-prompt-model > button')
+      await model.click()
+      await frame.getByRole('menuitemradio', { name: 'Deep' }).click()
+      assert.match(await model.innerText(), /Deep/)
+      await frame.getByRole('textbox', { name: 'Prompt' }).fill('Test prompt')
+      await button('Send').click()
+      assert.equal(await frame.locator('.tb-prompt').getAttribute('data-busy'), 'true')
+      await button('Stop').click()
+      assert.equal(await frame.locator('.tb-prompt').getAttribute('data-busy'), 'false')
+    }
+    assert.equal(await frame.evaluate((el) => el.parentElement.dataset.submits), '0', slug)
+  } finally {
+    await frame.evaluate((el) => el.parentElement.replaceWith(el))
+  }
+}
+
 for (let i = 0; i < slugs.length; i += 20) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   for (const slug of slugs.slice(i, i + 20)) {
     const [page, seen] = await newPage(context)
     const where = `/b/${slug}`
-    await page.goto(`${base}${where}`, { waitUntil: 'domcontentloaded' })
-    await page.waitForFunction(() => (document.querySelector('.stage-frame > div')?.children.length ?? 0) > 0, null, { timeout: 3000 }).catch(() => {})
-    await page.waitForTimeout(450)
-    const dom = await page.evaluate(() => ({
-      alert: document.body.textContent.includes('Could not load preview.'),
-      empty: (document.querySelector('.stage-frame > div')?.children.length ?? 0) === 0,
-      images: [...document.querySelectorAll('.stage img')].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
-      overflow: document.documentElement.scrollWidth > window.innerWidth,
-    }))
-    report(where, seen)
-    check(where, !dom.alert, 'PreviewBoundary alert')
-    check(where, !dom.empty, 'empty stage')
-    check(where, dom.images.length === 0, `broken images ${dom.images.join(', ')}`)
-    check(where, !dom.overflow, 'horizontal overflow')
-    await page.close()
+    try {
+      await page.goto(`${base}${where}`, { waitUntil: 'domcontentloaded' })
+      await waitForPreview(page, slug)
+      await page.waitForTimeout(450) // 350 on mobile, only settling after readiness
+      assert.equal(await page.evaluate(previewState, { slug }), 'ready', 'preview changed before measurement')
+      const dom = await page.evaluate(() => ({
+        alert: document.body.textContent.includes('Could not load preview.'),
+        images: [...document.querySelectorAll('.stage img')].filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.src),
+        overflow: document.documentElement.scrollWidth > window.innerWidth,
+      }))
+      check(where, !dom.alert, 'PreviewBoundary alert')
+      check(where, dom.images.length === 0, `broken images ${dom.images.join(', ')}`)
+      check(where, !dom.overflow, 'horizontal overflow')
+      if (ownSlugs.has(slug)) {
+        await checkHostForm(page, slug)
+        checkedForms.add(slug)
+      }
+    } catch (error) {
+      fail(where, error.message)
+    } finally {
+      report(where, seen)
+      await page.close()
+    }
   }
   check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
 }
 console.log(`blocks: ${slugs.length} pages checked`)
+const missingForms = [...ownSlugs].filter((slug) => !checkedForms.has(slug))
+check('forms', missingForms.length === 0, `missing checks: ${missingForms.join(', ')}`)
+if (!missingForms.length) {
+  const internal = Number(checkedForms.has('chat-thread'))
+  console.log(`forms: ${checkedForms.size - internal} hosted, ${internal} internal`)
+}
 
 for (let i = 0; i < slugs.length; i += 20) {
   const context = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
   for (const slug of slugs.slice(i, i + 20)) {
     const [page, seen] = await newPage(context)
     const where = `/b/${slug} mobile`
-    await page.goto(`${base}/b/${slug}`, { waitUntil: 'domcontentloaded' })
-    await page.waitForFunction(() => (document.querySelector('.stage-frame > div')?.children.length ?? 0) > 0, null, { timeout: 3000 }).catch(() => {})
-    await page.waitForTimeout(350)
-    const dom = await page.evaluate(() => {
-      const frame = document.querySelector('.stage-frame')?.getBoundingClientRect()
-      const child = document.querySelector('.stage-frame > div > *')?.getBoundingClientRect()
-      return {
-        empty: (document.querySelector('.stage-frame > div')?.children.length ?? 0) === 0,
-        documentOverflow: document.documentElement.scrollWidth > window.innerWidth,
-        frameOutside: frame ? frame.left < -1 || frame.right > window.innerWidth + 1 : true,
-        childOutside: child ? child.left < -1 || child.right > window.innerWidth + 1 : true,
-      }
-    })
-    report(where, seen)
-    check(where, !dom.empty, 'empty stage')
-    check(where, !dom.documentOverflow, 'document horizontal overflow')
-    check(where, !dom.frameOutside, 'stage frame escapes the viewport')
-    check(where, !dom.childOutside, 'block preview escapes the viewport')
-    await page.close()
+    try {
+      await page.goto(`${base}/b/${slug}`, { waitUntil: 'domcontentloaded' })
+      await waitForPreview(page, slug)
+      await page.waitForTimeout(350)
+      assert.equal(await page.evaluate(previewState, { slug }), 'ready', 'preview changed before measurement')
+      const dom = await page.evaluate(() => {
+        const frame = document.querySelector('.stage-frame')?.getBoundingClientRect()
+        const child = document.querySelector('.stage-frame > div > *')?.getBoundingClientRect()
+        return {
+          documentOverflow: document.documentElement.scrollWidth > window.innerWidth,
+          frameOutside: frame ? frame.left < -1 || frame.right > window.innerWidth + 1 : true,
+          childOutside: child ? child.left < -1 || child.right > window.innerWidth + 1 : true,
+        }
+      })
+      check(where, !dom.documentOverflow, 'document horizontal overflow')
+      check(where, !dom.frameOutside, 'stage frame escapes the viewport')
+      check(where, !dom.childOutside, 'block preview escapes the viewport')
+    } catch (error) {
+      fail(where, error.message)
+    } finally {
+      report(where, seen)
+      await page.close()
+    }
   }
+  check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
 }
 console.log(`blocks: ${slugs.length} mobile viewport pages checked`)
@@ -89,6 +227,26 @@ async function scenario(name, run, { viewport = { width: 1440, height: 900 }, in
   console.log(`scenario: ${name}`)
 }
 const cards = (page) => page.locator('.masonry .card').count()
+
+await scenario('preview readiness contract', async (page) => {
+  const spinner = '<span class="preview-wait" role="status" aria-label="Loading block" style="display:block;height:24px"></span>'
+  const mount = (inner) => page.setContent(`<div class="stage-frame" data-slug="fixture"><div>${inner}</div></div><aside><button>Related</button>${spinner}</aside>`)
+  await mount(spinner + '<button>Previous</button>')
+  await assert.rejects(waitForPreview(page, 'fixture', 250), /preview fixture: timeout \(loading\)/)
+  await assert.rejects(waitForPreview(page, 'other', 250), /preview other: timeout \(missing\)/)
+  await mount('')
+  await assert.rejects(waitForPreview(page, 'fixture', 250), /preview fixture: timeout \(empty\)/)
+  await mount('<div class="center-note"><p role="alert">Could not load preview.</p><button>Retry</button></div>')
+  await assert.rejects(waitForPreview(page, 'fixture'), /preview fixture: failed/)
+  await mount(spinner)
+  assert.equal(await page.evaluate(previewState, { slug: 'fixture' }), 'loading')
+  await page.evaluate(() => { requestAnimationFrame(() => {
+    document.querySelector('.stage-frame > div').innerHTML = '<div style="display:contents"><button>Ready</button><span role="status">Info</span><span role="alert">Demo alert</span></div>'
+  }) })
+  await waitForPreview(page, 'fixture')
+  assert.equal(await page.locator('.stage-frame button').textContent(), 'Ready')
+  assert.equal(await page.evaluate(previewState, { slug: 'fixture' }), 'ready')
+})
 
 await scenario('catalog search', async (page) => {
   await page.goto(`${base}/blocks?q=code`)
@@ -538,10 +696,13 @@ await scenario('corrupted storage', async (page) => {
   check('corrupted storage', attrs.feel === 'elastic' && attrs.theme === 'light' && attrs.skin === 'tacto', JSON.stringify(attrs))
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
-for (const theme of ['light', 'dark']) {
-  for (const route of ['/', '/blocks', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']) {
+const axeRoutes = ['/', '/blocks', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']
+const themes = ['light', 'dark']
+for (const theme of themes) {
+  for (const route of axeRoutes) {
     await scenario(`axe ${theme} ${route}`, async (page) => {
       await page.goto(`${base}${route}`)
+      if (route.startsWith('/b/')) await waitForPreview(page, route.slice(3))
       await page.waitForLoadState('networkidle')
       await page.waitForTimeout(1000)
       const { violations } = await new AxeBuilder({ page }).analyze()
@@ -549,6 +710,7 @@ for (const theme of ['light', 'dark']) {
     }, { init: `localStorage.setItem('tacto-theme', '${theme}')` })
   }
 }
+console.log(`axe: ${axeRoutes.length} routes per theme (${axeRoutes.filter((r) => r.startsWith('/b/')).length} block pages), ${themes.length} themes`)
 
 await browser.close()
 if (failures.length) {

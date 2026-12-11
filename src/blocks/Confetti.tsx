@@ -50,7 +50,7 @@ export default function Confetti({ pieces = 70, power = 9 }: Props) {
   return (
     <div className="tb-confetti">
       <canvas ref={canvas} aria-hidden />
-      <motion.button data-demo className="tb-btn tb-btn-solid" onClick={fire} whileTap={{ scale: 0.92 }}><PartyPopper size={15} /> Celebrate</motion.button>
+      <motion.button type="button" data-demo className="tb-btn tb-btn-solid" onClick={fire} whileTap={{ scale: 0.92 }}><PartyPopper size={15} /> Celebrate</motion.button>
     </div>
   )
 }

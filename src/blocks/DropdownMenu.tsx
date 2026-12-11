@@ -51,7 +51,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
   return (
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
-      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
+      <button type="button" ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
       <AnimatePresence>
         {open && (
           <motion.ul ref={menu} id={`${id}-menu`} role="menu" aria-label="Session actions" style={{ originX: 1, originY: 0 }} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }} transition={spring}>

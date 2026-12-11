@@ -31,7 +31,7 @@ function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay:
   }, [typeMs, lineMs])
   return (
     <div className="tb-term">
-      <header><i /><i /><i /><span>zsh — project</span><button aria-label="Replay" onClick={onReplay}><RotateCcw size={12} /></button></header>
+      <header><i /><i /><i /><span>zsh — project</span><button type="button" aria-label="Replay" onClick={onReplay}><RotateCcw size={12} /></button></header>
       <pre aria-live="polite">
         <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className="tb-caret" />}</span>{'\n'}
         {output.slice(0, lines).map(([tone, text], i) => (

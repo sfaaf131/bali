@@ -25,7 +25,7 @@ export default function Timeline({ stagger = 220 }: Props) {
           </li>
         ))}
       </ol>
-      <button className="tb-icon-btn" aria-label="Replay" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </div>
   )
 }

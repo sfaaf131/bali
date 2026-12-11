@@ -25,7 +25,7 @@ export default function KpiCard({ value = 12840, delta = 12 }: Props) {
         <small>Revenue</small>
         <div className="tb-kpi-seg" role="radiogroup" aria-label="Period">
           {ranges.map((r, i) => (
-            <button key={r} role="radio" aria-checked={range === i} tabIndex={range === i ? 0 : -1} onClick={() => { setRange(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, ranges, r, (next) => { setRange(ranges.indexOf(next)); play('tick') })}>
+            <button type="button" key={r} role="radio" aria-checked={range === i} tabIndex={range === i ? 0 : -1} onClick={() => { setRange(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, ranges, r, (next) => { setRange(ranges.indexOf(next)); play('tick') })}>
               {range === i && <motion.i layoutId="tb-kpi-on" />}<span>{r}</span>
             </button>
           ))}

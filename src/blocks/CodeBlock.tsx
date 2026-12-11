@@ -28,12 +28,12 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
       <header>
         <div role="tablist" aria-label="Files">
           {files.map((f, i) => (
-            <button key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
+            <button type="button" key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
               {tab === i && <motion.i layoutId="tb-code-tab" />}<span>{f.name}</span>
             </button>
           ))}
         </div>
-        <button className="tb-code-copy" onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
+        <button type="button" className="tb-code-copy" onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(copied)} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.12 }}>{copied ? <Check size={13} /> : <Copy size={13} />}</motion.span>
           </AnimatePresence>

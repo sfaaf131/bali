@@ -27,7 +27,7 @@ function Row({ item, index, count, lift, onMove }: { item: string; index: number
     >
       <span className="tb-sort-num">{index + 1}</span>
       <span>{item}</span>
-      <button className="tb-sort-grip" aria-label={`Move ${item}`} aria-keyshortcuts="ArrowUp ArrowDown Home End" onKeyDown={keyMove} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
+      <button type="button" className="tb-sort-grip" aria-label={`Move ${item}`} aria-keyshortcuts="ArrowUp ArrowDown Home End" onKeyDown={keyMove} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
     </Reorder.Item>
   )
 }

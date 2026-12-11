@@ -22,7 +22,7 @@ export default function SlideTabs({ travel = 18 }: Props) {
     <div className="tb-tabs">
       <div className="tb-tabs-list" role="tablist">
         {tabs.map((t, i) => (
-          <button key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
+          <button type="button" key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
             {i === index && <motion.span layoutId={`${id}-pill`} className="tb-tab-pill" />}
             <span>{t.label}</span>
           </button>

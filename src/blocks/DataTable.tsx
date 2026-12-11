@@ -25,7 +25,7 @@ export default function DataTable({ rows = 5 }: Props) {
       <thead>
         <tr>{cols.map((c) => (
           <th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
-            <button onClick={() => { play('tick'); setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 })) }}>
+            <button type="button" onClick={() => { play('tick'); setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 })) }}>
               {c.label}
               <motion.span animate={{ rotate: sort.dir === 1 ? 0 : 180, opacity: sort.key === c.key ? 1 : 0 }}><ArrowUp size={12} /></motion.span>
             </button>

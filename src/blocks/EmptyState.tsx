@@ -23,7 +23,7 @@ export default function EmptyState({ float = 6, seconds = 3.2 }: Props) {
             </div>
             <strong>No tasks yet</strong>
             <p>Create the first one and the agent will pick it up.</p>
-            <button className="tb-btn tb-btn-solid" onClick={() => { setItems([1]); play('pop') }}><Plus size={14} /> New task</button>
+            <button type="button" className="tb-btn tb-btn-solid" onClick={() => { setItems([1]); play('pop') }}><Plus size={14} /> New task</button>
           </motion.div>
         ) : (
           <motion.ul key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
@@ -31,11 +31,11 @@ export default function EmptyState({ float = 6, seconds = 3.2 }: Props) {
               {items.map((n) => (
                 <motion.li key={n} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={spring}>
                   <span><FileText size={14} /> Task {n}</span>
-                  <button className="tb-icon-btn" aria-label={`Delete task ${n}`} onClick={() => { setItems(items.filter((x) => x !== n)); play('off') }}><Trash2 size={14} /></button>
+                  <button type="button" className="tb-icon-btn" aria-label={`Delete task ${n}`} onClick={() => { setItems(items.filter((x) => x !== n)); play('off') }}><Trash2 size={14} /></button>
                 </motion.li>
               ))}
             </AnimatePresence>
-            {items.length < 3 && <li><button className="tb-link" onClick={() => { setItems([...items, Math.max(...items) + 1]); play('pop') }}>Add another</button></li>}
+            {items.length < 3 && <li><button type="button" className="tb-link" onClick={() => { setItems([...items, Math.max(...items) + 1]); play('pop') }}>Add another</button></li>}
           </motion.ul>
         )}
       </AnimatePresence>

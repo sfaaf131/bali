@@ -45,6 +45,7 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
 
   return (
     <motion.button
+      type="button"
       className="tb-hold"
       data-done={done}
       whileTap={{ scale: 0.97 }}

@@ -12,6 +12,7 @@ function Switch({ squash, label, initial }: { squash: number; label: string; ini
     <label className="tb-switch-row">
       <span>{label}</span>
       <button
+        type="button"
         role="switch"
         aria-checked={on}
         className="tb-switch"

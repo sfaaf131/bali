@@ -19,6 +19,7 @@ export default function VoiceOrb({ hue = 18, size = 132 }: Props) {
   return (
     <div className="tb-orb-wrap">
       <motion.button
+        type="button"
         className="tb-orb"
         style={{ width: size, height: size }}
         aria-label={`Voice agent: ${states[i]}. Press to change state`}

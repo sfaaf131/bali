@@ -14,7 +14,7 @@ export default function Sources({ overlap = 9 }: Props) {
   const [open, setOpen] = useState(false)
   return (
     <motion.div layout className="tb-sources" data-open={open}>
-      <motion.button layout="position" className="tb-sources-head" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
+      <motion.button type="button" layout="position" className="tb-sources-head" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
         <span className="tb-sources-dots">
           {sources.map((s, i) => <motion.i key={s.site} animate={{ marginLeft: i === 0 ? 0 : open ? 4 : -overlap }} style={{ background: `oklch(0.7 0.15 ${s.hue})`, zIndex: sources.length - i }}>{s.site[0].toUpperCase()}</motion.i>)}
         </span>

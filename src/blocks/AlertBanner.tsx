@@ -26,14 +26,14 @@ export default function AlertBanner({ rise = 12 }: Props) {
               <motion.div key={tone} className="tb-alert" data-tone={tone} role={tone === 'bad' ? 'alert' : 'status'} initial={{ opacity: 0, y: -rise, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise, scale: 0.97 }} transition={spring}>
                 <Icon size={17} />
                 <div><strong>{title}</strong><p>{text}</p></div>
-                <button className="tb-icon-btn" aria-label="Dismiss notification" onClick={() => { setTone(null); play('off') }}><X size={14} /></button>
+                <button type="button" className="tb-icon-btn" aria-label="Dismiss notification" onClick={() => { setTone(null); play('off') }}><X size={14} /></button>
               </motion.div>
             )
           })()}
         </AnimatePresence>
       </div>
       <div className="tb-alert-pick">
-        {(Object.keys(tones) as Tone[]).map((t) => <button key={t} className="tb-btn" data-tone={t} onClick={() => show(t)}><i />{t === 'info' ? 'Info' : t === 'ok' ? 'Success' : 'Error'}</button>)}
+        {(Object.keys(tones) as Tone[]).map((t) => <button type="button" key={t} className="tb-btn" data-tone={t} onClick={() => show(t)}><i />{t === 'info' ? 'Info' : t === 'ok' ? 'Success' : 'Error'}</button>)}
       </div>
     </div>
   )

@@ -53,7 +53,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
   }
   return (
     <div ref={root} className="tb-model" onKeyDown={key}>
-      <button ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
+      <button type="button" ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
         <Icon size={15} /><span>{name}</span><ChevronsUpDown size={13} />
       </button>
       <AnimatePresence>

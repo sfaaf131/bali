@@ -21,7 +21,7 @@ export default function TagsInput({ max = 6 }: Props) {
       <AnimatePresence mode="popLayout" initial={false}>
         {tags.map((t) => (
           <motion.span key={t} layout className="tb-tag" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }}>
-            {t}<button aria-label={`Remove ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
+            {t}<button type="button" aria-label={`Remove ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
           </motion.span>
         ))}
       </AnimatePresence>

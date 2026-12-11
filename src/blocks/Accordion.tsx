@@ -25,7 +25,7 @@ export default function Accordion({ rise = 8 }: Props) {
     <div className="tb-acc" ref={root}>
       {items.map(([q, a], i) => (
         <div key={q} data-open={open === i}>
-          <button id={`${id}-button-${i}`} aria-expanded={open === i} aria-controls={`${id}-panel-${i}`} onKeyDown={(e) => keyMove(e, i)} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
+          <button type="button" id={`${id}-button-${i}`} aria-expanded={open === i} aria-controls={`${id}-panel-${i}`} onKeyDown={(e) => keyMove(e, i)} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
             {q}<motion.span animate={{ rotate: open === i ? 45 : 0 }}><Plus size={15} /></motion.span>
           </button>
           <AnimatePresence initial={false}>

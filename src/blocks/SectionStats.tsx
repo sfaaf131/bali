@@ -30,7 +30,7 @@ export default function SectionStats({ seconds = 1.6 }: Props) {
   return (
     <section className="tb-sec tb-stats">
       <ul>{stats.map((s, i) => <Stat key={s.label} {...s} seconds={seconds} delay={i * 0.12} run={run} />)}</ul>
-      <button className="tb-icon-btn" aria-label="Replay count" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay count" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </section>
   )
 }

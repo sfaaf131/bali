@@ -14,9 +14,9 @@ export default function Sidebar({ wide = 190, narrow = 52 }: Props) {
   return (
     <div className="tb-side">
       <motion.nav aria-label="Sections" animate={{ width: open ? wide : narrow }} transition={spring}>
-        <button className="tb-side-toggle" aria-expanded={open} aria-label={open ? 'Collapse menu' : 'Expand menu'} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}><PanelLeft size={16} /></button>
+        <button type="button" className="tb-side-toggle" aria-expanded={open} aria-label={open ? 'Collapse menu' : 'Expand menu'} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}><PanelLeft size={16} /></button>
         {links.map(({ Icon, text, n }, i) => (
-          <button key={text} aria-current={active === i ? 'page' : undefined} title={open ? undefined : text} onClick={() => { setActive(i); play('tick') }}>
+          <button type="button" key={text} aria-current={active === i ? 'page' : undefined} title={open ? undefined : text} onClick={() => { setActive(i); play('tick') }}>
             {active === i && <motion.i layoutId="tb-side-on" transition={spring} />}
             <Icon size={16} />
             <AnimatePresence initial={false}>

@@ -20,7 +20,7 @@ export default function MagneticButton({ strength = 40, reach = 110 }: Props) {
   const reset = () => { x.set(0); y.set(0); ix.set(0); iy.set(0) }
   return (
     <div className="tb-magnet" onPointerMove={move} onPointerLeave={reset}>
-      <motion.button ref={ref} style={{ x, y }} whileTap={{ scale: 0.95 }} onClick={() => play('pop')}>
+      <motion.button type="button" ref={ref} style={{ x, y }} whileTap={{ scale: 0.95 }} onClick={() => play('pop')}>
         <motion.span style={{ x: ix, y: iy }}>Get started <ArrowUpRight size={16} /></motion.span>
       </motion.button>
     </div>

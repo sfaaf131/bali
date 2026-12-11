@@ -29,7 +29,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
       <header>
         <strong>{at >= steps.length ? 'Task complete' : 'Agent working'}</strong>
         <span>{Math.min(at, steps.length)}/{steps.length}</span>
-        <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
       </header>
       <div className="tb-steps-bar"><motion.span animate={{ width: `${(Math.min(at, steps.length) / steps.length) * 100}%` }} /></div>
       <ol>

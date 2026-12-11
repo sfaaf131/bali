@@ -27,7 +27,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   }
   return (
     <div className="tb-dialog-host">
-      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Delete branch</button>
+      <button type="button" ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Delete branch</button>
       <small aria-live="polite">{result || 'Open the dialog'}</small>
       <AnimatePresence>
         {open && (
@@ -38,8 +38,8 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
               <strong id={`${id}-title`}>Delete this branch?</strong>
               <p id={`${id}-desc`}>This will delete <code>fix/session</code> with its 4 commits. It cannot be undone.</p>
               <footer>
-                <button className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
-                <button className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
+                <button type="button" className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
+                <button type="button" className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
               </footer>
             </motion.div>
           </motion.div>

@@ -24,9 +24,9 @@ export default function ResponsePager({ travel = 24 }: Props) {
         </AnimatePresence>
       </motion.div>
       <div className="tb-pager-nav" role="group" aria-label="Response versions">
-        <button aria-label="Previous version" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
+        <button type="button" aria-label="Previous version" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
         <span aria-live="polite">{i + 1} / {versions.length}</span>
-        <button aria-label="Next version" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
+        <button type="button" aria-label="Next version" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
         <span className="tb-pager-dots" aria-hidden>{versions.map((_, n) => <i key={n} data-on={n === i} />)}</span>
       </div>
     </div>

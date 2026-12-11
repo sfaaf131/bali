@@ -34,11 +34,11 @@ export default function ToolApproval({ runMs = 1800, command = 'npm run migrate 
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'ask' ? (
           <motion.div key="actions" className="tb-approval-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
-            <motion.button className="tb-btn" whileTap={{ scale: 0.96 }} onClick={deny}>Deny</motion.button>
-            <motion.button className="tb-btn tb-btn-solid" whileTap={{ scale: 0.96 }} onClick={allow}>Allow once</motion.button>
+            <motion.button type="button" className="tb-btn" whileTap={{ scale: 0.96 }} onClick={deny}>Deny</motion.button>
+            <motion.button type="button" className="tb-btn tb-btn-solid" whileTap={{ scale: 0.96 }} onClick={allow}>Allow once</motion.button>
           </motion.div>
         ) : state !== 'running' ? (
-          <motion.button key="reset" className="tb-link" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setState('ask')}>
+          <motion.button type="button" key="reset" className="tb-link" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setState('ask')}>
             Ask again
           </motion.button>
         ) : null}

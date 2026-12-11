@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { posix } from 'node:path'
 import { test } from 'node:test'
+import { parseSync, Visitor } from 'vite'
+import { ownDefs } from '../src/blocks/own-data.ts'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const registry = (name) => JSON.parse(read(`public/r/${name}.json`))
@@ -219,6 +221,46 @@ test('MIT and font licenses ship with the site', () => {
   }
 })
 
+
+
+test('own block button types match form ownership', () => {
+  const issues = []
+  let auxiliary = 0, submit = 0
+  const prop = (node, key) => node.attributes.find((a) => a.type === 'JSXAttribute' && a.name.name === key)?.value?.value
+  for (const { file, slug } of ownDefs) {
+    const filename = `src/blocks/${file}.tsx`
+    const code = read(filename).replaceAll('\r\n', '\n')
+    const installed = registry(slug).files.find((f) => f.target === `components/tacto/${file}.tsx`)
+    assert.equal(installed?.content, code.replaceAll("'../lib/", "'./lib/"), slug)
+    const { program, errors } = parseSync(filename, code, { lang: 'tsx' })
+    assert.deepEqual(errors, [], filename)
+    const forms = []
+    new Visitor({
+      JSXElement({ openingElement: node }) {
+        if (node.name.name === 'form') forms.push(prop(node, 'className'))
+      },
+      'JSXElement:exit'({ openingElement: node }) {
+        if (node.name.name === 'form') forms.pop()
+      },
+      JSXOpeningElement(node) {
+        const { name, attributes } = node
+        const tag = name.type === 'JSXMemberExpression' ? `${name.object.name}.${name.property.name}` : name.name
+        if (tag !== 'button' && tag !== 'motion.button') return
+        const send = slug === 'chat-thread' && forms.at(-1) === 'tb-chat-form' && tag === 'motion.button' && prop(node, 'aria-label') === 'Send'
+        const expected = send ? 'submit' : 'button'
+        const types = attributes.filter((a) => a.type === 'JSXAttribute' && a.name.name === 'type')
+        if (types.length !== 1 || types[0].value?.type !== 'Literal' || types[0].value.value !== expected || attributes.some((a) => a.type === 'JSXSpreadAttribute' && a.start > types[0].start)) {
+          issues.push(`${slug} ${filename}:${node.start} expected type="${expected}"`)
+        }
+        if (send) submit++
+        else auxiliary++
+      },
+    }).visit(program)
+  }
+  assert.equal(issues.length, 0, `${issues.length} invalid buttons in ${new Set(issues.map((s) => s.split(' ')[0])).size} files:\n${issues.join('\n')}`)
+  assert.equal(submit, 1)
+  assert.equal(auxiliary, 74)
+})
 
 test('catalog import metadata matches installed targets', () => {
   const { items } = registry('catalog')

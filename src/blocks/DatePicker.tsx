@@ -67,9 +67,9 @@ export default function DatePicker({ travel = 22 }: Props) {
   return (
     <div className="tb-date">
       <header>
-        <button className="tb-icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
         <strong aria-live="polite">{months[view.getMonth()]} {view.getFullYear()}</strong>
-        <button className="tb-icon-btn" aria-label="Next month" onClick={() => move(1)}><ChevronRight size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Next month" onClick={() => move(1)}><ChevronRight size={15} /></button>
       </header>
       <div className="tb-date-week" aria-hidden>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
       <div className="tb-date-clip">
@@ -82,7 +82,7 @@ export default function DatePicker({ travel = 22 }: Props) {
                   const d = new Date(view.getFullYear(), view.getMonth(), day), k = key(d), on = key(d) === key(picked), isToday = key(d) === key(today)
                   return (
                     <span key={k} role="gridcell" className="tb-date-cell" aria-selected={on}>
-                      <button ref={(el) => { if (el) refs.current.set(k, el); else refs.current.delete(k) }} tabIndex={key(focused) === k ? 0 : -1} aria-pressed={on} aria-current={isToday ? 'date' : undefined} data-today={isToday} aria-label={`${months[view.getMonth()]} ${day}, ${view.getFullYear()}`} onFocus={() => { if (key(focused) !== k) setFocused(d) }} onKeyDown={keyMove} onClick={() => { setPicked(d); setFocused(d); play('pop') }}>
+                      <button type="button" ref={(el) => { if (el) refs.current.set(k, el); else refs.current.delete(k) }} tabIndex={key(focused) === k ? 0 : -1} aria-pressed={on} aria-current={isToday ? 'date' : undefined} data-today={isToday} aria-label={`${months[view.getMonth()]} ${day}, ${view.getFullYear()}`} onFocus={() => { if (key(focused) !== k) setFocused(d) }} onKeyDown={keyMove} onClick={() => { setPicked(d); setFocused(d); play('pop') }}>
                         {on && <motion.i layoutId="tb-date-on" transition={spring} />}<span>{day}</span>
                       </button>
                     </span>

@@ -57,7 +57,7 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Ask the agent
         {file && (
           <motion.span className="tb-chip" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
             sales-report.csv
-            <button aria-label="Remove file" onClick={() => setFile(false)}><X size={12} /></button>
+            <button type="button" aria-label="Remove file" onClick={() => setFile(false)}><X size={12} /></button>
           </motion.span>
         )}
       </AnimatePresence>
@@ -72,20 +72,21 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Ask the agent
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
       />
       <div className="tb-prompt-bar">
-        <button className="tb-icon-btn" aria-label="Attach file" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Attach file" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
         <div className="tb-prompt-model" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenu() }}>
-          <button ref={menuButton} className="tb-ghost" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} onKeyDown={(e) => { if (e.key === 'Escape' && menu) { e.stopPropagation(); closeMenu(true) } }}>{model} <ChevronDown size={14} /></button>
+          <button type="button" ref={menuButton} className="tb-ghost" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} onKeyDown={(e) => { if (e.key === 'Escape' && menu) { e.stopPropagation(); closeMenu(true) } }}>{model} <ChevronDown size={14} /></button>
           <AnimatePresence>
             {menu && (
               <motion.ul ref={menuList} role="menu" aria-label="Model" className="tb-menu" onKeyDown={menuKeys} initial={{ opacity: 0, y: 6, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.94 }}>
                 {models.map((m) => (
-                  <li key={m} role="none"><button role="menuitemradio" aria-checked={m === model} data-on={m === model} onClick={() => { setModel(m); closeMenu(true); play('tick') }}>{m}</button></li>
+                  <li key={m} role="none"><button type="button" role="menuitemradio" aria-checked={m === model} data-on={m === model} onClick={() => { setModel(m); closeMenu(true); play('tick') }}>{m}</button></li>
                 ))}
               </motion.ul>
             )}
           </AnimatePresence>
         </div>
         <motion.button
+          type="button"
           className="tb-send"
           aria-label={busy ? 'Stop' : 'Send'}
           disabled={!ready}

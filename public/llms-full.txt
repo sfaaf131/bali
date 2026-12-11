@@ -82,7 +82,7 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Ask the agent
         {file && (
           <motion.span className="tb-chip" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
             sales-report.csv
-            <button aria-label="Remove file" onClick={() => setFile(false)}><X size={12} /></button>
+            <button type="button" aria-label="Remove file" onClick={() => setFile(false)}><X size={12} /></button>
           </motion.span>
         )}
       </AnimatePresence>
@@ -97,20 +97,21 @@ export default function PromptBox({ replyMs = 2200, placeholder = 'Ask the agent
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() } }}
       />
       <div className="tb-prompt-bar">
-        <button className="tb-icon-btn" aria-label="Attach file" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Attach file" onClick={() => { setFile(true); play('pop') }}><Paperclip size={16} /></button>
         <div className="tb-prompt-model" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenu() }}>
-          <button ref={menuButton} className="tb-ghost" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} onKeyDown={(e) => { if (e.key === 'Escape' && menu) { e.stopPropagation(); closeMenu(true) } }}>{model} <ChevronDown size={14} /></button>
+          <button type="button" ref={menuButton} className="tb-ghost" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)} onKeyDown={(e) => { if (e.key === 'Escape' && menu) { e.stopPropagation(); closeMenu(true) } }}>{model} <ChevronDown size={14} /></button>
           <AnimatePresence>
             {menu && (
               <motion.ul ref={menuList} role="menu" aria-label="Model" className="tb-menu" onKeyDown={menuKeys} initial={{ opacity: 0, y: 6, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: 0.94 }}>
                 {models.map((m) => (
-                  <li key={m} role="none"><button role="menuitemradio" aria-checked={m === model} data-on={m === model} onClick={() => { setModel(m); closeMenu(true); play('tick') }}>{m}</button></li>
+                  <li key={m} role="none"><button type="button" role="menuitemradio" aria-checked={m === model} data-on={m === model} onClick={() => { setModel(m); closeMenu(true); play('tick') }}>{m}</button></li>
                 ))}
               </motion.ul>
             )}
           </AnimatePresence>
         </div>
         <motion.button
+          type="button"
           className="tb-send"
           aria-label={busy ? 'Stop' : 'Send'}
           disabled={!ready}
@@ -177,11 +178,11 @@ export default function ToolApproval({ runMs = 1800, command = 'npm run migrate 
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'ask' ? (
           <motion.div key="actions" className="tb-approval-actions" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
-            <motion.button className="tb-btn" whileTap={{ scale: 0.96 }} onClick={deny}>Deny</motion.button>
-            <motion.button className="tb-btn tb-btn-solid" whileTap={{ scale: 0.96 }} onClick={allow}>Allow once</motion.button>
+            <motion.button type="button" className="tb-btn" whileTap={{ scale: 0.96 }} onClick={deny}>Deny</motion.button>
+            <motion.button type="button" className="tb-btn tb-btn-solid" whileTap={{ scale: 0.96 }} onClick={allow}>Allow once</motion.button>
           </motion.div>
         ) : state !== 'running' ? (
-          <motion.button key="reset" className="tb-link" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setState('ask')}>
+          <motion.button type="button" key="reset" className="tb-link" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setState('ask')}>
             Ask again
           </motion.button>
         ) : null}
@@ -238,7 +239,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
 
   return (
     <div className="tb-stream">
-      <button className="tb-stream-think" aria-expanded={open} onClick={() => { setOpen(!open); play('tick') }}>
+      <button type="button" className="tb-stream-think" aria-expanded={open} onClick={() => { setOpen(!open); play('tick') }}>
         <motion.span animate={{ rotate: open ? 90 : 0 }} style={{ display: 'inline-flex' }}><ChevronRight size={14} /></motion.span>
         <span className={phase === 'thinking' ? 'tb-shimmer' : ''}>
           {phase === 'thinking' ? 'Thinking…' : `Thought for ${(thinkMs / 1000).toFixed(1)} s`}
@@ -259,7 +260,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
         ))}
         {phase === 'writing' && <span className="tb-caret" />}
       </p>
-      <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
     </div>
   )
 }
@@ -306,7 +307,7 @@ function AgentStepsRun({ stepMs, onReplay }: { stepMs: number; onReplay: () => v
       <header>
         <strong>{at >= steps.length ? 'Task complete' : 'Agent working'}</strong>
         <span>{Math.min(at, steps.length)}/{steps.length}</span>
-        <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
       </header>
       <div className="tb-steps-bar"><motion.span animate={{ width: `${(Math.min(at, steps.length) / steps.length) * 100}%` }} /></div>
       <ol>
@@ -362,6 +363,7 @@ export default function VoiceOrb({ hue = 18, size = 132 }: Props) {
   return (
     <div className="tb-orb-wrap">
       <motion.button
+        type="button"
         className="tb-orb"
         style={{ width: size, height: size }}
         aria-label={`Voice agent: ${states[i]}. Press to change state`}
@@ -438,6 +440,7 @@ export default function HoldButton({ duration = 1200, label = 'Hold to delete', 
 
   return (
     <motion.button
+      type="button"
       className="tb-hold"
       data-done={done}
       whileTap={{ scale: 0.97 }}
@@ -559,6 +562,7 @@ function Switch({ squash, label, initial }: { squash: number; label: string; ini
     <label className="tb-switch-row">
       <span>{label}</span>
       <button
+        type="button"
         role="switch"
         aria-checked={on}
         className="tb-switch"
@@ -617,7 +621,7 @@ export default function SlideTabs({ travel = 18 }: Props) {
     <div className="tb-tabs">
       <div className="tb-tabs-list" role="tablist">
         {tabs.map((t, i) => (
-          <button key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
+          <button type="button" key={t.id} id={`${id}-tab-${t.id}`} role="tab" aria-selected={i === index} aria-controls={`${id}-panel`} tabIndex={i === index ? 0 : -1} className="tb-tab" onClick={() => go(i)} onKeyDown={(e) => onRovingKey(e, tabs.map((x) => x.id), tab.id, (next) => go(tabs.findIndex((x) => x.id === next)))}>
             {i === index && <motion.span layoutId={`${id}-pill`} className="tb-tab-pill" />}
             <span>{t.label}</span>
           </button>
@@ -682,7 +686,7 @@ function Row({ item, index, count, lift, onMove }: { item: string; index: number
     >
       <span className="tb-sort-num">{index + 1}</span>
       <span>{item}</span>
-      <button className="tb-sort-grip" aria-label={`Move ${item}`} aria-keyshortcuts="ArrowUp ArrowDown Home End" onKeyDown={keyMove} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
+      <button type="button" className="tb-sort-grip" aria-label={`Move ${item}`} aria-keyshortcuts="ArrowUp ArrowDown Home End" onKeyDown={keyMove} onPointerDown={(e) => controls.start(e)}><GripVertical size={15} /></button>
     </Reorder.Item>
   )
 }
@@ -820,7 +824,7 @@ export default function MagneticButton({ strength = 40, reach = 110 }: Props) {
   const reset = () => { x.set(0); y.set(0); ix.set(0); iy.set(0) }
   return (
     <div className="tb-magnet" onPointerMove={move} onPointerLeave={reset}>
-      <motion.button ref={ref} style={{ x, y }} whileTap={{ scale: 0.95 }} onClick={() => play('pop')}>
+      <motion.button type="button" ref={ref} style={{ x, y }} whileTap={{ scale: 0.95 }} onClick={() => play('pop')}>
         <motion.span style={{ x: ix, y: iy }}>Get started <ArrowUpRight size={16} /></motion.span>
       </motion.button>
     </div>
@@ -893,7 +897,7 @@ export default function BarChart({ bars = 7, round = 8 }: Props) {
     <div className="tb-chart">
       <header>
         <div><small>Requests per day</small><strong>{Math.round(data[active] * 124).toLocaleString('en-US')}</strong></div>
-        <button className="tb-icon-btn" aria-label="Shuffle data" onClick={() => { play('whoosh'); setSeed((s) => s + 1) }}><Shuffle size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Shuffle data" onClick={() => { play('whoosh'); setSeed((s) => s + 1) }}><Shuffle size={15} /></button>
       </header>
       <div className="tb-bars" role="img" aria-label="Bar chart of requests per day" onPointerLeave={() => setHover(null)}>
         {data.map((v, i) => (
@@ -1001,7 +1005,7 @@ export default function KpiCard({ value = 12840, delta = 12 }: Props) {
         <small>Revenue</small>
         <div className="tb-kpi-seg" role="radiogroup" aria-label="Period">
           {ranges.map((r, i) => (
-            <button key={r} role="radio" aria-checked={range === i} tabIndex={range === i ? 0 : -1} onClick={() => { setRange(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, ranges, r, (next) => { setRange(ranges.indexOf(next)); play('tick') })}>
+            <button type="button" key={r} role="radio" aria-checked={range === i} tabIndex={range === i ? 0 : -1} onClick={() => { setRange(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, ranges, r, (next) => { setRange(ranges.indexOf(next)); play('tick') })}>
               {range === i && <motion.i layoutId="tb-kpi-on" />}<span>{r}</span>
             </button>
           ))}
@@ -1054,7 +1058,7 @@ export default function DataTable({ rows = 5 }: Props) {
       <thead>
         <tr>{cols.map((c) => (
           <th key={c.key} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}>
-            <button onClick={() => { play('tick'); setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 })) }}>
+            <button type="button" onClick={() => { play('tick'); setSort((s) => ({ key: c.key, dir: s.key === c.key ? (-s.dir as 1 | -1) : -1 })) }}>
               {c.label}
               <motion.span animate={{ rotate: sort.dir === 1 ? 0 : 180, opacity: sort.key === c.key ? 1 : 0 }}><ArrowUp size={12} /></motion.span>
             </button>
@@ -1101,15 +1105,15 @@ export default function DiffView({ collapseMs = 260 }: Props) {
     <div className="tb-diff">
       <header>
         <strong>{left.length ? `${left.length} changes to review` : 'Review complete'}</strong>
-        {!left.length && <button className="tb-icon-btn" aria-label="Restart" onClick={() => { setDone({}); play('tick') }}><RotateCcw size={14} /></button>}
+        {!left.length && <button type="button" className="tb-icon-btn" aria-label="Restart" onClick={() => { setDone({}); play('tick') }}><RotateCcw size={14} /></button>}
       </header>
       <AnimatePresence initial={false}>
         {left.map((h) => (
           <motion.section key={h.id} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0, x: done[h.id] === 'ok' ? 40 : -40 }} transition={{ duration: collapseMs / 1000 }}>
             <div className="tb-diff-file">
               <code>{h.file}</code>
-              <button aria-label={`Reject change in ${h.file}`} onClick={() => { play('off'); setDone((d) => ({ ...d, [h.id]: 'no' })) }}><X size={13} /></button>
-              <button data-ok aria-label={`Accept change in ${h.file}`} onClick={() => { play('success'); setDone((d) => ({ ...d, [h.id]: 'ok' })) }}><Check size={13} /></button>
+              <button type="button" aria-label={`Reject change in ${h.file}`} onClick={() => { play('off'); setDone((d) => ({ ...d, [h.id]: 'no' })) }}><X size={13} /></button>
+              <button type="button" data-ok aria-label={`Accept change in ${h.file}`} onClick={() => { play('success'); setDone((d) => ({ ...d, [h.id]: 'ok' })) }}><Check size={13} /></button>
             </div>
             <pre>{h.lines.map(([sign, text], i) => <span key={i} data-sign={sign}><b>{sign}</b>{text}{'\n'}</span>)}</pre>
           </motion.section>
@@ -1290,7 +1294,7 @@ function TerminalRun({ typeMs, lineMs, onReplay }: Required<Props> & { onReplay:
   }, [typeMs, lineMs])
   return (
     <div className="tb-term">
-      <header><i /><i /><i /><span>zsh — project</span><button aria-label="Replay" onClick={onReplay}><RotateCcw size={12} /></button></header>
+      <header><i /><i /><i /><span>zsh — project</span><button type="button" aria-label="Replay" onClick={onReplay}><RotateCcw size={12} /></button></header>
       <pre aria-live="polite">
         <span><b>›</b> {command.slice(0, typed)}{typed < command.length && <span className="tb-caret" />}</span>{'\n'}
         {output.slice(0, lines).map(([tone, text], i) => (
@@ -1329,7 +1333,7 @@ export default function Sources({ overlap = 9 }: Props) {
   const [open, setOpen] = useState(false)
   return (
     <motion.div layout className="tb-sources" data-open={open}>
-      <motion.button layout="position" className="tb-sources-head" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
+      <motion.button type="button" layout="position" className="tb-sources-head" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
         <span className="tb-sources-dots">
           {sources.map((s, i) => <motion.i key={s.site} animate={{ marginLeft: i === 0 ? 0 : open ? 4 : -overlap }} style={{ background: `oklch(0.7 0.15 ${s.hue})`, zIndex: sources.length - i }}>{s.site[0].toUpperCase()}</motion.i>)}
         </span>
@@ -1377,14 +1381,14 @@ export default function Suggestions({ stagger = 60 }: Props) {
         {picked ? (
           <motion.div key="picked" layoutId={picked} className="tb-suggest-picked">
             <span>{picked}</span>
-            <button aria-label="Quitar" onClick={() => { setPicked(null); play('off') }}><X size={13} /></button>
+            <button type="button" aria-label="Quitar" onClick={() => { setPicked(null); play('off') }}><X size={13} /></button>
             <CornerDownLeft size={14} />
           </motion.div>
         ) : (
           <motion.ul key="list">
             {ideas.map((t, i) => (
               <motion.li key={t} layoutId={t} initial={{ opacity: 0, y: 10, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: (i * stagger) / 1000 }}>
-                <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} onClick={() => { setPicked(t); play('pop') }}>{t}</motion.button>
+                <motion.button type="button" whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} onClick={() => { setPicked(t); play('pop') }}>{t}</motion.button>
               </motion.li>
             ))}
           </motion.ul>
@@ -1428,7 +1432,7 @@ export default function TagsInput({ max = 6 }: Props) {
       <AnimatePresence mode="popLayout" initial={false}>
         {tags.map((t) => (
           <motion.span key={t} layout className="tb-tag" initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }}>
-            {t}<button aria-label={`Remove ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
+            {t}<button type="button" aria-label={`Remove ${t}`} onClick={() => { play('off'); setTags(tags.filter((x) => x !== t)) }}><X size={11} /></button>
           </motion.span>
         ))}
       </AnimatePresence>
@@ -1476,7 +1480,7 @@ export default function Dropzone({ uploadMs = 1400 }: Props) {
   }, [files, uploadMs])
   return (
     <div className="tb-drop">
-      <motion.button className="tb-drop-zone" data-over={over} animate={{ scale: over ? 1.03 : 1 }} onClick={() => add()}
+      <motion.button type="button" className="tb-drop-zone" data-over={over} animate={{ scale: over ? 1.03 : 1 }} onClick={() => add()}
         onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); add(e.dataTransfer.files[0]?.name) }}>
         <motion.span animate={{ y: over ? -5 : 0 }}><UploadCloud size={22} /></motion.span>
@@ -1584,7 +1588,7 @@ export default function Accordion({ rise = 8 }: Props) {
     <div className="tb-acc" ref={root}>
       {items.map(([q, a], i) => (
         <div key={q} data-open={open === i}>
-          <button id={`${id}-button-${i}`} aria-expanded={open === i} aria-controls={`${id}-panel-${i}`} onKeyDown={(e) => keyMove(e, i)} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
+          <button type="button" id={`${id}-button-${i}`} aria-expanded={open === i} aria-controls={`${id}-panel-${i}`} onKeyDown={(e) => keyMove(e, i)} onClick={() => { setOpen(open === i ? null : i); play(open === i ? 'off' : 'on') }}>
             {q}<motion.span animate={{ rotate: open === i ? 45 : 0 }}><Plus size={15} /></motion.span>
           </button>
           <AnimatePresence initial={false}>
@@ -1626,7 +1630,7 @@ export default function ActivityPill({ workMs = 2600 }: Props) {
     if (state === 'done') { const t = setTimeout(() => setState('idle'), 2400); return () => clearTimeout(t) }
   }, [state, workMs])
   return (
-    <motion.button layout className="tb-pill" data-state={state} style={{ borderRadius: 26 }} aria-live="polite"
+    <motion.button type="button" layout className="tb-pill" data-state={state} style={{ borderRadius: 26 }} aria-live="polite"
       onClick={() => { if (state === 'idle') { setState('working'); play('send') } else { setState('idle'); play('off') } }}>
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'idle' && (
@@ -1686,7 +1690,7 @@ export default function ProgressButton({ workMs = 1800, restMs = 1600 }: Props) 
     ]
   }
   return (
-    <motion.button layout className="tb-pbtn" data-state={state} onClick={run} aria-disabled={state !== 'idle'} aria-live="polite" whileTap={state === 'idle' ? { scale: 0.96 } : undefined} transition={spring}>
+    <motion.button type="button" layout className="tb-pbtn" data-state={state} onClick={run} aria-disabled={state !== 'idle'} aria-live="polite" whileTap={state === 'idle' ? { scale: 0.96 } : undefined} transition={spring}>
       {state === 'busy' && <motion.i className="tb-pbtn-fill" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: workMs / 1000, ease: 'linear' }} />}
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={state} layout="position" initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={spring}>
@@ -1729,7 +1733,7 @@ export default function CopyField({ holdMs = 1600 }: Props) {
     clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), holdMs)
   }
   return (
-    <button className="tb-copy" data-copied={copied} onClick={copy} aria-label={copied ? 'Copied' : `Copy: ${command}`}>
+    <button type="button" className="tb-copy" data-copied={copied} onClick={copy} aria-label={copied ? 'Copied' : `Copy: ${command}`}>
       <b>$</b><code>{command}</code>
       <span className="tb-copy-ico">
         <AnimatePresence mode="wait" initial={false}>
@@ -1808,7 +1812,7 @@ export default function Confetti({ pieces = 70, power = 9 }: Props) {
   return (
     <div className="tb-confetti">
       <canvas ref={canvas} aria-hidden />
-      <motion.button data-demo className="tb-btn tb-btn-solid" onClick={fire} whileTap={{ scale: 0.92 }}><PartyPopper size={15} /> Celebrate</motion.button>
+      <motion.button type="button" data-demo className="tb-btn tb-btn-solid" onClick={fire} whileTap={{ scale: 0.92 }}><PartyPopper size={15} /> Celebrate</motion.button>
     </div>
   )
 }
@@ -1852,14 +1856,14 @@ export default function AlertBanner({ rise = 12 }: Props) {
               <motion.div key={tone} className="tb-alert" data-tone={tone} role={tone === 'bad' ? 'alert' : 'status'} initial={{ opacity: 0, y: -rise, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise, scale: 0.97 }} transition={spring}>
                 <Icon size={17} />
                 <div><strong>{title}</strong><p>{text}</p></div>
-                <button className="tb-icon-btn" aria-label="Dismiss notification" onClick={() => { setTone(null); play('off') }}><X size={14} /></button>
+                <button type="button" className="tb-icon-btn" aria-label="Dismiss notification" onClick={() => { setTone(null); play('off') }}><X size={14} /></button>
               </motion.div>
             )
           })()}
         </AnimatePresence>
       </div>
       <div className="tb-alert-pick">
-        {(Object.keys(tones) as Tone[]).map((t) => <button key={t} className="tb-btn" data-tone={t} onClick={() => show(t)}><i />{t === 'info' ? 'Info' : t === 'ok' ? 'Success' : 'Error'}</button>)}
+        {(Object.keys(tones) as Tone[]).map((t) => <button type="button" key={t} className="tb-btn" data-tone={t} onClick={() => show(t)}><i />{t === 'info' ? 'Info' : t === 'ok' ? 'Success' : 'Error'}</button>)}
       </div>
     </div>
   )
@@ -1903,7 +1907,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
     <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">
-          <button tabIndex={focusIndex === i ? 0 : -1} aria-describedby={open === i ? id : undefined} aria-label={tip} onKeyDown={onToolbarKey} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => { setFocusIndex(i); enter(i) }} onBlur={leave}><Icon size={16} /></button>
+          <button type="button" tabIndex={focusIndex === i ? 0 : -1} aria-describedby={open === i ? id : undefined} aria-label={tip} onKeyDown={onToolbarKey} onPointerEnter={() => enter(i)} onPointerLeave={leave} onFocus={() => { setFocusIndex(i); enter(i) }} onBlur={leave}><Icon size={16} /></button>
           <AnimatePresence>
             {open === i && (
               <motion.span id={id} role="tooltip" className="tb-tip" style={{ bottom: `calc(100% + ${offset}px)`, x: '-50%' }} initial={{ opacity: 0, y: 6, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.1 } }} transition={spring}>
@@ -1953,7 +1957,7 @@ export default function EmptyState({ float = 6, seconds = 3.2 }: Props) {
             </div>
             <strong>No tasks yet</strong>
             <p>Create the first one and the agent will pick it up.</p>
-            <button className="tb-btn tb-btn-solid" onClick={() => { setItems([1]); play('pop') }}><Plus size={14} /> New task</button>
+            <button type="button" className="tb-btn tb-btn-solid" onClick={() => { setItems([1]); play('pop') }}><Plus size={14} /> New task</button>
           </motion.div>
         ) : (
           <motion.ul key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}>
@@ -1961,11 +1965,11 @@ export default function EmptyState({ float = 6, seconds = 3.2 }: Props) {
               {items.map((n) => (
                 <motion.li key={n} layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={spring}>
                   <span><FileText size={14} /> Task {n}</span>
-                  <button className="tb-icon-btn" aria-label={`Delete task ${n}`} onClick={() => { setItems(items.filter((x) => x !== n)); play('off') }}><Trash2 size={14} /></button>
+                  <button type="button" className="tb-icon-btn" aria-label={`Delete task ${n}`} onClick={() => { setItems(items.filter((x) => x !== n)); play('off') }}><Trash2 size={14} /></button>
                 </motion.li>
               ))}
             </AnimatePresence>
-            {items.length < 3 && <li><button className="tb-link" onClick={() => { setItems([...items, Math.max(...items) + 1]); play('pop') }}>Add another</button></li>}
+            {items.length < 3 && <li><button type="button" className="tb-link" onClick={() => { setItems([...items, Math.max(...items) + 1]); play('pop') }}>Add another</button></li>}
           </motion.ul>
         )}
       </AnimatePresence>
@@ -2119,7 +2123,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
   }, [n, done, stepMs])
   return (
     <div className="tb-reason">
-      <button aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
+      <button type="button" aria-expanded={open} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}>
         <Brain size={14} />
         <span data-busy={!done}>{done ? `Thought for ${((thoughts.length * stepMs) / 1000).toFixed(1)} s` : 'Thinking…'}</span>
         <motion.i animate={{ rotate: open ? 180 : 0 }} transition={spring}><ChevronDown size={14} /></motion.i>
@@ -2133,7 +2137,7 @@ export default function Reasoning({ stepMs = 900 }: Props) {
       </AnimatePresence>
       {done && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-          The session was expiring because the cache kept the old token. <button className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Replay</button>
+          The session was expiring because the cache kept the old token. <button type="button" className="tb-link" onClick={() => { setN(1); setOpen(true); play('tick') }}>Replay</button>
         </motion.p>
       )}
     </div>
@@ -2181,12 +2185,12 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
       <header>
         <div role="tablist" aria-label="Files">
           {files.map((f, i) => (
-            <button key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
+            <button type="button" key={f.name} id={`${id}-tab-${i}`} role="tab" aria-selected={tab === i} aria-controls={`${id}-panel`} tabIndex={tab === i ? 0 : -1} onClick={() => { setTab(i); play('tick') }} onKeyDown={(e) => onRovingKey(e, files.map((x) => x.name), file.name, (next) => { const index = files.findIndex((x) => x.name === next); setTab(index); play('tick') })}>
               {tab === i && <motion.i layoutId="tb-code-tab" />}<span>{f.name}</span>
             </button>
           ))}
         </div>
-        <button className="tb-code-copy" onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
+        <button type="button" className="tb-code-copy" onClick={copy} aria-label={copied ? 'Copied' : 'Copy code'}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(copied)} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.12 }}>{copied ? <Check size={13} /> : <Copy size={13} />}</motion.span>
           </AnimatePresence>
@@ -2267,7 +2271,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
   }
   return (
     <div ref={root} className="tb-model" onKeyDown={key}>
-      <button ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
+      <button type="button" ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
         <Icon size={15} /><span>{name}</span><ChevronsUpDown size={13} />
       </button>
       <AnimatePresence>
@@ -2323,17 +2327,17 @@ export default function FeedbackBar({ lift = 5 }: Props) {
     <div className="tb-feedback">
       <p>The bug was in the cache: it kept the old token after the session was renewed.</p>
       <div className="tb-feedback-bar" role="toolbar" aria-label="Response actions">
-        <motion.button tabIndex={focusIndex === 0 ? 0 : -1} onFocus={() => setFocusIndex(0)} onKeyDown={onToolbarKey} aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
-        <motion.button tabIndex={focusIndex === 1 ? 0 : -1} onFocus={() => setFocusIndex(1)} onKeyDown={onToolbarKey} aria-label="Good response" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>
-        <motion.button tabIndex={focusIndex === 2 ? 0 : -1} onFocus={() => setFocusIndex(2)} onKeyDown={onToolbarKey} aria-label="Bad response" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>
-        <motion.button tabIndex={focusIndex === 3 ? 0 : -1} onFocus={() => setFocusIndex(3)} onKeyDown={onToolbarKey} aria-label="Regenerate" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>
+        <motion.button type="button" tabIndex={focusIndex === 0 ? 0 : -1} onFocus={() => setFocusIndex(0)} onKeyDown={onToolbarKey} aria-label="Copy" whileTap={{ scale: 0.85 }} onClick={() => { setCopied(true); play('pop'); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), 1400) }}>{copied ? <Check size={15} /> : <Copy size={15} />}</motion.button>
+        <motion.button type="button" tabIndex={focusIndex === 1 ? 0 : -1} onFocus={() => setFocusIndex(1)} onKeyDown={onToolbarKey} aria-label="Good response" aria-pressed={vote === 'up'} whileTap={{ scale: 0.85 }} animate={vote === 'up' ? { y: [0, -lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('up')}><ThumbsUp size={15} /></motion.button>
+        <motion.button type="button" tabIndex={focusIndex === 2 ? 0 : -1} onFocus={() => setFocusIndex(2)} onKeyDown={onToolbarKey} aria-label="Bad response" aria-pressed={vote === 'down'} whileTap={{ scale: 0.85 }} animate={vote === 'down' ? { y: [0, lift, 0], rotate: [0, -14, 0] } : { y: 0, rotate: 0 }} onClick={() => choose('down')}><ThumbsDown size={15} /></motion.button>
+        <motion.button type="button" tabIndex={focusIndex === 3 ? 0 : -1} onFocus={() => setFocusIndex(3)} onKeyDown={onToolbarKey} aria-label="Regenerate" whileTap={{ scale: 0.85 }} onClick={() => { setSpin((s) => s + 1); play('whoosh') }}><motion.span animate={{ rotate: spin * 360 }} transition={spring}><RefreshCw size={15} /></motion.span></motion.button>
       </div>
       <AnimatePresence initial={false}>
         {vote === 'down' && (
           <motion.div className="tb-feedback-why" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring}>
             <div>
               {reason ? <span role="status">Thanks, we noted it.</span> : reasons.map((r, i) => (
-                <motion.button key={r} className="tb-btn" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} onClick={() => { setReason(r); play('pop') }}>{r}</motion.button>
+                <motion.button type="button" key={r} className="tb-btn" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} onClick={() => { setReason(r); play('pop') }}>{r}</motion.button>
               ))}
             </div>
           </motion.div>
@@ -2380,9 +2384,9 @@ export default function ResponsePager({ travel = 24 }: Props) {
         </AnimatePresence>
       </motion.div>
       <div className="tb-pager-nav" role="group" aria-label="Response versions">
-        <button aria-label="Previous version" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
+        <button type="button" aria-label="Previous version" disabled={i === 0} onClick={() => go(-1)}><ChevronLeft size={14} /></button>
         <span aria-live="polite">{i + 1} / {versions.length}</span>
-        <button aria-label="Next version" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
+        <button type="button" aria-label="Next version" disabled={i === versions.length - 1} onClick={() => go(1)}><ChevronRight size={14} /></button>
         <span className="tb-pager-dots" aria-hidden>{versions.map((_, n) => <i key={n} data-on={n === i} />)}</span>
       </div>
     </div>
@@ -2429,7 +2433,7 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
   }
   return (
     <div className="tb-dialog-host">
-      <button ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Delete branch</button>
+      <button type="button" ref={trigger} data-demo className="tb-btn" onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Delete branch</button>
       <small aria-live="polite">{result || 'Open the dialog'}</small>
       <AnimatePresence>
         {open && (
@@ -2440,8 +2444,8 @@ export default function Dialog({ scale = 92, blur = 3 }: Props) {
               <strong id={`${id}-title`}>Delete this branch?</strong>
               <p id={`${id}-desc`}>This will delete <code>fix/session</code> with its 4 commits. It cannot be undone.</p>
               <footer>
-                <button className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
-                <button className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
+                <button type="button" className="tb-btn" data-first onClick={() => close('Cancelled', 'off')}>Cancel</button>
+                <button type="button" className="tb-btn tb-btn-danger" onClick={() => close('Branch deleted', 'success')}>Delete</button>
               </footer>
             </motion.div>
           </motion.div>
@@ -2499,7 +2503,7 @@ export default function Drawer({ closeAt = 70 }: Props) {
   }
   return (
     <div className="tb-drawer-host">
-      <button ref={trigger} data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
+      <button type="button" ref={trigger} data-demo className="tb-btn" aria-expanded={open} onClick={(e) => { setAuto(!e.isTrusted); setOpen(true); play('on') }}>Open sheet</button>
       <AnimatePresence>
         {open && (
           <>
@@ -2507,10 +2511,10 @@ export default function Drawer({ closeAt = 70 }: Props) {
             <motion.div ref={panel} className="tb-drawer" role="dialog" aria-modal="true" aria-label="Session actions" onKeyDown={keys} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={spring}
               drag="y" dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0.04, bottom: 0.8 }}
               onDragEnd={(_, info) => (info.offset.y > closeAt || info.velocity.y > 500) && close()}>
-              <button className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={() => close()}><i /></button>
+              <button type="button" className="tb-drawer-grip" aria-label="Close sheet" onPointerDown={(e) => drag.start(e)} onClick={() => close()}><i /></button>
               <ul>{actions.map(({ Icon, text }, i) => (
                 <motion.li key={text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.04 }}>
-                  <button onClick={() => close()}><Icon size={15} />{text}</button>
+                  <button type="button" onClick={() => close()}><Icon size={15} />{text}</button>
                 </motion.li>
               ))}</ul>
             </motion.div>
@@ -2585,7 +2589,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
   return (
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
-      <button ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
+      <button type="button" ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
       <AnimatePresence>
         {open && (
           <motion.ul ref={menu} id={`${id}-menu`} role="menu" aria-label="Session actions" style={{ originX: 1, originY: 0 }} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.1 } }} transition={spring}>
@@ -2647,17 +2651,17 @@ export default function Pagination({ pages = 9 }: Props) {
       e.preventDefault()
       go(next, true)
     }}>
-      <button aria-label="Previous" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>
+      <button type="button" aria-label="Previous" disabled={page === 1} onClick={() => go(page - 1)}><ChevronLeft size={15} /></button>
       {shown.map((p, i) => (
         <span key={i} className="tb-pages-cell">
           {i > 0 && p - shown[i - 1] > 1 && <em aria-hidden>…</em>}
-          <button aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => go(p)}>
+          <button type="button" aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => go(p)}>
             {p === page && <motion.i layoutId="tb-pages-on" transition={spring} />}
             <span>{p}</span>
           </button>
         </span>
       ))}
-      <button aria-label="Next" disabled={page === pages} onClick={() => go(page + 1)}><ChevronRight size={15} /></button>
+      <button type="button" aria-label="Next" disabled={page === pages} onClick={() => go(page + 1)}><ChevronRight size={15} /></button>
     </nav>
   )
 }
@@ -2689,9 +2693,9 @@ export default function Sidebar({ wide = 190, narrow = 52 }: Props) {
   return (
     <div className="tb-side">
       <motion.nav aria-label="Sections" animate={{ width: open ? wide : narrow }} transition={spring}>
-        <button className="tb-side-toggle" aria-expanded={open} aria-label={open ? 'Collapse menu' : 'Expand menu'} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}><PanelLeft size={16} /></button>
+        <button type="button" className="tb-side-toggle" aria-expanded={open} aria-label={open ? 'Collapse menu' : 'Expand menu'} onClick={() => { setOpen(!open); play(open ? 'off' : 'on') }}><PanelLeft size={16} /></button>
         {links.map(({ Icon, text, n }, i) => (
-          <button key={text} aria-current={active === i ? 'page' : undefined} title={open ? undefined : text} onClick={() => { setActive(i); play('tick') }}>
+          <button type="button" key={text} aria-current={active === i ? 'page' : undefined} title={open ? undefined : text} onClick={() => { setActive(i); play('tick') }}>
             {active === i && <motion.i layoutId="tb-side-on" transition={spring} />}
             <Icon size={16} />
             <AnimatePresence initial={false}>
@@ -2846,9 +2850,9 @@ export default function DatePicker({ travel = 22 }: Props) {
   return (
     <div className="tb-date">
       <header>
-        <button className="tb-icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={15} /></button>
         <strong aria-live="polite">{months[view.getMonth()]} {view.getFullYear()}</strong>
-        <button className="tb-icon-btn" aria-label="Next month" onClick={() => move(1)}><ChevronRight size={15} /></button>
+        <button type="button" className="tb-icon-btn" aria-label="Next month" onClick={() => move(1)}><ChevronRight size={15} /></button>
       </header>
       <div className="tb-date-week" aria-hidden>{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <span key={i}>{d}</span>)}</div>
       <div className="tb-date-clip">
@@ -2861,7 +2865,7 @@ export default function DatePicker({ travel = 22 }: Props) {
                   const d = new Date(view.getFullYear(), view.getMonth(), day), k = key(d), on = key(d) === key(picked), isToday = key(d) === key(today)
                   return (
                     <span key={k} role="gridcell" className="tb-date-cell" aria-selected={on}>
-                      <button ref={(el) => { if (el) refs.current.set(k, el); else refs.current.delete(k) }} tabIndex={key(focused) === k ? 0 : -1} aria-pressed={on} aria-current={isToday ? 'date' : undefined} data-today={isToday} aria-label={`${months[view.getMonth()]} ${day}, ${view.getFullYear()}`} onFocus={() => { if (key(focused) !== k) setFocused(d) }} onKeyDown={keyMove} onClick={() => { setPicked(d); setFocused(d); play('pop') }}>
+                      <button type="button" ref={(el) => { if (el) refs.current.set(k, el); else refs.current.delete(k) }} tabIndex={key(focused) === k ? 0 : -1} aria-pressed={on} aria-current={isToday ? 'date' : undefined} data-today={isToday} aria-label={`${months[view.getMonth()]} ${day}, ${view.getFullYear()}`} onFocus={() => { if (key(focused) !== k) setFocused(d) }} onKeyDown={keyMove} onClick={() => { setPicked(d); setFocused(d); play('pop') }}>
                         {on && <motion.i layoutId="tb-date-on" transition={spring} />}<span>{day}</span>
                       </button>
                     </span>
@@ -3028,7 +3032,7 @@ export default function Timeline({ stagger = 220 }: Props) {
           </li>
         ))}
       </ol>
-      <button className="tb-icon-btn" aria-label="Replay" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </div>
   )
 }
@@ -3137,7 +3141,7 @@ export default function SectionStats({ seconds = 1.6 }: Props) {
   return (
     <section className="tb-sec tb-stats">
       <ul>{stats.map((s, i) => <Stat key={s.label} {...s} seconds={seconds} delay={i * 0.12} run={run} />)}</ul>
-      <button className="tb-icon-btn" aria-label="Replay count" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay count" onClick={() => { setRun((r) => r + 1); play('tick') }}><RotateCcw size={14} /></button>
     </section>
   )
 }

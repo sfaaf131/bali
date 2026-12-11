@@ -35,7 +35,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
 
   return (
     <div className="tb-stream">
-      <button className="tb-stream-think" aria-expanded={open} onClick={() => { setOpen(!open); play('tick') }}>
+      <button type="button" className="tb-stream-think" aria-expanded={open} onClick={() => { setOpen(!open); play('tick') }}>
         <motion.span animate={{ rotate: open ? 90 : 0 }} style={{ display: 'inline-flex' }}><ChevronRight size={14} /></motion.span>
         <span className={phase === 'thinking' ? 'tb-shimmer' : ''}>
           {phase === 'thinking' ? 'Thinking…' : `Thought for ${(thinkMs / 1000).toFixed(1)} s`}
@@ -56,7 +56,7 @@ function StreamRun({ wordsPerSecond, thinkMs, onReplay }: Required<Props> & { on
         ))}
         {phase === 'writing' && <span className="tb-caret" />}
       </p>
-      <button className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
+      <button type="button" className="tb-icon-btn" aria-label="Replay" onClick={onReplay}><RotateCcw size={14} /></button>
     </div>
   )
 }

@@ -13,7 +13,7 @@ export default function ActivityPill({ workMs = 2600 }: Props) {
     if (state === 'done') { const t = setTimeout(() => setState('idle'), 2400); return () => clearTimeout(t) }
   }, [state, workMs])
   return (
-    <motion.button layout className="tb-pill" data-state={state} style={{ borderRadius: 26 }} aria-live="polite"
+    <motion.button type="button" layout className="tb-pill" data-state={state} style={{ borderRadius: 26 }} aria-live="polite"
       onClick={() => { if (state === 'idle') { setState('working'); play('send') } else { setState('idle'); play('off') } }}>
       <AnimatePresence mode="popLayout" initial={false}>
         {state === 'idle' && (
