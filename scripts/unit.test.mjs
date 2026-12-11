@@ -134,6 +134,22 @@ test('contrastRatio follows WCAG', () => {
   assert.ok(Number.isNaN(contrastRatio('#fff', '#ffffff')))
 })
 
+test('calendar accent colors match the defaults installed with Tacto', () => {
+  const css = read('src/blocks/tacto-tokens.css')
+  const bundle = JSON.parse(read('public/r/date-picker.json'))
+  assert.equal(bundle.files.find((f) => f.target === 'components/tacto/tacto-tokens.css')?.content, css)
+  for (const [mode, selector] of [['light', ':root'], ['dark', '.dark']]) {
+    const body = css.split(`${selector} {`)[1].split('}')[0]
+    const colors = Object.fromEntries([...body.matchAll(/--(surface|accent|accent-ink|accent-text):\s*(#[a-f\d]{6});/gi)].map(([, key, value]) => [key, value]))
+    const { surface, accent, accentInk, accentText } = DNA_PRESETS.tacto[mode]
+    assert.deepEqual(colors, { surface, accent, 'accent-ink': accentInk, 'accent-text': accentText }, mode)
+    for (const [fg, bg] of [[accentInk, accent], [accentText, surface]]) {
+      const ratio = contrastRatio(fg, bg)
+      assert.ok(Number.isFinite(ratio) && ratio >= 4.5, `${mode} ${fg} on ${bg}: ${ratio}`)
+    }
+  }
+})
+
 test('every built-in DNA preset is accessible and physically stable', () => {
   assert.deepEqual(Object.keys(DNA_PRESETS), ['tacto', 'cobalto', 'bosque', 'chicle', 'lima'])
   for (const preset of Object.values(DNA_PRESETS)) {

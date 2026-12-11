@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
+import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
@@ -381,22 +382,144 @@ await scenario('testimonials expose explicit pause control and sample attributio
   check('testimonials', await page.evaluate(() => document.querySelector('.tb-quote-toggle')?.getAttribute('aria-pressed') === 'true'), 'pause control did not toggle')
 })
 
-await scenario('date picker grid keyboard interaction', async (page) => {
+const calendarSelector = '.stage-frame[data-slug="date-picker"] .tb-date'
+const june = { year: 2025, month: 6, label: 'June', lead: 6, days: 30 }
+const dateCases = [june, { year: 2025, month: 9, label: 'September', lead: 0, days: 30 }, { year: 2024, month: 2, label: 'February', lead: 3, days: 29 }]
+
+async function settledGrid(page, label) {
+  await page.waitForFunction(([selector, month]) => {
+    const grids = document.querySelectorAll(`${selector} [role="grid"]`)
+    if (grids.length !== 1 || grids[0].getAttribute('aria-label') !== month) return false
+    const style = getComputedStyle(grids[0])
+    return style.opacity === '1' && (style.transform === 'none' || new DOMMatrixReadOnly(style.transform).isIdentity)
+  }, [calendarSelector, label], { timeout: 5000 })
+  return page.locator(calendarSelector).getByRole('grid', { name: label, exact: true })
+}
+
+async function openCalendar(page, { year, month, label }) {
+  const noon = await page.evaluate(([y, m]) => new Date(y, m - 1, 1, 12).getTime(), [year, month])
+  await page.clock.setFixedTime(noon)
   await page.goto(`${base}/b/date-picker`)
-  await page.waitForSelector('.tb-date-grid button')
-  check('date picker', await page.evaluate(() => document.querySelectorAll('.tb-date-grid button[tabindex="0"]').length === 1), 'calendar does not use exactly one tab stop')
-  const first = await page.evaluate(() => document.querySelector('.tb-date-grid button[tabindex="0"]')?.textContent ?? '')
-  await page.locator('.tb-date-grid button[tabindex="0"]').focus()
-  await page.keyboard.press('ArrowRight')
-  await page.waitForTimeout(60)
-  const next = await page.evaluate(() => document.activeElement?.textContent ?? '')
-  check('date picker', first !== next, `ArrowRight focus did not move: ${first}`)
-  const month = await page.locator('.tb-date header strong').textContent()
-  await page.keyboard.press('PageDown')
-  await page.waitForTimeout(300)
-  const nextMonth = await page.locator('.tb-date header strong').last().textContent()
-  check('date picker', month !== nextMonth, `PageDown did not change month: ${month}`)
+  await waitForPreview(page, 'date-picker')
+  await page.evaluate(() => document.fonts.ready)
+  return settledGrid(page, `${label} ${year}`)
+}
+
+function opaqueHex(value) {
+  const match = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(value)
+  assert.ok(match, `Expected an opaque RGB color, got ${value}`)
+  return `#${match.slice(1).map((v) => Number(v).toString(16).padStart(2, '0')).join('')}`
+}
+function checkContrast(where, pair, expected) {
+  const [fg, bg] = pair.map(opaqueHex)
+  const ratio = contrastRatio(fg, bg)
+  check(where, fg === expected[0] && bg === expected[1], `painted ${fg} on ${bg}, expected ${expected.join(' on ')}`)
+  check(where, Number.isFinite(ratio) && ratio >= 4.5, `contrast ${ratio.toFixed(2)}:1 for ${fg} on ${bg}`)
+}
+
+async function checkCalendarFocus(page, month, focused, selected) {
+  const grid = await settledGrid(page, month)
+  const name = (d) => month.replace(' ', ` ${d}, `)
+  const day = grid.getByRole('button', { name: name(focused), exact: true })
+  assert.ok(await day.evaluate((el) => document.activeElement === el && el.tabIndex === 0), `expected focus: ${name(focused)}`)
+  assert.equal(await grid.locator('button[tabindex="0"]').count(), 1)
+  assert.deepEqual(await grid.evaluate((el) => {
+    const picks = []
+    for (const b of el.querySelectorAll('button')) {
+      if (b.getAttribute('aria-pressed') !== b.closest('[role="gridcell"]').getAttribute('aria-selected')) throw new Error('Selection attributes disagree')
+      if (b.getAttribute('aria-pressed') === 'true') picks.push(b.getAttribute('aria-label'))
+    }
+    return picks
+  }), selected === null ? [] : [name(selected)])
+}
+
+for (const fixture of dateCases) {
+  const { label, year } = fixture
+  const modes = fixture === june ? [['light', 1440], ['dark', 1440], ['light', 320], ['dark', 320]] : [['light', 1440]]
+  for (const [theme, width] of modes) {
+    const where = `date grid ${label} ${year} ${theme} ${width}`
+    await scenario(where, async (page) => {
+      const grid = await openCalendar(page, fixture)
+      const calendar = page.locator(calendarSelector)
+      const problems = await calendar.evaluate((root, { label, year, lead, days }) => {
+        const center = (el) => { const r = el.getBoundingClientRect(); return r.x + r.width / 2 }
+        const headers = [...root.querySelectorAll('.tb-date-week span')].map(center)
+        const rows = [...root.querySelectorAll('[role="row"]')]
+        const issues = []
+        if (headers.length !== 7 || rows.length !== Math.ceil((lead + days) / 7)) issues.push('wrong column or row count')
+        for (const [r, row] of rows.entries()) {
+          const cells = [...row.querySelectorAll('[role="gridcell"]')]
+          if (cells.length !== 7) issues.push(`week ${r} has ${cells.length} cells`)
+          for (const [column, cell] of cells.entries()) {
+            const day = r * 7 + column + 1 - lead
+            const button = cell.querySelector('button')
+            const rect = cell.getBoundingClientRect()
+            if (!rect.width || !rect.height) issues.push(`missing box ${r}:${column}`)
+            if (day < 1 || day > days) {
+              if (cell.tabIndex >= 0 || cell.childElementCount || cell.textContent.trim()) issues.push(`nonempty spacer ${r}:${column}`)
+            } else if (button?.getAttribute('aria-label') !== `${label} ${day}, ${year}` || button.textContent.trim() !== String(day)) issues.push(`wrong day at ${r}:${column}`)
+            if (Math.abs(center(button ?? cell) - headers[column]) > 1) issues.push(`column mismatch ${r}:${column}`)
+          }
+        }
+        return issues
+      }, fixture)
+      check(where, problems.length === 0, problems.slice(0, 16).join('; '))
+      const colors = DNA_PRESETS.tacto[theme]
+      const pair = await grid.locator('button[aria-pressed="true"][aria-current="date"]').evaluate((b) => [getComputedStyle(b.querySelector('span')).color, getComputedStyle(b.querySelector('i')).backgroundColor])
+      checkContrast(where, pair, [colors.accentInk, colors.accent])
+      assert.equal(await grid.getByRole('button').count(), fixture.days)
+      assert.equal(await grid.locator('button[tabindex="0"]').count(), 1)
+      const second = grid.getByRole('button', { name: `${label} 2, ${year}`, exact: true })
+      await second.focus()
+      await page.keyboard.press('Enter')
+      await grid.locator('button[aria-current="date"][aria-pressed="false"]').waitFor()
+      const today = await calendar.evaluate((el) => [getComputedStyle(el.querySelector('button[aria-current="date"] span')).color, getComputedStyle(el).backgroundColor])
+      checkContrast(`${where} today`, today, [colors.accentText, colors.surface])
+      if (label === 'February') {
+        await grid.getByRole('button', { name: 'February 29, 2024', exact: true }).focus()
+        await page.keyboard.press('ArrowRight')
+        await checkCalendarFocus(page, 'March 2024', 1, null)
+      }
+    }, { viewport: { width, height: width === 320 ? 568 : 900 }, init: `localStorage.setItem('tacto-theme', '${theme}')` })
+  }
+}
+
+await scenario('date picker grid keyboard interaction', async (page) => {
+  const grid = await openCalendar(page, june)
+  await grid.getByRole('button', { name: 'June 1, 2025', exact: true }).focus()
+  await checkCalendarFocus(page, 'June 2025', 1, 1)
+  for (const [key, focused, selected, month = 'June 2025'] of [
+    ['ArrowRight', 2, 1], ['Enter', 2, 2], ['ArrowDown', 9, 2], ['End', 15, 2], ['Home', 9, 2], ['Space', 9, 9], ['PageDown', 9, null, 'July 2025'], ['PageUp', 9, 9],
+  ]) {
+    await page.keyboard.press(key)
+    await checkCalendarFocus(page, month, focused, selected)
+  }
 })
+
+await scenario('light accent foregrounds', async (page) => {
+  const { accentInk, accent } = DNA_PRESETS.tacto.light
+  const sample = async (name, locator, pseudo = null) => {
+    const pair = await locator.evaluate((el, pseudo) => {
+      const style = getComputedStyle(el, pseudo)
+      return [style.color, style.backgroundColor]
+    }, pseudo)
+    checkContrast(name, pair, [accentInk, accent])
+  }
+  for (const slug of ['prompt-box', 'chat-thread', 'timeline']) {
+    await page.goto(`${base}/b/${slug}`)
+    await waitForPreview(page, slug)
+    const frame = page.locator(`.stage-frame[data-slug="${slug}"]`)
+    if (slug === 'prompt-box') {
+      await frame.getByRole('textbox', { name: 'Prompt' }).fill('Test')
+      await frame.getByRole('button', { name: 'Send', exact: true }).click()
+      await sample(slug, frame.locator('.tb-prompt[data-busy="true"] .tb-send'))
+      await sample('selection', page.locator('body'), '::selection')
+    } else if (slug === 'chat-thread') {
+      await frame.getByLabel('Message').fill('Test')
+      await sample(slug, frame.locator('.tb-chat-form button:enabled'))
+    } else await sample(slug, frame.locator('.tb-time-dot[data-last="true"]'))
+  }
+}, { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('file tree keyboard interaction', async (page) => {
   await page.goto(`${base}/b/file-tree`)

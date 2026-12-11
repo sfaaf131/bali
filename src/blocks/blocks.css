@@ -469,12 +469,13 @@
 .tb-date header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .tb-date header strong { font-size: 13.5px; }
 .tb-date .tb-icon-btn { width: 28px; height: 28px; }
-.tb-date-week, .tb-date-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.tb-date-week, .tb-date-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tb-date-cell { display: grid; min-width: 0; }
 .tb-date-week span { text-align: center; font: 10.5px var(--mono); color: var(--muted); padding: 4px 0; }
 .tb-date-clip { overflow: hidden; min-height: 192px; }
-.tb-date-grid button { position: relative; aspect-ratio: 1; border-radius: 50%; font-size: 12.5px; isolation: isolate; font-variant-numeric: tabular-nums; }
+.tb-date-grid button { position: relative; width: 100%; min-width: 0; box-sizing: border-box; padding: 0; aspect-ratio: 1; border-radius: 50%; font-size: 12.5px; isolation: isolate; font-variant-numeric: tabular-nums; }
 .tb-date-grid button:hover { background: var(--sunken); }
-.tb-date-grid button[data-today='true'] { color: var(--accent); font-weight: 700; }
+.tb-date-grid button[data-today='true'] { color: var(--accent-text); font-weight: 700; }
 .tb-date-grid button[aria-pressed='true'] { color: var(--accent-ink); background: none; }
 .tb-date-grid button i { position: absolute; inset: 1px; border-radius: 50%; background: var(--accent); z-index: -1; }
 .tb-combo { position: relative; width: 100%; max-width: 260px; margin-bottom: 150px; }
@@ -548,4 +549,3 @@
   .tb-chat-wait i, .tb-reason [data-busy='true'] { animation: none; }
 
 }
-.tb-date-row, .tb-date-cell { display: contents; }
