@@ -202,7 +202,7 @@ writeFileSync('public/.well-known/mcp/server-card.json', JSON.stringify({
   name: 'io.github.sfaaf131/tacto',
   title: 'Tacto Connect',
   version: '2.0.0',
-  description: 'Read-only MCP server for Tacto: 111 MIT React blocks, W3C DTCG 2025.10 design tokens, layout recipes, design compiler, and static CSS/TSX auditor.',
+  description: 'Read-only MCP for Tacto: 111 MIT React blocks, W3C DTCG tokens, layout recipes, and CSS audit.',
   license: 'MIT',
   homepage: publicSite,
   repository: { url: 'https://github.com/sfaaf131/bali', source: 'github' },

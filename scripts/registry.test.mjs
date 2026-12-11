@@ -322,6 +322,7 @@ test('agent skill, MCP server card, and CLI package metadata stay in sync', () =
   assert.equal(read('public/skill.md').replaceAll('\r\n', '\n'), skill)
   const card = JSON.parse(read('public/.well-known/mcp/server-card.json'))
   assert.equal(card.name, 'io.github.sfaaf131/tacto')
+  assert.ok(card.description.length > 0 && card.description.length <= 100, `server-card description exceeds 100 chars (${card.description.length})`)
   assert.equal(card.authentication.required, false)
   assert.equal(card.remotes[0].type, 'streamable-http')
   assert.match(card.remotes[0].url, /\/api\/mcp$/)
