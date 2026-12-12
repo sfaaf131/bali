@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -405,6 +405,47 @@ test('MCP installation guidance matches installed targets', async () => {
   } finally { await s.close() }
 })
 
+test('validate_design_spec rejects empty pages on both transports', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const validate = async (spec, malformed = false) => {
+      const args = { spec }
+      const web = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'validate_design_spec', arguments: args } })
+      assert.equal(web.error, undefined)
+      const replies = [await call(s, 'validate_design_spec', args), web.result]
+      for (const reply of replies) {
+        if (malformed) { assert.equal(reply.isError, true); assert.match(body(reply), /TactoSpec v1 schema/); continue }
+        assert.ok(reply && !reply.isError)
+      }
+      if (malformed) return
+      const [first, second] = replies.map((reply) => JSON.parse(body(reply)))
+      assert.deepEqual(first, second)
+      assert.ok(!Object.hasOwn(first, 'files'))
+      return first
+    }
+    const compiled = await call(s, 'compile_design_spec', { prompt: 'Fixture', archetype: 'landing' })
+    assert.ok(compiled && !compiled.isError)
+    const base = JSON.parse(body(compiled)).spec
+    assert.equal((await validate(base)).valid, true)
+
+    const two = structuredClone(base)
+    two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
+    assert.equal((await validate(two)).valid, true)
+
+    const empty = { ...base, pages: [] }
+    const missing = structuredClone(base)
+    delete missing.pages
+    const verdict = await validate(empty)
+    assert.equal(verdict.valid, false)
+    assert.deepEqual(verdict.issues.map(({ severity, code }) => [severity, code]), [['error', 'SPEC_NO_PAGES']])
+    assert.equal(verdict.summary.errors, 1)
+    assert.deepEqual(await validate(missing), verdict)
+
+    for (const pages of [null, {}, '']) await validate({ ...base, pages }, true)
+  } finally { await s.close() }
+})
 
 test('MCP scaffolds build from the advertised registry bundles', async (t) => {
   const s = startStdio()
@@ -716,5 +757,106 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
     assert.equal(run(['audit', dir, '--json']).status, 1)
   } finally {
     rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+const auditFixtures = () => {
+  const parent = realpathSync(mkdtempSync(join(tmpdir(), 'tacto-audit-')))
+  const clean = join(parent, 'clean')
+  const bad = join(parent, 'bad project')
+  mkdirSync(clean)
+  mkdirSync(bad)
+  writeFileSync(join(clean, 'ok.css'), '.a { color: var(--ink) }\n', 'utf8')
+  writeFileSync(join(bad, 'Image.tsx'), 'export const Image = () => <img src="local.png" />\n', 'utf8')
+  return { parent, clean, bad }
+}
+
+const expectCleanFailure = (res, json) => {
+  assert.equal(res.error, undefined)
+  assert.equal(res.signal, null)
+  assert.equal(res.status, 1)
+  assert.equal(res.stdout, '')
+  const lines = res.stderr.split('\n').filter(Boolean)
+  assert.equal(lines.length, 1)
+  if (json) {
+    const parsed = JSON.parse(lines[0])
+    assert.deepEqual(Object.keys(parsed), ['error'])
+    assert.ok(parsed.error.length > 0)
+    return parsed.error
+  }
+  assert.ok(lines[0].startsWith('tacto: '), lines[0])
+  return lines[0].slice(7)
+}
+
+test('tacto audit selects exactly one directory', () => {
+  const { parent, clean, bad } = auditFixtures()
+  try {
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', ...args], { cwd: clean, encoding: 'utf8' })
+    const here = run('--json')
+    assert.equal(here.error, undefined)
+    assert.equal(here.signal, null)
+    assert.equal(here.status, 0)
+    assert.equal(here.stderr, '')
+    const local = JSON.parse(here.stdout)
+    assert.equal(local.dir, clean)
+    assert.equal(local.filesScanned, 1)
+    assert.equal(local.summary.errors, 0)
+
+    const variants = [run('../bad project', '--skin', 'cobalto', '--json'), run('--dir', '../bad project', '--skin', 'cobalto', '--json'), run(`--dir=${bad}`, '--skin', 'cobalto', '--json')]
+    const reports = variants.map((res) => {
+      assert.equal(res.error, undefined)
+      assert.equal(res.signal, null)
+      assert.equal(res.status, 1)
+      assert.equal(res.stderr, '')
+      return JSON.parse(res.stdout)
+    })
+    for (const report of reports) {
+      assert.deepEqual(report, reports[0])
+      assert.equal(report.dir, bad)
+      assert.equal(report.skin, 'cobalto')
+      assert.equal(report.filesScanned, 1)
+      assert.ok(report.findings.some((f) => f.code === 'MISSING_IMG_ALT' && f.path === 'Image.tsx'))
+    }
+    const text = run('--dir', '../bad project', '--skin', 'cobalto')
+    assert.equal(text.error, undefined)
+    assert.equal(text.signal, null)
+    assert.equal(text.stderr, '')
+    assert.equal(text.status, 1)
+    assert.match(text.stdout, /Tacto audit \(cobalto\): 1 files, \d+ errors?, \d+ warnings?/)
+    assert.match(text.stdout, /MISSING_IMG_ALT \(Image\.tsx(?::\d+)?\)/)
+
+    const cross = spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', '--dir', clean, '--json'], { cwd: bad, encoding: 'utf8' })
+    assert.equal(cross.error, undefined)
+    assert.equal(cross.signal, null)
+    assert.equal(cross.status, 0)
+    assert.equal(cross.stderr, '')
+    assert.equal(JSON.parse(cross.stdout).dir, clean)
+    assert.equal(JSON.parse(cross.stdout).summary.errors, 0)
+
+  } finally {
+    rmSync(parent, { recursive: true, force: true })
+  }
+})
+
+test('tacto audit reports invocation failures without a report', () => {
+  const { parent, clean } = auditFixtures()
+  try {
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', ...args], { cwd: clean, encoding: 'utf8' })
+    const cases = [
+      [[join(parent, 'missing-project')], /missing-project/],
+      [[join(clean, 'ok.css')], /not a directory/i],
+      [['--skin', 'neon'], /Unknown preset/],
+      ...[['a', 'b'], ['a', '--dir', 'b'], ['--dir', 'b', 'a'], ['--dir', 'a', '--dir', 'b'], ['--dir=a', '--dir', 'b'], ['--dir', 'a', '--dir=b']].map((argv) => [argv, /only one audit directory/]),
+      ...[[''], ['   '], ['--dir', ''], ['--dir', ' '], ['--dir'], ['--dir=']].map((argv) => [argv, /Missing audit directory|Missing value for --dir/]),
+    ]
+    for (const [argv, pattern] of cases) {
+      const message = expectCleanFailure(run(...argv), false)
+      assert.equal(expectCleanFailure(run(...argv, '--json'), true), message)
+      assert.match(message, pattern)
+      assert.doesNotMatch(message, /\n\s+at /)
+      assert.doesNotMatch(message, /Node\.js v/)
+    }
+  } finally {
+    rmSync(parent, { recursive: true, force: true })
   }
 })

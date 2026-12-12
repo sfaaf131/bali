@@ -217,7 +217,12 @@ export function validateSpec(spec           , knownSlugs              )         
   let passed = 0
   const check = (ok         , issue           ) => { if (ok) passed++; else issues.push(issue) }
   check(spec.schemaVersion === '1.0.0', { severity: 'error', code: 'SCHEMA_VERSION', message: `Unsupported schemaVersion "${String(spec.schemaVersion)}".`, fix: "Use schemaVersion '1.0.0'." })
-  for (const page of spec.pages) {
+  const pages = spec.pages === undefined ? [] : spec.pages
+  if (!Array.isArray(pages)) throw new TypeError('Expected pages to be an array.')
+  if (pages.length === 0) {
+    issues.push({ severity: 'error', code: 'SPEC_NO_PAGES', message: 'The design has no pages.', fix: 'Add at least one page with an h1 and a visible section.' })
+  }
+  for (const page of pages) {
     check(typeof page.h1 === 'string' && page.h1.trim().length > 0, { severity: 'error', code: 'PAGE_NO_H1', message: `Page ${page.path} is missing an h1.`, fix: 'Provide a descriptive h1.' })
     const visible = page.sections.filter((s) => s.visible)
     check(visible.length > 0, { severity: 'error', code: 'PAGE_NO_VISIBLE_SECTION', message: `Page ${page.path} has no visible sections.`, fix: 'Make at least one section visible.' })

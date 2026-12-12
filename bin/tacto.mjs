@@ -24,7 +24,7 @@ const readSkill = () => {
 
 const VALUE_FLAGS = new Set(['dir', 'target', 'origin', 'category', 'limit', 'format', 'skin'])
 
-function parseFlags(argv) {
+function parseFlags(argv, command) {
   const positionals = []
   const flags = {}
   for (let i = 0; i < argv.length; i++) {
@@ -32,6 +32,9 @@ function parseFlags(argv) {
     if (!token.startsWith('-')) { positionals.push(token); continue }
     if (token === '--json' || token === '--dry-run' || token === '--flagship' || token === '--force') { flags[token.slice(2)] = true; continue }
     if (token.startsWith('--')) {
+      if (command === 'audit' && (token === '--dir' || token.startsWith('--dir=')) && Object.hasOwn(flags, 'dir')) {
+        fail('Specify only one audit directory.')
+      }
       const eq = token.indexOf('=')
       if (eq > 2) {
         const key = token.slice(2, eq)
@@ -63,7 +66,7 @@ Usage:
   tacto add <slug...> [--dry-run]         Install blocks via shadcn CLI
   tacto dna [skin] [--format <fmt>]       Export tokens (dtcg | css | tailwind | summary)
   tacto skill [--target <t>] [--dir <d>]  Install SKILL.md (agents | claude | cursor | print; --force to overwrite)
-  tacto audit [dir] [--skin <skin>]       Read-only static CSS/TSX audit
+  tacto audit [dir | --dir <dir>] [--skin <skin>] [--json]  Read-only static CSS/TSX audit
 
 Options:
   --origin <url>  Override registry origin (default: ${DEFAULT_ORIGIN})
@@ -73,7 +76,8 @@ Options:
 `
 
 function fail(message, code = 1) {
-  process.stderr.write(`tacto: ${message}\n`)
+  const diagnostic = cmd === 'audit' && rest.includes('--json') ? JSON.stringify({ error: message }) : `tacto: ${message}`
+  process.stderr.write(`${diagnostic}\n`)
   process.exit(code)
 }
 
@@ -222,9 +226,16 @@ function runSkill(flags) {
 }
 
 function runAudit(positionals, flags) {
-  const dir = positionals[0] || process.cwd()
-  const skin = flags.skin ? String(flags.skin) : 'tacto'
-  const report = auditProjectDir({ dir, skin })
+  if (positionals.length > 1 || (positionals.length && flags.dir !== undefined)) fail('Specify only one audit directory.')
+  const dir = flags.dir ?? positionals[0] ?? process.cwd()
+  if (!dir.trim()) fail('Missing audit directory.')
+  const skin = flags.skin ?? 'tacto'
+  let report
+  try {
+    report = auditProjectDir({ dir, skin })
+  } catch (error) {
+    return fail(error instanceof Error ? error.message : 'Could not audit directory.')
+  }
   if (report.summary.errors > 0) process.exitCode = 1
   if (flags.json) { process.stdout.write(`${JSON.stringify(report, null, 2)}\n`); return }
   process.stdout.write(`Tacto audit (${report.skin}): ${report.filesScanned} files, ${report.summary.errors} errors, ${report.summary.warnings} warnings\n`)
@@ -251,7 +262,7 @@ if (cmd === '-v' || cmd === '--version') {
 if (cmd === 'mcp') {
   await import('../scripts/mcp-server.mjs')
 } else {
-  const { positionals, flags } = parseFlags(rest)
+  const { positionals, flags } = parseFlags(rest, cmd)
   if (flags.help) { process.stdout.write(HELP); process.exit(0) }
   if (flags.version) { process.stdout.write(`${PKG.version}\n`); process.exit(0) }
   switch (cmd) {

@@ -447,6 +447,61 @@ test('validateSpec catches structural, catalog and accessibility defects', () =>
   assert.ok(validateSpec({ ...spec, pages: [{ ...spec.pages[0], h1: ' ' }] }, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
 })
 
+test('validateSpec requires at least one page', () => {
+  const known = catalogSlugs()
+  const base = compileIntentToSpec({ prompt: 'Fixture', archetype: 'landing', createdAt: stamp })
+  const saved = structuredClone(base)
+  assert.equal(validateSpec(base, known).valid, true)
+  const empty = { ...base, pages: [] }
+  const result = validateSpec(empty, known)
+  assert.equal(result.valid, false)
+  assert.deepEqual(result.issues.map(({ severity, code }) => [severity, code]), [['error', 'SPEC_NO_PAGES']])
+  assert.equal(result.summary.errors, 1)
+  assert.equal(result.dnaValidation.valid, true)
+
+  const noCatalog = validateSpec(empty)
+  assert.ok(noCatalog.issues.some((i) => i.code === 'SPEC_NO_PAGES' && i.message.length > 0 && i.fix.length > 0))
+
+  const missing = structuredClone(base)
+  delete missing.pages
+  for (const spec of [missing, empty]) {
+    assert.deepEqual(validateSpec(spec, known), result)
+    assert.deepEqual(compilerRuntime.validateSpec(spec, known), result)
+    assert.deepEqual(validateSpec(spec), noCatalog)
+    assert.deepEqual(compilerRuntime.validateSpec(spec), noCatalog)
+  }
+  assert.ok(!Object.hasOwn(missing, 'pages'))
+  assert.deepEqual(base, saved)
+
+  for (const pages of [null, {}, '']) {
+    assert.throws(() => validateSpec({ ...base, pages }, known), TypeError)
+    assert.throws(() => compilerRuntime.validateSpec({ ...base, pages }, known), TypeError)
+  }
+
+  const noSections = { ...base, pages: [{ ...base.pages[0], sections: [] }] }
+  const bare = validateSpec(noSections, known)
+  assert.ok(bare.issues.some((i) => i.code === 'PAGE_NO_VISIBLE_SECTION'))
+  assert.ok(!bare.issues.some((i) => i.code === 'SPEC_NO_PAGES'))
+
+  const two = structuredClone(base)
+  two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
+  assert.equal(validateSpec(two, known).valid, true)
+  const blankSecond = structuredClone(two)
+  blankSecond.pages[1].h1 = ' '
+  assert.ok(validateSpec(blankSecond, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
+
+  const combined = structuredClone(base)
+  combined.pages = []
+  combined.schemaVersion = '9.9.9'
+  combined.dna.light.muted = combined.dna.light.bg
+  const mixed = validateSpec(combined, known)
+  assert.ok(mixed.issues.some((i) => i.code === 'SPEC_NO_PAGES'))
+  assert.ok(mixed.issues.some((i) => i.code === 'SCHEMA_VERSION'))
+  assert.ok(mixed.dnaValidation.issues.some((i) => i.severity === 'error' && i.code.startsWith('CONTRAST')))
+  assert.equal(mixed.summary.errors, 2 + mixed.dnaValidation.summary.errors)
+  assert.deepEqual(compilerRuntime.validateSpec(combined, known), mixed)
+})
+
 test('compileSpecToFiles emits a portable five-file bundle', () => {
   const spec = applySpecPatch(compileIntentToSpec({ prompt: 'Un dashboard de métricas', name: 'Panel "Norte"', createdAt: stamp }), { op: 'update-section', sectionId: 'settings-panel-4', visible: false })
   const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: catalogMeta() })
