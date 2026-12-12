@@ -5,6 +5,7 @@ import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
+import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
@@ -1051,6 +1052,9 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
   check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Escape did not restore focus to the menu toggle')
 }, { viewport: { width: 390, height: 844 } })
+
+await scenario('mobile menu releases focus on desktop resize', (page) => checkMenuResize(page, base), { viewport: { width: 940, height: 900 } })
+await scenario('route metadata matches real routes', (page) => checkRouteMeta(page, base))
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))
 await scenario('hold cancellation reduced', (page) => checkHoldButton(page, base), { reducedMotion: true })

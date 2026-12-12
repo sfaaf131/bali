@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, type ComponentType, type ReactNode } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, matchRoutes, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './ui/Header'
-import { blocks } from './blocks'
+import { blocks, bySlug } from './blocks'
 import Footer from './ui/Footer'
 import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
@@ -49,12 +49,13 @@ function RedirectWithSearch({ to }: { to: string }) {
 
 const CANONICAL = 'https://bali-six-ebon.vercel.app'
 
-const pageMeta: [RegExp, string, string][] = [
-  [/^\/$/, 'Tacto — Open-source React blocks for coding agents', `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.`],
-  [/^\/blocks/, 'Blocks — Tacto', `Full catalog of ${blocks.length} interactive React blocks with live previews and CLI & MCP installation.`],
-  [/^\/docs/, 'Documentation — Tacto', 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.'],
-  [/^\/changelog/, 'Changelog — Tacto', 'Tacto release history: new blocks, motion system updates, and registry security improvements.'],
+const pageMeta = [
+  { path: '/', title: 'Tacto — Open-source React blocks for coding agents', description: `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.` },
+  { path: '/blocks', title: 'Blocks — Tacto', description: `Full catalog of ${blocks.length} interactive React blocks with live previews and CLI & MCP installation.` },
+  { path: '/docs', title: 'Documentation — Tacto', description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.' },
+  { path: '/changelog', title: 'Changelog — Tacto', description: 'Tacto release history: new blocks, motion system updates, and registry security improvements.' },
 ]
+const blockRoute = [{ path: '/b/:slug' }]
 
 function syncMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -94,12 +95,12 @@ export default function App() {
     return () => { observer.disconnect(); clearTimeout(fallback) }
   }, [pathname])
   useEffect(() => {
-    const isBlockRoute = pathname.startsWith('/b/')
-    const block = isBlockRoute ? blocks.find((b) => b.slug === pathname.split('/')[2]) : undefined
-    const page = pageMeta.find(([re]) => re.test(pathname))
-    const known = !!block || !!page || /^\/(bloques|novedades|lab|sonidos|open-source|precios)/.test(pathname)
-    const title = block ? `${block.name} — Tacto` : page?.[1] ?? 'Page not found — Tacto'
-    const description = block ? block.desc : page?.[2] ?? 'The page you are looking for does not exist on Tacto.'
+    const blockMatch = matchRoutes(blockRoute, pathname)?.[0]
+    const block = blockMatch ? bySlug(blockMatch.params.slug) : undefined
+    const page = matchRoutes(pageMeta, pathname)?.[0]?.route
+    const known = !!block || !!page
+    const title = block ? `${block.name} — Tacto` : page?.title ?? 'Page not found — Tacto'
+    const description = block ? block.desc : page?.description ?? 'The page you are looking for does not exist on Tacto.'
     document.title = title
     syncMeta('name', 'description', description)
     syncMeta('property', 'og:title', title)
