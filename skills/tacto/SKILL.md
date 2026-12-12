@@ -12,9 +12,9 @@ Use this skill when building or refining React UI with [Tacto](https://bali-six-
 Prefer the Tacto MCP server when connected; otherwise use the CLI or public JSON manifests.
 
 - **MCP HTTP (recommended, zero install)**: `https://bali-six-ebon.vercel.app/api/mcp`
-- **MCP stdio**: `npx -y github:sfaaf131/bali mcp`
-- **CLI search**: `npx -y github:sfaaf131/bali search "<query>"`
-- **CLI inspect**: `npx -y github:sfaaf131/bali info <slug>`
+- **MCP stdio** (requires repository access): `npx -y github:sfaaf131/bali mcp`
+- **CLI search** (requires repository access): `npx -y github:sfaaf131/bali search "<query>"`
+- **CLI inspect** (requires repository access): `npx -y github:sfaaf131/bali info <slug>`
 - **Static indexes**:
   - `https://bali-six-ebon.vercel.app/llms.txt` (concise catalog)
   - `https://bali-six-ebon.vercel.app/r/catalog.json` (structured metadata, `use`, `avoid`, `motion`, `a11y`, dependencies)
@@ -31,9 +31,10 @@ Install any block as editable source code via the shadcn CLI (or Tacto CLI wrapp
 npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<slug>.json
 ```
 
-Or with the Tacto CLI (validates slugs against the catalog first):
+Or with the Tacto CLI (requires repository access; validates slugs against the catalog first):
 
 ```bash
+# requires repository access
 npx -y github:sfaaf131/bali add <slug> [more-slugs...]
 ```
 

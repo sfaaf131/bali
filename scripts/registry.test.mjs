@@ -5,6 +5,7 @@ import { posix } from 'node:path'
 import { test } from 'node:test'
 import { parseSync, Visitor } from 'vite'
 import { ownDefs } from '../src/blocks/own-data.ts'
+import { handleMcpMessage } from './mcp-core.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const registry = (name) => JSON.parse(read(`public/r/${name}.json`))
@@ -376,6 +377,43 @@ test('registry bundles pass the static security scan', () => {
       assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
     }
   }
+})
+
+test('public onboarding matches the real MCP inventory and states access gates', async () => {
+  const call = async (method) => {
+    const reply = await handleMcpMessage({ jsonrpc: '2.0', id: 1, method, params: {} }, { origin: 'https://bali-six-ebon.vercel.app' })
+    assert.ok(reply?.result, `${method}: ${JSON.stringify(reply)}`)
+    return reply.result
+  }
+  const [tools, resources, templates, prompts] = await Promise.all(['tools/list', 'resources/list', 'resources/templates/list', 'prompts/list'].map(call))
+  assert.equal(tools.tools.length, 9)
+  assert.equal(resources.resources.length, 9)
+  assert.equal(templates.resourceTemplates.length, 2)
+  assert.equal(prompts.prompts.length, 3)
+  const card = JSON.parse(read('public/.well-known/mcp/server-card.json'))
+  assert.equal(card.capabilities.tools, tools.tools.length)
+  assert.equal(card.capabilities.resources, resources.resources.length)
+  assert.equal(card.capabilities.resourceTemplates, templates.resourceTemplates.length)
+  assert.equal(card.capabilities.prompts, prompts.prompts.length)
+  for (const doc of ['public/llms.txt', 'public/skill.md', 'docs/ARCHITECTURE.md', 'RELEASE_READINESS.md']) {
+    const text = read(doc).replaceAll('\r\n', '\n')
+    const lines = text.split('\n')
+    lines.forEach((line, index) => {
+      if (!line.includes('github:sfaaf131') && !line.includes('npx skills add')) return
+      const context = `${lines[index - 1] ?? ''} ${line}`
+      assert.match(context, /requires repository access/i, `${doc}: gated command without an access note: ${line.trim().slice(0, 100)}`)
+    })
+  }
+  const llms = read('public/llms.txt')
+  assert.ok(llms.includes('](https://bali-six-ebon.vercel.app/skill.md)'), 'llms.txt must link the public skill guide')
+  assert.ok(!llms.includes('`tacto://block/{slug}`'), 'llms.txt resource inventory drift')
+  const docs = read('src/pages/Docs.tsx')
+  const resourcesRow = docs.match(/const resources = \[([^\]]+)\]/)
+  assert.ok(resourcesRow, 'docs resources row missing')
+  assert.equal((resourcesRow[1].match(/tacto:\/\//g) ?? []).length, 9, 'docs must list exactly the nine literal resources')
+  assert.ok(!resourcesRow[1].includes('{slug}'), 'docs resources must not mix templates into the literal resources')
+  assert.equal((docs.match(/tacto:\/\/block\/\{slug\}/g) ?? []).length >= 1, true, 'docs must show the block template separately')
+  assert.equal((docs.match(/tacto:\/\/dna\/\{skin\}/g) ?? []).length >= 1, true, 'docs must show the dna template separately')
 })
 
 test('agent skill, MCP server card, and CLI package metadata stay in sync', () => {

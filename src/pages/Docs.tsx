@@ -23,7 +23,8 @@ const tools = [
   ['validate_design_spec', 'Validates a TactoSpec against the real block catalog.'],
   ['audit_existing_css', 'Statically audits existing CSS and TSX against Tacto tokens.'],
 ]
-const resources = ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://skill', 'tacto://block/{slug}', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima']
+const resources = ['tacto://catalog', 'tacto://recipes', 'tacto://llms', 'tacto://skill', 'tacto://dna/tacto', 'tacto://dna/cobalto', 'tacto://dna/bosque', 'tacto://dna/chicle', 'tacto://dna/lima']
+const templates = ['tacto://block/{slug}', 'tacto://dna/{skin}']
 const prompts = ['pick-block', 'build-page', 'audit-ui']
 
 function clearTactoStorage() {
@@ -40,7 +41,7 @@ function QuickStart() {
   const origin = window.location.origin
   const tabs = [
     ['cli', 'CLI (shadcn)', `npx shadcn@latest add ${origin}/r/prompt-box.json`],
-    ['skill', 'Agent Skill', 'npx skills add sfaaf131/bali'],
+    ['skill', 'Agent Skill', `${origin}/skill.md`],
     ['http', 'MCP HTTP', `${origin}/api/mcp`],
     ['stdio', 'MCP stdio (npx)', 'npx -y github:sfaaf131/bali mcp'],
     ['llms', 'llms.txt', `${origin}/llms.txt`],
@@ -52,7 +53,9 @@ function QuickStart() {
       <div className="quickstart-tabs" role="tablist" aria-label="Installation method">
         {tabs.map(([key, label]) => <button key={key} type="button" role="tab" id={`dq-tab-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} aria-controls="dq-panel" onClick={() => setTab(key)} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>{label}</button>)}
       </div>
-      <div role="tabpanel" id="dq-panel" aria-labelledby={`dq-tab-${tab}`}><CopyLine text={current[2]} prompt={tab === 'cli' || tab === 'skill' || tab === 'stdio'} /></div>
+      <div role="tabpanel" id="dq-panel" aria-labelledby={`dq-tab-${tab}`}><CopyLine text={current[2]} prompt={tab === 'cli' || tab === 'stdio'} />
+        {tab === 'skill' && <p className="quickstart-note">Save this guide as <code>.agents/skills/tacto/SKILL.md</code> in your project, keeping any local edits. <a href="/skill.md">Open the guide</a></p>}
+        {tab === 'stdio' && <p className="quickstart-note">Requires repository access — the HTTP endpoint above works without it.</p>}</div>
     </div>
   )
 }
@@ -132,9 +135,10 @@ export default function Docs() {
               {tools.map(([name, text]) => <div key={name} role="listitem"><code>{name}</code><span>{text}</span></div>)}
             </div>
             <p className="docs-res"><b>Resources:</b> {resources.map((r) => <code key={r}>{r}</code>)}</p>
+            <p className="docs-res"><b>Resource templates:</b> {templates.map((r) => <code key={r}>{r}</code>)}</p>
             <p className="docs-res"><b>Prompts:</b> {prompts.map((p) => <code key={p}>{p}</code>)}</p>
-            <Code>{`# Install the Agent Skill (Claude Code, Cursor, Codex, Devin)\nnpx skills add sfaaf131/bali\n\n# Or via Tacto CLI (also supports search, info, add, dna, audit)\nnpx -y github:sfaaf131/bali skill --target agents\n\n# Claude Code MCP (Streamable HTTP, zero install)\nclaude mcp add --transport http tacto ${origin}/api/mcp`}</Code>
-            <Code>{`// Cursor, Windsurf, Codex, Devin: Streamable HTTP\n{ "mcpServers": { "tacto": { "url": "${origin}/api/mcp" } } }\n\n// VS Code (.vscode/mcp.json)\n{ "servers": { "tacto": { "type": "http", "url": "${origin}/api/mcp" } } }\n\n// Local stdio via npx (no repo clone required)\n{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`}</Code>
+            <Code>{`# Agent Skill: save ${origin}/skill.md as .agents/skills/tacto/SKILL.md\n# in your project (merge with any local copy instead of overwriting it)\n\n# Claude Code MCP (Streamable HTTP, zero install)\nclaude mcp add --transport http tacto ${origin}/api/mcp\n\n# The commands below require repository access:\n# npx skills add sfaaf131/bali\n# npx -y github:sfaaf131/bali skill --target agents`}</Code>
+            <Code>{`// Cursor, Windsurf, Codex, Devin: Streamable HTTP\n{ "mcpServers": { "tacto": { "url": "${origin}/api/mcp" } } }\n\n// VS Code (.vscode/mcp.json)\n{ "servers": { "tacto": { "type": "http", "url": "${origin}/api/mcp" } } }\n\n// Local stdio via npx — requires repository access\n{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`}</Code>
             <p className="docs-links"><IcoBot size={16} /> <a href="/skill.md">/skill.md</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a> · <a href="/.well-known/mcp/server-card.json">server-card.json</a> · <a href="https://github.com/sfaaf131/bali/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a></p>
           </section>
 

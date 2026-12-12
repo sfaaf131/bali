@@ -15,7 +15,7 @@ function Quickstart() {
   const origin = window.location.origin
   const text = {
     cli: `npx shadcn@latest add ${origin}/r/prompt-box.json`,
-    skill: 'npx skills add sfaaf131/bali',
+    skill: `${origin}/skill.md`,
     mcp: `${origin}/api/mcp`,
     llms: `${origin}/llms.txt`,
   }[tab]
@@ -24,14 +24,17 @@ function Quickstart() {
       <div className="quickstart-tabs" role="tablist" aria-label="Connect an agent">
         {quick.map(([key, label]) => <button key={key} type="button" role="tab" id={`qs-tab-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} aria-controls="qs-panel" onClick={() => setTab(key)} onKeyDown={(e) => onRovingKey(e, quick.map(([k]) => k), tab, setTab)}>{label}</button>)}
       </div>
-      <div className="command" role="tabpanel" id="qs-panel" aria-labelledby={`qs-tab-${tab}`}>{(tab === 'cli' || tab === 'skill') && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
+      <div role="tabpanel" id="qs-panel" aria-labelledby={`qs-tab-${tab}`}>
+        <div className="command">{tab === 'cli' && <span className="command-prompt">$</span>}<code>{text}</code><CopyButton text={text} label="" className="command-copy" /></div>
+        {tab === 'skill' && <p className="quickstart-note">Save this guide as <code>.agents/skills/tacto/SKILL.md</code> in your project, keeping any local edits. <a href="/skill.md">Open the guide</a></p>}
+      </div>
     </div>
   )
 }
 
 const faqs = [
   ['What is Tacto?', `An open-source collection of ${blocks.length} interactive React blocks and a unified spring motion system. Copy the code into your repo and own it—no runtime package to lock you in.`],
-  ['How do I install a block or connect my coding agent?', 'Install any block with one shadcn CLI command (npx shadcn@latest add <origin>/r/<block>.json), install the Agent Skill (npx skills add sfaaf131/bali), or use "Copy for agent" on any block page. Coding agents can read /skill.md, /llms.txt, and /r/catalog.json, or connect to the read-only MCP server at /api/mcp (9 tools, 9 resources, 3 prompts — also over stdio via npx -y github:sfaaf131/bali mcp).'],
+  ['How do I install a block or connect my coding agent?', 'Install any block with one shadcn CLI command (npx shadcn@latest add <origin>/r/<block>.json) or use "Copy for agent" on any block page. Coding agents can read /skill.md (save it as .agents/skills/tacto/SKILL.md), /llms.txt, and /r/catalog.json, or connect to the read-only MCP server at /api/mcp (9 tools, 9 resources, 3 prompts). The npx GitHub shortcuts for the CLI, the skill, and MCP stdio require repository access.'],
   ['What dependencies are required?', 'React 19 and motion. Some own blocks also use lucide-react for icons; every registry bundle declares the exact packages it needs and the CLI installs them automatically.'],
   ['Can I use it in commercial projects?', 'Yes. Tacto is published under the MIT license—use it freely in personal, commercial, and client projects. Third-party adapted blocks keep their MIT notices in /licenses.txt.'],
   ['Does it respect reduced motion preferences?', 'Yes. Motion runs through a shared configuration that disables transforms and scales whenever the system requests prefers-reduced-motion.'],

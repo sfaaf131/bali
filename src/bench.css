@@ -319,6 +319,8 @@ html.dark, html[data-theme='oscuro'], html[data-theme='dark'], .stage.dark-scope
 .quickstart-tabs button { height: 32px; padding: 0 14px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
 .quickstart-tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); }
 .quickstart .command { margin: 0; max-width: 100%; }
+.quickstart-note { margin: 6px 0 0; max-width: 100%; font-size: 12.5px; color: var(--muted); text-wrap: balance; }
+.quickstart-note code { font-size: 11.5px; }
 .quickstart .command code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* WCAG AA contrast for idle Huddle speaker names */

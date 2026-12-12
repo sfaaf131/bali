@@ -9,6 +9,7 @@ import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
 import { checkCombobox, checkStatusContrast } from './check-block-accessibility.mjs'
 import { checkCompilerDefaults } from './check-compiler-defaults.mjs'
+import { checkOnboarding } from './check-onboarding.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -1062,6 +1063,8 @@ const contrastReady = (page, slug) => page.locator(`.stage-frame[data-slug="${sl
 await scenario('compiled app boots with its design defaults', async () => {
   try { await checkCompilerDefaults(browser) } catch (e) { fail('compiled app defaults', e.message) }
 })
+await scenario('public onboarding states access gates', (page) => checkOnboarding(page, base), { init: clipboardInit })
+await scenario('public onboarding states access gates at 320px', (page) => checkOnboarding(page, base), { init: clipboardInit, viewport: { width: 320, height: 568 } })
 await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
 await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
 await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
