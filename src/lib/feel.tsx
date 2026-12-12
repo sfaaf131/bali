@@ -26,19 +26,20 @@ const FeelContext = createContext<Ctx | null>(null)
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v))
 const readStorage = (key: string) => { try { return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null } catch { return null } }
 const feelAlias = (value: string | null): FeelName | null => ({ calm: 'calm', calma: 'calm', elastic: 'elastic', elastico: 'elastic', snappy: 'snappy', seco: 'snappy' } as const)[value ?? ''] ?? null
-const themeAlias = (value: string | null) => value === 'dark' || value === 'oscuro' ? 'dark' : 'light'
+const themePref = (value: string | null): 'light' | 'dark' | null => value === 'dark' || value === 'oscuro' ? 'dark' : value === 'light' || value === 'claro' ? 'light' : null
 const writeStorage = (key: string, value: string) => { try { if (typeof window !== 'undefined') window.localStorage.setItem(key, value) } catch { /* storage unavailable */ } }
 
-export function FeelProvider({ children }: { children: ReactNode }) {
-  const [feel, setFeelName] = useState<FeelName>(() => feelAlias(readStorage('tacto-feel')) ?? 'elastic')
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => themeAlias(readStorage('tacto-theme')))
+export function FeelProvider({ children, initialTheme = 'light', initialFeel = 'elastic', initialSpring = null, skin = 'tacto' }: { children: ReactNode; initialTheme?: 'light' | 'dark'; initialFeel?: FeelName; initialSpring?: SpringConfig | null; skin?: string }) {
+  const fallbackFeel = initialFeel in FEELS ? initialFeel : 'elastic'
+  const [feel, setFeelName] = useState<FeelName>(() => feelAlias(readStorage('tacto-feel')) ?? fallbackFeel)
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => themePref(readStorage('tacto-theme')) ?? initialTheme)
   const [muted, setMuted] = useState(isMuted())
-  const [customSpring, setCustomSpring] = useState<SpringConfig | null>(null)
+  const [customSpring, setCustomSpring] = useState<SpringConfig | null>(() => feelAlias(readStorage('tacto-feel')) ? null : initialSpring)
   const setFeel = useCallback((f: FeelName) => { writeStorage('tacto-feel', f); setFeelName(f); setCustomSpring(null) }, [])
 
   useEffect(() => {
-    document.documentElement.dataset.skin = 'tacto'
-  }, [])
+    document.documentElement.dataset.skin = skin
+  }, [skin])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -80,15 +81,15 @@ export function FeelProvider({ children }: { children: ReactNode }) {
   }, [theme])
 
   const resetPreferences = useCallback(() => {
-    setFeelName('elastic')
-    setTheme('light')
-    setCustomSpring(null)
+    setFeelName(fallbackFeel)
+    setTheme(initialTheme)
+    setCustomSpring(initialSpring)
     persistMuted(true)
     setMuted(true)
     try {
       if (typeof window !== 'undefined') for (const key of ['tacto-theme', 'tacto-feel', 'tacto-muted', 'tacto-skin']) window.localStorage.removeItem(key)
     } catch { /* storage unavailable */ }
-  }, [])
+  }, [fallbackFeel, initialTheme, initialSpring])
 
   const value = useMemo<Ctx>(() => {
     const base = FEELS[feel in FEELS ? feel : 'elastic']

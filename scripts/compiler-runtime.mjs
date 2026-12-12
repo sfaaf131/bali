@@ -266,6 +266,11 @@ export function compileSpecToFiles(spec           , options                     
 ${s.blocks.map((slug) => `            <div><${tag(slug)} /></div>`).join('\n')}
           </div>
         </section>`).join('\n')
+  const motion = spec.dna.motion
+  const canonical = { calm: [190, 28, 1], elastic: [430, 17, 1], snappy: [820, 48, 1] }[motion.preset          ]
+  const namedFeel = motion.preset === 'calm' || motion.preset === 'elastic' || motion.preset === 'snappy' ? motion.preset : 'elastic'
+  const canonicalPhysics = canonical && canonical[0] === motion.stiffness && canonical[1] === motion.damping && canonical[2] === motion.mass
+  const springProp = canonicalPhysics ? '' : ` initialSpring={${lit({ stiffness: motion.stiffness, damping: motion.damping, mass: motion.mass })}}`
   const app = `import { FeelProvider } from '@/components/tacto/lib/feel'
 import '@/components/tacto/blocks.css'
 import './tokens.css'
@@ -273,7 +278,7 @@ ${imports.join('\n')}
 
 export default function App() {
   return (
-    <FeelProvider>
+    <FeelProvider skin="${spec.dna.skin}" initialTheme="${spec.dna.defaultMode}" initialFeel="${namedFeel}"${springProp}>
       <main className="tacto-app">
         <h1>{${lit(page.h1)}}</h1>
 ${body}

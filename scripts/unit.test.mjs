@@ -549,6 +549,29 @@ test('validateSpec requires at least one page', () => {
   assert.deepEqual(compilerRuntime.validateSpec(combined, known), mixed)
 })
 
+test('compileSpecToFiles preserves design defaults', () => {
+  const meta = catalogMeta()
+  for (const skin of ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']) {
+    const dna = DNA_PRESETS[skin]
+    const app = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', skin, createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
+    assert.ok(app.includes(`skin="${skin}"`), `${skin} skin`)
+    assert.ok(app.includes(`initialTheme="${dna.defaultMode}"`), `${skin} theme`)
+    assert.ok(app.includes(`initialFeel="${dna.motion.preset}"`), `${skin} feel`)
+    assert.ok(!app.includes('initialSpring'), `${skin} canonical physics must not emit a custom spring`)
+  }
+  const dark = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', mode: 'oscuro', createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
+  assert.ok(dark.includes('initialTheme="dark"'), 'explicit mode')
+  const custom = applySpecPatch(compileIntentToSpec({ prompt: 'panel de control', createdAt: stamp }), { op: 'set-dna', stiffness: 300, damping: 22, mass: 1.5 })
+  const customApp = compileSpecToFiles(custom, { blockMeta: meta })['src/App.tsx']
+  assert.equal(custom.dna.motion.preset, 'custom')
+  assert.ok(customApp.includes('initialFeel="elastic"'), 'custom motion needs a valid named fallback')
+  assert.ok(customApp.includes('initialSpring={{"stiffness":300,"damping":22,"mass":1.5}}'), customApp.split('\n').find((l) => l.includes('FeelProvider')))
+  for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
+    const spec = compileIntentToSpec({ prompt: `intención ${archetype}`, archetype, createdAt: stamp })
+    assert.deepEqual(compilerRuntime.compileSpecToFiles(spec, { blockMeta: meta }), compileSpecToFiles(spec, { blockMeta: meta }), archetype)
+  }
+})
+
 test('compileSpecToFiles emits a portable five-file bundle', () => {
   const spec = applySpecPatch(compileIntentToSpec({ prompt: 'Un dashboard de métricas', name: 'Panel "Norte"', createdAt: stamp }), { op: 'update-section', sectionId: 'settings-panel-4', visible: false })
   const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: catalogMeta() })

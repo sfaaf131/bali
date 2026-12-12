@@ -8,6 +8,7 @@ import { checkHoldButton } from './check-hold-button.mjs'
 import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
 import { checkCombobox, checkStatusContrast } from './check-block-accessibility.mjs'
+import { checkCompilerDefaults } from './check-compiler-defaults.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -1058,6 +1059,9 @@ await scenario('mobile menu releases focus on desktop resize', (page) => checkMe
 await scenario('route metadata matches real routes', (page) => checkRouteMeta(page, base))
 
 const contrastReady = (page, slug) => page.locator(`.stage-frame[data-slug="${slug}"] .tb-${slug === 'progress-button' ? 'pbtn' : slug === 'hold-button' ? 'hold' : slug === 'dialog' ? 'dialog-host' : 'combo'}`).waitFor()
+await scenario('compiled app boots with its design defaults', async () => {
+  try { await checkCompilerDefaults(browser) } catch (e) { fail('compiled app defaults', e.message) }
+})
 await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
 await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
 await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
