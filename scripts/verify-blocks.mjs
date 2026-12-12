@@ -728,6 +728,92 @@ await scenario('toolbar and pagination keyboard interaction', async (page) => {
   check('pagination', await page.evaluate(() => document.activeElement?.getAttribute('aria-current') === 'page' && document.activeElement?.textContent?.trim() === '9'), 'End did not focus the last page')
 })
 
+async function driveRangeToMinimum(input, minimum) {
+  await input.press('Home')
+  for (let i = 0; i < 40 && Number(await input.inputValue()) > minimum; i++) await input.press('ArrowLeft')
+  assert.equal(Number(await input.inputValue()), minimum)
+}
+
+await scenario('range slider reconciles when maximum shrinks', async (page) => {
+  await page.goto(`${base}/b/range-slider`)
+  await waitForPreview(page, 'range-slider')
+  const sliders = page.locator('.tb-range [role="slider"]')
+  assert.deepEqual(await sliders.evaluateAll((els) => els.map((el) => el.getAttribute('aria-valuenow'))), ['20', '70'])
+  assert.deepEqual(await sliders.evaluateAll((els) => els.map((el) => el.getAttribute('aria-valuemax'))), ['100', '100'])
+  const control = page.locator('.inspector label').filter({ hasText: 'Maximum' }).locator('input')
+  await driveRangeToMinimum(control, 20)
+  const state = await page.evaluate(() => {
+    const track = document.querySelector('.tb-range-track')?.getBoundingClientRect()
+    const thumbs = [...document.querySelectorAll('.tb-range-thumb')].map((el) => {
+      const slider = el.querySelector('[role="slider"]')
+      const rect = el.getBoundingClientRect()
+      return {
+        now: Number(slider?.getAttribute('aria-valuenow')),
+        max: Number(slider?.getAttribute('aria-valuemax')),
+        left: rect.left,
+        right: rect.right,
+      }
+    })
+    const output = document.querySelector('.tb-range output')?.textContent ?? ''
+    return {
+      track: track ? { left: track.left, right: track.right } : null,
+      thumbs,
+      output,
+      outputValues: [...output.matchAll(/\d+/g)].map((m) => Number(m[0])),
+    }
+  })
+  check('range slider reconciles when maximum shrinks', state.thumbs.length === 2 && state.thumbs.every((t) => t.now <= t.max), `thumb aria values outside max: ${JSON.stringify(state)}`)
+  check('range slider reconciles when maximum shrinks', Boolean(state.track) && state.thumbs.every((t) => state.track && t.left >= state.track.left - 1 && t.right <= state.track.right + 1), `thumb positions outside track: ${JSON.stringify(state)}`)
+  check('range slider reconciles when maximum shrinks', state.thumbs[0]?.now <= state.thumbs[1]?.now - 10, `minimum thumb crosses maximum thumb minus gap: ${JSON.stringify(state)}`)
+  check('range slider reconciles when maximum shrinks', state.outputValues.length === 2 && state.outputValues.every((n) => n <= 20), `output exceeds shrunk maximum: ${state.output}`)
+})
+
+await scenario('knob reconciles when steps shrink', async (page) => {
+  await page.goto(`${base}/b/knob`)
+  await waitForPreview(page, 'knob')
+  const slider = page.locator('.tb-knob [role="slider"]')
+  assert.equal(await slider.getAttribute('aria-valuenow'), '7')
+  assert.equal(await slider.getAttribute('aria-valuemax'), '20')
+  const control = page.locator('.inspector label').filter({ hasText: 'Steps' }).locator('input')
+  await driveRangeToMinimum(control, 5)
+  const values = await slider.evaluate((el) => ({ now: Number(el.getAttribute('aria-valuenow')), max: Number(el.getAttribute('aria-valuemax')) }))
+  check('knob reconciles when steps shrink', values.now <= values.max, `aria-valuenow ${values.now} exceeds aria-valuemax ${values.max}`)
+})
+
+await scenario('pagination reconciles when pages shrink', async (page) => {
+  await page.goto(`${base}/b/pagination`)
+  await waitForPreview(page, 'pagination')
+  const current = page.locator('.tb-pages [aria-current="page"]')
+  await current.focus()
+  await page.keyboard.press('End')
+  await page.waitForTimeout(80)
+  assert.equal(await current.getAttribute('aria-label'), 'Page 9')
+  const control = page.locator('.inspector label').filter({ hasText: 'Pages' }).locator('input')
+  await driveRangeToMinimum(control, 3)
+  assert.ok(await control.evaluate((el) => el === document.activeElement), 'automatic reconciliation moved focus')
+  assert.equal(await current.count(), 1, 'pagination should keep exactly one current page after pages shrink')
+  const label = await current.getAttribute('aria-label')
+  assert.ok(label && Number(label.replace('Page ', '')) <= 3, `current page out of range: ${label}`)
+  assert.equal(label, 'Page 3')
+  const currentLabel = async () => page.locator('.tb-pages [aria-current="page"]').getAttribute('aria-label')
+  await current.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(80)
+  assert.equal(await currentLabel(), 'Page 3')
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForTimeout(80)
+  assert.equal(await currentLabel(), 'Page 2')
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForTimeout(80)
+  assert.equal(await currentLabel(), 'Page 1')
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForTimeout(80)
+  assert.equal(await currentLabel(), 'Page 1')
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(80)
+  assert.equal(await currentLabel(), 'Page 2')
+})
+
 await scenario('vendored composite keyboard interaction', async (page) => {
   await page.goto(`${base}/b/slide-confirm`)
   await page.waitForSelector('.sld-grip')

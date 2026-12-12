@@ -9,6 +9,11 @@ type Props = { pages?: number }
 export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
   const [page, setPage] = useState(1)
+  const [prevPages, setPrevPages] = useState(pages)
+  if (prevPages !== pages) {
+    setPrevPages(pages)
+    setPage((cur) => Math.max(1, Math.min(pages, cur)))
+  }
   const nav = useRef<HTMLElement>(null)
   const pendingFocus = useRef(false)
   const go = (p: number, focus = false) => {

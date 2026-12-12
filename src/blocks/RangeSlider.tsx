@@ -8,6 +8,15 @@ type Props = { max?: number; gap?: number }
 export default function RangeSlider({ max = 100, gap = 10 }: Props) {
   const { spring } = useFeel()
   const [v, setV] = useState<[number, number]>([Math.round(max * 0.2), Math.round(max * 0.7)])
+  const [limits, setLimits] = useState({ max, gap })
+  if (limits.max !== max || limits.gap !== gap) {
+    setLimits({ max, gap })
+    setV((cur) => {
+      const high = Math.min(cur[1], max)
+      const low = Math.max(0, Math.min(cur[0], high - gap))
+      return low === cur[0] && high === cur[1] ? cur : [low, high]
+    })
+  }
   const [held, setHeld] = useState<number | null>(null)
   const track = useRef<HTMLDivElement>(null)
   const set = (i: number, n: number) => setV((cur) => {

@@ -6,6 +6,11 @@ type Props = { steps?: number; sweep?: number }
 
 export default function Knob({ steps = 20, sweep = 270 }: Props) {
   const [v, setV] = useState(Math.round(steps * 0.35))
+  const [prevSteps, setPrevSteps] = useState(steps)
+  if (prevSteps !== steps) {
+    setPrevSteps(steps)
+    setV((cur) => Math.max(0, Math.min(steps, cur)))
+  }
   const start = useRef<{ y: number; v: number } | null>(null)
   const set = (next: number) => setV((cur) => { const n = Math.max(0, Math.min(steps, next)); if (n !== cur) play('tick'); return n })
   const angle = -sweep / 2 + (v / steps) * sweep

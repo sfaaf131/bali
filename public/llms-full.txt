@@ -1562,6 +1562,11 @@ type Props = { steps?: number; sweep?: number }
 
 export default function Knob({ steps = 20, sweep = 270 }: Props) {
   const [v, setV] = useState(Math.round(steps * 0.35))
+  const [prevSteps, setPrevSteps] = useState(steps)
+  if (prevSteps !== steps) {
+    setPrevSteps(steps)
+    setV((cur) => Math.max(0, Math.min(steps, cur)))
+  }
   const start = useRef<{ y: number; v: number } | null>(null)
   const set = (next: number) => setV((cur) => { const n = Math.max(0, Math.min(steps, next)); if (n !== cur) play('tick'); return n })
   const angle = -sweep / 2 + (v / steps) * sweep
@@ -2668,6 +2673,11 @@ type Props = { pages?: number }
 export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
   const [page, setPage] = useState(1)
+  const [prevPages, setPrevPages] = useState(pages)
+  if (prevPages !== pages) {
+    setPrevPages(pages)
+    setPage((cur) => Math.max(1, Math.min(pages, cur)))
+  }
   const nav = useRef<HTMLElement>(null)
   const pendingFocus = useRef(false)
   const go = (p: number, focus = false) => {
@@ -2771,6 +2781,15 @@ type Props = { max?: number; gap?: number }
 export default function RangeSlider({ max = 100, gap = 10 }: Props) {
   const { spring } = useFeel()
   const [v, setV] = useState<[number, number]>([Math.round(max * 0.2), Math.round(max * 0.7)])
+  const [limits, setLimits] = useState({ max, gap })
+  if (limits.max !== max || limits.gap !== gap) {
+    setLimits({ max, gap })
+    setV((cur) => {
+      const high = Math.min(cur[1], max)
+      const low = Math.max(0, Math.min(cur[0], high - gap))
+      return low === cur[0] && high === cur[1] ? cur : [low, high]
+    })
+  }
   const [held, setHeld] = useState<number | null>(null)
   const track = useRef<HTMLDivElement>(null)
   const set = (i: number, n: number) => setV((cur) => {
