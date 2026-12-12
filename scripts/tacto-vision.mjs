@@ -74,7 +74,7 @@ function inspectPage({ tokens, mobile, width }) {
     colors[name] = m ? `#${m.slice(0, 3).map((n) => Math.round(Number(n)).toString(16).padStart(2, '0')).join('')}` : null
   }
   probe.remove()
-  const dark = document.documentElement.dataset.theme === 'oscuro' || document.documentElement.classList.contains('dark')
+  const dark = ['oscuro', 'dark'].includes(document.documentElement.dataset.theme ?? '') || document.documentElement.classList.contains('dark')
   const radiusRaw = rootStyle.getPropertyValue('--r').trim()
   return {
     scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth), innerWidth: iw, clipped, headings, dark,

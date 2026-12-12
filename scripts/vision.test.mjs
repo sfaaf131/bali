@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { after, before, test } from 'node:test'
 import { assertAllowedTargetUrl, auditUrl } from './tacto-vision.mjs'
 
 const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
-const head = () => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Página de prueba</title>`
+const head = (htmlAttrs = '') => `<!doctype html><html lang="es"${htmlAttrs}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Página de prueba</title>`
 
 const flawed = `${head()}<style>:root{--bg:#f4f2ec;--surface:#fdfcfa;--ink:#141311;--muted:#57544c;--accent:#e8481c;--r:14px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px}h1{font-size:32px}.faint{color:#cccccc;background:#ffffff}
@@ -21,12 +22,41 @@ h1{font-size:32px;margin:0 0 12px}h2{font-size:22px;margin:16px 0 8px}p{color:va
 <body><a class="skip-link" href="#content">Skip to content</a><main id="content"><h1>Panel reparado</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo alabastro.</p>
 <img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button><button class="off" type="button" disabled aria-label="Disabled while empty"></button></section></main></body></html>`
 
+// DNA-derived palettes: hexes come from the shipped dna.json (string or color-object $value form), never hardcoded guesses.
+const dnaJson = JSON.parse(readFileSync(dnaPath, 'utf8'))
+const hexOf = (token) => (typeof token?.$value === 'string' ? token.$value : token?.$value?.hex)?.toLowerCase()
+const dnaPalette = (mode) => Object.fromEntries(['bg', 'surface', 'ink', 'muted', 'accent'].map((k) => [k, hexOf(dnaJson.color?.[mode]?.[k])]))
+const lightDna = dnaPalette('light')
+const darkDna = dnaPalette('dark')
+const dnaRadius = dnaJson.dimension?.radius?.$value?.value
+
+// The documented contract places the theme hook on <html> only (src/lib/feel.tsx sets document.documentElement.dataset.theme;
+// generated CSS uses unscoped [data-theme='dark'] / .dark selectors), so fixtures carry the attribute on the html element.
+const rootTokens = `:root{--bg:${lightDna.bg};--surface:${lightDna.surface};--ink:${lightDna.ink};--muted:${lightDna.muted};--accent:${lightDna.accent};--r:${dnaRadius}px;color-scheme:light}`
+const darkTokens = `[data-theme='dark'],[data-theme='oscuro'],.dark{--bg:${darkDna.bg};--surface:${darkDna.surface};--ink:${darkDna.ink};--muted:${darkDna.muted};--accent:${darkDna.accent};color-scheme:dark}`
+const themedStructure = `*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui}main{padding:16px;max-width:720px}
+h1{font-size:32px;margin:0 0 12px}h2{font-size:22px;margin:16px 0 8px}p{color:var(--muted)}img{display:block;max-width:100%;height:auto;border-radius:var(--r)}
+.skip-link{position:fixed;top:10px;left:10px;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip-link:focus-visible{width:auto;height:auto;padding:8px 14px;clip-path:none}
+.card{background:var(--surface);border:1px solid #ececee;border-radius:var(--r);padding:16px}button{min-width:44px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font:inherit}`
+const themedBody = `<body><a class="skip-link" href="#content">Skip to content</a><main id="content"><h1>Panel oscuro</h1><section class="card"><h2>Resumen</h2><p>Texto con contraste suficiente sobre el fondo oscuro.</p>
+<img src="/ok.png" alt="Punto de color de la identidad" width="40" height="40"><button type="button">Aceptar</button></section></main></body></html>`
+const themed = (theme, withDarkTokens) => `${head(` data-theme="${theme}"`)}<style>${rootTokens}${withDarkTokens ? `\n${darkTokens}` : ''}
+${themedStructure}</style></head>
+${themedBody}`
+
+const darkCorrect = themed('dark', true)
+const oscuroCorrect = themed('oscuro', true)
+const darkLightColors = themed('dark', false)
+
 let server
 let base
 before(async () => {
   server = createServer((req, res) => {
     if (req.url === '/flawed.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(flawed) }
     if (req.url === '/repaired.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(repaired) }
+    if (req.url === '/dark-attr.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(darkCorrect) }
+    if (req.url === '/oscuro-attr.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(oscuroCorrect) }
+    if (req.url === '/dark-attr-light-colors.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(darkLightColors) }
     if (req.url === '/ok.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end(PNG) }
     res.writeHead(404); res.end('no encontrado')
   })
@@ -71,4 +101,22 @@ test('Tacto Vision fails the flawed page and passes the repaired one', { timeout
   const good = await auditUrl({ url: `${base}/repaired.html`, dnaPath })
   assert.deepEqual(good.summary, { errors: 0, warnings: 0 }, JSON.stringify(good.viewports.flatMap((v) => v.findings), null, 1))
   assert.equal(good.verdict, 'pass')
+})
+
+test('Tacto Vision measures data-theme="dark" and data-theme="oscuro" pages against the dark DNA palette', { timeout: 120000 }, async () => {
+  // Correctly themed pages (dark tokens matching the DNA dark palette) must report zero findings of any kind.
+  for (const route of ['/dark-attr.html', '/oscuro-attr.html']) {
+    const report = await auditUrl({ url: `${base}${route}`, dnaPath })
+    const codes = report.viewports.flatMap((v) => v.findings.map((f) => f.code))
+    assert.ok(!codes.some((c) => c.startsWith('DRIFT_')), `${route} no debe tener DRIFT_*: ${codes.join(', ')}`)
+    assert.deepEqual(report.summary, { errors: 0, warnings: 0 }, `${route}: ${JSON.stringify(report.viewports.flatMap((v) => v.findings), null, 1)}`)
+    assert.equal(report.verdict, 'pass')
+  }
+
+  // Control: data-theme="dark" with LIGHT-palette colors must still produce DRIFT_BG, proving dark detection is real.
+  const control = await auditUrl({ url: `${base}/dark-attr-light-colors.html`, dnaPath })
+  const drift = control.viewports[0].findings.find((f) => f.code === 'DRIFT_BG')
+  assert.ok(drift, `falta DRIFT_BG en control: ${JSON.stringify(control.viewports[0].findings.map((f) => f.code))}`)
+  assert.equal(drift.measured, lightDna.bg)
+  assert.equal(drift.expected, darkDna.bg)
 })
