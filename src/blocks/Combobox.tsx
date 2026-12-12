@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Search } from 'lucide-react'
 import { useFeel } from '../lib/feel'
@@ -14,7 +14,17 @@ export default function Combobox({ rows = 4 }: Props) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [value, setValue] = useState('payments')
+  const listRef = useRef<HTMLUListElement>(null)
   const found = repos.filter((r) => r.includes(text.trim().toLowerCase()))
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!open || !list) return
+    const row = list.querySelector<HTMLElement>('[data-active="true"]')
+    if (!row) return
+    const bottom = row.offsetTop + row.offsetHeight
+    if (row.offsetTop < list.scrollTop + 1) list.scrollTop = row.offsetTop
+    else if (bottom > list.scrollTop + list.clientHeight - 1) list.scrollTop = bottom - list.clientHeight
+  }, [open, active, text, rows])
   const pick = (r: string) => { setValue(r); setText(''); setOpen(false); play('pop') }
   return (
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
@@ -31,7 +41,7 @@ export default function Combobox({ rows = 4 }: Props) {
       </label>
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul ref={listRef} id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
             {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
               <motion.li key={r} id={`${listId}-opt-${i}`} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>

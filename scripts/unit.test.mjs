@@ -166,6 +166,53 @@ test('installed block CSS freezes looping animations under reduced motion', () =
   assert.equal(reducedBlocks(bundled), reducedBlocks(css), 'prompt-box bundle reduced-motion rules differ from source')
 })
 
+test('status contrast in installed controls', () => {
+  const css = read('src/blocks/blocks.css')
+  const tokens = read('src/blocks/tacto-tokens.css')
+  const selectors = [
+    '.tb-hold-fill {', '.tb-drop li i {', '.tb-pill-ok {', '.tb-btn-danger {',
+    ".tb-pbtn[data-state='done'] {", ".tb-copy[data-copied='true'] .tb-copy-ico {", '.tb-pass li b {',
+  ]
+  for (const selector of selectors) {
+    const rule = css.split(selector)[1]?.split('}')[0] ?? ''
+    assert.ok(rule.length > 0, `${selector} missing`)
+    assert.equal(rule.includes('color: var(--surface)'), true, `${selector} foreground`)
+    assert.equal(rule.includes('color: #fff'), false, `${selector} still uses a fixed white`)
+  }
+
+  const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const toHex = (channels) => `#${channels.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`
+  const composite = (top, alpha, under) => toHex(hexChannels(top).map((v, i) => alpha * v + (1 - alpha) * hexChannels(under)[i]))
+  const fillRule = css.split('.tb-pbtn-fill {')[1].split('}')[0]
+  const mix = fillRule.match(/color-mix\(in srgb, var\(--accent\) (\d+)%, transparent\)/)
+  assert.ok(mix, 'progress fill color-mix missing')
+  assert.equal(Number(mix[1]), 60, 'progress fill must composite at 60% to keep the busy label legible')
+
+  const tokenColors = (body) => Object.fromEntries([...body.matchAll(/--(surface|ok|bad|accent|ink|bg):\s*(#[a-f\d]{6});/gi)].map(([, key, value]) => [key, value.toLowerCase()]))
+  const installed = {
+    light: tokenColors(tokens.split(':root {')[1].split('}')[0]),
+    dark: tokenColors(tokens.split('.dark {')[1].split('}')[0]),
+  }
+  assert.deepEqual([installed.light.surface, installed.dark.surface], [DNA_PRESETS.tacto.light.surface, DNA_PRESETS.tacto.dark.surface])
+  for (const [mode, colors] of [['light', installed.light], ['dark', installed.dark]]) {
+    for (const status of ['ok', 'bad']) {
+      const ratio = contrastRatio(colors.surface, colors[status])
+      assert.ok(ratio >= 4.5, `tacto ${mode} surface on ${status}: ${ratio.toFixed(2)}`)
+    }
+  }
+  for (const preset of Object.values(DNA_PRESETS)) {
+    for (const mode of ['light', 'dark']) {
+      const { surface, ok, bad, accent, ink, bg } = preset[mode]
+      for (const [status, color] of [['ok', ok], ['bad', bad]]) {
+        const ratio = contrastRatio(surface, color)
+        assert.ok(ratio >= 4.5, `${preset.id} ${mode} surface on ${status}: ${ratio.toFixed(2)}`)
+      }
+      const busy = contrastRatio(bg, composite(accent, 0.6, ink))
+      assert.ok(busy >= 4.5, `${preset.id} ${mode} busy label: ${busy.toFixed(2)}`)
+    }
+  }
+})
+
 test('calendar accent colors match the defaults installed with Tacto', () => {
   const css = read('src/blocks/tacto-tokens.css')
   const bundle = JSON.parse(read('public/r/date-picker.json'))

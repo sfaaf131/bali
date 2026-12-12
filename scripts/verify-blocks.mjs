@@ -7,6 +7,7 @@ import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
 import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
+import { checkCombobox, checkStatusContrast } from './check-block-accessibility.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -1055,6 +1056,11 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
 
 await scenario('mobile menu releases focus on desktop resize', (page) => checkMenuResize(page, base), { viewport: { width: 940, height: 900 } })
 await scenario('route metadata matches real routes', (page) => checkRouteMeta(page, base))
+
+const contrastReady = (page, slug) => page.locator(`.stage-frame[data-slug="${slug}"] .tb-${slug === 'progress-button' ? 'pbtn' : slug === 'hold-button' ? 'hold' : slug === 'dialog' ? 'dialog-host' : 'combo'}`).waitFor()
+await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
+await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
+await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))
 await scenario('hold cancellation reduced', (page) => checkHoldButton(page, base), { reducedMotion: true })
