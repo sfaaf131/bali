@@ -236,6 +236,10 @@ test('the generated runtime matches src/lib/dna.ts', () => {
     assert.equal(runtime.toCssTokens(dna), toCssTokens(dna), skin)
     assert.equal(runtime.toTailwindTheme(dna), toTailwindTheme(dna), skin)
     assert.equal(runtime.toAgentContext(dna, { recipeId: 'workbench-split' }), toAgentContext(dna, { recipeId: 'workbench-split' }), skin)
+    for (const requiresCore of [true, false]) {
+      assert.equal(runtime.toAgentContext(dna, { requiresCore }), toAgentContext(dna, { requiresCore }), `${skin} requiresCore=${requiresCore}`)
+    }
+    assert.ok(toAgentContext(dna).includes('components/tacto/blocks.css'), `${skin} omitted option keeps core setup`)
     assert.deepEqual(runtime.validateDna(dna), validateDna(dna), skin)
   }
 })
@@ -347,6 +351,59 @@ test('createRateLimiter uses a sliding window', () => {
 })
 
 const rpc = async (payload) => (await (await post(payload)).json())
+
+test('MCP installation guidance matches installed targets', async () => {
+  const readBundle = slug => JSON.parse(readFileSync(join(root, 'public/r', `${slug}.json`), 'utf8'))
+  const { items } = readBundle('catalog')
+  const origin = 'https://ejemplo.dev'
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const verify = async (slugs, paired = false, recipeId) => {
+      const selection = [...new Set(slugs)]
+      const targets = new Set(selection.flatMap(slug => {
+        const names = readBundle(slug).files.map(f => f.target)
+        assert.ok(names.includes('components/tacto/LICENSES.txt'), slug)
+        return names
+      }))
+      const css = 'components/tacto/blocks.css', feel = 'components/tacto/lib/feel.tsx'
+      const core = targets.has(css)
+      assert.equal(targets.has(feel), core)
+      const args = { slugs, origin, ...(recipeId ? { recipeId } : {}) }
+      const reply = await call(s, 'export_design_context', args)
+      assert.ok(reply && !reply.isError)
+      const brief = body(reply)
+      if (paired) {
+        const web = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'export_design_context', arguments: args } })
+        assert.ok(!web.error && web.result && !web.result.isError)
+        assert.equal(body(web.result), brief)
+      }
+      const install = brief.split('## Installation\n')[1]?.split('\n## Avoid')[0]
+      assert.ok(install?.trim())
+      assert.equal(brief.split('## Installation\n').length, 2)
+      for (const term of [css, feel, '<FeelProvider>']) assert.equal(install.split(term).length - 1, Number(core), `${slugs}: ${term}`)
+      if (!core) assert.ok(install.includes('components/tacto/LICENSES.txt'))
+      const motion = brief.split('## Motion\n')[1]?.split('\n## Audio')[0]
+      assert.ok(motion?.includes('prefers-reduced-motion'))
+      assert.equal(motion.includes('useFeel().spring'), core)
+      assert.deepEqual(brief.split('\n').filter(line => line.startsWith('npx shadcn@latest add ')), [`npx shadcn@latest add ${selection.map(slug => `${origin}/r/${slug}.json`).join(' ')}`])
+      for (const heading of ['## Tokens', '## Selected blocks', '## Avoid']) assert.ok(brief.includes(heading))
+      if (recipeId) assert.ok(brief.includes('## Layout: Agent console'))
+      for (const slug of selection) assert.ok(brief.includes(items.find(i => i.slug === slug).ai), slug)
+      return core
+    }
+    let positive = 0
+    for (const { slug } of items) positive += Number(await verify([slug]))
+    assert.equal(positive, 54)
+    assert.equal(items.length - positive, 57)
+    assert.equal(await verify(['context-meter', 'huddle'], true, 'agent-console'), false)
+    assert.equal(await verify(['price-flow'], true), false)
+    assert.equal(await verify(['prompt-box', 'tool-approval'], true), true)
+    assert.equal(await verify(['huddle', 'prompt-box', 'huddle'], true), true)
+    assert.equal((await call(s, 'export_design_context', { slugs: ['huddle'], requiresCore: false })).isError, true)
+  } finally { await s.close() }
+})
 
 
 test('MCP scaffolds build from the advertised registry bundles', async (t) => {
