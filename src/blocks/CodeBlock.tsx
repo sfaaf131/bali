@@ -19,8 +19,13 @@ export default function CodeBlock({ holdMs = 1500 }: Props) {
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
   const file = files[tab]
-  const copy = () => {
-    void navigator.clipboard?.writeText(file.code.join('\n')).catch(() => {})
+  const copy = async () => {
+    if (!navigator.clipboard) return
+    try {
+      await navigator.clipboard.writeText(file.code.join('\n'))
+    } catch {
+      return
+    }
     play('pop'); setCopied(true); clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), holdMs)
   }
   return (

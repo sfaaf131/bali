@@ -256,6 +256,16 @@ const clipboardInit = () => {
     writeText: async (text) => { window.__copies.push(text) },
   } })
 }
+const clipboardFailInit = () => {
+  window.__copies = []
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+    writeText: async () => { throw new DOMException('denied', 'NotAllowedError') },
+  } })
+}
+const clipboardMissingInit = () => {
+  window.__copies = []
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })
+}
 const readCopyFile = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const copyBundle = (slug) => JSON.parse(readCopyFile(`public/r/${slug}.json`))
 async function copyText(page, button) {
@@ -356,6 +366,54 @@ await scenario('portable copy retry', async (page) => {
   const entry = bundle.files.find((f) => f.target === 'components/tacto/PromptBox.tsx')
   assert.ok(await copyText(page, panel.getByRole('group', { name: entry.target }).locator('.bench-copy')) === entry.content)
 }, { init: clipboardInit })
+
+const copyFieldCommand = 'npx shadcn@latest add https://bali-six-ebon.vercel.app/r/copy-field.json'
+const copyHonestyFixtures = [
+  { slug: 'copy-field', selector: '.tb-copy', label: `Copy: ${copyFieldCommand}`, expected: copyFieldCommand },
+  { slug: 'code-block', selector: '.tb-code-copy', label: 'Copy code', expected: [
+    'export async function renew(s: Session) {',
+    '  const token = await fetchToken(s.id)',
+    '  cache.clear(s.id)',
+    '  return { ...s, token }',
+    '}',
+  ].join('\n') },
+]
+async function copyDemoButton(page, fixture) {
+  await page.goto(`${base}/b/${fixture.slug}`)
+  await waitForPreview(page, fixture.slug)
+  const button = page.locator(fixture.selector)
+  await button.waitFor({ state: 'visible' })
+  assert.equal(await button.getAttribute('aria-label'), fixture.label)
+  assert.equal(await button.locator('.lucide-check').count(), 0)
+  return button
+}
+async function checkClipboardFailure(page, fixture) {
+  const button = await copyDemoButton(page, fixture)
+  await button.click()
+  for (const wait of [100, 100, 200]) {
+    await page.waitForTimeout(wait)
+    assert.equal(await button.getAttribute('aria-label'), fixture.label, `${fixture.slug}: aria-label changed after a failed copy`)
+    assert.notEqual(await button.getAttribute('data-copied'), 'true', `${fixture.slug}: data-copied appeared after a failed copy`)
+    assert.equal(await button.locator('.lucide-check').count(), 0, `${fixture.slug}: Check icon appeared after a failed copy`)
+    assert.equal(await page.evaluate(() => window.__copies.length), 0, `${fixture.slug}: failed copy wrote to the clipboard`)
+  }
+}
+async function checkClipboardSuccess(page, fixture) {
+  const button = await copyDemoButton(page, fixture)
+  await button.click()
+  await button.locator('.lucide-check').waitFor({ state: 'attached', timeout: 1000 })
+  assert.equal(await button.getAttribute('aria-label'), 'Copied')
+  if (fixture.slug === 'copy-field') {
+    assert.equal(await button.getAttribute('data-copied'), 'true')
+    assert.equal(await button.locator('em').textContent(), 'Copied')
+  }
+  assert.deepEqual(await page.evaluate(() => window.__copies), [fixture.expected])
+}
+for (const fixture of copyHonestyFixtures) {
+  await scenario(`clipboard rejected stays honest ${fixture.slug}`, (page) => checkClipboardFailure(page, fixture), { init: clipboardFailInit })
+  await scenario(`clipboard missing stays honest ${fixture.slug}`, (page) => checkClipboardFailure(page, fixture), { init: clipboardMissingInit })
+  await scenario(`clipboard success control ${fixture.slug}`, (page) => checkClipboardSuccess(page, fixture), { init: clipboardInit })
+}
 
 await scenario('catalog search', async (page) => {
   await page.goto(`${base}/blocks?q=code`)
@@ -988,12 +1046,25 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))
 await scenario('hold cancellation reduced', (page) => checkHoldButton(page, base), { reducedMotion: true })
 
+// The site-wide stylesheet freezes every animation under reduced motion, so this negative browser check
+// cannot isolate the installed blocks.css regression; the static unit test is the real regression guard.
 await scenario('reduced motion freezes CSS animations', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await page.waitForSelector('.bench-bar')
   const animations = await page.evaluate(() => [...document.querySelectorAll('body *')].map((el) => getComputedStyle(el).animationName).filter((name) => name !== 'none'))
   check('reduced motion', animations.length === 0, `active CSS animations: ${animations.slice(0, 8).join(', ')}`)
 }, { viewport: { width: 1440, height: 900 }, reducedMotion: true })
+
+await scenario('normal motion preserves shared CSS animations', async (page) => {
+  await page.goto(`${base}/b/stream-text`)
+  await waitForPreview(page, 'stream-text')
+  const shimmer = page.locator('.tb-shimmer')
+  await shimmer.waitFor({ state: 'visible', timeout: 2000 })
+  assert.equal(await shimmer.evaluate((el) => getComputedStyle(el).animationName), 'tb-shimmer')
+  const caret = page.locator('.tb-caret')
+  await caret.waitFor({ state: 'visible', timeout: 5000 })
+  assert.equal(await caret.evaluate((el) => getComputedStyle(el).animationName), 'tb-blink')
+})
 
 await scenario('legacy dark storage boots without a light flash', async (page) => {
   await page.goto(`${base}/`)

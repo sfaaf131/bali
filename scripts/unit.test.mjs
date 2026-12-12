@@ -135,6 +135,37 @@ test('contrastRatio follows WCAG', () => {
   assert.ok(Number.isNaN(contrastRatio('#fff', '#ffffff')))
 })
 
+test('installed block CSS freezes looping animations under reduced motion', () => {
+  const frozenSelectors = ['.tb-spinner', '.tb-caret', '.tb-shimmer', '.tb-think-text']
+  const reducedBlocks = (css) => [...css.matchAll(/@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/g)].map((match) => match[1]).join('\n')
+  const frozenRules = (css) => [...reducedBlocks(css).matchAll(/([^{}]+)\{[^{}]*animation:\s*none[^{}]*\}/g)]
+    .flatMap(([, selectors]) => selectors.split(',').map((selector) => selector.trim()))
+  const assertFrozen = (css, label) => {
+    const frozen = frozenRules(css)
+    const missing = frozenSelectors.filter((selector) => !frozen.includes(selector))
+    assert.deepEqual(missing, [], `${label}: looping animations still run under reduced motion`)
+  }
+  const css = read('src/blocks/blocks.css')
+  assertFrozen(css, 'src/blocks/blocks.css')
+
+  const shimmerRules = [...css.matchAll(/([^{}]+)\{([^{}]*animation:\s*tb-shimmer[^{}]*)\}/g)]
+  const shimmerSelectors = shimmerRules.map(([, selectors]) => selectors.trim())
+  for (const expected of ['.tb-shimmer', '.tb-think-text']) assert.ok(shimmerSelectors.includes(expected), `${expected}: missing shimmer rule`)
+  for (const [index, rule] of shimmerRules.entries()) {
+    const gradient = rule[2].match(/linear-gradient\(([^;]+)\)/)?.[1]
+    assert.ok(gradient, `${shimmerSelectors[index]}: missing shimmer gradient`)
+    const stops = gradient.split(',').map((stop) => stop.trim())
+    const colorStops = stops.slice(1)
+    assert.ok(colorStops.length >= 2, `${shimmerSelectors[index]}: missing shimmer color stops`)
+    assert.ok(colorStops.every((stop) => /^var\(--(?:muted|ink)\) \d+%$/.test(stop)), `${shimmerSelectors[index]}: shimmer gradient must use only muted/ink stops`)
+  }
+
+  const bundled = JSON.parse(read('public/r/prompt-box.json')).files.find((file) => file.target === 'components/tacto/blocks.css')?.content
+  assert.equal(typeof bundled, 'string')
+  assertFrozen(bundled, 'prompt-box bundle')
+  assert.equal(reducedBlocks(bundled), reducedBlocks(css), 'prompt-box bundle reduced-motion rules differ from source')
+})
+
 test('calendar accent colors match the defaults installed with Tacto', () => {
   const css = read('src/blocks/tacto-tokens.css')
   const bundle = JSON.parse(read('public/r/date-picker.json'))

@@ -546,6 +546,6 @@
 .tb-logos li:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
-  .tb-chat-wait i, .tb-reason [data-busy='true'] { animation: none; }
+  .tb-chat-wait i, .tb-reason [data-busy='true'], .tb-spinner, .tb-caret, .tb-shimmer, .tb-think-text { animation: none; }
 
 }

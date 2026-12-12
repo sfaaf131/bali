@@ -10,8 +10,13 @@ export default function CopyField({ holdMs = 1600 }: Props) {
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
-  const copy = () => {
-    void navigator.clipboard?.writeText(command).catch(() => {})
+  const copy = async () => {
+    if (!navigator.clipboard) return
+    try {
+      await navigator.clipboard.writeText(command)
+    } catch {
+      return
+    }
     play('pop'); setCopied(true)
     clearTimeout(timer.current); timer.current = window.setTimeout(() => setCopied(false), holdMs)
   }
