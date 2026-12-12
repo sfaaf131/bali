@@ -59,7 +59,7 @@ function parseFlags(argv, command) {
 const HELP = `tacto v${PKG.version} — 111 MIT React blocks, spring motion, and MCP for coding agents
 
 Usage:
-  tacto mcp                               Start read-only MCP server over stdio
+  tacto mcp [--origin <url>]              Start read-only MCP server over stdio
   tacto list [--category <cat>] [--json]  List blocks in the catalog
   tacto search <query> [--limit <n>]      Search blocks by name, slug, or description
   tacto info <slug> [--json]              Inspect metadata, rules, and install command
@@ -142,7 +142,8 @@ function runInfo(positionals, flags) {
 
 function resolveOrigin(raw) {
   const value = (raw ? String(raw) : DEFAULT_ORIGIN).replace(/\/$/, '')
-  if (!ORIGIN.test(value)) fail(`Invalid --origin "${value}". Use an http(s) origin without path.`)
+  const port = value.match(/:(\d+)$/)?.[1]
+  if (!ORIGIN.test(value) || (port !== undefined && Number(port) > 65535)) fail(`Invalid --origin "${value}". Use an http(s) origin without path.`)
   return value
 }
 
@@ -259,13 +260,16 @@ if (cmd === '-v' || cmd === '--version') {
   process.stdout.write(`${PKG.version}\n`)
   process.exit(0)
 }
-if (cmd === 'mcp') {
-  await import('../scripts/mcp-server.mjs')
-} else {
+{
   const { positionals, flags } = parseFlags(rest, cmd)
   if (flags.help) { process.stdout.write(HELP); process.exit(0) }
   if (flags.version) { process.stdout.write(`${PKG.version}\n`); process.exit(0) }
   switch (cmd) {
+    case 'mcp': {
+      if (flags.origin !== undefined) process.env.TACTO_ORIGIN = resolveOrigin(flags.origin)
+      await import('../scripts/mcp-server.mjs')
+      break
+    }
     case 'list': runList(flags); break
     case 'search': runSearch(positionals, flags); break
     case 'info': runInfo(positionals, flags); break

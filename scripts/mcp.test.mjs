@@ -760,6 +760,59 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   }
 })
 
+test('tacto mcp origin controls stdio install URLs', () => {
+  const messages = [
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } } },
+    { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_component', arguments: { slug: 'prompt-box', includeCode: false } } },
+  ]
+  const stdin = `${messages.map((m) => JSON.stringify(m)).join('\n')}\n`
+  const cleanEnv = () => {
+    const env = { ...process.env }
+    delete env.TACTO_ORIGIN
+    return env
+  }
+  const runMcp = (args, env = cleanEnv()) => {
+    const child = spawnSync(process.execPath, ['bin/tacto.mjs', 'mcp', ...args], { cwd: root, input: stdin, encoding: 'utf8', timeout: 20000, env })
+    assert.ifError(child.error)
+    return child
+  }
+  const session = (child) => {
+    assert.equal(child.status, 0, child.stderr)
+    assert.equal(child.stderr, '')
+    const responses = child.stdout.trim().split('\n').map((line) => JSON.parse(line))
+    assert.deepEqual(responses.map((r) => r.id), [1, 2])
+    assert.ok(responses.every((r) => r.jsonrpc === '2.0' && r.result && !r.error))
+    return JSON.parse(responses[1].result.content[0].text)
+  }
+  const expectOrigin = (component, origin) => {
+    assert.equal(component.install, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
+    assert.equal(component.registryUrl, `${origin}/r/prompt-box.json`)
+    assert.equal(component.pageUrl, `${origin}/b/prompt-box`)
+  }
+
+  const flagWins = session(runMcp(['--origin', 'https://flag.example.test'], { ...cleanEnv(), TACTO_ORIGIN: 'https://env.example.test' }))
+  expectOrigin(flagWins, 'https://flag.example.test')
+  expectOrigin(session(runMcp(['--origin=https://flag.example.test/'])), 'https://flag.example.test')
+  expectOrigin(session(runMcp(['--origin', 'http://127.0.0.1:4899'])), 'http://127.0.0.1:4899')
+  expectOrigin(session(runMcp([], { ...cleanEnv(), TACTO_ORIGIN: 'https://env.example.test' })), 'https://env.example.test')
+  expectOrigin(session(runMcp([])), 'https://bali-six-ebon.vercel.app')
+
+  for (const [label, args] of [
+    ['missing value', ['--origin']],
+    ['empty value', ['--origin=']],
+    ['non-http scheme', ['--origin', 'javascript:alert(1)']],
+    ['origin with path', ['--origin', 'https://example.test/path']],
+    ['invalid port', ['--origin', 'https://example.test:99999']],
+  ]) {
+    const child = runMcp(args)
+    assert.notEqual(child.status, 0, label)
+    assert.equal(child.stdout, '', label)
+    const lines = child.stderr.split('\n').filter(Boolean)
+    assert.equal(lines.length, 1, `${label}: ${child.stderr}`)
+    assert.ok(lines[0].startsWith('tacto: '), lines[0])
+  }
+})
+
 const auditFixtures = () => {
   const parent = realpathSync(mkdtempSync(join(tmpdir(), 'tacto-audit-')))
   const clean = join(parent, 'clean')
