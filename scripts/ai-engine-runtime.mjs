@@ -40,12 +40,12 @@ export function estimateCostUsd(modelId        , usage       )         {
                                                                                                                                   
                                                                                                                     
 
-export function selectModel(task      )                   {
+export function selectModel(task      , usage        = REFERENCE_USAGE)                   {
   if (task.kind === 'deterministic-check') return null
   const needsVision = task.requiresVision === true || task.kind === 'visual-critique'
   const limit = task.maxCostPerCallUsd
-  const capable = MODEL_CATALOG.filter((m) => m.capabilities.includes('coding') && (!needsVision || m.capabilities.includes('vision')) && (limit === undefined || estimateCostUsd(m.id, REFERENCE_USAGE) <= limit))
-  const byCost = (a           , b           ) => estimateCostUsd(a.id, REFERENCE_USAGE) - estimateCostUsd(b.id, REFERENCE_USAGE)
+  const capable = MODEL_CATALOG.filter((m) => m.capabilities.includes('coding') && (!needsVision || m.capabilities.includes('vision')) && (limit === undefined || estimateCostUsd(m.id, usage) <= limit))
+  const byCost = (a           , b           ) => estimateCostUsd(a.id, usage) - estimateCostUsd(b.id, usage)
   if (task.kind === 'complex-architecture') {
     if (task.allowFrontier === true) { const frontier = capable.filter((m) => m.tier === 'frontier').sort(byCost)[0]; if (frontier) return frontier }
     return capable.filter((m) => m.tier === 'balanced').sort(byCost)[0] ?? capable.filter((m) => m.tier === 'economy').sort(byCost)[0] ?? null

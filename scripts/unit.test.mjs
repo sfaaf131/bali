@@ -277,6 +277,23 @@ test('selectModel routes tasks to the cheapest capable model', () => {
   assert.equal(selectModel({ kind: 'complex-architecture', allowFrontier: true, maxCostPerCallUsd: 0.01 }).tier, 'balanced')
   assert.equal(selectModel({ kind: 'layout-draft', maxCostPerCallUsd: 0.0001 }), null)
   assert.ok(MODEL_CATALOG.every((m) => m.inputUsd > m.cachedInputUsd))
+
+  // The cost cap must be evaluated at the caller's usage, not at REFERENCE_USAGE. Expectations derive
+  // from the catalog at test time so price changes do not silently invalidate them.
+  const heavyOutput = { inputTokens: 1000, cachedInputTokens: 0, outputTokens: 30000 }
+  for (const cap of [0.01, 0.02]) {
+    const affordable = MODEL_CATALOG.filter((m) => m.capabilities.includes('coding') && m.tier !== 'frontier' && estimateCostUsd(m.id, heavyOutput) <= cap)
+    const picked = selectModel({ kind: 'component-customize', maxCostPerCallUsd: cap }, heavyOutput)
+    if (affordable.length === 0) assert.equal(picked, null, `cap ${cap}: ningún modelo encaja a ese uso`)
+    else {
+      const cheapest = [...affordable].sort((a, b) => estimateCostUsd(a.id, heavyOutput) - estimateCostUsd(b.id, heavyOutput))[0]
+      assert.equal(picked?.id, cheapest.id)
+      assert.ok(estimateCostUsd(picked.id, heavyOutput) <= cap)
+    }
+  }
+  // At the heavy usage above even the cheapest model exceeds the 0.01 cap, so selection must be null
+  // while the same task at reference usage still routes (covered by the default-usage assertions).
+  assert.ok(MODEL_CATALOG.every((m) => m.tier === 'frontier' || estimateCostUsd(m.id, heavyOutput) > 0.01))
 })
 
 test('estimateCostUsd computes exact USD', () => {

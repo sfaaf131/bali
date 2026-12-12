@@ -439,6 +439,10 @@ test('engine endpoint routes, estimates, compiles and refuses to fake generation
     assert.ok(routed.economics.worstCase.grossProfitUsd < routed.economics.expected.grossProfitUsd)
     const local = await (await ask({ action: 'route-and-estimate', task: { kind: 'deterministic-check' } })).json()
     assert.deepEqual([local.model, local.estimatedCostUsd], [null, 0])
+    // The answer must be internally consistent: a model is only recommended when its own estimated
+    // cost at the caller's usage fits the budget cap, and estimatedCostUsd never exceeds it.
+    const heavy = await (await ask({ action: 'route-and-estimate', task: { kind: 'component-customize', maxCostPerCallUsd: 0.01 }, usage: { outputTokens: 30000 } })).json()
+    assert.ok(heavy.model === null ? heavy.estimatedCostUsd === 0 : heavy.estimatedCostUsd <= 0.01, `inconsistente: ${JSON.stringify({ model: heavy.model?.id, estimatedCostUsd: heavy.estimatedCostUsd })}`)
     assert.equal((await ask({ action: 'route-and-estimate', task: { kind: 'magia' } })).status, 400)
     assert.equal((await ask({ action: 'route-and-estimate', task: { kind: 'layout-draft' }, usage: { outputTokens: -1 } })).status, 400)
     const compiled = await (await ask({ action: 'compile-spec', prompt: 'Un agente de IA para revisar código', skin: 'lima' })).json()

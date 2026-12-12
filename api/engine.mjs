@@ -41,7 +41,7 @@ function run(body) {
       const u = body.usage ?? {}
       if (typeof u !== 'object' || Array.isArray(u)) bad('"usage" must be an object.')
       const usage = { inputTokens: number(u.inputTokens, 'usage.inputTokens', REFERENCE_USAGE.inputTokens, 0, 1e7), cachedInputTokens: number(u.cachedInputTokens, 'usage.cachedInputTokens', REFERENCE_USAGE.cachedInputTokens, 0, 1e7), outputTokens: number(u.outputTokens, 'usage.outputTokens', REFERENCE_USAGE.outputTokens, 0, 1e7) }
-      const model = selectModel(clean)
+      const model = selectModel(clean, usage)
       const planId = optional(body, 'planId', { values: Object.keys(PLAN_HYPOTHESES) }) ?? 'creator'
       const economics = simulateUnitEconomics({
         planId, avgGenerationsPerMonth: number(body.avgGenerationsPerMonth, 'avgGenerationsPerMonth', 100, 0, 1e6), avgRepairsPerGen: number(body.avgRepairsPerGen, 'avgRepairsPerGen', 1, 0, 10),
