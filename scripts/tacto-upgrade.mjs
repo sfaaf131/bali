@@ -10,6 +10,27 @@ const MAX_BYTES = 200 * 1024
 const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const KEEP_PROJECT_LEVEL = new Set(['INCONSISTENT_RADII', 'MISSING_REDUCED_MOTION', 'GLASSMORPHISM_OVERUSE'])
 
+const pluralize = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`
+
+export function auditCoverage({ filesScanned, skipped }) {
+  const filesSkipped = skipped.tooLarge + skipped.overLimit + skipped.unreadable
+  if (!filesSkipped) return null
+  const reasons = []
+  if (skipped.tooLarge) reasons.push(`${skipped.tooLarge} too large`)
+  if (skipped.overLimit) reasons.push(`${skipped.overLimit} over the ${MAX_FILES}-file limit`)
+  if (skipped.unreadable) reasons.push(`${skipped.unreadable} unreadable`)
+  const filesTotal = filesScanned + filesSkipped
+  const reasonText = reasons.join(', ')
+  return {
+    filesScanned,
+    filesSkipped,
+    filesTotal,
+    reasons,
+    brief: `Coverage: ${pluralize(filesScanned, 'file')} read; ${pluralize(filesSkipped, 'file')} skipped (${reasonText}).`,
+    cli: `coverage: ${filesScanned} of ${pluralize(filesTotal, 'file')} read (${reasonText} skipped)`,
+  }
+}
+
 function walk(root) {
   const files = []
   const skipped = { tooLarge: 0, overLimit: 0, unreadable: 0 }
@@ -49,9 +70,11 @@ export function auditProjectDir({ dir, skin = 'tacto' }) {
   const findings = []
   const css = []
   let base
+  let scanned = 0
   for (const file of files) {
     let text
     try { text = readFileSync(file, 'utf8') } catch { skipped.unreadable++; continue }
+    scanned++
     const path = relative(root, file)
     const isCss = /\.css$/i.test(file)
     if (isCss) css.push(text)
@@ -67,10 +90,11 @@ export function auditProjectDir({ dir, skin = 'tacto' }) {
     hardcodedColorsCount: project.summary.hardcodedColorsCount, distinctRadiiCount: project.summary.distinctRadiiCount,
   }
   const brief = auditCssAndMarkup({ skin })
+  const coverage = auditCoverage({ filesScanned: scanned, skipped })
   return {
-    dir: root, skin, frameworks: detectFrameworks(root), filesScanned: files.length, skipped, summary, findings,
+    dir: root, skin, frameworks: detectFrameworks(root), filesScanned: scanned, skipped, summary, findings,
     suggestedTokensCss: brief.suggestedTokensCss,
-    upgradeBrief: [`# Tacto Upgrade: ${root}`, '', `${errors} errors and ${summary.warnings} warnings across ${files.length} files.`, '',
+    upgradeBrief: [`# Tacto Upgrade: ${root}`, '', `${errors} errors and ${summary.warnings} warnings across ${scanned} files.`, ...(coverage ? [coverage.brief] : []), '',
       ...findings.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'error' ? -1 : 1)).slice(0, 60).map((f) => `- [${f.severity}] ${f.code}${f.path ? ` in ${f.path}${f.line ? `:${f.line}` : ''}` : ''}: ${f.message} Fix: ${f.fix}`)].join('\n'),
   }
 }

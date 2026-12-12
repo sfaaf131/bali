@@ -526,6 +526,8 @@ test('auditProjectDir reads a project without executing it', () => {
     assert.deepEqual(report.frameworks, ['react', 'vite', 'tailwindcss', 'framer-motion'])
     assert.equal(report.filesScanned, 4)
     assert.equal(report.skipped.tooLarge, 1)
+    assert.equal(report.filesScanned + report.skipped.tooLarge, 5)
+    assert.match(report.upgradeBrief, /Coverage: 4 files read; 1 file skipped \(1 too large\)\./)
     assert.ok(report.findings.every((f) => !f.path?.includes('node_modules') && !f.path?.includes('dist')))
     const codes = report.findings.map((f) => f.code)
     for (const code of ['MISSING_IMG_ALT', 'NON_SEMANTIC_CLICK', 'UNSAFE_HTML_SINK', 'PURPLE_GRADIENT_SLOP', 'INCONSISTENT_RADII', 'GLASSMORPHISM_OVERUSE']) assert.ok(codes.includes(code), code)
@@ -537,6 +539,27 @@ test('auditProjectDir reads a project without executing it', () => {
     assert.throws(() => auditProjectDir({ dir: join(root, 'no-existe') }))
   } finally {
     rmSync(root, { recursive: true, force: true })
+  }
+
+  const limitedRoot = mkdtempSync(join(tmpdir(), 'tacto-upgrade-limit-'))
+  try {
+    for (let i = 0; i < 201; i++) writeFileSync(join(limitedRoot, `file-${i}.css`), '.a { color: var(--ink) }')
+    const report = auditProjectDir({ dir: limitedRoot })
+    assert.equal(report.filesScanned, 200)
+    assert.equal(report.skipped.overLimit, 1)
+    assert.match(report.upgradeBrief, /Coverage: 200 files read; 1 file skipped \(1 over the 200-file limit\)\./)
+  } finally {
+    rmSync(limitedRoot, { recursive: true, force: true })
+  }
+
+  const cleanRoot = mkdtempSync(join(tmpdir(), 'tacto-upgrade-clean-'))
+  try {
+    writeFileSync(join(cleanRoot, 'clean.css'), '.a { color: var(--ink) }')
+    const report = auditProjectDir({ dir: cleanRoot })
+    assert.deepEqual(report.skipped, { tooLarge: 0, overLimit: 0, unreadable: 0 })
+    assert.doesNotMatch(report.upgradeBrief, /Coverage:/)
+  } finally {
+    rmSync(cleanRoot, { recursive: true, force: true })
   }
 })
 
