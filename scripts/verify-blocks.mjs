@@ -5,6 +5,7 @@ import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
+import { checkChartHover } from './check-chart-hover.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -871,6 +872,14 @@ await scenario('pagination reconciles when pages shrink', async (page) => {
   await page.waitForTimeout(80)
   assert.equal(await currentLabel(), 'Page 2')
 })
+
+for (const slug of ['line-chart', 'bar-chart']) {
+  await scenario(`chart hover ${slug}`, async (page) => {
+    await page.goto(`${base}/b/${slug}`)
+    await waitForPreview(page, slug)
+    await checkChartHover(page, slug)
+  })
+}
 
 await scenario('vendored composite keyboard interaction', async (page) => {
   await page.goto(`${base}/b/slide-confirm`)
