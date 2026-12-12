@@ -146,15 +146,23 @@ function repairPromptFor(url, verdict, findings) {
 
 export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, viewports = ['desktop', 'mobile'], allowOrigins = [] }) {
   const target = assertAllowedTargetUrl(url, allowOrigins)
+  if (!Array.isArray(viewports) || viewports.length === 0) {
+    throw new Error('Specify at least one viewport: desktop or mobile.')
+  }
+  const requested = [...viewports]
+  for (const name of requested) {
+    if (typeof name !== 'string' || !Object.hasOwn(VIEWPORTS, name)) {
+      throw new Error(`Unknown viewport: ${String(name)}. Use desktop or mobile.`)
+    }
+  }
   const dna = loadDna(dnaPath)
   const tokens = dna ? { ...dna.light, ...dna.dark } : {}
   if (outDir) mkdirSync(outDir, { recursive: true })
   const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
   const results = []
   try {
-    for (const name of viewports) {
+    for (const name of requested) {
       const vp = VIEWPORTS[name]
-      if (!vp) throw new Error(`Unknown viewport: ${name}. Use desktop or mobile.`)
       const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, deviceScaleFactor: 1 })
       await context.addInitScript(OBSERVERS)
       const page = await context.newPage()
@@ -208,7 +216,11 @@ function parseArgs(argv) {
     if (flag === '--url') args.url = value()
     else if (flag === '--dna') args.dna = value()
     else if (flag === '--out') args.out = value()
-    else if (flag === '--viewports') args.viewports = String(value()).split(',').map((s) => s.trim()).filter(Boolean)
+    else if (flag === '--viewports') {
+      const list = value()
+      if (list === undefined || list.startsWith('--')) throw new Error('Missing value for --viewports.')
+      args.viewports = list.split(',').map((s) => s.trim()).filter(Boolean)
+    }
     else if (flag === '--allow-origin') args.allowOrigins.push(value())
     else if (flag === '--strict') args.strict = true
     else throw new Error(`Unknown option: ${flag}`)

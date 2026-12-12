@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFile } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import { assertAllowedTargetUrl, auditUrl } from './tacto-vision.mjs'
 
 const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
@@ -101,6 +106,7 @@ test('Tacto Vision fails the flawed page and passes the repaired one', { timeout
   const good = await auditUrl({ url: `${base}/repaired.html`, dnaPath })
   assert.deepEqual(good.summary, { errors: 0, warnings: 0 }, JSON.stringify(good.viewports.flatMap((v) => v.findings), null, 1))
   assert.equal(good.verdict, 'pass')
+  assert.deepEqual(good.viewports.map((v) => [v.name, v.width, v.height]), [['desktop', 1440, 900], ['mobile', 390, 844]])
 })
 
 test('Tacto Vision measures data-theme="dark" and data-theme="oscuro" pages against the dark DNA palette', { timeout: 120000 }, async () => {
@@ -119,4 +125,67 @@ test('Tacto Vision measures data-theme="dark" and data-theme="oscuro" pages agai
   assert.ok(drift, `falta DRIFT_BG en control: ${JSON.stringify(control.viewports[0].findings.map((f) => f.code))}`)
   assert.equal(drift.measured, lightDna.bg)
   assert.equal(drift.expected, darkDna.bg)
+})
+
+test('auditUrl validates viewports before startup', { timeout: 120000 }, async () => {
+  const url = `${base}/repaired.html`
+  const dir = mkdtempSync(join(tmpdir(), 'tacto-vision-api-'))
+  try {
+    await assert.rejects(auditUrl({ url, dnaPath, viewports: [] }), /at least one viewport/i)
+    await assert.rejects(auditUrl({ url, dnaPath, viewports: null }), /at least one viewport/i)
+    await assert.rejects(auditUrl({ url, dnaPath, viewports: 'mobile' }), /at least one viewport/i)
+    await assert.rejects(auditUrl({ url, dnaPath, viewports: ['constructor'] }), /Unknown viewport/)
+    await assert.rejects(auditUrl({ url, dnaPath, viewports: [null] }), /Unknown viewport/)
+
+    const missingDna = join(dir, 'absent-dna.json')
+    const absentOut = join(dir, 'absent-out')
+    await assert.rejects(auditUrl({ url, dnaPath: missingDna, outDir: absentOut, viewports: ['desktop', 'tablet'] }), /Unknown viewport: tablet/)
+    assert.ok(!existsSync(absentOut))
+    await assert.rejects(auditUrl({ url, dnaPath: missingDna, outDir: absentOut, viewports: [] }), /at least one viewport/)
+    assert.ok(!existsSync(absentOut))
+
+    const requested = ['mobile', 'desktop', 'mobile']
+    const pending = auditUrl({ url, dnaPath, viewports: requested })
+    requested.length = 0
+    const report = await pending
+    assert.deepEqual(report.viewports.map((v) => v.name), ['mobile', 'desktop', 'mobile'])
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('Vision CLI rejects empty viewports and measures a requested view', { timeout: 120000 }, async () => {
+  const run = promisify(execFile)
+  const cli = fileURLToPath(new URL('./tacto-vision.mjs', import.meta.url))
+  const dir = mkdtempSync(join(tmpdir(), 'tacto-vision-cli-'))
+  try {
+    const invoke = (...args) => run(process.execPath, [cli, '--url', `${base}/repaired.html`, '--dna', dnaPath, ...args], { timeout: 60000 })
+    let count = 0
+    for (const [args, pattern] of [
+      [['--strict', '--viewports', ','], /at least one viewport/i],
+      [['--viewports', ' '], /at least one viewport/i],
+      [['--viewports', ''], /at least one viewport/i],
+      [['--viewports', 'desktop,tablet'], /Unknown viewport: tablet/],
+      [['--viewports'], /Missing value for --viewports\./],
+      [['--viewports', '--strict'], /Missing value for --viewports\./],
+    ]) {
+      const out = join(dir, `out-${count++}`)
+      await assert.rejects(invoke(...args, '--out', out), (err) => {
+        assert.equal(err.code, 1)
+        assert.match(err.stderr, pattern)
+        assert.ok(!err.stdout.includes('Verdict:'))
+        return true
+      })
+      assert.ok(!existsSync(out), args.join(' '))
+    }
+
+    const fresh = join(dir, 'fresh-report')
+    const ok = await invoke('--strict', '--viewports', ' mobile, ', '--out', fresh)
+    assert.match(ok.stdout, /Verdict: pass/)
+    const report = JSON.parse(readFileSync(join(fresh, 'vision-report.json'), 'utf8'))
+    assert.deepEqual(report.viewports.map((v) => [v.name, v.width, v.height]), [['mobile', 390, 844]])
+    assert.ok(existsSync(join(fresh, 'mobile.png')))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
