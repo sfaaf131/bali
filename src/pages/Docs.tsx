@@ -127,7 +127,7 @@ export default function Docs() {
 
           <section id="agents">
             <h2>Agents, Skill & MCP</h2>
-            <p>Every block page includes a <b>Copy for agent</b> button with source code, dependencies, and usage constraints. Install the Tacto <a href="/skill.md">Agent Skill</a> or connect the read-only MCP server covering all {blocks.length} blocks: 9 tools, 9 resources (+ 2 templates), and 3 prompts.</p>
+            <p>Every block page includes a <b>Copy for agent</b> button with install commands, file paths, and usage guidance. Files with embedded images are referenced by their exact bundle targets instead of pasting image data into the prompt. Install the Tacto <a href="/skill.md">Agent Skill</a> or connect the read-only MCP server covering all {blocks.length} blocks: 9 tools, 9 resources (+ 2 templates), and 3 prompts.</p>
             <div className="docs-grid" role="list" aria-label="MCP tools">
               {tools.map(([name, text]) => <div key={name} role="listitem"><code>{name}</code><span>{text}</span></div>)}
             </div>
@@ -158,7 +158,7 @@ export default function Docs() {
 
           <section id="theme">
             <h2>Theme & tokens</h2>
-            <p>Every installed bundle ships <code>components/tacto/tacto-tokens.css</code> with default light and dark custom properties (triggered by <code>.dark</code> or <code>data-theme="dark"</code>). Override any token in your own stylesheet to match your brand:</p>
+            <p>Tacto and curated blocks use <code>components/tacto/tacto-tokens.css</code>. Bencho blocks use <code>components/tacto/tokens.css</code>. Both support light and dark themes via <code>.dark</code> or <code>data-theme="dark"</code>. Override any token in your own stylesheet to match your brand:</p>
             <div className="docs-swatches" role="list" aria-label="Color tokens">
               {tokens.map((t) => <div key={t} role="listitem"><i style={{ background: `var(--${t})` }} /><code>--{t}</code></div>)}
             </div>

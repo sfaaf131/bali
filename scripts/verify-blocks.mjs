@@ -250,6 +250,113 @@ await scenario('preview readiness contract', async (page) => {
   assert.equal(await page.evaluate(previewState, { slug: 'fixture' }), 'ready')
 })
 
+const clipboardInit = () => {
+  window.__copies = []
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+    writeText: async (text) => { window.__copies.push(text) },
+  } })
+}
+const readCopyFile = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const copyBundle = (slug) => JSON.parse(readCopyFile(`public/r/${slug}.json`))
+async function copyText(page, button) {
+  const before = await page.evaluate(() => window.__copies.length)
+  await button.click()
+  const [count, text] = await page.evaluate(() => [window.__copies.length, window.__copies.at(-1)])
+  assert.equal(count, before + 1)
+  return text
+}
+async function openCopyPanel(page, tab) {
+  await page.locator(`#bench-tab-${tab}`).click()
+  const panel = page.locator(`#bench-panel-${tab}`)
+  await panel.waitFor({ state: 'visible' })
+  return panel
+}
+async function copyBrief(page, slug) {
+  const text = await copyText(page, page.locator('.inspector-cta:enabled'))
+  const panel = await openCopyPanel(page, 'agent')
+  assert.ok(text === await copyText(page, panel.locator('.bench-copy')), `${slug}: agent controls disagree`)
+  assert.ok(text.includes(`npx shadcn@latest add ${origin}/r/${slug}.json`), slug)
+  assert.ok(!/;base64,|\/(?:lab|blocks|crowd)\/[^'"\s]+\.jpg/i.test(text), slug)
+  return text
+}
+
+for (const slug of ['lens-zoom', 'card-swap']) {
+  const mobile = slug === 'lens-zoom'
+  await scenario(`portable copy ${slug}`, async (page) => {
+    let requests = 0
+    page.on('request', (r) => { if (new URL(r.url()).pathname === `/r/${slug}.json`) requests++ })
+    await page.goto(`${base}/b/${slug}`)
+    await waitForPreview(page, slug)
+    await page.locator('.inspector-cta:enabled').waitFor()
+    const panel = await openCopyPanel(page, 'code')
+    const { files } = copyBundle(slug)
+    const raw = panel.locator('.bench-raw')
+    assert.ok((await raw.locator('summary').innerText()).includes('Includes embedded images'))
+    assert.equal(await raw.evaluate((el) => el.open), false)
+    await panel.locator('.bench-shared summary').click()
+    const prefix = `/*\n${readCopyFile('src/vendor/bencho/LICENSE').trim()}\n*/\n\n`
+    for (const { target, content } of files) {
+      const row = panel.getByRole('group', { name: target, exact: true })
+      const button = row.locator('.bench-copy')
+      const copied = await copyText(page, button)
+      const local = target.startsWith(`components/tacto/${slug}/`)
+      assert.ok(copied === (slug === 'card-swap' && local ? prefix : '') + content, `${slug}: wrong copy for ${target}`)
+      if (mobile && target.endsWith('.tsx')) assert.equal(copied.split('data:image/jpeg;base64,').length - 1, 2)
+      if (mobile && local && target.endsWith('.css')) assert.ok(copied.startsWith("@import '../tacto-tokens.css';"))
+      assert.ok(await button.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const panel = el.closest('.bench-code').getBoundingClientRect()
+        return r.width > 0 && r.left >= Math.max(0, panel.left) && r.right <= Math.min(innerWidth, panel.right) && document.documentElement.scrollWidth <= innerWidth
+      }), `${target}: clipped copy button`)
+    }
+    assert.equal(await raw.evaluate((el) => el.open), false)
+    await raw.locator('summary').click()
+    const pre = raw.locator('pre.code')
+    const entry = files.find((f) => f.target.endsWith('.tsx'))
+    assert.ok(await pre.textContent() === entry.content, `${slug}: incomplete raw file`)
+    assert.ok(await pre.evaluate((el) => {
+      return el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === 'auto' && document.documentElement.scrollWidth <= innerWidth
+    }), `${slug}: raw file must scroll inside the code panel`)
+    const text = await copyBrief(page, slug)
+    for (const { target } of files) assert.ok(text.includes(`- File: ${target}`), target)
+    assert.ok(!text.includes('```tsx') && text.includes('image data'), slug)
+    assert.equal(requests, 1, slug)
+  }, { init: clipboardInit, viewport: mobile ? { width: 320, height: 568 } : { width: 1440, height: 900 } })
+}
+
+await scenario('portable copy prompt-box', async (page) => {
+  await page.goto(`${base}/b/prompt-box`)
+  await waitForPreview(page, 'prompt-box')
+  await page.locator('.inspector-cta:enabled').waitFor()
+  for (const label of ['Reply duration', 'Stiffness']) await page.locator('.inspector label').filter({ hasText: label }).locator('input').press('ArrowRight')
+  const text = await copyBrief(page, 'prompt-box')
+  const spring = 'Custom spring (useFeel().setCustomSpring): { stiffness: 440, damping: 17, mass: 1 }'
+  for (const setting of ['Adjusted props: replyMs={2300}', spring]) assert.equal(text.split(setting).length, 2, setting)
+  assert.ok(text.includes('<FeelProvider>') && text.includes(`npm install ${copyBundle('prompt-box').dependencies.join(' ')}`))
+  await page.locator('.bench-bar a[aria-label^="Next:"]').click()
+  await waitForPreview(page, 'tool-approval')
+  const next = await copyBrief(page, 'tool-approval')
+  assert.ok(next.includes('components/tacto/ToolApproval.tsx') && !next.includes('PromptBox.tsx') && !next.includes('Adjusted props:') && next.includes(spring))
+}, { init: clipboardInit })
+
+await scenario('portable copy retry', async (page) => {
+  const bundle = copyBundle('prompt-box')
+  await page.route('**/r/prompt-box.json', (route) => route.fulfill({ status: 200, json: { ...bundle, name: 'wrong' } }), { times: 1 })
+  await page.goto(`${base}/b/prompt-box`)
+  await waitForPreview(page, 'prompt-box')
+  assert.ok(await page.locator('.inspector-cta').isDisabled())
+  const cli = await copyText(page, page.getByRole('button', { name: 'Copy CLI command', exact: true }))
+  assert.equal(cli, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
+  const panel = await openCopyPanel(page, 'code')
+  const alert = panel.getByRole('alert')
+  await alert.waitFor({ state: 'visible' })
+  assert.ok(await panel.locator('.bench-copy').isDisabled())
+  await alert.getByRole('button', { name: 'Retry' }).click()
+  await page.locator('.inspector-cta:enabled').waitFor()
+  const entry = bundle.files.find((f) => f.target === 'components/tacto/PromptBox.tsx')
+  assert.ok(await copyText(page, panel.getByRole('group', { name: entry.target }).locator('.bench-copy')) === entry.content)
+}, { init: clipboardInit })
+
 await scenario('catalog search', async (page) => {
   await page.goto(`${base}/blocks?q=code`)
   await page.waitForSelector('.catalog-status')

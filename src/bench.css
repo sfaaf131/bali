@@ -9,6 +9,18 @@ main { overflow-x: clip; }
 .bench-file { display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px; border-bottom: 1px solid #2c2a23; color: #e9e5da; font: 12.5px var(--mono); }
 .bench-file small { font: 12.5px var(--sans); color: #8d897c; margin-right: auto; }
 .bench-copy { background: #23211b; border-color: #3a372e; color: #e9e5da; }
+.bench-file > span { min-width: 0; overflow-wrap: anywhere; }
+.bench-file > span > span { color: #b8b4aa; }
+.bench-file .bench-copy { flex: none; margin-left: auto; }
+.bench-setup, .bench-code summary { padding: 12px 18px; color: #e9e5da; font-size: 13px; line-height: 1.55; border-bottom: 1px solid #2c2a23; overflow-wrap: anywhere; }
+.bench-setup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; color: #b8b4aa; }
+.bench-setup strong { color: #e9e5da; }
+.bench-setup code { color: #ffb38f; font-size: 12px; }
+.bench-code summary { cursor: pointer; }
+.bench-code summary:hover { background: #23211b; }
+.bench-source, .bench-shared, .bench-raw { min-width: 0; }
+.bench-raw .code { max-width: 100%; max-height: 320px; overflow: auto; }
+.bench-code .bench-error { color: #e9e5da; flex-wrap: wrap; }
 .code[data-lines='true'] { counter-reset: ln; padding-left: 0; }
 .code .ln { counter-increment: ln; display: inline-block; min-width: 100%; }
 .code .ln::before { content: counter(ln); display: inline-block; width: 46px; padding-right: 16px; text-align: right; color: #5d5a50; user-select: none; }

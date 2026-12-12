@@ -20,6 +20,7 @@ import { getVolume, isMuted, play, quiet, setMuted, setVolume, soundNames } from
 import { fold } from '../src/lib/site.ts'
 import { isChunkError } from '../src/lib/chunkReload.ts'
 import { ownDefs } from '../src/blocks/own-data.ts'
+import { agentPrompt, loadSource, sourceFromBundle } from '../src/blocks/sources.ts'
 import { benchoRows } from '../src/blocks/bencho-data.ts'
 import { curatedRows } from '../src/blocks/curated-data.ts'
 
@@ -277,6 +278,9 @@ test('runBoundedRepairLoop is honest and bounded', async () => {
 
 const catalogSlugs = () => new Set(JSON.parse(read('public/r/registry.json')).items.map(({ name }) => name))
 const catalogMeta = () => Object.fromEntries(JSON.parse(read('public/r/catalog.json')).items.map((i) => [i.slug, i]))
+const copyBundle = (slug) => JSON.parse(read(`public/r/${slug}.json`))
+const copyOrigin = 'http://127.0.0.1:4173'
+const installedRoot = 'components/tacto/'
 const stamp = '2026-12-09T00:00:00.000Z'
 
 test('inferArchetype classifies Spanish and English intents', () => {
@@ -578,6 +582,133 @@ test('billing provider boundary keeps payments deferred', async () => {
   }
 })
 
+test('portable copy catalog matches the gallery metadata', () => {
+  const gallery = new Map([
+    ...ownDefs.map(({ slug, file }) => [slug, [file, undefined, undefined]]),
+    ...benchoRows.map(([slug, file, name]) => [slug, [file, slug, name]]),
+    ...curatedRows.map(([slug, file]) => [slug, [file, slug, file]]),
+  ])
+  const { items } = copyBundle('catalog')
+  assert.equal(gallery.size, 111)
+  assert.equal(items.length, gallery.size)
+  for (const { slug, file, dir, exportName } of items) {
+    assert.deepEqual([file, dir, exportName], gallery.get(slug), slug)
+    gallery.delete(slug)
+    const target = `${installedRoot}${dir ? `${dir}/` : ''}${file}.tsx`
+    assert.equal(copyBundle(slug).files.filter((f) => f.target === target).length, 1, slug)
+  }
+  assert.equal(gallery.size, 0)
+})
+
+test('portable copy matches every installed file', () => {
+  const curated = new Set(curatedRows.map(([slug]) => slug))
+  const bencho = new Set(benchoRows.map(([slug]) => slug))
+  const photos = []
+  const items = Object.values(catalogMeta())
+  assert.equal(items.length, 111)
+  for (const meta of items) {
+    const { slug, file, dir, exportName } = meta
+    const block = { use: '', avoid: '', ai: '', motion: '', a11y: '', ...meta, desc: meta.description }
+    const bundle = copyBundle(slug)
+    const source = sourceFromBundle(block, bundle)
+    const targets = bundle.files.map((f) => f.target)
+    const path = `${installedRoot}${dir ? `${dir}/` : ''}${file}`
+    assert.deepEqual(source.files.map((f) => f.target), targets, slug)
+    assert.ok(source.files.every((f, i) => f.content === bundle.files[i].content), slug)
+    assert.equal(source.entry.target, `${path}.tsx`, slug)
+    assert.ok(source.entry.content === bundle.files.find((f) => f.target === `${path}.tsx`).content, slug)
+    assert.deepEqual(source.dependencies, bundle.dependencies, slug)
+    assert.deepEqual(source.devDependencies, bundle.devDependencies ?? [], slug)
+    assert.deepEqual(source.styles.map((f) => f.target), dir ? [`${path}.css`] : [], slug)
+    const brief = agentPrompt(block, source, copyOrigin)
+    assert.deepEqual([...brief.matchAll(/^- File: (.+)$/gm)].map((m) => m[1]), targets, slug)
+    assert.equal(new Set(targets).size, targets.length, slug)
+    assert.ok(brief.includes(`import ${dir ? `{ ${exportName} }` : file} from '@/${path}'`), slug)
+    assert.ok(brief.includes(`npx shadcn@latest add ${copyOrigin}/r/${slug}.json`), slug)
+    assert.ok(brief.includes('files[].content verbatim') && brief.includes('MIT notices in components/tacto/LICENSES.txt'), slug)
+    for (const text of [block.desc, block.use, block.avoid, block.motion, block.a11y, block.ai].filter(Boolean)) assert.ok(brief.includes(text), slug)
+    const commands = []
+    if (bundle.dependencies.length) commands.push(`npm install ${bundle.dependencies.join(' ')}`)
+    if (bundle.devDependencies?.length) commands.push(`npm install -D ${bundle.devDependencies.join(' ')}`)
+    assert.deepEqual(brief.split('\n').filter((s) => s.startsWith('npm install')), commands, slug)
+    if (slug === 'folding-bill') {
+      assert.match(commands[0], /^npm install three@\d/)
+      assert.match(commands[1], /^npm install -D @types\/three@\d/)
+    }
+    assert.ok(!/;base64,|\/(?:lab|blocks|crowd)\/[^'"\s]+\.jpg|\[image omitted\]/i.test(brief), slug)
+    for (const f of [source.entry, ...source.styles]) {
+      const embedded = f.content.includes(';base64,')
+      const lang = f.target.endsWith('.css') ? 'css' : 'tsx'
+      assert.equal(brief.includes('```' + lang + '\n' + f.content), !embedded, f.target)
+      if (embedded) assert.ok(brief.includes(`${f.target}: The bundle includes the image data.`), f.target)
+    }
+    if (source.entry.content.includes('data:image/jpeg;base64,')) photos.push(slug)
+    if (slug === 'asset-swap') assert.ok(source.entry.content.includes('data:image/svg+xml;base64,') && !brief.includes('```tsx'))
+    if (curated.has(slug)) {
+      const css = source.styles[0].content
+      assert.ok(css.startsWith("@import '../tacto-tokens.css';"), slug)
+      assert.equal(css.split("@import '../tacto-tokens.css';").length, 2, slug)
+      assert.ok(targets.includes(`${installedRoot}tacto-tokens.css`), slug)
+    } else if (bencho.has(slug)) {
+      assert.ok(source.entry.content.includes('"../tokens.css"') && targets.includes(`${installedRoot}tokens.css`), slug)
+    } else {
+      assert.deepEqual([...targets].sort(), [`${file}.tsx`, 'lib/feel.tsx', 'lib/sound.ts', 'lib/canvas.ts', 'lib/roving.ts', 'blocks.css', 'tacto-tokens.css', 'LICENSES.txt'].map((s) => installedRoot + s).sort(), slug)
+      assert.ok(brief.includes('<FeelProvider>') && brief.includes("Import '@/components/tacto/blocks.css'") && brief.includes('tb- classes'), slug)
+      assert.ok(!brief.includes('```css'), slug)
+    }
+  }
+  assert.deepEqual(photos.sort(), ['huddle', 'sound', 'card-swap', 'image-compare', 'holographic-foil', 'figma-comment', 'expandable-cards', 'lens-zoom', 'apple-invites'].sort())
+})
+
+const minimalBlock = { slug: 'sample', dir: 'sample', file: 'Plain', exportName: 'Example', name: 'Example', desc: 'Plain example', use: '', avoid: '', motion: '', a11y: '', ai: '' }
+const minimalBundle = { name: 'sample', dependencies: [], files: [
+  { target: 'components/tacto/LICENSES.txt', content: 'MIT' },
+  { target: 'components/tacto/sample/Plain.tsx', content: 'export function Example() { return null }\n' },
+] }
+
+test('portable copy handles a CSS-less block', () => {
+  const src = sourceFromBundle(minimalBlock, minimalBundle)
+  const brief = agentPrompt(minimalBlock, src, copyOrigin)
+  assert.deepEqual(src.styles, [])
+  assert.deepEqual(src.devDependencies, [])
+  assert.equal(src.entry.content, minimalBundle.files[1].content)
+  assert.ok(brief.includes("import { Example } from '@/components/tacto/sample/Plain'"))
+  assert.match(brief, /```tsx\nexport function Example/)
+  assert.doesNotMatch(brief, /```css|undefined|npm install|FeelProvider/)
+})
+
+test('portable copy rejects incomplete or stale input', async (t) => {
+  const { signal } = new AbortController()
+  const [license, entry] = minimalBundle.files
+  let reply = Response.json(minimalBundle)
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(url, '/r/sample.json')
+    assert.equal(init.signal, signal)
+    return reply
+  })
+  assert.deepEqual((await loadSource(minimalBlock, signal)).files, minimalBundle.files)
+  reply = Response.json(minimalBundle, { status: 404 })
+  await assert.rejects(loadSource(minimalBlock, signal), /404/)
+  reply = new Response('{')
+  await assert.rejects(loadSource(minimalBlock, signal), SyntaxError)
+  for (const patch of [
+    { name: 'different' }, { files: [license] }, { files: [entry] }, { files: [entry, license, entry] },
+    { files: [license, { ...entry, content: ' ' }] }, { dependencies: [42] }, { devDependencies: 'three' },
+  ]) {
+    reply = Response.json({ ...minimalBundle, ...patch })
+    await assert.rejects(loadSource(minimalBlock, signal), /sample/)
+  }
+  assert.throws(() => sourceFromBundle({ ...minimalBlock, exportName: '' }, minimalBundle), /sample/)
+  const meta = catalogMeta()
+  for (const slug of ['prompt-box', 'lens-zoom', 'card-swap']) {
+    const bundle = copyBundle(slug)
+    for (const removed of bundle.files) {
+      const partial = { ...bundle, files: bundle.files.filter((f) => f !== removed) }
+      assert.throws(() => sourceFromBundle(meta[slug], partial), `accepted ${slug} without ${removed.target}`)
+    }
+  }
+})
+
 test('shared utilities, motion parity, mode aliases, and block hygiene hold', () => {
   assert.equal(fold('Código de Energía'), 'codigo de energia')
   const pkg = JSON.parse(read('package.json'))
@@ -586,12 +717,6 @@ test('shared utilities, motion parity, mode aliases, and block hygiene hold', ()
   assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'light', createdAt: stamp }).dna.defaultMode, 'light')
   assert.match(read('src/blocks/Confetti.tsx'), /useEffect\(\(\) => \(\) => \{\s*cancelAnimationFrame\(raf\.current\)/)
   assert.match(read('src/blocks/Combobox.tsx'), /useId\(\)/)
-  const sources = read('src/blocks/sources.ts')
-  assert.ok(sources.includes("replaceAll(\"'../lib/\", \"'./lib/\")"))
-  assert.ok(sources.includes("replaceAll('bencho-tokens.css', 'tokens.css')"))
-  const blockPage = read('src/pages/BlockPage.tsx')
-  assert.match(blockPage, /isChunkError\(err\) && reloadOnceForStaleChunk\(\)/)
-  assert.ok(blockPage.includes('tacto-tokens.css'))
   assert.match(read('src/blocks/Combobox.tsx'), /aria-activedescendant=/)
   assert.match(read('src/blocks/PasswordField.tsx'), /useId\(\)/)
   assert.match(read('src/blocks/curated/power-off-slide/PowerOffSlide.tsx'), /onDragEnd=.*reduce \? \{ duration: 0 \}/)

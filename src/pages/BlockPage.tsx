@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { IcoA11y as Accessibility, IcoArrowLeft as ArrowLeft, IcoArrowRight as ArrowRight, IcoBan as Ban, IcoBot as Bot, IcoCheckCircle as CircleCheck, IcoMonitor as Monitor, IcoMoon as Moon, IcoRotate as RotateCcw, IcoPhone as Smartphone, IcoSun as Sun, IcoTablet as Tablet, IcoWave as Waves } from '../ui/icons'
 import { blocks, bySlug, defaults, type Block } from '../blocks'
-import { loadSource, type Source } from '../blocks/sources'
+import { agentPrompt, hasEmbeddedImages, loadSource, manualSetup, type CopyFile, type Source } from '../blocks/sources'
 import Code from '../ui/Code'
 import { Command, CopyButton, FeelPicker } from '../ui/bits'
 import { onRovingKey } from '../lib/roving'
@@ -11,55 +11,10 @@ import BlockCard from '../ui/BlockCard'
 import Masonry from '../ui/Masonry'
 import BlockPreview, { useVendoredA11yFixes } from '../ui/BlockPreview'
 import { useFeel, type SpringConfig } from '../lib/feel'
-import { isChunkError, reloadOnceForStaleChunk } from '../lib/chunkReload'
 import benchoLicense from '../vendor/bencho/LICENSE?raw'
 
 const install = (b: Block) => `npx shadcn@latest add ${window.location.origin}/r/${b.slug}.json`
 const licensed = (source: string) => `/*\n${benchoLicense.trim()}\n*/\n\n${source}`
-
-const ownDependencies = (code: string) => {
-  const found = new Set(['motion'])
-  for (const m of code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)) {
-    const spec = m[1] ?? m[2]
-    if (!spec || spec.startsWith('.') || spec === 'react') continue
-    const parts = spec.split('/')
-    found.add(spec.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0])
-  }
-  return [...found].sort()
-}
-
-const prompt = (b: Block, src: Source) => b.dir ? `Add the "${b.name}" block to this project.
-
-What it is: ${b.desc}
-License: MIT. Keep the license notice alongside the code.${b.origin === 'Bencho' ? '' : ' Copyright notices for the original authors are in /licenses.txt.'}
-
-Install (includes dependencies and assets): ${install(b)}
-If copying manually, save the .tsx and .css files in components/tacto/${b.dir}/${b.origin === 'Bencho' ? '' : ' and keep components/tacto/tacto-tokens.css alongside them'}. ${b.origin === 'Bencho' ? `Keep this license notice in components/tacto/LICENSES.txt:\n\n${benchoLicense.trim()}` : 'Keep the license notices from https://' + window.location.host + '/licenses.txt in components/tacto/LICENSES.txt.'}
-
-Usage: import { ${b.exportName} } from '@/components/tacto/${b.dir}/${b.file}'
-
-\`\`\`tsx
-${src.code.trim()}
-\`\`\`
-
-\`\`\`css
-${src.css?.trim()}
-\`\`\`` : `Add the Tacto "${b.name}" block to this project.
-
-What it is: ${b.desc}
-When to use: ${b.use}
-When not to use: ${b.avoid}
-Rules: ${b.ai}
-
-Install (includes core and dependencies): ${install(b)}
-Dependencies: npm install ${ownDependencies(src.code).join(' ')}
-If copying manually, also copy components/tacto/lib/feel.tsx (global spring), components/tacto/lib/sound.ts (optional sounds), components/tacto/lib/roving.ts (keyboard navigation helpers), components/tacto/blocks.css (styles), components/tacto/tacto-tokens.css (theme tokens)${src.code.includes('./lib/canvas') ? ' and components/tacto/lib/canvas.ts (canvas helper)' : ''}, and wrap the app in <FeelProvider>.
-License: MIT.
-Save the file as components/tacto/${b.file}.tsx without renaming CSS classes (tb- prefix).
-
-\`\`\`tsx
-${src.code.trim()}
-\`\`\``
 
 const tabs = [['preview', 'Preview'], ['code', 'Code'], ['agent', 'Agent context']] as const
 
@@ -85,6 +40,47 @@ export default function BlockPage() {
   return <BlockBench key={block.slug} block={block} />
 }
 
+function FileRow({ file, notice = false }: { file: CopyFile; notice?: boolean }) {
+  const text = notice && !file.content.includes(benchoLicense.trim()) ? licensed(file.content) : file.content
+  const parts = file.target.split('/')
+  return (
+    <div className="bench-file" role="group" aria-label={file.target}>
+      <span>{parts.slice(0, -1).map((part, i) => <span key={i}>{part}/<wbr /></span>)}{parts.at(-1)}</span>
+      <CopyButton text={text} label="Copy" className="btn btn-sm bench-copy" />
+    </div>
+  )
+}
+
+function SourceFiles({ block, src }: { block: Block; src: Source }) {
+  const visible = [src.entry, ...src.styles]
+  const shared = src.files.filter((f) => !visible.includes(f))
+  const { commands, notes } = manualSetup(block, src)
+  return (
+    <>
+      <div className="bench-setup">
+        <p><strong>{src.files.length} files.</strong> Copy each file to the path shown.</p>
+        {commands.map((command) => <code key={command}>{command}</code>)}
+        <p>{notes}</p>
+      </div>
+      <details className="bench-shared">
+        <summary>Shared files and license ({shared.length})</summary>
+        {shared.map((file) => <FileRow key={file.target} file={file} />)}
+      </details>
+      {visible.map((file) => (
+        <div key={file.target} className="bench-source">
+          <FileRow file={file} notice={block.origin === 'Bencho'} />
+          {hasEmbeddedImages(file.content) ? (
+            <details className="bench-raw">
+              <summary>Includes embedded images. View raw file</summary>
+              <pre className="code" tabIndex={0} aria-label={file.target} data-lenis-prevent><code>{file.content}</code></pre>
+            </details>
+          ) : <Code max={file === src.entry ? 520 : 320} lines>{file.content}</Code>}
+        </div>
+      ))}
+    </>
+  )
+}
+
 function BlockBench({ block }: { block: Block }) {
   const { theme, springConfig, customSpring, setCustomSpring } = useFeel()
   const [tab, setTab] = useState<(typeof tabs)[number][0]>('preview')
@@ -94,23 +90,35 @@ function BlockBench({ block }: { block: Block }) {
   const [run, setRun] = useState(0)
   const previewRef = useRef<HTMLDivElement>(null)
   useVendoredA11yFixes(block, previewRef, run)
-  const [src, setSrc] = useState<Source>({ code: '' })
+  const [src, setSrc] = useState<Source | null>(null)
   const [srcError, setSrcError] = useState(false)
   useEffect(() => {
-    let live = true
-    loadSource(block).then((r) => { if (live) setSrc(r) }, (err: unknown) => { if (isChunkError(err) && reloadOnceForStaleChunk()) return; if (live) setSrcError(true) })
-    return () => { live = false }
-  }, [block])
+    if (srcError) return
+    const controller = new AbortController()
+    const { signal } = controller
+    // Skip the initial effect if React has already cleaned it up in Strict Mode.
+    queueMicrotask(async () => {
+      if (signal.aborted) return
+      try {
+        const source = await loadSource(block, signal)
+        if (!signal.aborted) setSrc(source)
+      } catch {
+        if (!signal.aborted) setSrcError(true)
+      }
+    })
+    return () => controller.abort()
+  }, [block, srcError])
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
   const usage = block.dir ? `<${block.exportName} />` : `<${block.file}${block.controls.map((c) => ` ${c.key}={${props[c.key] ?? c.value}}`).join('')} />`
-  const source = src.code
-  const ready = source.length > 0
+  const ready = src !== null
+  const lineCount = useMemo(() => src?.entry.content.trim().split('\n').length, [src])
+  const brief = useMemo(() => src ? agentPrompt(block, src, window.location.origin) : '', [block, src])
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
-  const agentText = withSettings(prompt(block, src), block, changed ? props : null, customSpring)
+  const agentText = src ? withSettings(brief, block, changed ? props : null, customSpring) : ''
   const setSpring = (patch: Partial<SpringConfig>) => setCustomSpring({ ...springConfig, ...patch })
 
   return (
@@ -141,18 +149,19 @@ function BlockBench({ block }: { block: Block }) {
               </motion.div>
             ) : (
               <motion.div key={tab} role="tabpanel" id={`bench-panel-${tab}`} aria-labelledby={`bench-tab-${tab}`} className="bench-code" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
-                <div className="bench-file">
-                  <span>{tab === 'code' ? block.dir ? `components/tacto/${block.dir}/${block.file}.tsx` : `components/tacto/${block.file}.tsx` : 'prompt.md'}</span>
-                  <small>{tab === 'code' ? 'One file. Yours to edit.' : 'Same payload copied by "Copy for agent".'}</small>
-                  <CopyButton text={tab === 'code' ? block.origin === 'Bencho' ? licensed(source) : source : agentText} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} />
-                </div>
+                {tab === 'code' && src ? <SourceFiles block={block} src={src} /> : (
+                  <div className="bench-file">
+                    <span>{tab === 'code' ? 'Source files' : 'prompt.md'}</span>
+                    {tab === 'agent' && <small>Same payload copied by "Copy for agent".</small>}
+                    <CopyButton text={agentText} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} />
+                  </div>
+                )}
                 {srcError ? (
                   <div className="bench-error" role="alert">
                     <p>Could not load source code.</p>
-                    <button type="button" className="btn btn-sm" onClick={() => window.location.reload()}>Retry</button>
+                    <button type="button" className="btn btn-sm" onClick={() => setSrcError(false)}>Retry</button>
                   </div>
-                ) : <Code max={520} lines>{tab === 'code' ? source : agentText}</Code>}
-                {tab === 'code' && src.css && <><div className="bench-file"><span>components/tacto/{block.dir}/{block.file}.css</span><CopyButton text={block.origin === 'Bencho' ? licensed(src.css) : src.css} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} /></div><Code max={320} lines>{src.css}</Code></>}
+                ) : tab === 'agent' && ready && <Code max={520} lines>{agentText}</Code>}
               </motion.div>
             )}
           </AnimatePresence>
@@ -201,7 +210,7 @@ function BlockBench({ block }: { block: Block }) {
       <div className="panel">
         <motion.p key={block.slug} className="panel-title" aria-hidden="true" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.p>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${source.trim().split('\n').length} lines` : 'Loading…'}</span></div>
+        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${lineCount} lines` : srcError ? 'Source unavailable' : 'Loading…'}</span></div>
         <div className="facts-grid">
           {([['When to use', block.use, CircleCheck, 'ok'], ['When not to use', block.avoid, Ban, 'bad'], ['Motion', block.motion, Waves, ''], ['Accessibility', block.a11y, Accessibility, ''], ['Notes for agents', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>
