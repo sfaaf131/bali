@@ -614,6 +614,34 @@ test('auditCssAndMarkup finds each defect class', () => {
   assert.equal(auditCssAndMarkup({ tsx: 'const t = useFeel(); const s = { stiffness: 200 }' }).findings.length, 0)
 })
 
+test('auditCssAndMarkup ignores disabled animations', () => {
+  const hasFinding = (report) => report.findings.some((f) => f.code === 'MISSING_REDUCED_MOTION')
+  const both = (css) => [auditCssAndMarkup({ css }), upgradeRuntime.auditCssAndMarkup({ css })].map(hasFinding)
+  for (const [label, css] of [
+    ['compact', '.a { animation:none }'],
+    ['spaced', '.a { animation: none }'],
+    ['mixed case', '.a { Animation: NONE }'],
+    ['multiline', '.a {\n  animation:\n    none\n}'],
+    ['inline comment', '.a { animation: /* off */ none }'],
+    ['commented out', '/* .a { animation: spin 1s } */'],
+    ['important spaced', '.a { animation: none !important }'],
+    ['important compact', '.a { animation: none!important }'],
+    ['comma list', '.a { animation: none, none }'],
+    ['animation-name', '.a { animation-name: none }'],
+    ['animation-name list', '.a { animation-name: none,none }'],
+    ['custom property', '.a { --animation: spin 1s }'],
+    ['active with reduction', '.a { animation: spin 1s } @media (prefers-reduced-motion: reduce) { .a { animation: none } }'],
+  ]) assert.deepEqual(both(css), [false, false], label)
+  for (const [label, css] of [
+    ['active shorthand', '.a { animation: spin 1s }'],
+    ['one active in list', '.a { animation: none, spin 1s }'],
+    ['none-prefixed name', '.a { animation: noneSuch 1s }'],
+    ['unresolved variable', '.a { animation: var(--anim) }'],
+    ['active animation-name', '.a { animation-name: spin }'],
+    ['keyframes alone', '@keyframes spin { to { opacity: 1 } }'],
+  ]) assert.deepEqual(both(css), [true, true], label)
+})
+
 test('auditProjectDir reads a project without executing it', () => {
   const root = mkdtempSync(join(tmpdir(), 'tacto-upgrade-'))
   try {

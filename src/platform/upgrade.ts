@@ -91,7 +91,13 @@ export function auditCssAndMarkup({ css = '', tsx = '', skin = 'tacto' }: { css?
   }
   const blurs = [...style.matchAll(/(?<![-\w])backdrop-filter\s*:[^;{}]*blur\(/gi)].length
   if (blurs > 2) add({ code: 'GLASSMORPHISM_OVERUSE', severity: 'warning', file: 'css', message: `backdrop-filter blur appears ${blurs} times.`, fix: 'Reserve backdrop blur for a single sticky header and use solid surfaces elsewhere.' })
-  const animated = /(?<![-\w])animation(?:-name)?\s*:\s*(?!none)/i.test(style) || /@keyframes/i.test(style)
+  const animationActive = decls.some((m) => {
+    const prop = m[1].toLowerCase()
+    if (prop !== 'animation' && prop !== 'animation-name') return false
+    const value = m[2].replace(/\s*!important\s*$/i, '').trim()
+    return value !== '' && !value.split(',').every((part) => part.trim().toLowerCase() === 'none')
+  })
+  const animated = animationActive || /@keyframes/i.test(style)
   if (animated && !/@media[^{]*prefers-reduced-motion\s*:\s*reduce/i.test(style)) add({ code: 'MISSING_REDUCED_MOTION', severity: 'error', file: 'css', message: 'CSS animations defined without a @media (prefers-reduced-motion: reduce) rule.', fix: '@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } }' })
 
   for (const m of tsx.matchAll(/<img\b/g)) {
