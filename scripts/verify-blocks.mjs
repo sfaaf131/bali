@@ -301,6 +301,7 @@ async function expectCopyReady(page) {
   await page.locator('.inspector-cta:enabled').waitFor()
 }
 async function copyBrief(page, slug) {
+  await expectCopyReady(page)
   const text = await copyText(page, page.locator('.inspector-cta:enabled'))
   const panel = await openCopyPanel(page, 'agent')
   assert.ok(text === await copyText(page, panel.locator('.bench-copy')), `${slug}: agent controls disagree`)
