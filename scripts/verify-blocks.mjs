@@ -14,6 +14,10 @@ import { checkOnboarding } from './check-onboarding.mjs'
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
 const slugs = JSON.parse(readFileSync(new URL('../public/r/registry.json', import.meta.url), 'utf8')).items.map(({ name }) => name)
+// Positional args narrow the page sweep for iteration loops: node scripts/verify-blocks.mjs prompt-box combobox
+const sweepFilter = process.argv.slice(2).filter((a) => !a.startsWith('-'))
+const sweepSlugs = sweepFilter.length ? slugs.filter((s) => sweepFilter.some((f) => s.includes(f))) : slugs
+if (sweepFilter.length) console.log(`sweep filtered to ${sweepSlugs.length} of ${slugs.length} blocks: ${sweepSlugs.join(', ')}`)
 const failures = []
 const fail = (where, what) => { failures.push(`${where}: ${what}`); console.error(`FAIL ${where}: ${what}`) }
 const check = (where, ok, what) => { if (!ok) fail(where, what) }
@@ -157,9 +161,9 @@ async function checkHostForm(page, slug) {
   }
 }
 
-for (let i = 0; i < slugs.length; i += 20) {
+for (let i = 0; i < sweepSlugs.length; i += 20) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
-  for (const slug of slugs.slice(i, i + 20)) {
+  for (const slug of sweepSlugs.slice(i, i + 20)) {
     const [page, seen] = await newPage(context)
     const where = `/b/${slug}`
     try {
@@ -189,17 +193,17 @@ for (let i = 0; i < slugs.length; i += 20) {
   check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
 }
-console.log(`blocks: ${slugs.length} pages checked`)
-const missingForms = [...ownSlugs].filter((slug) => !checkedForms.has(slug))
+console.log(`blocks: ${sweepSlugs.length} pages checked`)
+const missingForms = sweepFilter.length ? [] : [...ownSlugs].filter((slug) => !checkedForms.has(slug))
 check('forms', missingForms.length === 0, `missing checks: ${missingForms.join(', ')}`)
 if (!missingForms.length) {
   const internal = Number(checkedForms.has('chat-thread'))
   console.log(`forms: ${checkedForms.size - internal} hosted, ${internal} internal`)
 }
 
-for (let i = 0; i < slugs.length; i += 20) {
+for (let i = 0; i < sweepSlugs.length; i += 20) {
   const context = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
-  for (const slug of slugs.slice(i, i + 20)) {
+  for (const slug of sweepSlugs.slice(i, i + 20)) {
     const [page, seen] = await newPage(context)
     const where = `/b/${slug} mobile`
     try {
@@ -229,7 +233,7 @@ for (let i = 0; i < slugs.length; i += 20) {
   check('cookies', (await context.cookies()).length === 0, 'the site set cookies')
   await context.close()
 }
-console.log(`blocks: ${slugs.length} mobile viewport pages checked`)
+console.log(`blocks: ${sweepSlugs.length} mobile viewport pages checked`)
 
 async function scenario(name, run, { viewport = { width: 1440, height: 900 }, init, reducedMotion } = {}) {
   const context = await browser.newContext({ viewport, ...(reducedMotion ? { reducedMotion: 'reduce' } : {}) })
@@ -977,7 +981,6 @@ await scenario('vendored composite keyboard interaction', async (page) => {
   await page.waitForFunction(() => document.querySelector('.cmp')?.getAttribute('aria-valuenow') === '100')
   await page.keyboard.press('Home')
   await page.waitForFunction(() => document.querySelector('.cmp')?.getAttribute('aria-valuenow') === '0')
-  check('image compare keyboard', true, 'unreachable')
 
   await page.goto(`${base}/b/magnet-select`)
   await page.waitForSelector('.mag [role="radio"]')
@@ -1043,6 +1046,16 @@ await scenario('remaining disclosure focus interaction', async (page) => {
   await page.keyboard.press('Escape')
   check('create menu keyboard', await page.evaluate(() => document.activeElement?.classList.contains('crt-pill') && document.querySelector('.crt-panel')?.getAttribute('aria-hidden') === 'true'), 'Escape did not close the create menu and restore focus')
 
+  await page.goto(`${base}/b/dialog`)
+  await page.waitForSelector('.tb-dialog-host [data-demo]')
+  await page.locator('.tb-dialog-host [data-demo]').click()
+  await page.waitForSelector('[role="alertdialog"]')
+  check('dialog escape', await page.evaluate(() => document.querySelector('[role="alertdialog"]')?.contains(document.activeElement) ?? false), 'focus did not move inside the dialog on open')
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => !document.querySelector('[role="alertdialog"]'))
+  check('dialog escape', await page.evaluate(() => document.activeElement?.classList.contains('tb-btn') && document.activeElement?.hasAttribute('data-demo')), 'Escape did not restore focus to the dialog trigger')
+  check('dialog escape', await page.evaluate(() => document.querySelector('.tb-dialog-host small')?.textContent === 'Cancelled'), 'Escape did not report the cancelled result')
+
   await page.goto(`${base}/b/asset-swap`)
   await page.waitForSelector('.swp-coin')
   await page.locator('.swp-coin').first().focus()
@@ -1051,7 +1064,6 @@ await scenario('remaining disclosure focus interaction', async (page) => {
   check('asset swap focus', await page.evaluate(() => document.querySelector('[role="dialog"]') !== null), 'asset picker did not receive initial focus')
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => document.activeElement?.classList.contains('swp-coin'))
-  check('asset swap focus', true, 'unreachable')
 
   await page.goto(`${base}/b/figma-comment`)
   await page.waitForSelector('.cur-fc-avatar')
@@ -1075,7 +1087,6 @@ await scenario('remaining disclosure focus interaction', async (page) => {
   await page.waitForFunction(() => document.activeElement?.tagName === 'INPUT')
   await page.keyboard.press('Escape')
   await page.waitForFunction(() => document.activeElement?.classList.contains('sek-hit'))
-  check('seek focus', true, 'unreachable')
 
   await page.goto(`${base}/b/action-node`)
   await page.waitForSelector('.nod-act')

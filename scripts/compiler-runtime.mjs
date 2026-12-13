@@ -184,6 +184,7 @@ export function applySpecPatch(spec           , patch           )            {
     }
     case 'add-section': {
       if (!page) break
+      if (!(patch.kind in DEFAULT_BLOCKS)) throw new TypeError(`Unknown section kind "${patch.kind}". Valid kinds: ${Object.keys(DEFAULT_BLOCKS).join(', ')}.`)
       let n = page.sections.length + 1
       while (page.sections.some((s) => s.id === `${patch.kind}-${n}`)) n++
       page.sections.push({ id: `${patch.kind}-${n}`, kind: patch.kind, title: patch.title ?? DEFAULT_TITLES[patch.kind], subtitle: '', columns: 2, blocks: Array.isArray(patch.blocks) ? patch.blocks.filter((b) => typeof b === 'string') : [...DEFAULT_BLOCKS[patch.kind]], visible: true })
@@ -194,6 +195,8 @@ export function applySpecPatch(spec           , patch           )            {
       if (i >= 0) page.sections.splice(i, 1)
       break
     }
+    default:
+      throw new TypeError(`Unknown spec patch operation "${(patch             ).op}".`)
   }
   return next
 }

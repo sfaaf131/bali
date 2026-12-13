@@ -464,6 +464,28 @@ test('applySpecPatch is immutable and covers every operation', () => {
   assert.equal(applySpecPatch(applySpecPatch(spec, { op: 'remove-section', sectionId: 'no-existe' }), { op: 'set-meta' }).revision, 3)
 })
 
+test('applySpecPatch rejects unknown ops and invalid section kinds loudly', () => {
+  const spec = compileIntentToSpec({ prompt: 'panel', createdAt: stamp })
+  assert.throws(() => applySpecPatch(spec, { op: 'replace-everything' }), TypeError, 'unknown ops must throw instead of silently bumping the revision')
+  assert.throws(() => applySpecPatch(spec, { op: 'add-section', kind: 'made-up-kind' }), TypeError, 'an invalid kind would emit undefined titles and blocks')
+  assert.equal(spec.revision, 1, 'rejected patches must not mutate the input spec')
+})
+
+test('every add-section kind produces catalog-valid default blocks', () => {
+  const spec = compileIntentToSpec({ prompt: 'panel', createdAt: stamp })
+  const known = catalogSlugs()
+  const kinds = ['hero-split', 'kpi-strip', 'workspace-split', 'diff-review', 'component-grid', 'control-deck', 'settings-panel']
+  for (const kind of kinds) {
+    const patched = applySpecPatch(spec, { op: 'add-section', kind })
+    const addedSection = patched.pages[0].sections.at(-1)
+    assert.equal(addedSection.kind, kind)
+    assert.ok(addedSection.blocks.length > 0, `${kind} must ship default blocks`)
+    assert.ok(addedSection.blocks.every((b) => known.has(b)), `${kind} defaults must exist in the catalog: ${addedSection.blocks}`)
+    assert.equal(typeof addedSection.title, 'string')
+    assert.ok(addedSection.title.length > 0, `${kind} must ship a default title`)
+  }
+})
+
 test('validateSpec catches structural, catalog and accessibility defects', () => {
   const known = catalogSlugs()
   const spec = compileIntentToSpec({ prompt: 'landing', archetype: 'landing', createdAt: stamp })

@@ -111,7 +111,7 @@ export default function Catalog() {
         <Masonry>
           {shown.map((b) => <BlockCard key={b.slug} block={b} />)}
         </Masonry>
-        {shown.length === 0 && <div className="empty-state"><p className="center-note">No blocks match that filter.</p><button type="button" className="btn btn-sm" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}>Clear filters</button></div>}
+        {shown.length === 0 && <div className="empty-state"><p className="center-note">No blocks match that filter.</p><button type="button" className="btn btn-sm" onClick={() => { setQState(''); setParams({}, { replace: true, preventScrollReset: true }) }}>Clear filters</button></div>}
       </section>
     </>
   )

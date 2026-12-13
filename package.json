@@ -41,7 +41,8 @@
     "vision": "node scripts/tacto-vision.mjs",
     "test:vision": "node --test scripts/vision.test.mjs",
     "upgrade-audit": "node scripts/tacto-upgrade.mjs",
-    "benchmark:consistency": "node scripts/cross-model-benchmark.mjs"
+    "benchmark:consistency": "node scripts/cross-model-benchmark.mjs",
+    "verify": "npm run lint && npm test && npm run test:vision && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
