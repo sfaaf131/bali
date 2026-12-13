@@ -87,7 +87,7 @@ export default function Catalog() {
             ))}
           </div>
           <div className="toolbar-end">
-            <label className="field recipe-field"><span className="recipe-tag">Recipe</span><select value={recipe?.id ?? ''} aria-label="Layout recipe" onChange={(e) => { setRecipe(e.target.value); play('tick') }}>
+            <label className="field recipe-field"><span className="recipe-tag">Recipe</span><select value={recipe?.id ?? ''} aria-label="Recipe" onChange={(e) => { setRecipe(e.target.value); play('tick') }}>
               <option value="">All recipes</option>
               {LAYOUT_RECIPES.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select></label>
