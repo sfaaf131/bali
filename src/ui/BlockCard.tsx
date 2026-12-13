@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
+import { memo, useEffect, useRef, useState, type RefObject, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'motion/react'
 import { IcoArrowUpRight as ArrowUpRight } from './icons'
@@ -25,7 +25,7 @@ function CardDemo({ children, shown, opened, block }: { children: ReactNode; sho
   return <motion.div ref={ref} initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
-export default function BlockCard({ block }: { block: Block }) {
+function BlockCard({ block }: { block: Block }) {
   const ref = useRef<HTMLElement>(null)
   // Mount each demo near the viewport so over a hundred live animations never run simultaneously.
   // Unmounts when scrolled out of range to keep idle CPU and GPU usage near zero.
@@ -66,3 +66,6 @@ export default function BlockCard({ block }: { block: Block }) {
     </article>
   )
 }
+
+// Cards receive stable block references, so parent keystrokes never re-render them.
+export default memo(BlockCard)

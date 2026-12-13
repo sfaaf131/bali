@@ -47,10 +47,24 @@ export function sourceFromBundle(b: CopyBlock, payload: unknown): Source {
   return { entry, styles, files, dependencies, devDependencies }
 }
 
-export async function loadSource(b: CopyBlock, signal?: AbortSignal): Promise<Source> {
-  const response = await fetch(`/r/${b.slug}.json`, { signal, cache: 'no-cache' })
+async function fetchSource(b: CopyBlock, signal?: AbortSignal): Promise<Source> {
+  const response = await fetch(`/r/${b.slug}.json`, { signal })
   if (!response.ok) throw new Error(`Could not load ${b.slug} (${response.status})`)
   return sourceFromBundle(b, await response.json())
+}
+
+// Bundles are immutable within a session, so callers that do not need abort
+// semantics share one in-flight or settled promise per block.
+const session = new Map<string, Promise<Source>>()
+export function loadSource(b: CopyBlock, signal?: AbortSignal): Promise<Source> {
+  if (signal) return fetchSource(b, signal)
+  let pending = session.get(b.slug)
+  if (!pending) {
+    pending = fetchSource(b)
+    session.set(b.slug, pending)
+    pending.catch(() => session.delete(b.slug))
+  }
+  return pending
 }
 
 export function manualSetup(b: CopyBlock, src: Source) {

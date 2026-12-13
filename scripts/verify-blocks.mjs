@@ -1068,6 +1068,21 @@ await scenario('public onboarding states access gates at 320px', (page) => check
 await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
 await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
 await scenario('progress fill sweeps during work', (page) => checkProgressFill(page, base))
+
+await scenario('source bundle defers until first use', async (page) => {
+  const bundleHits = []
+  page.on('request', (r) => { if (r.url().endsWith('/r/prompt-box.json')) bundleHits.push(r.url()) })
+  await page.goto(`${base}/b/prompt-box`)
+  await waitForPreview(page, 'prompt-box')
+  await page.waitForTimeout(500)
+  check('no bundle on mount', bundleHits.length === 0, `fetched ${bundleHits.length} times before any use`)
+  const loaded = page.waitForResponse((r) => r.url().endsWith('/r/prompt-box.json'), { timeout: 5000 })
+  await page.getByRole('tab', { name: 'Code' }).click()
+  await loaded
+  await page.getByRole('tab', { name: 'Agent context' }).click()
+  await page.waitForTimeout(400)
+  check('bundle fetched once on demand', bundleHits.length === 1, `fetched ${bundleHits.length} times`)
+})
 await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))

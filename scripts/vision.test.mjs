@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { assertAllowedTargetUrl, auditUrl } from './tacto-vision.mjs'
+import { assertAllowedTargetUrl, subresourceAllowed, auditUrl } from './tacto-vision.mjs'
 
 const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
@@ -188,4 +188,22 @@ test('Vision CLI rejects empty viewports and measures a requested view', { timeo
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('subresource policy confines loopback to loopback targets', () => {
+  const loopTarget = new URL('http://127.0.0.1:4173/')
+  const remoteTarget = new URL('https://ejemplo.dev/')
+  const u = (href) => new URL(href)
+  // Loopback targets may reach loopback subresources across ports (dev fixture setups).
+  assert.equal(subresourceAllowed(u('http://127.0.0.1:9000/api'), loopTarget, []), true)
+  assert.equal(subresourceAllowed(u('http://localhost:4173/x'), loopTarget, []), true)
+  // Remote-audit pages must not reach the operator's machine, even with --allow-origin for the target.
+  assert.equal(subresourceAllowed(u('http://127.0.0.1:8080/admin'), remoteTarget, ['https://ejemplo.dev']), false)
+  assert.equal(subresourceAllowed(u('http://localhost:3000/'), remoteTarget, ['https://ejemplo.dev']), false)
+  assert.equal(subresourceAllowed(u('http://[::1]:3000/'), remoteTarget, ['https://ejemplo.dev']), false)
+  // Private ranges stay blocked everywhere; explicit operator opt-in still wins.
+  assert.equal(subresourceAllowed(u('http://10.0.0.5/x'), loopTarget, []), false)
+  assert.equal(subresourceAllowed(u('http://127.0.0.1:8080/'), remoteTarget, ['https://ejemplo.dev', 'http://127.0.0.1:8080']), true)
+  // Ordinary remote subresources follow the existing rules.
+  assert.equal(subresourceAllowed(u('https://cdn.example.com/x.js'), remoteTarget, ['https://ejemplo.dev']), true)
 })

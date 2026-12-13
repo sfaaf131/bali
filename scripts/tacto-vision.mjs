@@ -28,6 +28,17 @@ export function assertAllowedTargetUrl(urlStr, allowOrigins = []) {
   return url
 }
 
+const isLoopbackHost = (host) => host === 'localhost' || host === '[::1]' || /^127\./.test(host)
+
+export function subresourceAllowed(u, target, allowOrigins = []) {
+  const host = u.hostname.toLowerCase()
+  const explicit = allowOrigins.some((o) => o === u.origin || o === host)
+  if (isLinkLocal(host)) return false
+  if ((isPrivate(host) || isUnspecified(host)) && !explicit) return false
+  if (isLoopbackHost(host) && !isLoopbackHost(target.hostname.toLowerCase()) && !explicit) return false
+  return true
+}
+
 const hexOf = (token) => (typeof token?.$value === 'string' ? token.$value : token?.$value?.hex)?.toLowerCase()
 function loadDna(dnaPath) {
   if (!dnaPath) return null
@@ -173,7 +184,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
           const u = new URL(request.url())
           if (u.protocol === 'http:' || u.protocol === 'https:') {
             if (request.isNavigationRequest() && request.frame() === page.mainFrame()) assertAllowedTargetUrl(u.href, allowOrigins)
-            else if (isLinkLocal(u.hostname) || ((isPrivate(u.hostname) || isUnspecified(u.hostname)) && !allowOrigins.some((o) => o === u.origin || o === u.hostname))) throw new Error('internal')
+            else if (!subresourceAllowed(u, target, allowOrigins)) throw new Error('internal')
           }
         } catch { return route.abort('blockedbyclient') }
         return route.continue()
