@@ -34,6 +34,7 @@ export function ToolbarDynamic() {
     e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
   }
   return (
+      // oxlint-disable-next-line jsx-a11y/interactive-supports-focus -- APG toolbars group focusable controls; the container itself is not tabbable
     <div className="cur-tb" role="toolbar" aria-label="Toolbar" ref={root} onKeyDown={(e) => { if (e.key === 'Escape') collapse(true) }}>
       <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
         {items.map(([Icon, label], i) => {

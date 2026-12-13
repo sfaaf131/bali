@@ -33,6 +33,7 @@ export default function Pagination({ pages = 9 }: Props) {
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- arrow keys arrive bubbled from the focused child buttons
     <nav ref={nav} className="tb-pages" aria-label="Pagination" onKeyDown={(e) => {
       const next = e.key === 'ArrowLeft' ? page - 1 : e.key === 'ArrowRight' ? page + 1 : e.key === 'Home' ? 1 : e.key === 'End' ? pages : null
       if (next === null) return

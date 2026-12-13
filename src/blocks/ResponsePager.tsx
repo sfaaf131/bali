@@ -17,6 +17,7 @@ export default function ResponsePager({ travel = 24 }: Props) {
   const [dir, setDir] = useState(1)
   const go = (d: number) => { const n = i + d; if (n < 0 || n >= versions.length) return; setDir(d); setI(n); play('tick') }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- arrow keys arrive bubbled from the focused pager buttons
     <div className="tb-pager" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1) }}>
       <motion.div layout className="tb-pager-body" transition={spring}>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>

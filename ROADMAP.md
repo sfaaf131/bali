@@ -13,7 +13,7 @@ This roadmap separates what ships and is verified today from work in progress or
 
 ## In progress
 
-- Tailwind utility variants for every block.
+- Tailwind v4 integration: the exported `@theme` aliases the live runtime tokens so consumer utilities (`bg-surface`, `text-ink`) track theme flips and overrides. Full utility rewrites of the blocks themselves are deliberately rejected: semantic CSS composes better with the vendored upstream sync, and converting 342 descendant selectors across 111 blocks would double the maintenance surface for no consumer benefit — blocks already work unchanged inside Tailwind projects.
 - Optional server-side LLM provider adapter for `/api/engine` (`generate` currently returns `503 unconfigured` without `TACTO_AI_API_KEY`).
 
 ## Principles

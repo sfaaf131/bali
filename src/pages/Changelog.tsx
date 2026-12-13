@@ -1,4 +1,12 @@
 const entries = [
+  { v: '2.0.x', iso: '2026-12-14', date: 'December 14, 2026', title: 'Pre-launch hardening: shared flagship, recipes, security', items: [
+    'One flagship membership shared across the homepage, CLI and MCP: 33 blocks curated in a single source, with the hidden ranking bonus removed so search stays honest.',
+    'Layout recipe navigation in the catalog: pick a recipe from the toolbar (or land via ?recipe=) to browse its recommended blocks with grid, breakpoint and composition guidance.',
+    'Tailwind v4 integration deepened: the exported @theme now aliases the live runtime tokens, so consumer utilities track theme flips and overrides instead of freezing hex values at install time.',
+    'Agent-facing surfaces hardened against injection: MCP export no longer accepts foreign registry origins, the CLI refuses plaintext HTTP installs outside localhost, Tacto Vision strips terminal control characters from page-controlled strings and confines DNS-resolved loopback and private addresses, and compiled AGENTS.md files fence the caller prompt as untrusted data.',
+    'Catalog search now writes the URL once per typing pause instead of per keystroke, and MCP component responses strip embedded image bytes (one block drops from ~290 KB to 14 KB per call) while install bundles keep them verbatim.',
+    'jsx-a11y linting is enabled and immediately paid off: switch controls in spring-switch expose proper accessible names. Dialog Escape behavior, spec-patch rejection and every add-section kind now have regression coverage.',
+  ] },
   { v: '2.0.x', iso: '2026-12-13', date: 'December 13, 2026', title: 'Post-launch hardening (live in production)', items: [
     'Fifteen launch corrections across MCP guidance, CLI audit targeting, spec validation, Tacto Vision, chart hovers, dark-mode contrast, generated-app defaults, public onboarding, and the restoration of every mount animation inside the workbench preview.',
     'Copied blocks survive degenerate numeric props: LineChart, BarChart, RangeSlider and Pagination clamp invalid input instead of throwing or emitting NaN, with a boundary-render harness guarding every numeric block.',
@@ -35,7 +43,7 @@ const entries = [
   ] },
 ]
 
-const next = ['Tailwind utility variants for every block']
+const next = ['Interactive state-machine coverage for every own block', 'MCP-driven spec editing']
 
 export default function Changelog() {
   return (

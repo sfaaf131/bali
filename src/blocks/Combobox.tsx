@@ -33,7 +33,7 @@ export default function Combobox({ rows = 4 }: Props) {
         <input role="combobox" aria-expanded={open} aria-controls={listId} aria-activedescendant={open && found[active] ? `${listId}-opt-${active}` : undefined} aria-autocomplete="list" aria-label="Repository" placeholder={value} value={text}
           onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0) }}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(found.length - 1, a + 1)); play('tick') }
+            if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(Math.max(0, found.length - 1), a + 1)); play('tick') }
             if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); play('tick') }
             if (e.key === 'Enter' && open && found[active]) { e.preventDefault(); pick(found[active]) }
             if (e.key === 'Escape') setOpen(false)

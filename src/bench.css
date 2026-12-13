@@ -278,6 +278,18 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .card-veil .card-lab[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .card-veil .card-name { margin-right: auto; }
 .catalog-status { margin: 12px 2px 12px; font: 400 12.5px var(--mono); color: var(--muted); }
+.recipe-field select { border: 0; outline: 0; background: none; font-size: 14px; color: var(--ink); cursor: pointer; }
+.recipe-tag { font: 500 11.5px var(--mono); color: var(--muted); }
+.recipe-panel { margin: 12px 2px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.recipe-intro { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.recipe-density { font: 500 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.recipe-details { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.recipe-details summary { cursor: pointer; font: 500 12px var(--mono); color: var(--ink); }
+.recipe-details summary:hover { color: var(--accent); }
+.recipe-details ul { margin: 6px 0; padding-left: 18px; line-height: 1.55; }
+.recipe-details code { font: 400 11.5px var(--mono); }
+.recipe-grid { margin: 8px 0 4px; color: var(--ink); }
+.recipe-avoid { margin: 8px 0 2px; font: 500 11.5px var(--mono); color: var(--ink); }
 .card-lab, .card-open { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font: 500 11.5px var(--mono); }
 .card-lab { padding: 0 8px; }
 .card-lab:hover, .card-open:hover { background: var(--sunken); }

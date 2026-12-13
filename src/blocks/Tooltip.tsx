@@ -22,6 +22,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
   return (
+    // oxlint-disable-next-line jsx-a11y/interactive-supports-focus -- APG toolbars group focusable controls; the container itself is not tabbable
     <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">

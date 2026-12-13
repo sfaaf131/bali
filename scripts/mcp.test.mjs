@@ -119,8 +119,8 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await call(s, 'inspect_design_consistency', { light: { muted: 'rojo' } })).isError, true)
   assert.equal((await call(s, 'inspect_design_consistency', { stiffness: -1 })).isError, true)
 
-  const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'https://ejemplo.dev' }))
-  assert.match(brief, /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/context-meter\.json https:\/\/ejemplo\.dev\/r\/huddle\.json/)
+  const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'http://localhost:3000' }))
+  assert.match(brief, /npx shadcn@latest add http:\/\/localhost:3000\/r\/context-meter\.json http:\/\/localhost:3000\/r\/huddle\.json/)
   assert.ok(brief.includes('## Tokens') && brief.includes('context-meter'))
   const compiled = JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'Un dashboard de métricas para una fintech', name: 'Fintech', includeFiles: true })))
   assert.equal(compiled.spec.archetype, 'dashboard')
@@ -352,10 +352,63 @@ test('createRateLimiter uses a sliding window', () => {
 
 const rpc = async (payload) => (await (await post(payload)).json())
 
+
+
+test('get_component strips embedded image payloads from responses while the bundle stays intact', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const component = JSON.parse(body(await call(s, 'get_component', { slug: 'image-compare' })))
+    const sources = component.files.filter((f) => f.content).map((f) => f.content).join('\n')
+    assert.ok(sources.length > 0, 'component code is still returned')
+    const blobs = sources.match(/data:image\/[^,\s"']+;base64,[A-Za-z0-9+/=]{2000,}/g) ?? []
+    assert.equal(blobs.length, 0, 'multi-KB base64 payloads must not bloat the tool response')
+    assert.ok(sources.includes('export'), 'code structure is preserved for the agent')
+    const onDisk = JSON.parse(readFileSync(join(root, 'public/r/image-compare.json'), 'utf8'))
+    assert.ok(onDisk.files.some((f) => typeof f.content === 'string' && f.content.includes('data:image/')), 'the install bundle itself keeps the embedded images verbatim')
+  } finally {
+    s.kill()
+  }
+})
+
+test('export_design_context rejects foreign registry origins', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const evil = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: 'https://evil-registry.example.com' })
+    assert.equal(evil.isError, true, 'a foreign registry origin must be rejected: the brief embeds agent-facing install commands')
+    const foreignHttp = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: 'http://insecure-mirror.example.com' })
+    assert.equal(foreignHttp.isError, true)
+    for (const good of ['http://localhost:3000', 'http://127.0.0.1:4321']) {
+      const reply = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: good })
+      assert.ok(!reply.isError, `loopback origin ${good} stays allowed for local development`)
+      assert.ok(body(reply).includes(`${good}/r/prompt-box.json`))
+    }
+    const own = await call(s, 'export_design_context', { slugs: ['prompt-box'] })
+    assert.ok(!own.isError && body(own).includes('/r/prompt-box.json'), 'default server origin keeps working')
+  } finally {
+    s.kill()
+  }
+})
+
+test('tacto CLI rejects non-localhost http origins for installs', () => {
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const evil = run(['add', 'prompt-box', '--origin', 'http://evil.example.com', '--dry-run'])
+  assert.notEqual(evil.status, 0, 'plaintext http registry origins are a MITM supply-chain vector')
+  const evilInfo = run(['info', 'prompt-box', '--origin', 'http://evil.example.com'])
+  assert.notEqual(evilInfo.status, 0)
+  const local = run(['add', 'prompt-box', '--origin', 'http://localhost:4173', '--dry-run'])
+  assert.equal(local.status, 0, local.stderr)
+  const secure = run(['add', 'prompt-box', '--origin', 'https://mirror.example.com', '--dry-run'])
+  assert.equal(secure.status, 0, secure.stderr)
+})
+
 test('MCP installation guidance matches installed targets', async () => {
   const readBundle = slug => JSON.parse(readFileSync(join(root, 'public/r', `${slug}.json`), 'utf8'))
   const { items } = readBundle('catalog')
-  const origin = 'https://ejemplo.dev'
+  const origin = 'http://localhost:4173'
   const s = startStdio()
   try {
     await s.send('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
@@ -773,6 +826,38 @@ test('tacto list --origin filters by catalog origin and errors honor --json', ()
   assert.notEqual(badInfo.status, 0)
   const parsed = JSON.parse(badInfo.stderr)
   assert.match(parsed.error, /Unknown block/)
+})
+
+
+test('flagship membership is shared across catalog, CLI and MCP without ranking drift', async () => {
+  const catalog = JSON.parse(readFileSync(join(root, 'public/r/catalog.json'), 'utf8'))
+  const flagged = catalog.items.filter((i) => i.flagship).map((i) => i.slug)
+  assert.equal(flagged.length, 33, 'exactly the 33 homepage picks carry the flag')
+  for (const slug of ['prompt-box', 'stacked-bars', 'wallet-card', 'lens-zoom', 'border-beam']) {
+    assert.ok(flagged.includes(slug), `${slug} flagship across origins`)
+  }
+  assert.ok(!flagged.includes('stream-text'), 'non-showcase blocks stay unflagged')
+
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const cliList = JSON.parse(run(['list', '--flagship', '--json']).stdout)
+  assert.equal(cliList.total, 33)
+  assert.deepEqual(cliList.items.map((i) => i.slug).toSorted(), flagged.toSorted())
+
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const mcpList = JSON.parse(body(await call(s, 'search_components', { flagshipOnly: true, limit: 50 })))
+    assert.equal(mcpList.total, 33)
+    assert.deepEqual(mcpList.results.map((r) => r.slug).toSorted(), flagged.toSorted())
+    const empty = JSON.parse(body(await call(s, 'search_components', { limit: 50 })))
+    assert.deepEqual(empty.results.map((r) => r.slug), catalog.items.slice(0, 50).map((i) => i.slug), 'empty query keeps catalog order: no flagship bonus reorders ties')
+  } finally {
+    s.kill()
+  }
+
+  const slider = JSON.parse(run(['search', 'slider', '--json']).stdout)
+  assert.deepEqual(slider.results.map((r) => r.slug), ['elastic-slider', 'range-slider', 'wake-slider'], 'flagship status never reorders plain search')
 })
 
 test('tacto mcp origin controls stdio install URLs', () => {

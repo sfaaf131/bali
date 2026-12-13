@@ -52,6 +52,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active) }
   }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- composite listbox key handling; the wrapper itself is not a widget
     <div ref={root} className="tb-model" onKeyDown={key}>
       <button type="button" ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
         <Icon size={15} /><span>{name}</span><ChevronsUpDown size={13} />
@@ -60,6 +61,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
         {open && (
           <motion.ul ref={list} id={`${listId}-list`} role="listbox" aria-label="Model" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
             {models.map((m, i) => (
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/click-events-have-key-events -- APG listbox: options are arrow-key driven from the composite container
               <li key={m.id} role="option" tabIndex={-1} aria-selected={value === i} data-active={active === i} onPointerEnter={() => { keyboardNav.current = false; setActive(i) }} onClick={() => pick(i)}>
                 {active === i && <motion.i layoutId="tb-model-hl" transition={{ type: 'spring', stiffness: 700, damping: 45 }} />}
                 <m.Icon size={15} />

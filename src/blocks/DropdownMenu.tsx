@@ -49,6 +49,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
     if (hit >= 0) run(hit)
   }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- composite menu key handling; the wrapper itself is not a widget
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
       <button type="button" ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>

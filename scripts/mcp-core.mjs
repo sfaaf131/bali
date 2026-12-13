@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url'
 import { compileIntentToSpec, compileSpecToFiles, validateSpec } from './compiler-runtime.mjs'
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
+import { SLUG, fold, searchItems } from './catalog-search.mjs'
 
 export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
 const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
-const SLUG = /^[a-z0-9-]+$/
 const HEX = /^#[0-9a-f]{6}$/i
 const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
@@ -23,7 +23,6 @@ const readJson = (relative) => JSON.parse(readPublic(relative))
 const catalog = () => readJson('r/catalog.json')
 const presets = () => readJson('r/dna-presets.json')
 const recipes = () => readJson('r/recipes.json').recipes ?? LAYOUT_RECIPES
-const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
 class ToolInputError extends Error {}
@@ -72,6 +71,9 @@ const origin = (args, fallback) => {
   const v = str(args, 'origin', { max: 200 })
   if (v === undefined) return fallback
   if (!/^https?:\/\/[^\s/]+$/.test(v)) bad('"origin" must be an http(s) origin without path, such as https://example.dev.')
+  // The exported brief embeds agent-facing install commands; pointing them at a caller-chosen
+  // registry would launder arbitrary supply-chain instructions through this server's authority.
+  if (v !== fallback && !/^https?:\/\/(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|\[::1\])(?::\d+)?$/.test(v)) bad('"origin" only accepts this server\'s origin or a loopback host for local development.')
   return v
 }
 const preset = (skin) => presets()[skin] ?? DNA_PRESETS[skin]
@@ -157,19 +159,20 @@ const handlers = {
     const flagshipOnly = bool(args, 'flagshipOnly', false)
     const limit = int(args, 'limit', { min: 1, max: 50, fallback: 12 })
     const words = query.split(/\s+/).filter(Boolean)
-    const scored = catalog().items.filter((i) => (!category || fold(i.category) === fold(category)) && (!from || i.origin === from) && (!flagshipOnly || i.flagship)).map((i) => {
-      const hay = fold(`${i.name} ${i.slug} ${i.description} ${i.category} ${i.origin}`)
-      if (!words.every((w) => hay.includes(w))) return null
-      const title = fold(`${i.name} ${i.slug}`)
-      return { i, score: words.reduce((n, w) => n + (title.includes(w) ? 2 : 1), 0) + (i.flagship ? 0.5 : 0) }
-    }).filter(Boolean).sort((a, b) => b.score - a.score)
+    const scored = searchItems(
+      catalog().items.filter((i) => (!category || fold(i.category) === fold(category)) && (!from || i.origin === from) && (!flagshipOnly || i.flagship)),
+      words,
+    ).map(({ item, score }) => ({ i: item, score }))
     return json({ total: scored.length, results: scored.slice(0, limit).map(({ i }) => summarize(i, ctx.origin)) })
   },
   get_component(args, ctx) {
     const item = findItem(str(args, 'slug', { required: true, max: 80 }))
     const includeCode = bool(args, 'includeCode', true)
     const bundle = readJson(`r/${item.slug}.json`)
-    const files = bundle.files.map((f) => ({ path: f.target ?? f.path, type: f.type, shared: shared(f.target ?? f.path), ...(includeCode && !shared(f.target ?? f.path) ? { content: f.content } : {}) }))
+    // Embedded image bytes are install-time data, not reading material: they would add hundreds of
+    // KB of base64 to the tool response. The registry bundle itself keeps them verbatim for installs.
+    const readable = (content) => typeof content === 'string' ? content.replace(/data:image\/[^,\s"']+;base64,[A-Za-z0-9+/=]+/g, (m) => `${m.slice(0, m.indexOf(',') + 1)}<embedded image bytes — kept in the registry bundle>`) : content
+    const files = bundle.files.map((f) => ({ path: f.target ?? f.path, type: f.type, shared: shared(f.target ?? f.path), ...(includeCode && !shared(f.target ?? f.path) ? { content: readable(f.content) } : {}) }))
     return json({
       ...summarize(item, ctx.origin), install: `npx shadcn@latest add ${ctx.origin}/r/${item.slug}.json`, license: item.license,
       dependencies: item.dependencies, controls: item.controls ?? [], sounds: item.sounds ?? [],

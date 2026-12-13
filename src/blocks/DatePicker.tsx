@@ -78,6 +78,7 @@ export default function DatePicker({ travel = 22 }: Props) {
             {weeks.map((week, w) => (
               <div key={w} role="row" className="tb-date-row">
                 {week.map((day, c) => {
+                  // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- intentionally empty padding cell preserving the grid's column structure
                   if (!day) return <span key={`x${c}`} role="gridcell" className="tb-date-cell" />
                   const d = new Date(view.getFullYear(), view.getMonth(), day), k = key(d), on = key(d) === key(picked), isToday = key(d) === key(today)
                   return (

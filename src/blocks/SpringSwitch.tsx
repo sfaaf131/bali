@@ -14,6 +14,7 @@ function Switch({ squash, label, initial }: { squash: number; label: string; ini
       <button
         type="button"
         role="switch"
+        aria-label={label}
         aria-checked={on}
         className="tb-switch"
         data-on={on}
