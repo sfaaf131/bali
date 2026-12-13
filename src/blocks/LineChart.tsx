@@ -7,8 +7,9 @@ const W = 300, H = 120
 export default function LineChart({ points = 12, smooth = 35 }: Props) {
   const id = useId()
   const [hover, setHover] = useState<number | null>(null)
-  const data = useMemo(() => Array.from({ length: points }, (_, i) => 30 + i * (50 / points) + Math.sin(i * 1.7) * 16 + Math.cos(i * 0.6) * 9), [points])
-  const xy = data.map((v, i) => [(i / (points - 1)) * W, H - (v / 110) * H] as const)
+  const count = Math.max(2, Math.round(Number.isFinite(points) ? points : 12))
+  const data = useMemo(() => Array.from({ length: count }, (_, i) => 30 + i * (50 / count) + Math.sin(i * 1.7) * 16 + Math.cos(i * 0.6) * 9), [count])
+  const xy = data.map((v, i) => [(i / (count - 1)) * W, H - (v / 110) * H] as const)
   const k = smooth / 100
   const d = xy.reduce((acc, [x, y], i) => {
     if (i === 0) return `M${x},${y}`

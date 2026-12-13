@@ -33,7 +33,7 @@
     "preview": "vite preview",
     "og": "node scripts/create-og.mjs",
     "icons": "node scripts/create-icons.mjs",
-    "test": "node --test scripts/registry.test.mjs scripts/unit.test.mjs scripts/mcp.test.mjs",
+    "test": "node --test scripts/registry.test.mjs scripts/unit.test.mjs scripts/mcp.test.mjs scripts/block-props.test.mjs",
     "audit:browser": "node scripts/browser-audit.mjs",
     "audit:blocks": "node scripts/verify-blocks.mjs",
     "mcp": "node scripts/mcp-server.mjs",

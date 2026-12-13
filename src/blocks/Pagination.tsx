@@ -8,6 +8,7 @@ type Props = { pages?: number }
 
 export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
+  pages = Math.max(1, Math.round(Number.isFinite(pages) ? pages : 9))
   const [page, setPage] = useState(1)
   const [prevPages, setPrevPages] = useState(pages)
   if (prevPages !== pages) {
