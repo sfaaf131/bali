@@ -144,6 +144,9 @@ function resolveOrigin(raw) {
   const value = (raw ? String(raw) : DEFAULT_ORIGIN).replace(/\/$/, '')
   const port = value.match(/:(\d+)$/)?.[1]
   if (!ORIGIN.test(value) || (port !== undefined && Number(port) > 65535)) fail(`Invalid --origin "${value}". Use an http(s) origin without path.`)
+  // Plaintext registry fetches are a MITM supply-chain vector: the bundles write executable
+  // files into the consumer project. Loopback stays allowed for local development.
+  if (value.startsWith('http://') && !/^http:\/\/(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|\[::1\])(?::\d+)?$/.test(value)) fail(`Refusing plaintext http origin "${value}" for a non-localhost host. Use https.`)
   return value
 }
 

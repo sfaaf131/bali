@@ -72,6 +72,9 @@ const origin = (args, fallback) => {
   const v = str(args, 'origin', { max: 200 })
   if (v === undefined) return fallback
   if (!/^https?:\/\/[^\s/]+$/.test(v)) bad('"origin" must be an http(s) origin without path, such as https://example.dev.')
+  // The exported brief embeds agent-facing install commands; pointing them at a caller-chosen
+  // registry would launder arbitrary supply-chain instructions through this server's authority.
+  if (v !== fallback && !/^https?:\/\/(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|\[::1\])(?::\d+)?$/.test(v)) bad('"origin" only accepts this server\'s origin or a loopback host for local development.')
   return v
 }
 const preset = (skin) => presets()[skin] ?? DNA_PRESETS[skin]

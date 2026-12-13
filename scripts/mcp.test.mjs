@@ -119,8 +119,8 @@ test('stdio server runs a real MCP session', async () => {
   assert.equal((await call(s, 'inspect_design_consistency', { light: { muted: 'rojo' } })).isError, true)
   assert.equal((await call(s, 'inspect_design_consistency', { stiffness: -1 })).isError, true)
 
-  const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'https://ejemplo.dev' }))
-  assert.match(brief, /npx shadcn@latest add https:\/\/ejemplo\.dev\/r\/context-meter\.json https:\/\/ejemplo\.dev\/r\/huddle\.json/)
+  const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'http://localhost:3000' }))
+  assert.match(brief, /npx shadcn@latest add http:\/\/localhost:3000\/r\/context-meter\.json http:\/\/localhost:3000\/r\/huddle\.json/)
   assert.ok(brief.includes('## Tokens') && brief.includes('context-meter'))
   const compiled = JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'Un dashboard de métricas para una fintech', name: 'Fintech', includeFiles: true })))
   assert.equal(compiled.spec.archetype, 'dashboard')
@@ -352,10 +352,44 @@ test('createRateLimiter uses a sliding window', () => {
 
 const rpc = async (payload) => (await (await post(payload)).json())
 
+
+test('export_design_context rejects foreign registry origins', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const evil = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: 'https://evil-registry.example.com' })
+    assert.equal(evil.isError, true, 'a foreign registry origin must be rejected: the brief embeds agent-facing install commands')
+    const foreignHttp = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: 'http://insecure-mirror.example.com' })
+    assert.equal(foreignHttp.isError, true)
+    for (const good of ['http://localhost:3000', 'http://127.0.0.1:4321']) {
+      const reply = await call(s, 'export_design_context', { slugs: ['prompt-box'], origin: good })
+      assert.ok(!reply.isError, `loopback origin ${good} stays allowed for local development`)
+      assert.ok(body(reply).includes(`${good}/r/prompt-box.json`))
+    }
+    const own = await call(s, 'export_design_context', { slugs: ['prompt-box'] })
+    assert.ok(!own.isError && body(own).includes('/r/prompt-box.json'), 'default server origin keeps working')
+  } finally {
+    s.kill()
+  }
+})
+
+test('tacto CLI rejects non-localhost http origins for installs', () => {
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const evil = run(['add', 'prompt-box', '--origin', 'http://evil.example.com', '--dry-run'])
+  assert.notEqual(evil.status, 0, 'plaintext http registry origins are a MITM supply-chain vector')
+  const evilInfo = run(['info', 'prompt-box', '--origin', 'http://evil.example.com'])
+  assert.notEqual(evilInfo.status, 0)
+  const local = run(['add', 'prompt-box', '--origin', 'http://localhost:4173', '--dry-run'])
+  assert.equal(local.status, 0, local.stderr)
+  const secure = run(['add', 'prompt-box', '--origin', 'https://mirror.example.com', '--dry-run'])
+  assert.equal(secure.status, 0, secure.stderr)
+})
+
 test('MCP installation guidance matches installed targets', async () => {
   const readBundle = slug => JSON.parse(readFileSync(join(root, 'public/r', `${slug}.json`), 'utf8'))
   const { items } = readBundle('catalog')
-  const origin = 'https://ejemplo.dev'
+  const origin = 'http://localhost:4173'
   const s = startStdio()
   try {
     await s.send('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
