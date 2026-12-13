@@ -20,7 +20,7 @@ export function advertisedSlugs({ spec, files }) {
   return slugs
 }
 
-export async function checkConsumer(compiled, archetype) {
+export async function checkConsumer(compiled, archetype, onBuild) {
   const dir = mkdtempSync(join(tmpdir(), 'tacto-compiler-'))
   const write = (path, content) => {
     const dest = join(dir, path)
@@ -53,7 +53,8 @@ export async function checkConsumer(compiled, archetype) {
     write('tsconfig.json', JSON.stringify({ include: ['src'], compilerOptions: { strict: true, jsx: 'react-jsx', module: 'ESNext', moduleResolution: 'bundler', target: 'ES2023', types: ['vite/client'], skipLibCheck: true, paths: { '@/*': ['./*'] }, noEmit: true } }))
     const done = spawnSync(process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.json', '--pretty', 'false'], { cwd: dir, encoding: 'utf8' })
     assert.equal(done.status, 0, `${archetype}: ${done.stdout} ${done.stderr}`)
-    await build({ root: dir, configFile: false, publicDir: false, resolve: { alias: { '@': dir } }, build: { write: false }, logLevel: 'error' })
+    const built = await build({ root: dir, configFile: false, publicDir: false, resolve: { alias: { '@': dir } }, build: { write: false }, logLevel: 'error' })
+    if (onBuild) await onBuild(built)
     const { program, errors } = parseSync('App.tsx', compiled.files['src/App.tsx'])
     assert.deepEqual(errors, [])
     const declarations = program.body.filter((n) => n.type === 'ImportDeclaration')

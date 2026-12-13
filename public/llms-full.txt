@@ -933,7 +933,9 @@ export default function BarChart({ bars = 7, round = 8 }: Props) {
   const [hover, setHover] = useState<number | null>(null)
   const data = useMemo(() => make(bars, seed), [bars, seed])
   const peak = data.indexOf(Math.max(...data))
-  const active = hover ?? peak
+  const currentHover = hover !== null && hover >= 0 && hover < data.length ? hover : null
+  if (hover !== null && currentHover === null) setHover(null)
+  const active = currentHover ?? peak
   return (
     <div className="tb-chart">
       <header>
@@ -986,17 +988,24 @@ export default function LineChart({ points = 12, smooth = 35 }: Props) {
     const [px, py] = xy[i - 1], dx = (x - px) * k
     return `${acc} C${px + dx},${py} ${x - dx},${y} ${x},${y}`
   }, '')
-  const i = hover ?? points - 1
+  const currentHover = hover !== null && hover >= 0 && hover < data.length ? hover : null
+  if (hover !== null && currentHover === null) setHover(null)
+  const i = currentHover ?? data.length - 1
   return (
     <div className="tb-chart">
       <header><div><small>Average latency</small><strong>{Math.round(420 - data[i] * 2.6)} ms</strong></div><span className="tb-chart-delta">−18 %</span></header>
       <svg viewBox={`0 0 ${W} ${H}`} className="tb-line" role="img" aria-label="Average latency over the last few hours"
-        onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHover(Math.round(((e.clientX - r.left) / r.width) * (points - 1))) }}
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect()
+          if (r.width <= 0) return
+          const last = data.length - 1
+          setHover(Math.max(0, Math.min(last, Math.round(((e.clientX - r.left) / r.width) * last))))
+        }}
         onPointerLeave={() => setHover(null)}>
         <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity="0.28" /><stop offset="1" stopColor="var(--accent)" stopOpacity="0" /></linearGradient></defs>
         <motion.path key={`a${d}`} d={`${d} L${W},${H} L0,${H} Z`} fill={`url(#${id})`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.5 }} />
         <motion.path key={d} d={d} className="tb-line-path" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }} />
-        <motion.line className="tb-line-guide" y1="0" y2={H} animate={{ x1: xy[i][0], x2: xy[i][0], opacity: hover === null ? 0 : 1 }} />
+        <motion.line className="tb-line-guide" y1="0" y2={H} animate={{ x1: xy[i][0], x2: xy[i][0], opacity: currentHover === null ? 0 : 1 }} />
         <motion.circle r="4.5" className="tb-line-dot" animate={{ cx: xy[i][0], cy: xy[i][1] }} />
       </svg>
       <table className="tb-sr">
@@ -2961,7 +2970,7 @@ A field that filters a list as you type, with keyboard support and an empty stat
 - Notes for agents: Filter on the server beyond a few hundred options.
 
 ```tsx
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check, Search } from 'lucide-react'
 import { useFeel } from './lib/feel'
@@ -2977,7 +2986,17 @@ export default function Combobox({ rows = 4 }: Props) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [value, setValue] = useState('payments')
+  const listRef = useRef<HTMLUListElement>(null)
   const found = repos.filter((r) => r.includes(text.trim().toLowerCase()))
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!open || !list) return
+    const row = list.querySelector<HTMLElement>('[data-active="true"]')
+    if (!row) return
+    const bottom = row.offsetTop + row.offsetHeight
+    if (row.offsetTop < list.scrollTop + 1) list.scrollTop = row.offsetTop
+    else if (bottom > list.scrollTop + list.clientHeight - 1) list.scrollTop = bottom - list.clientHeight
+  }, [open, active, text, rows])
   const pick = (r: string) => { setValue(r); setText(''); setOpen(false); play('pop') }
   return (
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
@@ -2994,7 +3013,7 @@ export default function Combobox({ rows = 4 }: Props) {
       </label>
       <AnimatePresence>
         {open && (
-          <motion.ul id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
+          <motion.ul ref={listRef} id={listId} role="listbox" aria-label="Repositories" style={{ maxHeight: rows * 34 + 10 }} initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, transition: { duration: 0.1 } }} transition={spring}>
             {found.length === 0 && <li className="tb-combo-none">No results for “{text}”</li>}
             {found.map((r, i) => (
               <motion.li key={r} id={`${listId}-opt-${i}`} layout="position" role="option" aria-selected={r === value} data-active={i === active} onPointerEnter={() => setActive(i)} onPointerDown={(e) => { e.preventDefault(); pick(r) }}>

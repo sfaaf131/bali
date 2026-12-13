@@ -228,7 +228,7 @@ const handlers = {
     const recipeId = str(args, 'recipeId', { max: 60, pattern: SLUG })
     if (recipeId && !recipes().some((r) => r.id === recipeId)) bad(`Layout recipe "${recipeId}" does not exist.`)
     const base = origin(args, ctx.origin)
-    return text(toAgentContext(preset(skin), { origin: base, recipeId, blocks: items.map((i) => ({ slug: i.slug, name: i.name, use: i.use, avoid: i.avoid, a11y: i.a11y, ai: i.ai })) }))
+    return text(toAgentContext(preset(skin), { origin: base, recipeId, requiresCore: items.some((i) => !i.dir), blocks: items.map((i) => ({ slug: i.slug, name: i.name, use: i.use, avoid: i.avoid, a11y: i.a11y, ai: i.ai })) }))
   },
 }
 

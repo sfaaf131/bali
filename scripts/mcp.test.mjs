@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -236,6 +236,10 @@ test('the generated runtime matches src/lib/dna.ts', () => {
     assert.equal(runtime.toCssTokens(dna), toCssTokens(dna), skin)
     assert.equal(runtime.toTailwindTheme(dna), toTailwindTheme(dna), skin)
     assert.equal(runtime.toAgentContext(dna, { recipeId: 'workbench-split' }), toAgentContext(dna, { recipeId: 'workbench-split' }), skin)
+    for (const requiresCore of [true, false]) {
+      assert.equal(runtime.toAgentContext(dna, { requiresCore }), toAgentContext(dna, { requiresCore }), `${skin} requiresCore=${requiresCore}`)
+    }
+    assert.ok(toAgentContext(dna).includes('components/tacto/blocks.css'), `${skin} omitted option keeps core setup`)
     assert.deepEqual(runtime.validateDna(dna), validateDna(dna), skin)
   }
 })
@@ -348,6 +352,100 @@ test('createRateLimiter uses a sliding window', () => {
 
 const rpc = async (payload) => (await (await post(payload)).json())
 
+test('MCP installation guidance matches installed targets', async () => {
+  const readBundle = slug => JSON.parse(readFileSync(join(root, 'public/r', `${slug}.json`), 'utf8'))
+  const { items } = readBundle('catalog')
+  const origin = 'https://ejemplo.dev'
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const verify = async (slugs, paired = false, recipeId) => {
+      const selection = [...new Set(slugs)]
+      const targets = new Set(selection.flatMap(slug => {
+        const names = readBundle(slug).files.map(f => f.target)
+        assert.ok(names.includes('components/tacto/LICENSES.txt'), slug)
+        return names
+      }))
+      const css = 'components/tacto/blocks.css', feel = 'components/tacto/lib/feel.tsx'
+      const core = targets.has(css)
+      assert.equal(targets.has(feel), core)
+      const args = { slugs, origin, ...(recipeId ? { recipeId } : {}) }
+      const reply = await call(s, 'export_design_context', args)
+      assert.ok(reply && !reply.isError)
+      const brief = body(reply)
+      if (paired) {
+        const web = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'export_design_context', arguments: args } })
+        assert.ok(!web.error && web.result && !web.result.isError)
+        assert.equal(body(web.result), brief)
+      }
+      const install = brief.split('## Installation\n')[1]?.split('\n## Avoid')[0]
+      assert.ok(install?.trim())
+      assert.equal(brief.split('## Installation\n').length, 2)
+      for (const term of [css, feel, '<FeelProvider>']) assert.equal(install.split(term).length - 1, Number(core), `${slugs}: ${term}`)
+      if (!core) assert.ok(install.includes('components/tacto/LICENSES.txt'))
+      const motion = brief.split('## Motion\n')[1]?.split('\n## Audio')[0]
+      assert.ok(motion?.includes('prefers-reduced-motion'))
+      assert.equal(motion.includes('useFeel().spring'), core)
+      assert.deepEqual(brief.split('\n').filter(line => line.startsWith('npx shadcn@latest add ')), [`npx shadcn@latest add ${selection.map(slug => `${origin}/r/${slug}.json`).join(' ')}`])
+      for (const heading of ['## Tokens', '## Selected blocks', '## Avoid']) assert.ok(brief.includes(heading))
+      if (recipeId) assert.ok(brief.includes('## Layout: Agent console'))
+      for (const slug of selection) assert.ok(brief.includes(items.find(i => i.slug === slug).ai), slug)
+      return core
+    }
+    let positive = 0
+    for (const { slug } of items) positive += Number(await verify([slug]))
+    assert.equal(positive, 54)
+    assert.equal(items.length - positive, 57)
+    assert.equal(await verify(['context-meter', 'huddle'], true, 'agent-console'), false)
+    assert.equal(await verify(['price-flow'], true), false)
+    assert.equal(await verify(['prompt-box', 'tool-approval'], true), true)
+    assert.equal(await verify(['huddle', 'prompt-box', 'huddle'], true), true)
+    assert.equal((await call(s, 'export_design_context', { slugs: ['huddle'], requiresCore: false })).isError, true)
+  } finally { await s.close() }
+})
+
+test('validate_design_spec rejects empty pages on both transports', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const validate = async (spec, malformed = false) => {
+      const args = { spec }
+      const web = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'validate_design_spec', arguments: args } })
+      assert.equal(web.error, undefined)
+      const replies = [await call(s, 'validate_design_spec', args), web.result]
+      for (const reply of replies) {
+        if (malformed) { assert.equal(reply.isError, true); assert.match(body(reply), /TactoSpec v1 schema/); continue }
+        assert.ok(reply && !reply.isError)
+      }
+      if (malformed) return
+      const [first, second] = replies.map((reply) => JSON.parse(body(reply)))
+      assert.deepEqual(first, second)
+      assert.ok(!Object.hasOwn(first, 'files'))
+      return first
+    }
+    const compiled = await call(s, 'compile_design_spec', { prompt: 'Fixture', archetype: 'landing' })
+    assert.ok(compiled && !compiled.isError)
+    const base = JSON.parse(body(compiled)).spec
+    assert.equal((await validate(base)).valid, true)
+
+    const two = structuredClone(base)
+    two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
+    assert.equal((await validate(two)).valid, true)
+
+    const empty = { ...base, pages: [] }
+    const missing = structuredClone(base)
+    delete missing.pages
+    const verdict = await validate(empty)
+    assert.equal(verdict.valid, false)
+    assert.deepEqual(verdict.issues.map(({ severity, code }) => [severity, code]), [['error', 'SPEC_NO_PAGES']])
+    assert.equal(verdict.summary.errors, 1)
+    assert.deepEqual(await validate(missing), verdict)
+
+    for (const pages of [null, {}, '']) await validate({ ...base, pages }, true)
+  } finally { await s.close() }
+})
 
 test('MCP scaffolds build from the advertised registry bundles', async (t) => {
   const s = startStdio()
@@ -659,5 +757,159 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
     assert.equal(run(['audit', dir, '--json']).status, 1)
   } finally {
     rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('tacto mcp origin controls stdio install URLs', () => {
+  const messages = [
+    { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } } },
+    { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'get_component', arguments: { slug: 'prompt-box', includeCode: false } } },
+  ]
+  const stdin = `${messages.map((m) => JSON.stringify(m)).join('\n')}\n`
+  const cleanEnv = () => {
+    const env = { ...process.env }
+    delete env.TACTO_ORIGIN
+    return env
+  }
+  const runMcp = (args, env = cleanEnv()) => {
+    const child = spawnSync(process.execPath, ['bin/tacto.mjs', 'mcp', ...args], { cwd: root, input: stdin, encoding: 'utf8', timeout: 20000, env })
+    assert.ifError(child.error)
+    return child
+  }
+  const session = (child) => {
+    assert.equal(child.status, 0, child.stderr)
+    assert.equal(child.stderr, '')
+    const responses = child.stdout.trim().split('\n').map((line) => JSON.parse(line))
+    assert.deepEqual(responses.map((r) => r.id), [1, 2])
+    assert.ok(responses.every((r) => r.jsonrpc === '2.0' && r.result && !r.error))
+    return JSON.parse(responses[1].result.content[0].text)
+  }
+  const expectOrigin = (component, origin) => {
+    assert.equal(component.install, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
+    assert.equal(component.registryUrl, `${origin}/r/prompt-box.json`)
+    assert.equal(component.pageUrl, `${origin}/b/prompt-box`)
+  }
+
+  const flagWins = session(runMcp(['--origin', 'https://flag.example.test'], { ...cleanEnv(), TACTO_ORIGIN: 'https://env.example.test' }))
+  expectOrigin(flagWins, 'https://flag.example.test')
+  expectOrigin(session(runMcp(['--origin=https://flag.example.test/'])), 'https://flag.example.test')
+  expectOrigin(session(runMcp(['--origin', 'http://127.0.0.1:4899'])), 'http://127.0.0.1:4899')
+  expectOrigin(session(runMcp([], { ...cleanEnv(), TACTO_ORIGIN: 'https://env.example.test' })), 'https://env.example.test')
+  expectOrigin(session(runMcp([])), 'https://bali-six-ebon.vercel.app')
+
+  for (const [label, args] of [
+    ['missing value', ['--origin']],
+    ['empty value', ['--origin=']],
+    ['non-http scheme', ['--origin', 'javascript:alert(1)']],
+    ['origin with path', ['--origin', 'https://example.test/path']],
+    ['invalid port', ['--origin', 'https://example.test:99999']],
+  ]) {
+    const child = runMcp(args)
+    assert.notEqual(child.status, 0, label)
+    assert.equal(child.stdout, '', label)
+    const lines = child.stderr.split('\n').filter(Boolean)
+    assert.equal(lines.length, 1, `${label}: ${child.stderr}`)
+    assert.ok(lines[0].startsWith('tacto: '), lines[0])
+  }
+})
+
+const auditFixtures = () => {
+  const parent = realpathSync(mkdtempSync(join(tmpdir(), 'tacto-audit-')))
+  const clean = join(parent, 'clean')
+  const bad = join(parent, 'bad project')
+  mkdirSync(clean)
+  mkdirSync(bad)
+  writeFileSync(join(clean, 'ok.css'), '.a { color: var(--ink) }\n', 'utf8')
+  writeFileSync(join(bad, 'Image.tsx'), 'export const Image = () => <img src="local.png" />\n', 'utf8')
+  return { parent, clean, bad }
+}
+
+const expectCleanFailure = (res, json) => {
+  assert.equal(res.error, undefined)
+  assert.equal(res.signal, null)
+  assert.equal(res.status, 1)
+  assert.equal(res.stdout, '')
+  const lines = res.stderr.split('\n').filter(Boolean)
+  assert.equal(lines.length, 1)
+  if (json) {
+    const parsed = JSON.parse(lines[0])
+    assert.deepEqual(Object.keys(parsed), ['error'])
+    assert.ok(parsed.error.length > 0)
+    return parsed.error
+  }
+  assert.ok(lines[0].startsWith('tacto: '), lines[0])
+  return lines[0].slice(7)
+}
+
+test('tacto audit selects exactly one directory', () => {
+  const { parent, clean, bad } = auditFixtures()
+  try {
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', ...args], { cwd: clean, encoding: 'utf8' })
+    const here = run('--json')
+    assert.equal(here.error, undefined)
+    assert.equal(here.signal, null)
+    assert.equal(here.status, 0)
+    assert.equal(here.stderr, '')
+    const local = JSON.parse(here.stdout)
+    assert.equal(local.dir, clean)
+    assert.equal(local.filesScanned, 1)
+    assert.equal(local.summary.errors, 0)
+
+    const variants = [run('../bad project', '--skin', 'cobalto', '--json'), run('--dir', '../bad project', '--skin', 'cobalto', '--json'), run(`--dir=${bad}`, '--skin', 'cobalto', '--json')]
+    const reports = variants.map((res) => {
+      assert.equal(res.error, undefined)
+      assert.equal(res.signal, null)
+      assert.equal(res.status, 1)
+      assert.equal(res.stderr, '')
+      return JSON.parse(res.stdout)
+    })
+    for (const report of reports) {
+      assert.deepEqual(report, reports[0])
+      assert.equal(report.dir, bad)
+      assert.equal(report.skin, 'cobalto')
+      assert.equal(report.filesScanned, 1)
+      assert.ok(report.findings.some((f) => f.code === 'MISSING_IMG_ALT' && f.path === 'Image.tsx'))
+    }
+    const text = run('--dir', '../bad project', '--skin', 'cobalto')
+    assert.equal(text.error, undefined)
+    assert.equal(text.signal, null)
+    assert.equal(text.stderr, '')
+    assert.equal(text.status, 1)
+    assert.match(text.stdout, /Tacto audit \(cobalto\): 1 files, \d+ errors?, \d+ warnings?/)
+    assert.match(text.stdout, /MISSING_IMG_ALT \(Image\.tsx(?::\d+)?\)/)
+
+    const cross = spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', '--dir', clean, '--json'], { cwd: bad, encoding: 'utf8' })
+    assert.equal(cross.error, undefined)
+    assert.equal(cross.signal, null)
+    assert.equal(cross.status, 0)
+    assert.equal(cross.stderr, '')
+    assert.equal(JSON.parse(cross.stdout).dir, clean)
+    assert.equal(JSON.parse(cross.stdout).summary.errors, 0)
+
+  } finally {
+    rmSync(parent, { recursive: true, force: true })
+  }
+})
+
+test('tacto audit reports invocation failures without a report', () => {
+  const { parent, clean } = auditFixtures()
+  try {
+    const run = (...args) => spawnSync(process.execPath, [join(root, 'bin/tacto.mjs'), 'audit', ...args], { cwd: clean, encoding: 'utf8' })
+    const cases = [
+      [[join(parent, 'missing-project')], /missing-project/],
+      [[join(clean, 'ok.css')], /not a directory/i],
+      [['--skin', 'neon'], /Unknown preset/],
+      ...[['a', 'b'], ['a', '--dir', 'b'], ['--dir', 'b', 'a'], ['--dir', 'a', '--dir', 'b'], ['--dir=a', '--dir', 'b'], ['--dir', 'a', '--dir=b']].map((argv) => [argv, /only one audit directory/]),
+      ...[[''], ['   '], ['--dir', ''], ['--dir', ' '], ['--dir'], ['--dir=']].map((argv) => [argv, /Missing audit directory|Missing value for --dir/]),
+    ]
+    for (const [argv, pattern] of cases) {
+      const message = expectCleanFailure(run(...argv), false)
+      assert.equal(expectCleanFailure(run(...argv, '--json'), true), message)
+      assert.match(message, pattern)
+      assert.doesNotMatch(message, /\n\s+at /)
+      assert.doesNotMatch(message, /Node\.js v/)
+    }
+  } finally {
+    rmSync(parent, { recursive: true, force: true })
   }
 })

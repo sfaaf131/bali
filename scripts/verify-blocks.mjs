@@ -5,6 +5,11 @@ import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
+import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
+import { checkChartHover } from './check-chart-hover.mjs'
+import { checkCombobox, checkProgressFill, checkStatusContrast } from './check-block-accessibility.mjs'
+import { checkCompilerDefaults } from './check-compiler-defaults.mjs'
+import { checkOnboarding } from './check-onboarding.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
@@ -872,6 +877,14 @@ await scenario('pagination reconciles when pages shrink', async (page) => {
   assert.equal(await currentLabel(), 'Page 2')
 })
 
+for (const slug of ['line-chart', 'bar-chart']) {
+  await scenario(`chart hover ${slug}`, async (page) => {
+    await page.goto(`${base}/b/${slug}`)
+    await waitForPreview(page, slug)
+    await checkChartHover(page, slug)
+  })
+}
+
 await scenario('vendored composite keyboard interaction', async (page) => {
   await page.goto(`${base}/b/slide-confirm`)
   await page.waitForSelector('.sld-grip')
@@ -1042,6 +1055,20 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
   check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Escape did not restore focus to the menu toggle')
 }, { viewport: { width: 390, height: 844 } })
+
+await scenario('mobile menu releases focus on desktop resize', (page) => checkMenuResize(page, base), { viewport: { width: 940, height: 900 } })
+await scenario('route metadata matches real routes', (page) => checkRouteMeta(page, base))
+
+const contrastReady = (page, slug) => page.locator(`.stage-frame[data-slug="${slug}"] .tb-${slug === 'progress-button' ? 'pbtn' : slug === 'hold-button' ? 'hold' : slug === 'dialog' ? 'dialog-host' : 'combo'}`).waitFor()
+await scenario('compiled app boots with its design defaults', async () => {
+  try { await checkCompilerDefaults(browser) } catch (e) { fail('compiled app defaults', e.message) }
+})
+await scenario('public onboarding states access gates', (page) => checkOnboarding(page, base), { init: clipboardInit })
+await scenario('public onboarding states access gates at 320px', (page) => checkOnboarding(page, base), { init: clipboardInit, viewport: { width: 320, height: 568 } })
+await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
+await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
+await scenario('progress fill sweeps during work', (page) => checkProgressFill(page, base))
+await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))
 await scenario('hold cancellation reduced', (page) => checkHoldButton(page, base), { reducedMotion: true })

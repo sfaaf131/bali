@@ -23,6 +23,7 @@ export default function Header() {
   const [openedAtPath, setOpenedAtPath] = useState<string | null>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const mobileNavRef = useRef<HTMLElement>(null)
+  const desktopNavRef = useRef<HTMLElement>(null)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const navOpen = openedAtPath === pathname
@@ -47,6 +48,19 @@ export default function Header() {
   useEffect(() => {
     if (!navOpen) return
     mobileNavRef.current?.querySelector<HTMLElement>('a')?.focus()
+    const media = window.matchMedia('(max-width: 940px)')
+    const releaseOnDesktop = () => {
+      if (media.matches) return
+      const mobileLinks = [...(mobileNavRef.current?.querySelectorAll<HTMLElement>('a[href]') ?? [])]
+      const index = mobileLinks.indexOf(document.activeElement as HTMLElement)
+      const inside = index !== -1 || document.activeElement === toggleRef.current
+      setOpenedAtPath(null)
+      if (inside) {
+        const desktopLinks = [...(desktopNavRef.current?.querySelectorAll<HTMLElement>('a[href]') ?? [])]
+        requestAnimationFrame(() => (desktopLinks[index] ?? desktopLinks[0])?.focus())
+      }
+    }
+    media.addEventListener('change', releaseOnDesktop)
     const keys = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); closeMobile(true); return }
       if (e.key !== 'Tab') return
@@ -62,14 +76,14 @@ export default function Header() {
       controls[next]?.focus()
     }
     window.addEventListener('keydown', keys)
-    return () => window.removeEventListener('keydown', keys)
+    return () => { media.removeEventListener('change', releaseOnDesktop); window.removeEventListener('keydown', keys) }
   }, [navOpen, closeMobile])
   return (
     <>
       <header className="header" data-scrolled={scrolled}>
         <div className="header-in">
           <Logo />
-          <nav className="nav" aria-label="Main">
+          <nav className="nav" aria-label="Main" ref={desktopNavRef}>
             {nav.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
           </nav>
           <button type="button" className="search" aria-label={`Search blocks ${shortcut}`} aria-keyshortcuts="Control+K Meta+K" onClick={() => { setOpenedAtPath(null); setOpen(true) }}>

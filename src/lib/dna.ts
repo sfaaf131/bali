@@ -25,8 +25,9 @@ export type DnaConfig = {
 
 const SANS = "'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif"
 const MONO = "'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace"
+const PROVIDER_RULE = 'Read the spring from useFeel().spring; do not define incompatible custom springs.'
 const MOTION_RULES = [
-  'Read the spring from useFeel().spring; do not define incompatible custom springs.',
+  PROVIDER_RULE,
   'Presses are immediate: scale drops to 0.96–0.97 without delay and rebounds on release.',
   'Entrances travel 8–18 px; exits are faster than entrances (~180 ms).',
   'With prefers-reduced-motion, remove translations and scales and keep opacity fades only.',
@@ -411,8 +412,10 @@ ${block(dna.dark, '  ')}
 
 export type AgentBlock = { slug: string; name: string; use?: string; avoid?: string; a11y?: string; ai?: string }
 
-export function toAgentContext(dna: DnaConfig, options: { origin?: string; recipeId?: string; blocks?: AgentBlock[] } = {}): string {
+export function toAgentContext(dna: DnaConfig, options: { origin?: string; recipeId?: string; blocks?: AgentBlock[]; requiresCore?: boolean } = {}): string {
   const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+  const standalone = options.requiresCore === false
+  const rules = standalone ? dna.motion.rules.filter((rule) => rule !== PROVIDER_RULE) : dna.motion.rules
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)
   const blocks = options.blocks ?? []
   const spring = analyzeSpring(dna.motion.stiffness, dna.motion.damping, dna.motion.mass)
@@ -424,7 +427,7 @@ export function toAgentContext(dna: DnaConfig, options: { origin?: string; recip
     `Typography: display ${dna.typography.display.split(',')[0]}, body ${dna.typography.sans.split(',')[0]}, mono ${dna.typography.mono.split(',')[0]}. Radii ${dna.geometry.radius}/${dna.geometry.radiusSm} px, border ${dna.geometry.borderWidth} px, density ${dna.geometry.density}, max width ${dna.geometry.maxWidth} px.`, '',
     '## Motion', '',
     `Spring ${dna.motion.preset}: stiffness ${dna.motion.stiffness}, damping ${dna.motion.damping}, mass ${dna.motion.mass} (damping ratio ${spring.zeta.toFixed(2)}, settles in ${spring.settleMs} ms).`,
-    ...dna.motion.rules.map((r) => `- ${r}`), '',
+    ...rules.map((r) => `- ${r}`), '',
     '## Audio', '', `- ${dna.audio.rule}`, `- Max gain ${dna.audio.maxGain}; pitch ×${dna.audio.pitch}; ${dna.audio.enabledByDefault ? 'enabled' : 'muted'} by default.`, '',
     '## Accessibility', '', `- Target ${dna.accessibility.target}: body text ≥ ${dna.accessibility.minTextContrast}:1, large text ≥ ${dna.accessibility.minLargeContrast}:1, touch targets ≥ ${dna.accessibility.minTouchTargetPx} px.`, '- Use accentText for small accent-colored text.', '',
   ]
@@ -439,7 +442,10 @@ export function toAgentContext(dna: DnaConfig, options: { origin?: string; recip
     }
     lines.push('')
   }
-  lines.push('## Installation', '', '```bash', `npx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}`, '```', '', 'Wrap your app once in `<FeelProvider>` (`components/tacto/lib/feel.tsx`) and import `components/tacto/blocks.css`.', '',
+  const setup = standalone
+    ? 'These blocks are self-contained. Keep their bundled styles and the MIT notices in `components/tacto/LICENSES.txt`.'
+    : 'Wrap your app once in `<FeelProvider>` (`components/tacto/lib/feel.tsx`) and import `components/tacto/blocks.css`.'
+  lines.push('## Installation', '', '```bash', `npx shadcn@latest add ${slugs.map((s) => `${origin}/r/${s}.json`).join(' ')}`, '```', '', setup, '',
     '## Avoid', '', ...dna.avoidPatterns.map((p) => `- ${p}`), '')
   return lines.join('\n')
 }

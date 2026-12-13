@@ -166,6 +166,53 @@ test('installed block CSS freezes looping animations under reduced motion', () =
   assert.equal(reducedBlocks(bundled), reducedBlocks(css), 'prompt-box bundle reduced-motion rules differ from source')
 })
 
+test('status contrast in installed controls', () => {
+  const css = read('src/blocks/blocks.css')
+  const tokens = read('src/blocks/tacto-tokens.css')
+  const selectors = [
+    '.tb-hold-fill {', '.tb-drop li i {', '.tb-pill-ok {', '.tb-btn-danger {',
+    ".tb-pbtn[data-state='done'] {", ".tb-copy[data-copied='true'] .tb-copy-ico {", '.tb-pass li b {',
+  ]
+  for (const selector of selectors) {
+    const rule = css.split(selector)[1]?.split('}')[0] ?? ''
+    assert.ok(rule.length > 0, `${selector} missing`)
+    assert.equal(rule.includes('color: var(--surface)'), true, `${selector} foreground`)
+    assert.equal(rule.includes('color: #fff'), false, `${selector} still uses a fixed white`)
+  }
+
+  const hexChannels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const toHex = (channels) => `#${channels.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`
+  const composite = (top, alpha, under) => toHex(hexChannels(top).map((v, i) => alpha * v + (1 - alpha) * hexChannels(under)[i]))
+  const fillRule = css.split('.tb-pbtn-fill {')[1].split('}')[0]
+  const mix = fillRule.match(/color-mix\(in srgb, var\(--accent\) (\d+)%, transparent\)/)
+  assert.ok(mix, 'progress fill color-mix missing')
+  assert.equal(Number(mix[1]), 60, 'progress fill must composite at 60% to keep the busy label legible')
+
+  const tokenColors = (body) => Object.fromEntries([...body.matchAll(/--(surface|ok|bad|accent|ink|bg):\s*(#[a-f\d]{6});/gi)].map(([, key, value]) => [key, value.toLowerCase()]))
+  const installed = {
+    light: tokenColors(tokens.split(':root {')[1].split('}')[0]),
+    dark: tokenColors(tokens.split('.dark {')[1].split('}')[0]),
+  }
+  assert.deepEqual([installed.light.surface, installed.dark.surface], [DNA_PRESETS.tacto.light.surface, DNA_PRESETS.tacto.dark.surface])
+  for (const [mode, colors] of [['light', installed.light], ['dark', installed.dark]]) {
+    for (const status of ['ok', 'bad']) {
+      const ratio = contrastRatio(colors.surface, colors[status])
+      assert.ok(ratio >= 4.5, `tacto ${mode} surface on ${status}: ${ratio.toFixed(2)}`)
+    }
+  }
+  for (const preset of Object.values(DNA_PRESETS)) {
+    for (const mode of ['light', 'dark']) {
+      const { surface, ok, bad, accent, ink, bg } = preset[mode]
+      for (const [status, color] of [['ok', ok], ['bad', bad]]) {
+        const ratio = contrastRatio(surface, color)
+        assert.ok(ratio >= 4.5, `${preset.id} ${mode} surface on ${status}: ${ratio.toFixed(2)}`)
+      }
+      const busy = contrastRatio(bg, composite(accent, 0.6, ink))
+      assert.ok(busy >= 4.5, `${preset.id} ${mode} busy label: ${busy.toFixed(2)}`)
+    }
+  }
+})
+
 test('calendar accent colors match the defaults installed with Tacto', () => {
   const css = read('src/blocks/tacto-tokens.css')
   const bundle = JSON.parse(read('public/r/date-picker.json'))
@@ -250,8 +297,12 @@ test('DNA exporters produce complete output', () => {
   const tailwind = toTailwindTheme(dna)
   assert.match(tailwind, /@theme \{[\s\S]*--color-accent: #7aa800;[\s\S]*--radius-lg: 14px;/)
   assert.match(tailwind, /\[data-theme='dark'\], \[data-theme='oscuro'\], \.dark \{/)
-  const brief = toAgentContext(dna, { origin: 'https://ejemplo.dev', recipeId: 'agent-console', blocks: [{ slug: 'huddle', name: 'Huddle', use: 'Agent state', avoid: 'Single-step flows' }] })
-  for (const part of ['# Design identity: Lima', '## Tokens', '## Motion', '## Layout:', 'Huddle', 'npx shadcn@latest add https://ejemplo.dev/r/huddle.json', 'components/tacto/blocks.css', 'muted by default', '## Avoid']) assert.ok(brief.includes(part), part)
+  const brief = toAgentContext(dna, { origin: 'https://ejemplo.dev', recipeId: 'agent-console', requiresCore: false, blocks: [{ slug: 'huddle', name: 'Huddle', use: 'Agent state', avoid: 'Single-step flows' }] })
+  for (const part of ['# Design identity: Lima', '## Tokens', '## Motion', '## Layout:', 'Huddle', 'npx shadcn@latest add https://ejemplo.dev/r/huddle.json', 'muted by default', '## Avoid']) assert.ok(brief.includes(part), part)
+  for (const absent of ['components/tacto/blocks.css', 'components/tacto/lib/feel.tsx', '<FeelProvider>', 'useFeel().spring']) assert.ok(!brief.includes(absent), absent)
+  assert.ok(brief.includes('components/tacto/LICENSES.txt'))
+  const own = toAgentContext(dna, { requiresCore: true, blocks: [{ slug: 'prompt-box', name: 'Prompt box' }] })
+  for (const present of ['components/tacto/blocks.css', 'components/tacto/lib/feel.tsx', '<FeelProvider>', 'useFeel().spring']) assert.ok(own.includes(present), present)
   assert.ok(!/\n## [^\n]+\n\n(?=##)/.test(brief))
   for (const preset of Object.values(DNA_PRESETS)) assert.equal(preset.audio.enabledByDefault, false, preset.id)
 })
@@ -443,6 +494,84 @@ test('validateSpec catches structural, catalog and accessibility defects', () =>
   assert.ok(validateSpec({ ...spec, pages: [{ ...spec.pages[0], h1: ' ' }] }, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
 })
 
+test('validateSpec requires at least one page', () => {
+  const known = catalogSlugs()
+  const base = compileIntentToSpec({ prompt: 'Fixture', archetype: 'landing', createdAt: stamp })
+  const saved = structuredClone(base)
+  assert.equal(validateSpec(base, known).valid, true)
+  const empty = { ...base, pages: [] }
+  const result = validateSpec(empty, known)
+  assert.equal(result.valid, false)
+  assert.deepEqual(result.issues.map(({ severity, code }) => [severity, code]), [['error', 'SPEC_NO_PAGES']])
+  assert.equal(result.summary.errors, 1)
+  assert.equal(result.dnaValidation.valid, true)
+
+  const noCatalog = validateSpec(empty)
+  assert.ok(noCatalog.issues.some((i) => i.code === 'SPEC_NO_PAGES' && i.message.length > 0 && i.fix.length > 0))
+
+  const missing = structuredClone(base)
+  delete missing.pages
+  for (const spec of [missing, empty]) {
+    assert.deepEqual(validateSpec(spec, known), result)
+    assert.deepEqual(compilerRuntime.validateSpec(spec, known), result)
+    assert.deepEqual(validateSpec(spec), noCatalog)
+    assert.deepEqual(compilerRuntime.validateSpec(spec), noCatalog)
+  }
+  assert.ok(!Object.hasOwn(missing, 'pages'))
+  assert.deepEqual(base, saved)
+
+  for (const pages of [null, {}, '']) {
+    assert.throws(() => validateSpec({ ...base, pages }, known), TypeError)
+    assert.throws(() => compilerRuntime.validateSpec({ ...base, pages }, known), TypeError)
+  }
+
+  const noSections = { ...base, pages: [{ ...base.pages[0], sections: [] }] }
+  const bare = validateSpec(noSections, known)
+  assert.ok(bare.issues.some((i) => i.code === 'PAGE_NO_VISIBLE_SECTION'))
+  assert.ok(!bare.issues.some((i) => i.code === 'SPEC_NO_PAGES'))
+
+  const two = structuredClone(base)
+  two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
+  assert.equal(validateSpec(two, known).valid, true)
+  const blankSecond = structuredClone(two)
+  blankSecond.pages[1].h1 = ' '
+  assert.ok(validateSpec(blankSecond, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
+
+  const combined = structuredClone(base)
+  combined.pages = []
+  combined.schemaVersion = '9.9.9'
+  combined.dna.light.muted = combined.dna.light.bg
+  const mixed = validateSpec(combined, known)
+  assert.ok(mixed.issues.some((i) => i.code === 'SPEC_NO_PAGES'))
+  assert.ok(mixed.issues.some((i) => i.code === 'SCHEMA_VERSION'))
+  assert.ok(mixed.dnaValidation.issues.some((i) => i.severity === 'error' && i.code.startsWith('CONTRAST')))
+  assert.equal(mixed.summary.errors, 2 + mixed.dnaValidation.summary.errors)
+  assert.deepEqual(compilerRuntime.validateSpec(combined, known), mixed)
+})
+
+test('compileSpecToFiles preserves design defaults', () => {
+  const meta = catalogMeta()
+  for (const skin of ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']) {
+    const dna = DNA_PRESETS[skin]
+    const app = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', skin, createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
+    assert.ok(app.includes(`skin="${skin}"`), `${skin} skin`)
+    assert.ok(app.includes(`initialTheme="${dna.defaultMode}"`), `${skin} theme`)
+    assert.ok(app.includes(`initialFeel="${dna.motion.preset}"`), `${skin} feel`)
+    assert.ok(!app.includes('initialSpring'), `${skin} canonical physics must not emit a custom spring`)
+  }
+  const dark = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', mode: 'oscuro', createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
+  assert.ok(dark.includes('initialTheme="dark"'), 'explicit mode')
+  const custom = applySpecPatch(compileIntentToSpec({ prompt: 'panel de control', createdAt: stamp }), { op: 'set-dna', stiffness: 300, damping: 22, mass: 1.5 })
+  const customApp = compileSpecToFiles(custom, { blockMeta: meta })['src/App.tsx']
+  assert.equal(custom.dna.motion.preset, 'custom')
+  assert.ok(customApp.includes('initialFeel="elastic"'), 'custom motion needs a valid named fallback')
+  assert.ok(customApp.includes('initialSpring={{"stiffness":300,"damping":22,"mass":1.5}}'), customApp.split('\n').find((l) => l.includes('FeelProvider')))
+  for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
+    const spec = compileIntentToSpec({ prompt: `intención ${archetype}`, archetype, createdAt: stamp })
+    assert.deepEqual(compilerRuntime.compileSpecToFiles(spec, { blockMeta: meta }), compileSpecToFiles(spec, { blockMeta: meta }), archetype)
+  }
+})
+
 test('compileSpecToFiles emits a portable five-file bundle', () => {
   const spec = applySpecPatch(compileIntentToSpec({ prompt: 'Un dashboard de métricas', name: 'Panel "Norte"', createdAt: stamp }), { op: 'update-section', sectionId: 'settings-panel-4', visible: false })
   const files = compileSpecToFiles(spec, { origin: 'https://ejemplo.dev', blockMeta: catalogMeta() })
@@ -553,6 +682,34 @@ test('auditCssAndMarkup finds each defect class', () => {
   assert.equal(auditCssAndMarkup({ skin: 'nada' }).skin, 'tacto')
   assert.deepEqual(auditCssAndMarkup().findings, [])
   assert.equal(auditCssAndMarkup({ tsx: 'const t = useFeel(); const s = { stiffness: 200 }' }).findings.length, 0)
+})
+
+test('auditCssAndMarkup ignores disabled animations', () => {
+  const hasFinding = (report) => report.findings.some((f) => f.code === 'MISSING_REDUCED_MOTION')
+  const both = (css) => [auditCssAndMarkup({ css }), upgradeRuntime.auditCssAndMarkup({ css })].map(hasFinding)
+  for (const [label, css] of [
+    ['compact', '.a { animation:none }'],
+    ['spaced', '.a { animation: none }'],
+    ['mixed case', '.a { Animation: NONE }'],
+    ['multiline', '.a {\n  animation:\n    none\n}'],
+    ['inline comment', '.a { animation: /* off */ none }'],
+    ['commented out', '/* .a { animation: spin 1s } */'],
+    ['important spaced', '.a { animation: none !important }'],
+    ['important compact', '.a { animation: none!important }'],
+    ['comma list', '.a { animation: none, none }'],
+    ['animation-name', '.a { animation-name: none }'],
+    ['animation-name list', '.a { animation-name: none,none }'],
+    ['custom property', '.a { --animation: spin 1s }'],
+    ['active with reduction', '.a { animation: spin 1s } @media (prefers-reduced-motion: reduce) { .a { animation: none } }'],
+  ]) assert.deepEqual(both(css), [false, false], label)
+  for (const [label, css] of [
+    ['active shorthand', '.a { animation: spin 1s }'],
+    ['one active in list', '.a { animation: none, spin 1s }'],
+    ['none-prefixed name', '.a { animation: noneSuch 1s }'],
+    ['unresolved variable', '.a { animation: var(--anim) }'],
+    ['active animation-name', '.a { animation-name: spin }'],
+    ['keyframes alone', '@keyframes spin { to { opacity: 1 } }'],
+  ]) assert.deepEqual(both(css), [true, true], label)
 })
 
 test('auditProjectDir reads a project without executing it', () => {

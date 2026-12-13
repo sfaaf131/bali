@@ -29,7 +29,7 @@ const entries = [
   ] },
 ]
 
-const next = ['Installable editor skill for searching and applying blocks', 'Tailwind utility variants for every block']
+const next = ['Tailwind utility variants for every block']
 
 export default function Changelog() {
   return (

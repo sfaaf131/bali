@@ -21,7 +21,7 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified locally and live on 
 
 - Strict CSP (`script-src 'self'`, no `unsafe-inline` for scripts), HSTS preload, COOP, CORP, `Referrer-Policy: no-referrer`, `Origin-Agent-Cluster`, 18-directive `Permissions-Policy`, and `sha384` SRI on `/theme-init.js`. Static JSON-LD causes 0 CSP violations.
 - `/.well-known/security.txt` (RFC 9116) pointing to `/docs#privacy` and GitHub private security advisories.
-- Read-only MCP server (9 tools, 8 resources) over `/api/mcp` and stdio: 32 KB message cap, prototype-pollution and JSON nesting/node-flood guards, exact origin validation without wildcard preview subdomains, 60 req/min per-IP rate limiting, and API `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
+- Read-only MCP server (9 tools, 9 resources + 2 templates) over `/api/mcp` and stdio: 32 KB message cap, prototype-pollution and JSON nesting/node-flood guards, exact origin validation without wildcard preview subdomains, 60 req/min per-IP rate limiting, and API `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`.
 - Canonical public schema values are English (`light`/`dark`, `calm`/`elastic`/`snappy`/`custom`, `compact`/`balanced`/`spacious`) with backward-compatible acceptance of legacy Spanish aliases.
 - Tacto Vision SSRF protection blocks private networks, cloud metadata, IPv4-mapped IPv6 (`::ffff:`), and unspecified IPv6 (`[::]`).
 - Honest social-proof primitives: testimonial, statistics, and logo-band demos are explicitly labeled as samples/placeholders rather than invented traction or customer claims.
