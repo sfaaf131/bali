@@ -161,7 +161,7 @@ const handlers = {
       const hay = fold(`${i.name} ${i.slug} ${i.description} ${i.category} ${i.origin}`)
       if (!words.every((w) => hay.includes(w))) return null
       const title = fold(`${i.name} ${i.slug}`)
-      return { i, score: words.reduce((n, w) => n + (title.includes(w) ? 2 : 1), 0) + (i.flagship ? 0.5 : 0) }
+      return { i, score: words.reduce((n, w) => n + (title.includes(w) ? 2 : 1), 0) }
     }).filter(Boolean).sort((a, b) => b.score - a.score)
     return json({ total: scored.length, results: scored.slice(0, limit).map(({ i }) => summarize(i, ctx.origin)) })
   },

@@ -13,7 +13,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/prompt-box.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/prompt-box",
       "dependencies": [
@@ -52,7 +52,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/tool-approval.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/tool-approval",
       "dependencies": [
@@ -136,7 +136,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/agent-steps.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/agent-steps",
       "dependencies": [
@@ -173,7 +173,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/voice-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/voice-orb",
       "dependencies": [
@@ -218,7 +218,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/hold-button.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/hold-button",
       "dependencies": [
@@ -255,7 +255,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/elastic-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/elastic-slider",
       "dependencies": [
@@ -290,7 +290,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/spring-switch.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/spring-switch",
       "dependencies": [
@@ -737,7 +737,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/diff-view.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/diff-view",
       "dependencies": [
@@ -813,7 +813,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/terminal.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/terminal",
       "dependencies": [
@@ -1421,7 +1421,7 @@
       "origin": "Tacto",
       "license": "MIT",
       "author": "Tacto",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/chat-thread.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/chat-thread",
       "dependencies": [
@@ -2154,7 +2154,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/context-meter.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/context-meter",
       "dependencies": [
@@ -2358,7 +2358,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/wake-slider.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/wake-slider",
       "dependencies": [],
@@ -2585,7 +2585,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/toast-stack.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/toast-stack",
       "dependencies": [
@@ -2630,7 +2630,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/huddle.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/huddle",
       "dependencies": [
@@ -2767,7 +2767,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/stacked-bars.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/stacked-bars",
       "dependencies": [
@@ -2790,7 +2790,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/asset-swap.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/asset-swap",
       "dependencies": [
@@ -2860,7 +2860,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/heat-word.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/heat-word",
       "dependencies": [],
@@ -2923,7 +2923,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/card-swap.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/card-swap",
       "dependencies": [],
@@ -2944,7 +2944,7 @@
       "origin": "Bencho",
       "license": "MIT",
       "author": "Lorenzo Cabra",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/image-compare.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/image-compare",
       "dependencies": [],
@@ -3119,7 +3119,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/unlock-face-id.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/unlock-face-id",
       "dependencies": [
@@ -3142,7 +3142,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/wallet-card.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/wallet-card",
       "dependencies": [
@@ -3165,7 +3165,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/holographic-foil.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/holographic-foil",
       "dependencies": [
@@ -3188,7 +3188,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/siri-orb.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/siri-orb",
       "dependencies": [
@@ -3211,7 +3211,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/figma-comment.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/figma-comment",
       "dependencies": [
@@ -3234,7 +3234,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/price-flow.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/price-flow",
       "dependencies": [
@@ -3257,7 +3257,7 @@
       "origin": "Motion Primitives",
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/toolbar-dynamic.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/toolbar-dynamic",
       "dependencies": [
@@ -3280,7 +3280,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/expandable-cards.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/expandable-cards",
       "dependencies": [
@@ -3303,7 +3303,7 @@
       "origin": "Magic UI",
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/lens-zoom.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/lens-zoom",
       "dependencies": [],
@@ -3324,7 +3324,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/power-off-slide.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/power-off-slide",
       "dependencies": [
@@ -3347,7 +3347,7 @@
       "origin": "Magic UI",
       "license": "MIT",
       "author": "Magic UI (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/scratch-to-reveal.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/scratch-to-reveal",
       "dependencies": [],
@@ -3368,7 +3368,7 @@
       "origin": "Magic UI / Motion Primitives",
       "license": "MIT",
       "author": "Magic UI & ibelick (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/border-beam.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/border-beam",
       "dependencies": [],
@@ -3389,7 +3389,7 @@
       "origin": "SmoothUI",
       "license": "MIT",
       "author": "Eduardo Calvo (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/apple-invites.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/apple-invites",
       "dependencies": [
@@ -3412,7 +3412,7 @@
       "origin": "Motion Primitives",
       "license": "MIT",
       "author": "ibelick (adapted by Tacto)",
-      "flagship": false,
+      "flagship": true,
       "registryUrl": "https://bali-six-ebon.vercel.app/r/text-morph.json",
       "pageUrl": "https://bali-six-ebon.vercel.app/b/text-morph",
       "dependencies": [

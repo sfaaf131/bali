@@ -108,7 +108,7 @@ function runSearch(positionals, flags) {
       const hay = fold(`${item.name} ${item.slug} ${item.description} ${item.category} ${item.origin}`)
       if (!words.every((word) => hay.includes(word))) return null
       const title = fold(`${item.name} ${item.slug}`)
-      return { item, score: words.reduce((sum, word) => sum + (title.includes(word) ? 2 : 1), 0) + (item.flagship ? 0.5 : 0) }
+      return { item, score: words.reduce((sum, word) => sum + (title.includes(word) ? 2 : 1), 0) }
     })
     .filter(Boolean)
     .sort((a, b) => b.score - a.score)

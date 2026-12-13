@@ -775,6 +775,38 @@ test('tacto list --origin filters by catalog origin and errors honor --json', ()
   assert.match(parsed.error, /Unknown block/)
 })
 
+
+test('flagship membership is shared across catalog, CLI and MCP without ranking drift', async () => {
+  const catalog = JSON.parse(readFileSync(join(root, 'public/r/catalog.json'), 'utf8'))
+  const flagged = catalog.items.filter((i) => i.flagship).map((i) => i.slug)
+  assert.equal(flagged.length, 33, 'exactly the 33 homepage picks carry the flag')
+  for (const slug of ['prompt-box', 'stacked-bars', 'wallet-card', 'lens-zoom', 'border-beam']) {
+    assert.ok(flagged.includes(slug), `${slug} flagship across origins`)
+  }
+  assert.ok(!flagged.includes('stream-text'), 'non-showcase blocks stay unflagged')
+
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const cliList = JSON.parse(run(['list', '--flagship', '--json']).stdout)
+  assert.equal(cliList.total, 33)
+  assert.deepEqual(cliList.items.map((i) => i.slug).toSorted(), flagged.toSorted())
+
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const mcpList = JSON.parse(body(await call(s, 'search_components', { flagshipOnly: true, limit: 50 })))
+    assert.equal(mcpList.total, 33)
+    assert.deepEqual(mcpList.results.map((r) => r.slug).toSorted(), flagged.toSorted())
+    const empty = JSON.parse(body(await call(s, 'search_components', { limit: 50 })))
+    assert.deepEqual(empty.results.map((r) => r.slug), catalog.items.slice(0, 50).map((i) => i.slug), 'empty query keeps catalog order: no flagship bonus reorders ties')
+  } finally {
+    s.kill()
+  }
+
+  const slider = JSON.parse(run(['search', 'slider', '--json']).stdout)
+  assert.deepEqual(slider.results.map((r) => r.slug), ['elastic-slider', 'range-slider', 'wake-slider'], 'flagship status never reorders plain search')
+})
+
 test('tacto mcp origin controls stdio install URLs', () => {
   const messages = [
     { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } } },
