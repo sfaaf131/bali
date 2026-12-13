@@ -1,6 +1,8 @@
 // Tacto Vision: deterministic visual quality and design-identity auditor. Zero subjective scores.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { lookup } from 'node:dns/promises'
+import { isIP } from 'node:net'
 import { pathToFileURL } from 'node:url'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium } from 'playwright'
@@ -43,6 +45,32 @@ export function subresourceAllowed(u, target, allowOrigins = []) {
   if ((isPrivate(host) || isUnspecified(host)) && !explicit) return false
   if (isLoopbackHost(host) && !isLoopbackHost(target.hostname.toLowerCase()) && !explicit) return false
   return true
+}
+
+// String matching is not enough: wildcard-DNS names (127.0.0.1.nip.io and friends) resolve to
+// loopback/private space without ever spelling the address. Resolution is cached for the audit's
+// lifetime; failures resolve to [] and pass because the browser cannot fetch them either.
+// Residual: time-based DNS rebinding between this lookup and the browser's own is not defendable
+// without socket-level pinning — documented in the audit's trust notes.
+const dnsCache = new Map()
+export const resolveHost = (host) => {
+  if (!dnsCache.has(host)) dnsCache.set(host, lookup(host, { all: true, verbatim: true }).then((rows) => rows.map((r) => r.address)).catch(() => []))
+  return dnsCache.get(host)
+}
+const verdictForAddress = (ip, target, explicit) => {
+  if (isLinkLocal(ip)) return false
+  if ((isPrivate(ip) || isUnspecified(ip)) && !explicit) return false
+  if (isLoopbackHost(ip) && !isLoopbackHost(target.hostname.toLowerCase()) && !explicit) return false
+  return true
+}
+export async function subresourceAllowedResolved(u, target, allowOrigins = [], resolve = resolveHost) {
+  const host = u.hostname.toLowerCase()
+  const explicit = allowOrigins.some((o) => o === u.origin || o === host)
+  if (!subresourceAllowed(u, target, allowOrigins)) return false
+  if (isIP(host.replace(/^\[|\]$/g, ''))) return true // literals are fully decided by the string rules
+  if (explicit) return true
+  const answers = await resolve(host)
+  return answers.every((ip) => verdictForAddress(ip, target, false))
 }
 
 const hexOf = (token) => (typeof token?.$value === 'string' ? token.$value : token?.$value?.hex)?.toLowerCase()
@@ -184,13 +212,13 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
       await context.addInitScript(OBSERVERS)
       const page = await context.newPage()
       const extras = { pageErrors: [], consoleErrors: [], badResponses: [], external: [] }
-      await page.route('**/*', (route) => {
+      await page.route('**/*', async (route) => {
         const request = route.request()
         try {
           const u = new URL(request.url())
           if (u.protocol === 'http:' || u.protocol === 'https:') {
             if (request.isNavigationRequest() && request.frame() === page.mainFrame()) assertAllowedTargetUrl(u.href, allowOrigins)
-            else if (!subresourceAllowed(u, target, allowOrigins)) throw new Error('internal')
+            else if (!(await subresourceAllowedResolved(u, target, allowOrigins))) throw new Error('internal')
           }
         } catch { return route.abort('blockedbyclient') }
         return route.continue()

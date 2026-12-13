@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
-import { assertAllowedTargetUrl, subresourceAllowed, auditUrl } from './tacto-vision.mjs'
+import { assertAllowedTargetUrl, subresourceAllowed, subresourceAllowedResolved, auditUrl } from './tacto-vision.mjs'
 
 const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
@@ -204,6 +204,31 @@ test('Vision CLI rejects empty viewports and measures a requested view', { timeo
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('subresource policy applies verdicts to DNS-resolved addresses', async () => {
+  const loopTarget = new URL('http://127.0.0.1:4173/')
+  const remoteTarget = new URL('https://ejemplo.dev/')
+  const u = (href) => new URL(href)
+  const fakeResolver = (table) => async (host) => table[host] ?? []
+  // A hostname is not an IP literal, but if it resolves to loopback or private space it must
+  // receive the same verdict as the literal — otherwise wildcard-DNS services tunnel SSRF past the string checks.
+  const table = {
+    'loop.wildcard.test': ['127.0.0.1'],
+    'priv.wildcard.test': ['10.0.0.8'],
+    'pub.test': ['93.184.216.34'],
+    'mixed.test': ['93.184.216.34', '192.168.1.1'],
+    'meta.test': ['169.254.169.254'],
+  }
+  const resolve = fakeResolver(table)
+  assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:8080/admin'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'DNS-loopback must be confined like literal loopback')
+  assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:9000/x'), loopTarget, [], resolve), true, 'loopback targets keep their dev-fixture access via DNS names too')
+  assert.equal(await subresourceAllowedResolved(u('http://priv.wildcard.test/x'), loopTarget, [], resolve), false, 'DNS-private stays blocked even for loopback targets')
+  assert.equal(await subresourceAllowedResolved(u('https://pub.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), true, 'public resolutions pass')
+  assert.equal(await subresourceAllowedResolved(u('https://mixed.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'any private address in the answer fails closed')
+  assert.equal(await subresourceAllowedResolved(u('http://meta.test/latest/meta-data'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'DNS to link-local metadata is blocked')
+  assert.equal(await subresourceAllowedResolved(u('https://unresolvable.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), true, 'unresolvable names pass — the browser cannot fetch them anyway')
+  assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:8080/'), remoteTarget, ['https://ejemplo.dev', 'http://loop.wildcard.test:8080'], resolve), true, 'explicit operator opt-in still wins for DNS names')
 })
 
 test('subresource policy confines loopback to loopback targets', () => {
