@@ -390,19 +390,22 @@ ${cssVars(dna.dark)}
 }
 
 export function toTailwindTheme(dna: DnaConfig): string {
+  // Colors alias the live Tacto runtime tokens so one data-theme flip drives both the installed
+  // blocks and the consumer's own utilities; the preset hex stays as a fallback for projects
+  // that use the palette without installing the core tokens.
   const names: [string, keyof DnaColors][] = [['bg', 'bg'], ['surface', 'surface'], ['panel', 'panel'], ['sunken', 'sunken'], ['ink', 'ink'], ['muted', 'muted'], ['line', 'line'], ['line-strong', 'lineStrong'], ['accent', 'accent'], ['accent-text', 'accentText'], ['accent-ink', 'accentInk'], ['ok', 'ok'], ['bad', 'bad']]
-  const block = (c: DnaColors, indent: string) => names.map(([n, k]) => `${indent}--color-${n}: ${c[k]};`).join('\n')
+  const block = (c: DnaColors, indent: string) => names.map(([n, k]) => `${indent}--color-${n}: var(--${n}, ${c[k]});`).join('\n')
   const { typography: t, geometry: g } = dna
   return `@import "tailwindcss";
 
 @theme {
 ${block(dna.light, '  ')}
-  --font-display: ${t.display};
-  --font-sans: ${t.sans};
-  --font-mono: ${t.mono};
-  --radius-lg: ${g.radius}px;
-  --radius-md: ${g.radiusSm}px;
-  --radius-sm: ${radiusXs(dna)}px;
+  --font-display: var(--display, ${t.display});
+  --font-sans: var(--sans, ${t.sans});
+  --font-mono: var(--mono, ${t.mono});
+  --radius-lg: var(--r, ${g.radius}px);
+  --radius-md: var(--r-sm, ${g.radiusSm}px);
+  --radius-sm: var(--r-xs, ${radiusXs(dna)}px);
 }
 
 [data-theme='dark'], [data-theme='oscuro'], .dark {

@@ -63,7 +63,7 @@ When Tacto MCP is connected, follow this sequence:
 1. `search_components` — find candidate blocks by query, category (`Agents`, `Inputs`, `Feedback`, `Navigation`, `Data`, `Text`, `Backgrounds`, `Effects`, `Sections`), or `flagshipOnly`.
 2. `get_component` — read `use`, `avoid`, `motion`, `a11y`, dependencies, and install command.
 3. `get_layout_recipe` / `compile_design_spec` — plan multi-section pages with verified blocks.
-4. `get_design_system` (`dtcg` | `css` | `tailwind` | `summary`) — export theme tokens for one of the 5 skins (`tacto`, `cobalto`, `bosque`, `chicle`, `lima`).
+4. `get_design_system` (`dtcg` | `css` | `tailwind` | `summary`) — export theme tokens for one of the 5 skins (`tacto`, `cobalto`, `bosque`, `chicle`, `lima`). The Tailwind v4 output aliases the live runtime tokens (`--color-surface: var(--surface, #fallback)`), so consumer utilities like `bg-surface` or `text-ink` follow theme flips and token overrides; never flatten it to raw hex when the project installs the core tokens.
 5. `audit_existing_css` & `inspect_design_consistency` — check WCAG 2.2 AA contrast, hardcoded colors, radius drift, reduced-motion coverage, and spring stability before finishing.
 
 ## 5. Verification
