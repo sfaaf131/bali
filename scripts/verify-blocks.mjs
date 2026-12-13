@@ -451,6 +451,51 @@ await scenario('catalog search', async (page) => {
   check('catalog search', (await cards(page)) === slugs.length, 'reset did not restore all blocks')
 })
 
+await scenario('catalog recipe filter', async (page) => {
+  await page.goto(`${base}/blocks?recipe=agent-console`)
+  await page.waitForSelector('.recipe-panel')
+  const status = await page.locator('.catalog-status').textContent()
+  check('catalog recipe filter', /Showing 5 of 5 blocks in Agent console/.test(status ?? ''), `recipe status: ${status}`)
+  check('catalog recipe filter', (await cards(page)) === 5, 'recipe did not narrow to its recommended blocks')
+
+  await page.goto(`${base}/blocks?recipe=agent-console&cat=Agents`)
+  await page.waitForSelector('.catalog-status')
+  check('catalog recipe filter', (await cards(page)) === 4, 'category intersection must exclude off-category recommendations')
+
+  await page.goto(`${base}/blocks?recipe=agent-console&cat=Feedback&q=prompt`)
+  await page.waitForSelector('.empty-state')
+  check('catalog recipe filter', (await cards(page)) === 0, 'intersection must not silently expand back to all blocks')
+  await page.click('text=Clear filters')
+  await page.waitForTimeout(600)
+  check('catalog recipe filter', (await cards(page)) === slugs.length, 'full reset did not restore all blocks')
+
+  for (const bad of ['recipe=unknown', 'recipe=', 'recipe=agent-console&recipe=workbench-split']) {
+    await page.goto(`${base}/blocks?${bad}`)
+    await page.waitForSelector('.masonry')
+    check('catalog recipe filter', (await page.locator('.recipe-panel').count()) === 0 && (await cards(page)) === slugs.length, `${bad} must fall back to the ordinary catalog`)
+  }
+
+  await page.goto(`${base}/blocks?recipe=agent-console`)
+  await page.waitForSelector('.recipe-panel')
+  await page.fill('.field input', 'diff')
+  await page.waitForTimeout(600)
+  check('catalog recipe filter', new URL(page.url()).searchParams.get('recipe') === 'agent-console', 'typing must preserve the recipe key')
+
+  await page.goto(`${base}/blocks`)
+  await page.waitForSelector('.masonry')
+  await page.locator('.recipe-field select').selectOption('instrument-hero')
+  await page.waitForTimeout(600)
+  check('catalog recipe filter', new URL(page.url()).searchParams.get('recipe') === 'instrument-hero', 'select did not apply the recipe')
+  await page.goBack()
+  await page.waitForTimeout(600)
+  check('catalog recipe filter', !new URL(page.url()).searchParams.get('recipe'), 'browser Back must restore the pre-recipe URL')
+
+  await page.goto(`${base}/blocks?recipe=agent-console`)
+  await page.waitForSelector('.recipe-details')
+  await page.locator('.recipe-details summary').click()
+  check('catalog recipe filter', await page.locator('.recipe-details[open]').count() === 1, 'composition rules disclosure did not open')
+})
+
 await scenario('palette', async (page) => {
   await page.goto(`${base}/`)
   await page.waitForSelector('.search')
@@ -1145,7 +1190,7 @@ await scenario('corrupted storage', async (page) => {
   check('corrupted storage', attrs.feel === 'elastic' && attrs.theme === 'light' && attrs.skin === 'tacto', JSON.stringify(attrs))
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
-const axeRoutes = ['/', '/blocks', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']
+const axeRoutes = ['/', '/blocks', '/blocks?recipe=agent-console', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']
 const themes = ['light', 'dark']
 for (const theme of themes) {
   for (const route of axeRoutes) {
