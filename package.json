@@ -12,6 +12,7 @@
     "bin/tacto.mjs",
     "scripts/mcp-core.mjs",
     "scripts/mcp-server.mjs",
+    "scripts/catalog-search.mjs",
     "scripts/tacto-upgrade.mjs",
     "scripts/*-runtime.mjs",
     "api/_guard.mjs",

@@ -1004,6 +1004,14 @@ test('validateSpec rejects multi-page specs until routing exists', () => {
   assert.ok(result.issues.some((i) => i.code === 'SPEC_MULTI_PAGE' && i.severity === 'error'))
 })
 
+test('motion and framer-motion stay version-coupled in the lockfile', () => {
+  // motion@15 is a thin meta-package over framer-motion; vendored blocks import framer-motion
+  // directly while own code imports motion/react. If a future bump ever drifts them apart,
+  // consumers could resolve two copies of the same library.
+  const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
+  assert.equal(lock.packages['node_modules/framer-motion']?.version, lock.packages['node_modules/motion']?.version)
+})
+
 test('validateSpec reports structured issues on malformed pages instead of throwing', () => {
   const slugs = new Set(['prompt-box'])
   const dna = compileIntentToSpec({ prompt: 'panel de control' }).dna

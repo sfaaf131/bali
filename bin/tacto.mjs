@@ -6,16 +6,15 @@ import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DNA_PRESETS, analyzeSpring, toCssTokens, toDtcgJson, toTailwindTheme } from '../scripts/dna-runtime.mjs'
 import { auditCoverage, auditProjectDir } from '../scripts/tacto-upgrade.mjs'
+import { SLUG, fold, searchItems } from '../scripts/catalog-search.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 const DEFAULT_ORIGIN = (process.env.TACTO_ORIGIN || 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
-const SLUG = /^[a-z0-9-]+$/
 const ORIGIN = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?$/
 const SAFE_BUNDLE_URL = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?\/r\/[a-z0-9-]+\.json$/
 const SKINS = Object.keys(DNA_PRESETS)
 
-const fold = (value) => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const readCatalog = () => JSON.parse(readFileSync(join(ROOT, 'public/r/catalog.json'), 'utf8'))
 const readSkill = () => {
   const source = join(ROOT, 'skills/tacto/SKILL.md')
@@ -102,16 +101,10 @@ function runSearch(positionals, flags) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 111) fail('--limit must be an integer between 1 and 111.')
   const category = flags.category ? fold(flags.category) : null
   const words = fold(query).split(/\s+/).filter(Boolean)
-  const scored = readCatalog().items
-    .filter((item) => !category || fold(item.category) === category)
-    .map((item) => {
-      const hay = fold(`${item.name} ${item.slug} ${item.description} ${item.category} ${item.origin}`)
-      if (!words.every((word) => hay.includes(word))) return null
-      const title = fold(`${item.name} ${item.slug}`)
-      return { item, score: words.reduce((sum, word) => sum + (title.includes(word) ? 2 : 1), 0) }
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.score - a.score)
+  const scored = searchItems(
+    readCatalog().items.filter((item) => !category || fold(item.category) === category),
+    words,
+  )
   const results = scored.slice(0, limit).map(({ item }) => item)
   if (flags.json) { process.stdout.write(`${JSON.stringify({ total: scored.length, results: results.map(({ slug, name, category: cat, description }) => ({ slug, name, category: cat, description })) }, null, 2)}\n`); return }
   if (!results.length) { process.stdout.write(`No blocks matched "${query}".\n`); return }

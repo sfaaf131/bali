@@ -4,10 +4,10 @@ import { fileURLToPath } from 'node:url'
 import { compileIntentToSpec, compileSpecToFiles, validateSpec } from './compiler-runtime.mjs'
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
+import { SLUG, fold, searchItems } from './catalog-search.mjs'
 
 export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
 const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
-const SLUG = /^[a-z0-9-]+$/
 const HEX = /^#[0-9a-f]{6}$/i
 const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
@@ -23,7 +23,6 @@ const readJson = (relative) => JSON.parse(readPublic(relative))
 const catalog = () => readJson('r/catalog.json')
 const presets = () => readJson('r/dna-presets.json')
 const recipes = () => readJson('r/recipes.json').recipes ?? LAYOUT_RECIPES
-const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 
 class ToolInputError extends Error {}
@@ -160,12 +159,10 @@ const handlers = {
     const flagshipOnly = bool(args, 'flagshipOnly', false)
     const limit = int(args, 'limit', { min: 1, max: 50, fallback: 12 })
     const words = query.split(/\s+/).filter(Boolean)
-    const scored = catalog().items.filter((i) => (!category || fold(i.category) === fold(category)) && (!from || i.origin === from) && (!flagshipOnly || i.flagship)).map((i) => {
-      const hay = fold(`${i.name} ${i.slug} ${i.description} ${i.category} ${i.origin}`)
-      if (!words.every((w) => hay.includes(w))) return null
-      const title = fold(`${i.name} ${i.slug}`)
-      return { i, score: words.reduce((n, w) => n + (title.includes(w) ? 2 : 1), 0) }
-    }).filter(Boolean).sort((a, b) => b.score - a.score)
+    const scored = searchItems(
+      catalog().items.filter((i) => (!category || fold(i.category) === fold(category)) && (!from || i.origin === from) && (!flagshipOnly || i.flagship)),
+      words,
+    ).map(({ item, score }) => ({ i: item, score }))
     return json({ total: scored.length, results: scored.slice(0, limit).map(({ i }) => summarize(i, ctx.origin)) })
   },
   get_component(args, ctx) {

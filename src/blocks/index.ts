@@ -20,4 +20,3 @@ export const featured = showcase
 const bySlugMap = new Map(blocks.map((b) => [b.slug, b]))
 export const bySlug = (slug?: string) => (slug ? bySlugMap.get(slug) : undefined)
 export const defaults = (b: Block) => Object.fromEntries(b.controls.map((k) => [k.key, k.value]))
-export const freeCount = blocks.filter((b) => b.tier === 'free').length
