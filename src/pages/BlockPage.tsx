@@ -139,7 +139,7 @@ function BlockBench({ block }: { block: Block }) {
             <Link to={`/b/${prev.slug}`} className="round" aria-label={`Previous: ${prev.name}`}><ArrowLeft size={16} /></Link>
             <Link to={`/b/${next.slug}`} className="round" aria-label={`Next: ${next.name}`}><ArrowRight size={16} /></Link>
           </div>
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="wait">
             {tab === 'preview' ? (
               <motion.div key="preview" role="tabpanel" id="bench-panel-preview" aria-labelledby="bench-tab-preview" className={`stage${dark ? ' dark-scope dark' : ''}`} data-dark={dark} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
                 <motion.div className="stage-frame" data-slug={block.slug} data-own={!block.dir} data-sized={width > 0} animate={{ maxWidth: width || 1400 }}>

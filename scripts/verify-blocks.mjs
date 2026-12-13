@@ -7,7 +7,7 @@ import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
 import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
-import { checkCombobox, checkStatusContrast } from './check-block-accessibility.mjs'
+import { checkCombobox, checkProgressFill, checkStatusContrast } from './check-block-accessibility.mjs'
 import { checkCompilerDefaults } from './check-compiler-defaults.mjs'
 import { checkOnboarding } from './check-onboarding.mjs'
 
@@ -1067,6 +1067,7 @@ await scenario('public onboarding states access gates', (page) => checkOnboardin
 await scenario('public onboarding states access gates at 320px', (page) => checkOnboarding(page, base), { init: clipboardInit, viewport: { width: 320, height: 568 } })
 await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
 await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
+await scenario('progress fill sweeps during work', (page) => checkProgressFill(page, base))
 await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))

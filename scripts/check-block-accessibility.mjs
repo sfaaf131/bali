@@ -155,3 +155,21 @@ export async function checkCombobox(page, base) {
   await page.keyboard.press('Enter')
   assert.equal(await input.getAttribute('placeholder'), 'store-api', 'Enter did not pick the active option')
 }
+
+// Mount animations must play inside the workbench: a first-render AnimatePresence child freezes
+// `initial: false` for its whole subtree, so regressions silently kill every block entrance.
+export async function checkProgressFill(page, base) {
+  await page.goto(`${base}/b/progress-button`)
+  await page.locator('.stage-frame[data-slug="progress-button"] .tb-pbtn').waitFor()
+  await page.locator('.stage-frame[data-slug="progress-button"] .tb-pbtn').click()
+  await page.waitForTimeout(500)
+  const mid = await page.evaluate(() => {
+    const fill = document.querySelector('.tb-pbtn-fill')
+    if (!fill) return null
+    return { ratio: fill.getBoundingClientRect().width / fill.closest('.tb-pbtn').getBoundingClientRect().width, anims: fill.getAnimations().length }
+  })
+  assert.ok(mid, 'fill mounts during busy')
+  assert.ok(mid.ratio > 0.05 && mid.ratio < 0.9, `fill sweep must progress over time, got ratio ${mid.ratio.toFixed(2)} at 500ms`)
+  assert.ok(mid.anims >= 1, `fill sweep must run as an active animation, got ${mid.anims}`)
+  await page.waitForFunction(() => document.querySelector('.tb-pbtn')?.dataset.state === 'done', null, { timeout: 3000 })
+}
