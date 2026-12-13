@@ -7,6 +7,8 @@ type Props = { max?: number; gap?: number }
 
 export default function RangeSlider({ max = 100, gap = 10 }: Props) {
   const { spring } = useFeel()
+  max = Math.max(1, Math.round(Number.isFinite(max) ? max : 100))
+  gap = Math.max(0, Number.isFinite(gap) ? gap : 10)
   const [v, setV] = useState<[number, number]>([Math.round(max * 0.2), Math.round(max * 0.7)])
   const [limits, setLimits] = useState({ max, gap })
   if (limits.max !== max || limits.gap !== gap) {

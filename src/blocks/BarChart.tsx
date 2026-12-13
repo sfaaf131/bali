@@ -11,7 +11,8 @@ const make = (n: number, seed: number) => Array.from({ length: n }, (_, i) => 18
 export default function BarChart({ bars = 7, round = 8 }: Props) {
   const [seed, setSeed] = useState(1)
   const [hover, setHover] = useState<number | null>(null)
-  const data = useMemo(() => make(bars, seed), [bars, seed])
+  const count = Math.max(1, Math.round(Number.isFinite(bars) ? bars : 7))
+  const data = useMemo(() => make(count, seed), [count, seed])
   const peak = data.indexOf(Math.max(...data))
   const currentHover = hover !== null && hover >= 0 && hover < data.length ? hover : null
   if (hover !== null && currentHover === null) setHover(null)

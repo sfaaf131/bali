@@ -29,6 +29,14 @@ function watch(page) {
 }
 const report = (where, seen) => { for (const [k, v] of Object.entries(seen)) check(where, v.length === 0, `${k}: ${v.join(' | ')}`) }
 
+try {
+  const probe = await fetch(base, { signal: AbortSignal.timeout(5000) })
+  if (!probe.ok) throw new Error(`status ${probe.status}`)
+} catch (error) {
+  console.error(`audit:blocks cannot reach ${base} (${error instanceof Error ? error.message : error}).`)
+  console.error('Build and serve the app first: npm run build && npm run preview  (or pass TACTO_BASE_URL).')
+  process.exit(1)
+}
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const newPage = async (context) => { const page = await context.newPage(); return [page, watch(page)] }
 
@@ -286,7 +294,14 @@ async function openCopyPanel(page, tab) {
   await panel.waitFor({ state: 'visible' })
   return panel
 }
+// The copy bundle loads on intent (hover, focus, or opening a source tab), so scenarios
+// express the intent a real user cannot avoid before expecting the control to enable.
+async function expectCopyReady(page) {
+  await page.locator('.inspector-cta').hover()
+  await page.locator('.inspector-cta:enabled').waitFor()
+}
 async function copyBrief(page, slug) {
+  await expectCopyReady(page)
   const text = await copyText(page, page.locator('.inspector-cta:enabled'))
   const panel = await openCopyPanel(page, 'agent')
   assert.ok(text === await copyText(page, panel.locator('.bench-copy')), `${slug}: agent controls disagree`)
@@ -302,7 +317,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
     page.on('request', (r) => { if (new URL(r.url()).pathname === `/r/${slug}.json`) requests++ })
     await page.goto(`${base}/b/${slug}`)
     await waitForPreview(page, slug)
-    await page.locator('.inspector-cta:enabled').waitFor()
+    await expectCopyReady(page)
     const panel = await openCopyPanel(page, 'code')
     const { files } = copyBundle(slug)
     const raw = panel.locator('.bench-raw')
@@ -342,7 +357,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
 await scenario('portable copy prompt-box', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await waitForPreview(page, 'prompt-box')
-  await page.locator('.inspector-cta:enabled').waitFor()
+  await expectCopyReady(page)
   for (const label of ['Reply duration', 'Stiffness']) await page.locator('.inspector label').filter({ hasText: label }).locator('input').press('ArrowRight')
   const text = await copyBrief(page, 'prompt-box')
   const spring = 'Custom spring (useFeel().setCustomSpring): { stiffness: 440, damping: 17, mass: 1 }'
@@ -360,6 +375,7 @@ await scenario('portable copy retry', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await waitForPreview(page, 'prompt-box')
   assert.ok(await page.locator('.inspector-cta').isDisabled())
+  await page.locator('.inspector-cta').hover()
   const cli = await copyText(page, page.getByRole('button', { name: 'Copy CLI command', exact: true }))
   assert.equal(cli, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
   const panel = await openCopyPanel(page, 'code')
@@ -1068,6 +1084,21 @@ await scenario('public onboarding states access gates at 320px', (page) => check
 await scenario('combobox keeps the active option visible', (page) => checkCombobox(page, base))
 await scenario('status contrast dark', (page) => checkStatusContrast(page, base, contrastReady, 'dark'), { init: `localStorage.setItem('tacto-theme', 'dark')` })
 await scenario('progress fill sweeps during work', (page) => checkProgressFill(page, base))
+
+await scenario('source bundle defers until first use', async (page) => {
+  const bundleHits = []
+  page.on('request', (r) => { if (r.url().endsWith('/r/prompt-box.json')) bundleHits.push(r.url()) })
+  await page.goto(`${base}/b/prompt-box`)
+  await waitForPreview(page, 'prompt-box')
+  await page.waitForTimeout(500)
+  check('no bundle on mount', bundleHits.length === 0, `fetched ${bundleHits.length} times before any use`)
+  const loaded = page.waitForResponse((r) => r.url().endsWith('/r/prompt-box.json'), { timeout: 5000 })
+  await page.getByRole('tab', { name: 'Code' }).click()
+  await loaded
+  await page.getByRole('tab', { name: 'Agent context' }).click()
+  await page.waitForTimeout(400)
+  check('bundle fetched once on demand', bundleHits.length === 1, `fetched ${bundleHits.length} times`)
+})
 await scenario('status contrast light', (page) => checkStatusContrast(page, base, contrastReady, 'light'), { init: `localStorage.setItem('tacto-theme', 'light')` })
 
 await scenario('hold cancellation normal', (page) => checkHoldButton(page, base))

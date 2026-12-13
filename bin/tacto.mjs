@@ -60,7 +60,7 @@ const HELP = `tacto v${PKG.version} — 111 MIT React blocks, spring motion, and
 
 Usage:
   tacto mcp [--origin <url>]              Start read-only MCP server over stdio
-  tacto list [--category <cat>] [--json]  List blocks in the catalog
+  tacto list [--category <cat>] [--origin <lib>] [--json]  List blocks in the catalog
   tacto search <query> [--limit <n>]      Search blocks by name, slug, or description
   tacto info <slug> [--json]              Inspect metadata, rules, and install command
   tacto add <slug...> [--dry-run]         Install blocks via shadcn CLI
@@ -76,7 +76,7 @@ Options:
 `
 
 function fail(message, code = 1) {
-  const diagnostic = cmd === 'audit' && rest.includes('--json') ? JSON.stringify({ error: message }) : `tacto: ${message}`
+  const diagnostic = rest.includes('--json') ? JSON.stringify({ error: message }) : `tacto: ${message}`
   process.stderr.write(`${diagnostic}\n`)
   process.exit(code)
 }
@@ -84,7 +84,7 @@ function fail(message, code = 1) {
 function runList(flags) {
   const { items } = readCatalog()
   const category = flags.category ? fold(flags.category) : null
-  const originFilter = flags.originFilter ? fold(flags.originFilter) : null
+  const originFilter = flags.origin !== undefined ? fold(flags.origin) : null
   const filtered = items.filter((item) =>
     (!category || fold(item.category) === category)
     && (!originFilter || fold(item.origin) === originFilter)

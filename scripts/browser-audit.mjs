@@ -12,6 +12,14 @@ const viewports = [
 ]
 
 const slug = (route) => route === '/' ? 'home' : route.replaceAll('/', '-').replace(/^-/, '')
+try {
+  const probe = await fetch(baseURL, { signal: AbortSignal.timeout(5000) })
+  if (!probe.ok) throw new Error(`status ${probe.status}`)
+} catch (error) {
+  console.error(`browser audit cannot reach ${baseURL} (${error instanceof Error ? error.message : error}).`)
+  console.error('Build and serve the app first: npm run build && npm run preview  (or pass TACTO_BASE_URL).')
+  process.exit(1)
+}
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const report = { baseURL, startedAt: new Date().toISOString(), routes: [] }
 await mkdir(outDir, { recursive: true })

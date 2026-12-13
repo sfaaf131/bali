@@ -27,16 +27,21 @@ After editing blocks, core files, or catalog metadata, run `npm run registry` to
 
 ## Third-party notices
 
-`src/vendor/bencho/` preserves unmodified third-party MIT blocks. Keep `src/vendor/bencho/LICENSE` and `public/licenses.txt` intact, avoid modifying vendored files except for documented bug or accessibility fixes.
+`src/vendor/bencho/` preserves third-party MIT blocks with the documented accessibility modifications inventoried in `src/vendor/bencho/UPSTREAM.md`. Keep `src/vendor/bencho/LICENSE` and `public/licenses.txt` intact, avoid modifying vendored files except for documented bug or accessibility fixes, and record any new divergence in that inventory.
 
 ## Before opening a pull request
 
 ```bash
-npm run registry
-npm test
-npm run lint
-npm run build
-npm run audit:blocks   # when changing UI or blocks (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
+npm run registry      # regenerates public/r, llms*.txt, and the runtime mirrors
+npm test              # unit, MCP, registry, and boundary-render harness
+npm run typecheck     # strict TypeScript
+npm run lint          # oxlint --deny-warnings
+npm run build         # typecheck + production bundle
+npm run test:vision   # Tacto Vision self-tests (no server needed)
+npm run build && npm run preview   # serve the production build first…
+npm run audit:blocks  # …then audit all 111 blocks + axe (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
 ```
+
+`audit:blocks` and `audit:browser` drive the production build through Playwright, so they need a running server; both fail fast with instructions when nothing answers at the target URL.
 
 The repository compiles with TypeScript `strict: true` and lints with `oxlint --deny-warnings` (zero warnings policy). Describe what changed and why, attach screenshots for visual updates, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -532,7 +532,9 @@ test('validateSpec requires at least one page', () => {
 
   const two = structuredClone(base)
   two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
-  assert.equal(validateSpec(two, known).valid, true)
+  const twoResult = validateSpec(two, known)
+  assert.equal(twoResult.valid, false)
+  assert.ok(twoResult.issues.some((i) => i.code === 'SPEC_MULTI_PAGE' && i.severity === 'error'))
   const blankSecond = structuredClone(two)
   blankSecond.pages[1].h1 = ' '
   assert.ok(validateSpec(blankSecond, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
@@ -554,17 +556,17 @@ test('compileSpecToFiles preserves design defaults', () => {
   for (const skin of ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']) {
     const dna = DNA_PRESETS[skin]
     const app = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', skin, createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
-    assert.ok(app.includes(`skin="${skin}"`), `${skin} skin`)
-    assert.ok(app.includes(`initialTheme="${dna.defaultMode}"`), `${skin} theme`)
-    assert.ok(app.includes(`initialFeel="${dna.motion.preset}"`), `${skin} feel`)
+    assert.ok(app.includes(`skin={"${skin}"}`), `${skin} skin`)
+    assert.ok(app.includes(`initialTheme={"${dna.defaultMode}"}`), `${skin} theme`)
+    assert.ok(app.includes(`initialFeel={"${dna.motion.preset}"}`), `${skin} feel`)
     assert.ok(!app.includes('initialSpring'), `${skin} canonical physics must not emit a custom spring`)
   }
   const dark = compileSpecToFiles(compileIntentToSpec({ prompt: 'panel de control', mode: 'oscuro', createdAt: stamp }), { blockMeta: meta })['src/App.tsx']
-  assert.ok(dark.includes('initialTheme="dark"'), 'explicit mode')
+  assert.ok(dark.includes('initialTheme={"dark"}'), 'explicit mode')
   const custom = applySpecPatch(compileIntentToSpec({ prompt: 'panel de control', createdAt: stamp }), { op: 'set-dna', stiffness: 300, damping: 22, mass: 1.5 })
   const customApp = compileSpecToFiles(custom, { blockMeta: meta })['src/App.tsx']
   assert.equal(custom.dna.motion.preset, 'custom')
-  assert.ok(customApp.includes('initialFeel="elastic"'), 'custom motion needs a valid named fallback')
+  assert.ok(customApp.includes('initialFeel={"elastic"}'), 'custom motion needs a valid named fallback')
   assert.ok(customApp.includes('initialSpring={{"stiffness":300,"damping":22,"mass":1.5}}'), customApp.split('\n').find((l) => l.includes('FeelProvider')))
   for (const archetype of ['dashboard', 'agent-console', 'landing', 'storefront']) {
     const spec = compileIntentToSpec({ prompt: `intención ${archetype}`, archetype, createdAt: stamp })
@@ -905,6 +907,23 @@ test('portable copy handles a CSS-less block', () => {
   assert.doesNotMatch(brief, /```css|undefined|npm install|FeelProvider/)
 })
 
+test('loadSource memoizes within the session and retries after failures', async (t) => {
+  const slugless = { ...minimalBlock, slug: 'memo-sample' }
+  const bundle = { ...minimalBundle, name: 'memo-sample' }
+  let calls = 0
+  let reply = Response.json(bundle)
+  t.mock.method(globalThis, 'fetch', async () => { calls++; return reply })
+  const first = await loadSource(slugless)
+  const second = await loadSource(slugless)
+  assert.equal(calls, 1, 'second read is served from the session cache')
+  assert.equal(first, second)
+  reply = Response.json(bundle, { status: 500 })
+  const flaky = { ...minimalBlock, slug: 'memo-flaky' }
+  await assert.rejects(loadSource(flaky), /500/)
+  reply = Response.json({ ...bundle, name: 'memo-flaky' })
+  assert.ok(await loadSource(flaky), 'failures are not cached')
+})
+
 test('portable copy rejects incomplete or stale input', async (t) => {
   const { signal } = new AbortController()
   const [license, entry] = minimalBundle.files
@@ -974,4 +993,37 @@ test('commercial and theme files exist without secrets', () => {
   assert.match(read('docs/STRIPE_CHECKLIST.md'), /HMAC/)
   assert.match(read('index.html'), /<script src="\/theme-init\.js" integrity="sha384-[A-Za-z0-9+/=]+" crossorigin="anonymous"><\/script>/)
   assert.ok(!/<script>[^<]/.test(read('index.html')), 'sin JavaScript en línea')
+})
+
+test('validateSpec rejects multi-page specs until routing exists', () => {
+  const spec = compileIntentToSpec({ prompt: 'landing', archetype: 'landing', createdAt: stamp })
+  const multi = structuredClone(spec)
+  multi.pages.push(structuredClone(spec.pages[0]))
+  const result = validateSpec(multi, catalogSlugs())
+  assert.equal(result.valid, false)
+  assert.ok(result.issues.some((i) => i.code === 'SPEC_MULTI_PAGE' && i.severity === 'error'))
+})
+
+test('compileSpecToFiles fails cleanly on a spec without pages', () => {
+  const spec = compileIntentToSpec({ prompt: 'landing', archetype: 'landing', createdAt: stamp })
+  const empty = structuredClone(spec)
+  empty.pages = []
+  assert.throws(() => compileSpecToFiles(empty), (error) => error instanceof TypeError && /pages/.test(error.message))
+})
+
+test('compileSpecToFiles escapes DNA attributes and coerces geometry', () => {
+  const spec = compileIntentToSpec({ prompt: 'landing', archetype: 'landing', createdAt: stamp })
+  const hostile = structuredClone(spec)
+  hostile.dna.skin = 'x" onclick="alert(1)'
+  hostile.dna.defaultMode = 'dark" evil="'
+  hostile.dna.geometry.maxWidth = '820);alert(1)//'
+  hostile.dna.geometry.borderWidth = NaN
+  const files = compileSpecToFiles(hostile)
+  const app = files['src/App.tsx']
+  assert.ok(app, 'emits App.tsx')
+  assert.ok(app.includes('skin={"x\\" onclick'), 'skin quotes must stay escaped inside the string literal')
+  assert.ok(!/initialTheme="dark" evil/.test(app), 'defaultMode must not break out of the attribute')
+  const css = files['src/index.css'] ?? files['src/styles.css'] ?? Object.values(files).find((f) => f.includes('max-width'))
+  assert.ok(css && !css.includes('alert(1)'), 'geometry must not reach CSS unescaped')
+  assert.ok(!css.includes('NaN'), 'non-finite geometry must not emit NaN')
 })

@@ -92,22 +92,24 @@ function BlockBench({ block }: { block: Block }) {
   useVendoredA11yFixes(block, previewRef, run)
   const [src, setSrc] = useState<Source | null>(null)
   const [srcError, setSrcError] = useState(false)
+  // The bundle only loads when the visitor actually opens the source or means to copy it.
+  const [srcRequested, setSrcRequested] = useState(false)
+  const srcWanted = srcRequested || tab !== 'preview'
   useEffect(() => {
-    if (srcError) return
-    const controller = new AbortController()
-    const { signal } = controller
-    // Skip the initial effect if React has already cleaned it up in Strict Mode.
+    if (!srcWanted || srcError) return
+    let cancelled = false
     queueMicrotask(async () => {
-      if (signal.aborted) return
+      if (cancelled) return
       try {
-        const source = await loadSource(block, signal)
-        if (!signal.aborted) setSrc(source)
+        const source = await loadSource(block)
+        if (!cancelled) setSrc(source)
       } catch {
-        if (!signal.aborted) setSrcError(true)
+        if (!cancelled) setSrcError(true)
       }
     })
-    return () => controller.abort()
-  }, [block, srcError])
+    return () => { cancelled = true }
+  }, [block, srcError, srcWanted])
+  const prefetchSrc = () => setSrcRequested(true)
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
@@ -153,7 +155,7 @@ function BlockBench({ block }: { block: Block }) {
                   <div className="bench-file">
                     <span>{tab === 'code' ? 'Source files' : 'prompt.md'}</span>
                     {tab === 'agent' && <small>Same payload copied by "Copy for agent".</small>}
-                    <CopyButton text={agentText} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} />
+                    <span onPointerEnter={prefetchSrc} onFocus={prefetchSrc}><CopyButton text={agentText} label="Copy" className="btn btn-sm bench-copy" disabled={!ready} /></span>
                   </div>
                 )}
                 {srcError ? (
@@ -200,7 +202,7 @@ function BlockBench({ block }: { block: Block }) {
           <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
           {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null) }}>Reset spring</button>}
           {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1) }}>Reset controls</button>}
-          <div className="inspector-actions">
+          <div className="inspector-actions" onPointerEnter={prefetchSrc} onFocus={prefetchSrc}>
             <CopyButton text={agentText} label="Copy for agent" className="btn btn-solid full inspector-cta" disabled={!ready} />
             <CopyButton text={install(block)} label="Copy CLI command" className="btn full" />
           </div>
@@ -210,7 +212,7 @@ function BlockBench({ block }: { block: Block }) {
       <div className="panel">
         <motion.p key={block.slug} className="panel-title" aria-hidden="true" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{block.name}</motion.p>
         <p className="panel-desc">{block.desc}</p>
-        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}<span className="tag">{ready ? `${lineCount} lines` : srcError ? 'Source unavailable' : 'Loading…'}</span></div>
+        <div className="meta"><Link to={`/blocks?cat=${encodeURIComponent(block.category)}`} className="tag">{block.category}</Link><span className="tag">React 19</span>{block.origin ? <a className="tag" href="/licenses.txt">MIT</a> : <span className="tag">motion</span>}{(ready || srcError || srcWanted) && <span className="tag">{ready ? `${lineCount} lines` : srcError ? 'Source unavailable' : 'Loading…'}</span>}</div>
         <div className="facts-grid">
           {([['When to use', block.use, CircleCheck, 'ok'], ['When not to use', block.avoid, Ban, 'bad'], ['Motion', block.motion, Waves, ''], ['Accessibility', block.a11y, Accessibility, ''], ['Notes for agents', block.ai, Bot, 'agent']] as const).filter(([, d]) => d).map(([t, d, Icon, tone]) => (
             <article key={t} className="fact" data-tone={tone}><h2><Icon size={14} /> {t}</h2><p>{d}</p></article>

@@ -931,7 +931,8 @@ const make = (n: number, seed: number) => Array.from({ length: n }, (_, i) => 18
 export default function BarChart({ bars = 7, round = 8 }: Props) {
   const [seed, setSeed] = useState(1)
   const [hover, setHover] = useState<number | null>(null)
-  const data = useMemo(() => make(bars, seed), [bars, seed])
+  const count = Math.max(1, Math.round(Number.isFinite(bars) ? bars : 7))
+  const data = useMemo(() => make(count, seed), [count, seed])
   const peak = data.indexOf(Math.max(...data))
   const currentHover = hover !== null && hover >= 0 && hover < data.length ? hover : null
   if (hover !== null && currentHover === null) setHover(null)
@@ -980,8 +981,9 @@ const W = 300, H = 120
 export default function LineChart({ points = 12, smooth = 35 }: Props) {
   const id = useId()
   const [hover, setHover] = useState<number | null>(null)
-  const data = useMemo(() => Array.from({ length: points }, (_, i) => 30 + i * (50 / points) + Math.sin(i * 1.7) * 16 + Math.cos(i * 0.6) * 9), [points])
-  const xy = data.map((v, i) => [(i / (points - 1)) * W, H - (v / 110) * H] as const)
+  const count = Math.max(2, Math.round(Number.isFinite(points) ? points : 12))
+  const data = useMemo(() => Array.from({ length: count }, (_, i) => 30 + i * (50 / count) + Math.sin(i * 1.7) * 16 + Math.cos(i * 0.6) * 9), [count])
+  const xy = data.map((v, i) => [(i / (count - 1)) * W, H - (v / 110) * H] as const)
   const k = smooth / 100
   const d = xy.reduce((acc, [x, y], i) => {
     if (i === 0) return `M${x},${y}`
@@ -2691,6 +2693,7 @@ type Props = { pages?: number }
 
 export default function Pagination({ pages = 9 }: Props) {
   const { spring } = useFeel()
+  pages = Math.max(1, Math.round(Number.isFinite(pages) ? pages : 9))
   const [page, setPage] = useState(1)
   const [prevPages, setPrevPages] = useState(pages)
   if (prevPages !== pages) {
@@ -2799,6 +2802,8 @@ type Props = { max?: number; gap?: number }
 
 export default function RangeSlider({ max = 100, gap = 10 }: Props) {
   const { spring } = useFeel()
+  max = Math.max(1, Math.round(Number.isFinite(max) ? max : 100))
+  gap = Math.max(0, Number.isFinite(gap) ? gap : 10)
   const [v, setV] = useState<[number, number]>([Math.round(max * 0.2), Math.round(max * 0.7)])
   const [limits, setLimits] = useState({ max, gap })
   if (limits.max !== max || limits.gap !== gap) {

@@ -432,7 +432,9 @@ test('validate_design_spec rejects empty pages on both transports', async () => 
 
     const two = structuredClone(base)
     two.pages = [...two.pages, { ...structuredClone(base.pages[0]), id: 'about', path: '/about' }]
-    assert.equal((await validate(two)).valid, true)
+    const twoVerdict = await validate(two)
+    assert.equal(twoVerdict.valid, false)
+    assert.ok(twoVerdict.issues.some((i) => i.code === 'SPEC_MULTI_PAGE' && i.severity === 'error'))
 
     const empty = { ...base, pages: [] }
     const missing = structuredClone(base)
@@ -758,6 +760,19 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('tacto list --origin filters by catalog origin and errors honor --json', () => {
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const all = JSON.parse(run(['list', '--json']).stdout)
+  const tactoOnly = JSON.parse(run(['list', '--origin', 'tacto', '--json']).stdout)
+  assert.ok(tactoOnly.total < all.total, 'origin filter must narrow the list')
+  assert.ok(tactoOnly.items.length > 0 && tactoOnly.items.every((item) => item.origin === 'Tacto'), 'every listed item is Tacto origin')
+  assert.equal(JSON.parse(run(['list', '--origin', 'bencho', '--json']).stdout).items.every((item) => item.origin === 'Bencho'), true)
+  const badInfo = run(['info', 'no-existe-123', '--json'])
+  assert.notEqual(badInfo.status, 0)
+  const parsed = JSON.parse(badInfo.stderr)
+  assert.match(parsed.error, /Unknown block/)
 })
 
 test('tacto mcp origin controls stdio install URLs', () => {
