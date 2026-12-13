@@ -605,6 +605,7 @@ function Switch({ squash, label, initial }: { squash: number; label: string; ini
       <button
         type="button"
         role="switch"
+        aria-label={label}
         aria-checked={on}
         className="tb-switch"
         data-on={on}
@@ -1966,6 +1967,7 @@ export default function Tooltip({ delayMs = 350, offset = 8 }: Props) {
   const enter = (i: number) => { clearTimeout(timer.current); timer.current = window.setTimeout(() => { setOpen(i); warm.current = true }, warm.current ? 0 : delayMs) }
   const leave = () => { clearTimeout(timer.current); setOpen(null); timer.current = window.setTimeout(() => (warm.current = false), 400) }
   return (
+    // oxlint-disable-next-line jsx-a11y/interactive-supports-focus -- APG toolbars group focusable controls; the container itself is not tabbable
     <div className="tb-tips" role="toolbar" aria-label="Formatting" onKeyDown={(e) => e.key === 'Escape' && leave()}>
       {tools.map(({ Icon, tip, keys }, i) => (
         <span key={tip} className="tb-tip-anchor">
@@ -2337,6 +2339,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(active) }
   }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- composite listbox key handling; the wrapper itself is not a widget
     <div ref={root} className="tb-model" onKeyDown={key}>
       <button type="button" ref={trigger} data-demo className="tb-model-trigger" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${listId}-list`} onClick={(e) => { setAuto(!e.isTrusted); keyboardNav.current = true; setOpen(!open); setActive(value); play('tick') }}>
         <Icon size={15} /><span>{name}</span><ChevronsUpDown size={13} />
@@ -2345,6 +2348,7 @@ export default function ModelPicker({ rise = 8 }: Props) {
         {open && (
           <motion.ul ref={list} id={`${listId}-list`} role="listbox" aria-label="Model" initial={{ opacity: 0, y: rise, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: rise / 2, scale: 0.98, transition: { duration: 0.1 } }} transition={spring}>
             {models.map((m, i) => (
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/click-events-have-key-events -- APG listbox: options are arrow-key driven from the composite container
               <li key={m.id} role="option" tabIndex={-1} aria-selected={value === i} data-active={active === i} onPointerEnter={() => { keyboardNav.current = false; setActive(i) }} onClick={() => pick(i)}>
                 {active === i && <motion.i layoutId="tb-model-hl" transition={{ type: 'spring', stiffness: 700, damping: 45 }} />}
                 <m.Icon size={15} />
@@ -2444,6 +2448,7 @@ export default function ResponsePager({ travel = 24 }: Props) {
   const [dir, setDir] = useState(1)
   const go = (d: number) => { const n = i + d; if (n < 0 || n >= versions.length) return; setDir(d); setI(n); play('tick') }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- arrow keys arrive bubbled from the focused pager buttons
     <div className="tb-pager" onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1) }}>
       <motion.div layout className="tb-pager-body" transition={spring}>
         <AnimatePresence mode="popLayout" initial={false} custom={dir}>
@@ -2654,6 +2659,7 @@ export default function DropdownMenu({ stagger = 30 }: Props) {
     if (hit >= 0) run(hit)
   }
   return (
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- composite menu key handling; the wrapper itself is not a widget
     <div ref={root} className="tb-dd" onKeyDown={key}>
       <span>{last}</span>
       <button type="button" ref={trigger} data-demo className="tb-icon-btn" aria-haspopup="menu" aria-expanded={open} aria-controls={`${id}-menu`} aria-label="More actions" onClick={(e) => { keyboardNav.current = true; setAuto(!e.isTrusted); setOpen(!open); setActive(0); play('tick') }}><MoreHorizontal size={16} /></button>
@@ -2718,6 +2724,7 @@ export default function Pagination({ pages = 9 }: Props) {
   const middle = pages <= 5 ? [] : page <= 3 ? [2, 3, 4] : page >= pages - 2 ? [pages - 3, pages - 2, pages - 1] : [page - 1, page, page + 1]
   const shown = pages <= 5 ? Array.from({ length: pages }, (_, i) => i + 1) : [1, ...middle, pages]
   return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- arrow keys arrive bubbled from the focused child buttons
     <nav ref={nav} className="tb-pages" aria-label="Pagination" onKeyDown={(e) => {
       const next = e.key === 'ArrowLeft' ? page - 1 : e.key === 'ArrowRight' ? page + 1 : e.key === 'Home' ? 1 : e.key === 'End' ? pages : null
       if (next === null) return
@@ -2945,6 +2952,7 @@ export default function DatePicker({ travel = 22 }: Props) {
             {weeks.map((week, w) => (
               <div key={w} role="row" className="tb-date-row">
                 {week.map((day, c) => {
+                  // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- intentionally empty padding cell preserving the grid's column structure
                   if (!day) return <span key={`x${c}`} role="gridcell" className="tb-date-cell" />
                   const d = new Date(view.getFullYear(), view.getMonth(), day), k = key(d), on = key(d) === key(picked), isToday = key(d) === key(today)
                   return (
@@ -23151,6 +23159,7 @@ export function ToolbarDynamic() {
     e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')?.[next]?.focus()
   }
   return (
+      // oxlint-disable-next-line jsx-a11y/interactive-supports-focus -- APG toolbars group focusable controls; the container itself is not tabbable
     <div className="cur-tb" role="toolbar" aria-label="Toolbar" ref={root} onKeyDown={(e) => { if (e.key === 'Escape') collapse(true) }}>
       <motion.div className="cur-tb-bar" layout transition={reduce ? { duration: 0 } : undefined}>
         {items.map(([Icon, label], i) => {
