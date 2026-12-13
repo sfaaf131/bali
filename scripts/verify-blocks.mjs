@@ -294,6 +294,12 @@ async function openCopyPanel(page, tab) {
   await panel.waitFor({ state: 'visible' })
   return panel
 }
+// The copy bundle loads on intent (hover, focus, or opening a source tab), so scenarios
+// express the intent a real user cannot avoid before expecting the control to enable.
+async function expectCopyReady(page) {
+  await page.locator('.inspector-cta').hover()
+  await page.locator('.inspector-cta:enabled').waitFor()
+}
 async function copyBrief(page, slug) {
   const text = await copyText(page, page.locator('.inspector-cta:enabled'))
   const panel = await openCopyPanel(page, 'agent')
@@ -310,7 +316,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
     page.on('request', (r) => { if (new URL(r.url()).pathname === `/r/${slug}.json`) requests++ })
     await page.goto(`${base}/b/${slug}`)
     await waitForPreview(page, slug)
-    await page.locator('.inspector-cta:enabled').waitFor()
+    await expectCopyReady(page)
     const panel = await openCopyPanel(page, 'code')
     const { files } = copyBundle(slug)
     const raw = panel.locator('.bench-raw')
@@ -350,7 +356,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
 await scenario('portable copy prompt-box', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await waitForPreview(page, 'prompt-box')
-  await page.locator('.inspector-cta:enabled').waitFor()
+  await expectCopyReady(page)
   for (const label of ['Reply duration', 'Stiffness']) await page.locator('.inspector label').filter({ hasText: label }).locator('input').press('ArrowRight')
   const text = await copyBrief(page, 'prompt-box')
   const spring = 'Custom spring (useFeel().setCustomSpring): { stiffness: 440, damping: 17, mass: 1 }'
@@ -368,6 +374,7 @@ await scenario('portable copy retry', async (page) => {
   await page.goto(`${base}/b/prompt-box`)
   await waitForPreview(page, 'prompt-box')
   assert.ok(await page.locator('.inspector-cta').isDisabled())
+  await page.locator('.inspector-cta').hover()
   const cli = await copyText(page, page.getByRole('button', { name: 'Copy CLI command', exact: true }))
   assert.equal(cli, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
   const panel = await openCopyPanel(page, 'code')

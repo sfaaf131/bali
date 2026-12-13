@@ -202,8 +202,8 @@ function BlockBench({ block }: { block: Block }) {
           <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
           {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null) }}>Reset spring</button>}
           {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1) }}>Reset controls</button>}
-          <div className="inspector-actions">
-            <span onPointerEnter={prefetchSrc} onFocus={prefetchSrc}><CopyButton text={agentText} label="Copy for agent" className="btn btn-solid full inspector-cta" disabled={!ready} /></span>
+          <div className="inspector-actions" onPointerEnter={prefetchSrc} onFocus={prefetchSrc}>
+            <CopyButton text={agentText} label="Copy for agent" className="btn btn-solid full inspector-cta" disabled={!ready} />
             <CopyButton text={install(block)} label="Copy CLI command" className="btn full" />
           </div>
         </aside>
