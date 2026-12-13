@@ -365,20 +365,21 @@ const cssVars = (c           , indent = '  ') => [
   ['--bg', c.bg], ['--surface', c.surface], ['--panel', c.panel], ['--sunken', c.sunken], ['--ink', c.ink], ['--muted', c.muted], ['--line', c.line], ['--line-strong', c.lineStrong],
   ['--accent', c.accent], ['--accent-text', c.accentText], ['--accent-ink', c.accentInk], ['--ok', c.ok], ['--bad', c.bad],
 ].map(([k, v]) => `${indent}${k}: ${v};`).join('\n')
-const radiusXs = (dna           ) => Math.max(2, Math.round(dna.geometry.radiusSm * 0.6))
+const radiusXs = (dna           ) => Math.max(2, Math.round((Number.isFinite(dna.geometry.radiusSm) ? dna.geometry.radiusSm : 8) * 0.6))
 
 const note = (text        ) => text.replace(/\*\/|[<>]|[\r\n]+/g, ' ')
 
 export function toCssTokens(dna           )         {
   const { typography: t, geometry: g } = dna
+  const finite = (value        , fallback        ) => (Number.isFinite(value) ? value : fallback)
   return `/* Tacto · ${note(dna.name)} · ${note(dna.tagline)} */
 :root {
 ${cssVars(dna.light)}
   --display: ${t.display};
   --sans: ${t.sans};
   --mono: ${t.mono};
-  --r: ${g.radius}px; --r-sm: ${g.radiusSm}px; --r-xs: ${radiusXs(dna)}px;
-  --border: ${g.borderWidth}px;
+  --r: ${finite(g.radius, 14)}px; --r-sm: ${finite(g.radiusSm, 8)}px; --r-xs: ${radiusXs(dna)}px;
+  --border: ${finite(g.borderWidth, 1)}px;
   color-scheme: light;
 }
 

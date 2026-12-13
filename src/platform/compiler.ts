@@ -221,6 +221,9 @@ export function validateSpec(spec: TactoSpec, knownSlugs?: Set<string>): SpecVal
   if (pages.length === 0) {
     issues.push({ severity: 'error', code: 'SPEC_NO_PAGES', message: 'The design has no pages.', fix: 'Add at least one page with an h1 and a visible section.' })
   }
+  if (pages.length > 1) {
+    issues.push({ severity: 'error', code: 'SPEC_MULTI_PAGE', message: `The design has ${pages.length} pages; the compiler emits single-page applications.`, fix: 'Keep exactly one page. Multi-page routing is not implemented yet.' })
+  }
   for (const page of pages) {
     check(typeof page.h1 === 'string' && page.h1.trim().length > 0, { severity: 'error', code: 'PAGE_NO_H1', message: `Page ${page.path} is missing an h1.`, fix: 'Provide a descriptive h1.' })
     const visible = page.sections.filter((s) => s.visible)
@@ -248,13 +251,19 @@ export type BlockMeta = { file: string; exportName?: string; dir?: string; name:
 export function compileSpecToFiles(spec: TactoSpec, options: { origin?: string; blockMeta?: Record<string, BlockMeta> } = {}): Record<string, string> {
   const meta = options.blockMeta ?? {}
   const lit = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
+  if (!Array.isArray(spec.pages) || spec.pages.length === 0) throw new TypeError('compileSpecToFiles requires spec.pages to contain at least one page; validate with validateSpec first.')
   const page = spec.pages[0]
   const sections = page.sections.filter((s) => s.visible)
-  const slugs = [...new Set(sections.flatMap((s) => s.blocks))]
-  const tag = (slug: string) => meta[slug]?.exportName ?? meta[slug]?.file ?? pascal(slug)
+  const slugs = [...new Set(sections.flatMap((s) => s.blocks))].filter((slug) => /^[a-z0-9-]+$/.test(slug))
+  const segment = (value: unknown) => (typeof value === 'string' && /^[A-Za-z0-9-]+$/.test(value) ? value : null)
+  const tag = (slug: string) => {
+    const named = segment(meta[slug]?.exportName) ?? segment(meta[slug]?.file)
+    return named ?? pascal(slug)
+  }
   const imports = slugs.map((slug) => {
     const m = meta[slug]
-    return m?.dir ? `import { ${tag(slug)} } from '@/components/tacto/${m.dir}/${m.file}'` : `import ${tag(slug)} from '@/components/tacto/${m?.file ?? pascal(slug)}'`
+    const dir = segment(m?.dir), file = segment(m?.file)
+    return dir && file ? `import { ${tag(slug)} } from '@/components/tacto/${dir}/${file}'` : `import ${tag(slug)} from '@/components/tacto/${file ?? pascal(slug)}'`
   })
   const body = sections.map((s) => `        <section className="tacto-section" aria-labelledby={${lit(s.id)}}>
           <header>
@@ -262,7 +271,7 @@ export function compileSpecToFiles(spec: TactoSpec, options: { origin?: string; 
             ${s.subtitle ? `<p>{${lit(s.subtitle)}}</p>` : ''}
           </header>
           <div className="tacto-grid" data-columns={${Math.min(3, Math.max(1, Math.trunc(Number(s.columns)) || 1))}}>
-${s.blocks.map((slug) => `            <div><${tag(slug)} /></div>`).join('\n')}
+${s.blocks.filter((slug) => /^[a-z0-9-]+$/.test(slug)).map((slug) => `            <div><${tag(slug)} /></div>`).join('\n')}
           </div>
         </section>`).join('\n')
   const motion = spec.dna.motion
@@ -277,7 +286,7 @@ ${imports.join('\n')}
 
 export default function App() {
   return (
-    <FeelProvider skin="${spec.dna.skin}" initialTheme="${spec.dna.defaultMode}" initialFeel="${namedFeel}"${springProp}>
+    <FeelProvider skin={${lit(spec.dna.skin)}} initialTheme={${lit(spec.dna.defaultMode)}} initialFeel={${lit(namedFeel)}}${springProp}>
       <main className="tacto-app">
         <h1>{${lit(page.h1)}}</h1>
 ${body}
@@ -286,12 +295,20 @@ ${body}
   )
 }
 `
-  const gap = { compact: 12, balanced: 16, spacious: 24 }[spec.dna.geometry.density]
+  const num = (value: unknown, fallback: number) => (typeof value === 'number' && Number.isFinite(value) ? value : fallback)
+  const cssValue = (value: unknown, fallback: string) => {
+    const clean = typeof value === 'string' ? value.replace(/[;{}<>]/g, '') : ''
+    return clean || fallback
+  }
+  const gap = { compact: 12, balanced: 16, spacious: 24 }[spec.dna.geometry.density] ?? 16
+  const maxWidth = num(spec.dna.geometry.maxWidth, 1560)
+  const borderWidth = num(spec.dna.geometry.borderWidth, 1)
+  const tracking = cssValue(spec.dna.typography.tightTracking, 'normal')
   const css = `${toCssTokens(spec.dna)}
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); }
-.tacto-app { max-width: ${spec.dna.geometry.maxWidth}px; margin: 0 auto; padding: ${gap * 2}px ${gap}px; display: grid; gap: ${gap * 2}px; }
-.tacto-app h1 { font: 650 clamp(30px, 4vw, 52px)/1.05 var(--display); letter-spacing: ${spec.dna.typography.tightTracking}; margin: 0; text-wrap: balance; }
-.tacto-section { display: grid; gap: ${gap}px; padding: ${gap}px; border: ${spec.dna.geometry.borderWidth}px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+.tacto-app { max-width: ${maxWidth}px; margin: 0 auto; padding: ${gap * 2}px ${gap}px; display: grid; gap: ${gap * 2}px; }
+.tacto-app h1 { font: 650 clamp(30px, 4vw, 52px)/1.05 var(--display); letter-spacing: ${tracking}; margin: 0; text-wrap: balance; }
+.tacto-section { display: grid; gap: ${gap}px; padding: ${gap}px; border: ${borderWidth}px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
 .tacto-section header { display: grid; gap: 4px; }
 .tacto-section h2 { font: 650 22px var(--display); margin: 0; }
 .tacto-section p { color: var(--muted); margin: 0; }
