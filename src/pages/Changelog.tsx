@@ -1,4 +1,10 @@
 const entries = [
+  { v: '2.0.x', iso: '2026-12-13', date: 'December 13, 2026', title: 'Post-launch hardening (live in production)', items: [
+    'Fifteen launch corrections across MCP guidance, CLI audit targeting, spec validation, Tacto Vision, chart hovers, dark-mode contrast, generated-app defaults, public onboarding, and the restoration of every mount animation inside the workbench preview.',
+    'Copied blocks survive degenerate numeric props: LineChart, BarChart, RangeSlider and Pagination clamp invalid input instead of throwing or emitting NaN, with a boundary-render harness guarding every numeric block.',
+    'The compiler rejects multi-page specs explicitly instead of losing pages silently, and escapes or coerces DNA, geometry, slug and path values at emission.',
+    'Block pages defer source loading until first use, catalog cards are memoized against search keystrokes, Vision loopback subresources are confined, and the Bencho vendor pin inventories every local accessibility modification.',
+  ] },
   { v: '2.0.0', iso: '2026-12-09', date: 'December 9, 2026', title: 'Tacto 2.0: 111 polished MIT blocks, 100% English & flush grid', items: [
     'Curated catalog refined to 111 high-craft MIT React blocks with unified theming and complete third-party notices in /licenses.txt.',
     '100% English interface, live block demos, documentation, llms.txt, catalog.json, MCP server, and Open Graph card.',
