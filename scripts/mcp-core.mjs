@@ -172,7 +172,10 @@ const handlers = {
     const item = findItem(str(args, 'slug', { required: true, max: 80 }))
     const includeCode = bool(args, 'includeCode', true)
     const bundle = readJson(`r/${item.slug}.json`)
-    const files = bundle.files.map((f) => ({ path: f.target ?? f.path, type: f.type, shared: shared(f.target ?? f.path), ...(includeCode && !shared(f.target ?? f.path) ? { content: f.content } : {}) }))
+    // Embedded image bytes are install-time data, not reading material: they would add hundreds of
+    // KB of base64 to the tool response. The registry bundle itself keeps them verbatim for installs.
+    const readable = (content) => typeof content === 'string' ? content.replace(/data:image\/[^,\s"']+;base64,[A-Za-z0-9+/=]+/g, (m) => `${m.slice(0, m.indexOf(',') + 1)}<embedded image bytes — kept in the registry bundle>`) : content
+    const files = bundle.files.map((f) => ({ path: f.target ?? f.path, type: f.type, shared: shared(f.target ?? f.path), ...(includeCode && !shared(f.target ?? f.path) ? { content: readable(f.content) } : {}) }))
     return json({
       ...summarize(item, ctx.origin), install: `npx shadcn@latest add ${ctx.origin}/r/${item.slug}.json`, license: item.license,
       dependencies: item.dependencies, controls: item.controls ?? [], sounds: item.sounds ?? [],

@@ -353,6 +353,25 @@ test('createRateLimiter uses a sliding window', () => {
 const rpc = async (payload) => (await (await post(payload)).json())
 
 
+
+test('get_component strips embedded image payloads from responses while the bundle stays intact', async () => {
+  const s = startStdio()
+  try {
+    await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
+    s.notify('notifications/initialized')
+    const component = JSON.parse(body(await call(s, 'get_component', { slug: 'image-compare' })))
+    const sources = component.files.filter((f) => f.content).map((f) => f.content).join('\n')
+    assert.ok(sources.length > 0, 'component code is still returned')
+    const blobs = sources.match(/data:image\/[^,\s"']+;base64,[A-Za-z0-9+/=]{2000,}/g) ?? []
+    assert.equal(blobs.length, 0, 'multi-KB base64 payloads must not bloat the tool response')
+    assert.ok(sources.includes('export'), 'code structure is preserved for the agent')
+    const onDisk = JSON.parse(readFileSync(join(root, 'public/r/image-compare.json'), 'utf8'))
+    assert.ok(onDisk.files.some((f) => typeof f.content === 'string' && f.content.includes('data:image/')), 'the install bundle itself keeps the embedded images verbatim')
+  } finally {
+    s.kill()
+  }
+})
+
 test('export_design_context rejects foreign registry origins', async () => {
   const s = startStdio()
   try {

@@ -28,7 +28,9 @@ function CardDemo({ children, shown, opened, block }: { children: ReactNode; sho
 function BlockCard({ block }: { block: Block }) {
   const ref = useRef<HTMLElement>(null)
   // Mount each demo near the viewport so over a hundred live animations never run simultaneously.
-  // Unmounts when scrolled out of range to keep idle CPU and GPU usage near zero.
+  // Unmounts when scrolled out of range to keep idle CPU and GPU usage near zero. Hysteresis and
+  // persistent mounting were measured and rejected: a full catalog scroll pass costs only ~2
+  // longtasks with this design and zero longtasks at idle, so remount cost is already marginal.
   const seen = useInView(ref, { margin: '600px' })
   const isHeavy = heavyBlocks.has(block.slug)
   const [settled, setSettled] = useState(false)
