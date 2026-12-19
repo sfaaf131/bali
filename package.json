@@ -1,7 +1,7 @@
 {
   "name": "tacto-ui",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "bin": {
     "tacto-ui": "bin/tacto.mjs",
@@ -31,7 +31,7 @@
     "registry": "node --disable-warning=ExperimentalWarning scripts/build-registry.mjs",
     "dev": "vite",
     "typecheck": "tsc -b",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node --disable-warning=ExperimentalWarning scripts/build-route-html.mjs",
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "og": "node scripts/create-og.mjs",
@@ -44,7 +44,7 @@
     "test:vision": "node --test scripts/vision.test.mjs",
     "upgrade-audit": "node scripts/tacto-upgrade.mjs",
     "benchmark:consistency": "node scripts/cross-model-benchmark.mjs",
-    "verify": "npm run lint && npm run check:registry && npm test && npm run test:vision && npm run build && npm run test:cloud-ui",
+    "verify": "npm run lint && npm run check:registry && npm test && npm run test:vision && npm run build && npm run test:cloud-ui && npm run test:sql",
     "test:cloud-ui": "node scripts/verify-cloud-ui.mjs",
     "test:sql": "node --test scripts/cloud-migration.test.mjs",
     "check:registry": "node scripts/check-registry-sync.mjs"
@@ -90,8 +90,8 @@
     "node": ">=24.0.0"
   },
   "peerDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "playwright": "^1.65.1"
+    "@axe-core/playwright": ">=4.10.0 <5",
+    "playwright": ">=1.48.0 <2"
   },
   "peerDependenciesMeta": {
     "@axe-core/playwright": {

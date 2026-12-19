@@ -74,4 +74,4 @@ After installing or customizing blocks in a consumer project:
 - Run TypeScript check (`tsc --noEmit` or `npm run typecheck`) and build.
 - Verify light and dark mode contrast and keyboard navigation (Tab, Enter/Space, Arrow keys, Escape).
 - Verify `prefers-reduced-motion: reduce` disables displacement and scale animations.
-- For deterministic visual, accessibility (axe), Core Web Vitals, overflow, and token-drift evidence, run `npx -y github:sfaaf131/bali vision --url <url>` after installing `playwright` + `@axe-core/playwright` (`npx playwright install chromium`) in the project.
+- For deterministic visual, accessibility (axe), Core Web Vitals, overflow, and token-drift evidence, run `npx -y github:sfaaf131/bali vision --url <url>` after installing `playwright` + `@axe-core/playwright` (`npx playwright install chromium`) in the project. Localhost and the public Tacto host are allowed by default; pass `--allow-origin <origin>` for your own deployment or remote URL.

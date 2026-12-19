@@ -1,4 +1,4 @@
-# Tacto v2.0.0: Launch Readiness Report
+# Tacto v2.1.0: Launch Readiness Report
 
 Production URL: https://bali-six-ebon.vercel.app/ (verified live on December 19, 2026).
 
@@ -9,13 +9,13 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified live on December 19,
 | Catalog | 111 polished MIT React blocks (`npm run registry`: `registry: 111 blocks + core`; third-party MIT notices in `/licenses.txt`) |
 | Layout | Ordered, flush CSS Grid: 37 × 3 desktop, 11 × 3 Home showcase (0 orphan cards) |
 | Language | 100% English across site chrome, all 111 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
-| Tests | `npm test` 161/161 (registry, security scanner, unit, MCP, block props, and cloud-boundary tests), `npm run test:vision` 10/10, `npm run test:sql` 2/2 against PostgreSQL 16 (or 15 locally) |
+| Tests | `npm test` 164/164 (registry, security scanner, unit, MCP, block props, and cloud-boundary tests), `npm run test:vision` 11/11, `npm run test:sql` 2/2 against PostgreSQL 16 (or 15 locally) |
 | Packaging | Zero runtime dependencies (`dependencies: {}`): `npm pack` ships 138 files (CLI, MCP, Tacto Vision, registry, skills, licenses) without site-only dev dependencies; optional `playwright` + `@axe-core/playwright` peers load lazily for `tacto vision` |
 | Lint | `oxlint --deny-warnings`: 0 errors, 0 warnings |
 | Types | TypeScript `strict: true` across both configs: 0 errors |
-| Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
+| Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist; `scripts/build-route-html.mjs` emits 121 prerendered route shells with per-route title/description/canonical/og:url plus `404.html` (noindex, no canonical) so Vercel serves route-specific raw metadata and real 404 status via `cleanUrls` |
 | Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
-| Browser QA | `npm run audit:blocks` covers 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, including `/cloud`), light and dark. Verified under the production CSP: keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet and vendored composite-control keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
+| Browser QA | `npm run audit:blocks` covers 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, plus `/cloud`), light and dark. Verified under the production CSP: keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet and vendored composite-control keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
 | Cloud | `npm run test:cloud-ui` drives `/cloud` in Chromium with same-origin API mocks (disabled state with self-host guide link, sign-up notice, PKCE code exchange, sign-in, compile, save, load, revision update, portable export with copy/download, delete, mobile layout, account deletion, axe, console errors, third-party requests, token-like storage keys). `npm run test:sql` applies the migration to PostgreSQL with Supabase-compatible auth stubs and asserts ledger idempotency/concurrency, caps, refunds, RLS isolation, grants, quota trigger, and SECURITY DEFINER hardening |
 | Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...`; the exact final `prompt-box` package was also installed into a clean Vite consumer and passed `tsc -b && vite build` with the shared `lib/roving.ts` core |
 

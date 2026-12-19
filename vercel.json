@@ -2,12 +2,7 @@
   "framework": "vite",
   "buildCommand": "npm run registry && npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/((?!api/|r/|assets/|\\.well-known/|lab/|blocks/|crowd/|licenses/|llms\\.txt|llms-full\\.txt|skill\\.md|licencias\\.txt|licenses\\.txt|og\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|theme-init\\.js|favicon\\.ico|icon\\.svg|icon-192\\.png|icon-512\\.png|apple-touch-icon\\.png).*)",
-      "destination": "/index.html"
-    }
-  ],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",

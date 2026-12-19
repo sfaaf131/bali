@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { posix } from 'node:path'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, posix } from 'node:path'
 import { test } from 'node:test'
 import { parseSync, Visitor } from 'vite'
 import { ownDefs } from '../src/blocks/own-data.ts'
-import { handleMcpMessage } from './mcp-core.mjs'
-import { scanRegistryItem } from './registry-security.mjs'
+import { SERVER_INFO, handleMcpMessage } from './mcp-core.mjs'
+import { pruneStaleBundles, scanRegistryItem } from './registry-security.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const registry = (name) => JSON.parse(read(`public/r/${name}.json`))
@@ -176,12 +177,13 @@ test('robots.txt and sitemap.xml cover every public route', () => {
   assert.equal(new Set(urls).size, urls.length)
 })
 
-test('vercel.json keeps SPA rewrites and security headers aligned with public files', () => {
+test('vercel.json serves prerendered route shells with clean URLs and keeps security headers aligned', () => {
   const config = JSON.parse(read('vercel.json'))
-  const rewrite = new RegExp(`^${config.rewrites[0].source}$`)
-  assert.doesNotMatch('/api/mcp', rewrite)
-  assert.doesNotMatch('/theme-init.js', rewrite)
-  assert.doesNotMatch('/manifest.webmanifest', rewrite)
+  assert.equal(config.cleanUrls, true, 'clean URLs map /docs and /b/<slug> to their prerendered HTML files')
+  assert.equal(config.rewrites, undefined, 'no catch-all SPA rewrite: unknown paths must reach 404.html with status 404')
+  assert.ok(read('package.json').includes('scripts/build-route-html.mjs'), 'build emits per-route HTML shells and 404.html')
+  assert.ok(read('scripts/build-route-html.mjs').includes('404.html'))
+  for (const path of ['scripts/build-route-html.mjs', 'src/lib/routes.ts']) assert.ok(existsSync(path), `missing ${path}`)
   assert.ok(config.headers.some((h) => h.source === '/manifest.webmanifest'))
   assert.equal(config.headers.find((h) => h.source === '/manifest.webmanifest').headers.find((h) => h.key === 'Content-Type').value, 'application/manifest+json; charset=utf-8')
   assert.ok(read('public/theme-init.js').includes('tacto-theme'))
@@ -192,15 +194,10 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
     assert.ok(config.functions[fn].includeFiles.includes('public/r/catalog.json'), fn)
     assert.ok(!config.functions[fn].includeFiles.includes('public/r/**'), `${fn} must not bundle every registry file`)
   }
-  for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'skill.md', 'licenses.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json', '.well-known/mcp/server-card.json']) {
-    assert.doesNotMatch(`/${path}`, rewrite, path)
-  }
   for (const path of ['favicon.ico', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) {
     assert.ok(existsSync(`public/${path}`), `missing public/${path}`)
-    assert.doesNotMatch(`/${path}`, rewrite, path)
   }
   assert.ok(config.headers.some((h) => h.source.includes('favicon')), 'icon cache headers')
-  for (const path of ['bloques', 'b/prompt-box', 'docs']) assert.match(`/${path}`, rewrite, path)
   const headers = (source) => Object.fromEntries(config.headers.find((h) => h.source === source).headers.map(({ key, value }) => [key, value]))
   const global = headers('/(.*)')
   for (const key of ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Permissions-Policy', 'Cross-Origin-Opener-Policy']) {
@@ -355,7 +352,8 @@ test('privacy and security hardening is in place', () => {
   const config = JSON.parse(read('vercel.json'))
   const global = Object.fromEntries(config.headers.find((h) => h.source === '/(.*)').headers.map(({ key, value }) => [key, value]))
   assert.equal(global['Referrer-Policy'], 'no-referrer')
-  assert.ok(config.rewrites[0].source.includes('\\.well-known/'))
+  assert.equal(config.cleanUrls, true)
+  assert.equal(config.rewrites, undefined)
   const txt = read('public/.well-known/security.txt')
   assert.match(txt, /^Contact: https:\/\//m)
   assert.match(txt, /^Expires: \d{4}-\d{2}-\d{2}T/m)
@@ -397,6 +395,10 @@ test('registry bundles pass the static security scan', () => {
   assert.deepEqual(scanFixture('const ok = <img src="data:image/png;base64,AAAA" /> // https://bencho.dev notice'), [])
   assert.deepEqual(scanFixture('// eval( is documented as forbidden\nconst x = 1'), [], 'commented documentation must not fail the scan')
   assert.deepEqual(scanFixture('/* new Function( docs */ const x = 1'), [])
+  assert.deepEqual(scanFixture('const re = /[/*]/g\nconst x = 1'), [], 'regex character classes with comment delimiters are not comments')
+  assert.ok(scanFixture('const re = /[/*]/g\nel.innerHTML = value').length > 0, 'sinks after a class regex must still be caught')
+  assert.ok(scanFixture('const re = /[/]/g\nconst u = "https://evil.example/x.js"').length > 0, 'URLs after a class regex must still be caught')
+  assert.ok(scanFixture('const re = /\\/*/.test(u) ? eval("1") : null').length > 0, 'escaped slash regex must not hide a sink')
   const scanPath = (path, target = path) => scanRegistryItem({ name: 'fixture', files: [{ path, target, content: 'export default 1' }] })
   for (const badPath of ['../escape.tsx', '/abs.tsx', 'C:\\temp\\x.tsx', 'components\\tacto\\x.tsx', 'components/../x.tsx', '//server/share/x.tsx']) {
     assert.ok(scanPath(badPath).length > 0, `security scanner accepted path ${badPath}`)
@@ -456,4 +458,72 @@ test('agent skill, MCP server card, and CLI package metadata stay in sync', () =
   assert.equal(pkg.peerDependenciesMeta?.playwright?.optional, true)
   assert.equal(pkg.peerDependenciesMeta?.['@axe-core/playwright']?.optional, true)
   assert.doesNotMatch(read('scripts/tacto-vision.mjs'), /^import .* from ['"](?:playwright|@axe-core\/playwright)['"]/m, 'browser dependencies must load lazily')
+  assert.equal(card.version, pkg.version, 'server card version matches package.json')
+  assert.equal(registry('catalog').version, pkg.version, 'catalog version matches package.json')
+  assert.equal(registry('recipes').version, pkg.version, 'recipes version matches package.json')
+  assert.equal(registry('dna').$extensions['dev.tacto'].version, pkg.version, 'DNA extension version matches package.json')
+  assert.equal(SERVER_INFO.version, pkg.version, 'MCP serverInfo version matches package.json')
+  assert.equal(lock.version, pkg.version, 'lockfile version matches package.json')
+  assert.equal(lock.packages['']?.version, pkg.version, 'lockfile root package version matches package.json')
+  assert.match(read('src/pages/Changelog.tsx'), new RegExp(`v: '${pkg.version.replaceAll('.', '\\.')}'`), 'changelog page labels the current release')
+  assert.match(read('CHANGELOG.md'), new RegExp(`^## \\[${pkg.version.replaceAll('.', '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}`, 'm'), 'CHANGELOG.md has a dated section for the current release')
+})
+
+test('package files allowlist covers every shipped runtime import', () => {
+  const pkg = JSON.parse(read('package.json'))
+  const walkFiles = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walkFiles(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`])
+  const shipped = new Set(['package.json'])
+  for (const entry of pkg.files) {
+    if (entry.includes('*')) {
+      const pattern = new RegExp(`^${entry.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]+')}$`)
+      for (const file of walkFiles(entry.split('/')[0])) if (pattern.test(file)) shipped.add(file)
+    } else if (existsSync(entry) && statSync(entry).isDirectory()) {
+      for (const file of walkFiles(entry)) shipped.add(file)
+    } else if (existsSync(entry)) shipped.add(entry)
+  }
+  for (const target of Object.values(pkg.bin)) shipped.add(target)
+  for (const file of [...shipped].filter((path) => /\.(?:mjs|js)$/.test(path))) {
+    const code = read(file)
+    const { program, errors } = parseSync(file, code, { lang: 'js' })
+    assert.deepEqual(errors, [], `${file}: parse errors while checking the packaging closure`)
+    const imports = []
+    new Visitor({
+      ImportDeclaration(node) { imports.push(node.source.value) },
+      ExportAllDeclaration(node) { imports.push(node.source.value) },
+      ExportNamedDeclaration(node) { if (node.source) imports.push(node.source.value) },
+      ImportExpression(node) { if (typeof node.source?.value === 'string') imports.push(node.source.value) },
+    }).visit(program)
+    for (const specifier of imports) {
+      assert.ok(specifier.startsWith('node:') || specifier.startsWith('.') || specifier.startsWith('@/'), `${file}: unexpected external runtime import "${specifier}"`)
+      if (specifier.startsWith('.')) {
+        const resolved = posix.normalize(posix.join(posix.dirname(file), specifier))
+        assert.ok(shipped.has(resolved), `${file}: imports ${specifier}, which the package files allowlist omits`)
+      }
+    }
+  }
+})
+
+test('registry pruning removes stale bundles and keeps expected files', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tacto-prune-'))
+  try {
+    writeFileSync(join(dir, 'keep.json'), '{}')
+    writeFileSync(join(dir, 'stale.json'), '{}')
+    writeFileSync(join(dir, 'notes.txt'), 'keep me')
+    const removed = pruneStaleBundles(dir, new Set(['keep']))
+    assert.deepEqual(removed, ['stale.json'])
+    assert.deepEqual(readdirSync(dir).sort(), ['keep.json', 'notes.txt'])
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('browser accessibility contracts stay wired', () => {
+  const app = read('src/App.tsx')
+  assert.match(app, /Suspense fallback=\{<div className="page-wait" role="status" aria-live="polite">/)
+  assert.match(app, /<span className="sr-only">Loading page…<\/span>/)
+  assert.doesNotMatch(read('src/pages/Catalog.tsx'), /<label className="field"><Search/)
+  assert.match(read('src/pages/Catalog.tsx'), /<div className="field"><Search/)
+  assert.match(read('src/pages/BlockPage.tsx'), /aria-controls=\{tab === t \? `bench-panel-\$\{t\}` : undefined\}/)
+  assert.match(read('src/pages/BlockPage.tsx'), /role="region" aria-label="Block props"/)
+  assert.match(read('src/pages/Docs.tsx'), /role="region" aria-label="Motion presets"/)
 })

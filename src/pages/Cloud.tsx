@@ -55,7 +55,9 @@ export default function Cloud() {
   const [deletePassword, setDeletePassword] = useState('')
   const deletePasswordRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
+  const accountTitleRef = useRef<HTMLHeadingElement>(null)
   const focusAuth = useRef(false)
+  const focusAccount = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [exported, setExported] = useState<SpecExport | null>(null)
@@ -84,6 +86,7 @@ export default function Cloud() {
             signedInFromLink = true
             setNotice('Secure sign-in finished.')
             applySession(exchanged)
+            focusAccount.current = true
           } catch (exchangeError) {
             if (alive) setError(errorMessage(exchangeError, 'Could not finish the sign-in link.'))
           } finally {
@@ -117,6 +120,12 @@ export default function Cloud() {
       emailRef.current?.focus()
     }
   }, [session, status])
+  useEffect(() => {
+    if (focusAccount.current && session) {
+      focusAccount.current = false
+      accountTitleRef.current?.focus()
+    }
+  }, [session])
 
   const submitAuth = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -127,6 +136,7 @@ export default function Cloud() {
         if (isSession(result)) {
           setNotice('Account created and signed in.')
           applySession(result)
+          focusAccount.current = true
         } else {
           setNotice('Check your email and open the confirmation link in this browser.')
         }
@@ -134,6 +144,7 @@ export default function Cloud() {
         const result = await cloud<CloudSession>('sign-in', { email, password })
         setNotice('Signed in.')
         applySession(result)
+        focusAccount.current = true
       }
       setPassword('')
       setDeleteOpen(false); setDeletePassword('')
@@ -260,6 +271,7 @@ export default function Cloud() {
         <h1 className="display">Optional cloud memory</h1>
         <p className="lead">Save design specs, keep account-scoped credits, and prepare managed generation without locking the open catalog behind an account.</p>
       </header>
+      {messages}
       {busy === 'boot' ? (
         <div className="wrap narrow"><p className="center-note">Checking cloud availability…</p></div>
       ) : !status || !status.enabled || !status.configured ? (
@@ -269,7 +281,6 @@ export default function Cloud() {
             <h2 className="h3">Cloud is not enabled in this deployment</h2>
             <p className="muted">The public catalog, registry, compiler and MCP surfaces still work without an account or database. When configured, Tacto Cloud adds saved specs, portable spec export, and managed-generation credits through a same-origin server boundary.</p>
             <p className="cloud-small">Self-hosting? Enable it with the activation steps in <a href="https://github.com/sfaaf131/bali/blob/main/docs/CLOUD.md" target="_blank" rel="noopener noreferrer">docs/CLOUD.md</a>.</p>
-            {messages}
             <div className="hero-actions"><Link to="/blocks" className="btn btn-solid">Browse blocks</Link><Link to="/docs" className="btn">Read docs</Link></div>
           </article>
         </div>
@@ -288,18 +299,16 @@ export default function Cloud() {
               <label className="cloud-field"><span>Password</span><input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'} required minLength={8} maxLength={128} /></label>
               <button type="submit" className="btn btn-solid full" disabled={busy === 'auth'}>{busy === 'auth' ? 'Working…' : mode === 'sign-in' ? 'Sign in' : 'Create account'}</button>
             </form>
-            {messages}
             <p className="cloud-small">The catalog remains free and anonymous. Cloud mode only remembers what you explicitly save.</p>
           </article>
         </div>
       ) : (
         <div className="wrap cloud-wrap">
-          {messages}
           <div className="cloud-grid">
             <section className="cloud-card" aria-labelledby="cloud-account-title">
               <div className="cloud-card-head">
                 <span className="cloud-icon"><Shield size={17} /></span>
-                <div><h2 className="h3" id="cloud-account-title">Account</h2><p className="muted">{session.user.email}</p></div>
+                <div><h2 className="h3" id="cloud-account-title" ref={accountTitleRef} tabIndex={-1}>Account</h2><p className="muted">{session.user.email}</p></div>
               </div>
               <AccountFacts account={session.account} />
               <p className="cloud-small">Billing is not active yet. This panel reads the server-side credit ledger foundation; Stripe checkout and customer portal remain disabled until explicitly approved.</p>

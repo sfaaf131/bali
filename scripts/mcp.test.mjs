@@ -59,9 +59,10 @@ test('stdio server runs a real MCP session', async () => {
   try {
   const init = await s.send('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } })
   assert.equal(init.result.protocolVersion, '2025-03-26')
-  assert.deepEqual(init.result.serverInfo, { name: 'tacto-connect', version: '2.0.0' })
+  assert.deepEqual(init.result.serverInfo, { name: 'tacto-connect', version: '2.1.0' })
   assert.deepEqual(init.result.capabilities.tools, { listChanged: false })
   assert.equal((await s.send('initialize', { protocolVersion: '1999-01-01' })).result.protocolVersion, '2025-11-25')
+  assert.equal((await s.send('initialize', { protocolVersion: '2025-06-18' })).result.protocolVersion, '2025-06-18')
   const before = s.lines.length
   s.notify('notifications/initialized')
   assert.deepEqual((await s.send('ping')).result, {})
@@ -318,6 +319,21 @@ test('http endpoint validates the Origin header', async () => {
     else process.env.VERCEL_URL = previous
   }
   assert.equal((await post(ping, { origin: 'https://bali-git-tacto-platform.vercel.app' })).status, 403)
+  const previousUrl = process.env.TACTO_URL
+  const previousAllowed = process.env.TACTO_ALLOWED_ORIGINS
+  try {
+    process.env.TACTO_URL = 'https://custom.example'
+    assert.equal((await post(ping, { origin: 'https://custom.example' })).status, 200)
+    process.env.TACTO_ALLOWED_ORIGINS = 'https://allowed.example, https://second.example'
+    assert.equal((await post(ping, { origin: 'https://allowed.example' })).status, 200)
+    assert.equal((await post(ping, { origin: 'https://second.example' })).status, 200)
+    assert.equal((await post(ping, { origin: 'https://denied.example' })).status, 403)
+  } finally {
+    if (previousUrl === undefined) delete process.env.TACTO_URL
+    else process.env.TACTO_URL = previousUrl
+    if (previousAllowed === undefined) delete process.env.TACTO_ALLOWED_ORIGINS
+    else process.env.TACTO_ALLOWED_ORIGINS = previousAllowed
+  }
 })
 
 test('http endpoint supports pre-parsed req.body like Vercel serverless runtime', async () => {
@@ -736,10 +752,14 @@ test('MCP validates and echoes MCP-Protocol-Version and exposes rate-limit heade
   const bad = await post(null, { 'mcp-protocol-version': 'latest' }, ping)
   assert.equal(bad.status, 400)
   assert.equal((await bad.json()).error.code, -32600)
-  for (const invalid of ['2025-06-18', '2026-99-99', '2025-13-40']) {
+  const invalidVersions = ['2024-01-01', '2026-99-99', '2025-13-40']
+  for (const invalid of invalidVersions) {
     const rejected = await post(null, { 'mcp-protocol-version': invalid }, ping)
     assert.equal(rejected.status, 400, `unsupported protocol version ${invalid} must be rejected`)
   }
+  const mid = await post(null, { 'mcp-protocol-version': '2025-06-18' }, ping)
+  assert.equal(mid.status, 200)
+  assert.equal(mid.headers.get('mcp-protocol-version'), '2025-06-18')
   const ok = await post(null, { 'mcp-protocol-version': '2025-03-26' }, ping)
   assert.equal(ok.status, 200)
   assert.equal(ok.headers.get('mcp-protocol-version'), '2025-03-26')
@@ -777,7 +797,7 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
   const version = run(['--version'])
   assert.equal(version.status, 0)
-  assert.equal(version.stdout.trim(), '2.0.0')
+  assert.equal(version.stdout.trim(), '2.1.0')
   assert.match(run(['--help']).stdout, /tacto mcp/)
 
   const listed = JSON.parse(run(['list', '--json']).stdout)
@@ -793,6 +813,14 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   assert.match(dry.stdout.trim(), /^npx shadcn@latest add https:\/\/.+\/r\/prompt-box\.json https:\/\/.+\/r\/tool-approval\.json$/)
   assert.notEqual(run(['add', '../etc/passwd', '--dry-run']).status, 0)
   assert.notEqual(run(['add', 'prompt-box', '--origin', 'javascript:alert(1)', '--dry-run']).status, 0)
+  const typo = run(['add', 'prompt-box', '--dryrun'])
+  assert.notEqual(typo.status, 0, 'unknown flags must be rejected before mutating a project')
+  assert.match(typo.stderr, /Unknown option "--dryrun"/)
+  assert.notEqual(run(['list', '--bogus']).status, 0)
+  assert.notEqual(run(['search', 'prompt', '-x']).status, 0)
+  const jsonTypo = run(['list', '--bogus', '--json'])
+  assert.notEqual(jsonTypo.status, 0)
+  assert.match(JSON.parse(jsonTypo.stderr).error, /Unknown option/)
 
   const css = run(['dna', 'cobalto', '--format', 'css'])
   assert.equal(css.status, 0)

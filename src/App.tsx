@@ -7,6 +7,7 @@ import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import { isChunkError, reloadOnceForStaleChunk } from './lib/chunkReload'
+import { blockRouteMeta, notFoundMeta, staticPageMeta } from './lib/routes'
 import { site } from './lib/site'
 
 function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>) {
@@ -51,13 +52,7 @@ function RedirectWithSearch({ to }: { to: string }) {
 
 const CANONICAL = site.url
 
-const pageMeta = [
-  { path: '/', title: 'Tacto — Open-source React blocks for coding agents', description: `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.` },
-  { path: '/blocks', title: 'Blocks — Tacto', description: `Full catalog of ${blocks.length} interactive React blocks with live previews and CLI & MCP installation.` },
-  { path: '/docs', title: 'Documentation — Tacto', description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.' },
-  { path: '/changelog', title: 'Changelog — Tacto', description: 'Tacto release history: new blocks, motion system updates, and registry security improvements.' },
-  { path: '/cloud', title: 'Tacto Cloud — Optional saved specs', description: 'Optional Tacto Cloud accounts for private saved design specs, credits, and managed-generation billing foundations.' },
-]
+const pageMeta = staticPageMeta(blocks.length)
 const blockRoute = [{ path: '/b/:slug' }]
 
 function syncMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -102,8 +97,8 @@ export default function App() {
     const block = blockMatch ? bySlug(blockMatch.params.slug) : undefined
     const page = matchRoutes(pageMeta, pathname)?.[0]?.route
     const known = !!block || !!page
-    const title = block ? `${block.name} — Tacto` : page?.title ?? 'Page not found — Tacto'
-    const description = block ? block.desc : page?.description ?? 'The page you are looking for does not exist on Tacto.'
+    const title = block ? blockRouteMeta(block).title : page?.title ?? notFoundMeta.title
+    const description = block ? blockRouteMeta(block).description : page?.description ?? notFoundMeta.description
     document.title = title
     syncMeta('name', 'description', description)
     syncMeta('property', 'og:title', title)
@@ -129,7 +124,7 @@ export default function App() {
       <Header />
       <main id="content" tabIndex={-1}>
         <RouteBoundary key={pathname}>
-          <Suspense fallback={<div className="page-wait" role="status" aria-live="polite"><span className="sr-only">Loading page…</span></div>}>
+          <Suspense fallback={<div className="page-wait" role="status" aria-live="polite"><span className="page-wait-spinner" aria-hidden="true" /><span className="sr-only">Loading page…</span></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/blocks" element={<Catalog />} />

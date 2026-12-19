@@ -560,8 +560,8 @@ await scenario('SPA route focus reaches the first block-page heading', async (pa
   await page.waitForTimeout(280)
   await page.locator('.card .card-name').first().click()
   await page.waitForFunction(() => document.activeElement?.tagName === 'H1')
-  check('block route focus', await page.evaluate(() => document.activeElement?.classList.contains('sr-only')), `focused: ${await page.evaluate(() => document.activeElement?.className ?? 'none')}`)
-  check('block route focus', await page.evaluate(() => document.activeElement === document.querySelector('.block-page > h1')), `unexpected h1 for ${name}`)
+  check('block route focus', await page.evaluate(() => document.activeElement?.tagName === 'H1' && document.activeElement.checkVisibility() && !document.activeElement.classList.contains('sr-only')), `focused: ${await page.evaluate(() => document.activeElement?.className || document.activeElement?.tagName || 'none')}`)
+  check('block route focus', await page.evaluate(() => document.activeElement === document.querySelector('.block-page > .block-heading > h1')), `unexpected h1 for ${name}`)
 })
 
 await scenario('prompt box model menu keyboard interaction', async (page) => {

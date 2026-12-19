@@ -24,7 +24,7 @@ npm run dev   # http://localhost:5173
 
 Note that consumers install blocks into `components/tacto/` (`components/tacto/lib/feel.tsx`, `components/tacto/blocks.css`, `components/tacto/<block>/`), so docs and agent prompts must reference those installed paths.
 
-After editing blocks, core files, or catalog metadata, run `npm run registry` to keep `public/r/`, `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`, and `public/sitemap.xml` synchronized (CI verifies they are up to date). If you update `public/icon.svg`, run `npm run icons` to regenerate the PNG and ICO icons.
+After editing blocks, core files, or catalog metadata, run `npm run registry` to regenerate `public/r/`, `public/llms*.txt`, `public/skill.md`, `public/.well-known/mcp/server-card.json`, `public/robots.txt`, `public/sitemap.xml`, and the `scripts/*-runtime.mjs` mirrors (CI verifies they are in sync). If you update `public/icon.svg`, run `npm run icons` to regenerate the PNG and ICO icons.
 
 ## Third-party notices
 
@@ -45,7 +45,7 @@ npm run build && npm run preview   # serve the production build first…
 npm run audit:blocks  # …then audit all 111 blocks + axe (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
 ```
 
-`npm run verify` chains the gates (lint, registry sync, tests, vision, build, cloud UI) in one command.
+`npm run verify` chains lint, registry sync, tests, vision, build, cloud UI, and SQL probes (skips cleanly without `TACTO_TEST_PG_URL`) in one command. The full browser sweep (`npm run audit:blocks`) needs a running preview (`npm run build && npm run preview`) and runs in CI's browser-qa job.
 
 `audit:blocks` and `audit:browser` drive the production build through Playwright, so they need a running server; both fail fast with instructions when nothing answers at the target URL. Iterating on one block? Pass slugs to narrow the sweep while still running every interaction scenario: `npm run audit:blocks -- prompt-box combobox`. Focused test files work the same way: `node --test scripts/mcp.test.mjs` or `--test-name-pattern='search'`.
 
