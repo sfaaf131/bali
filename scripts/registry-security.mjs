@@ -1,6 +1,19 @@
 // Static security scan for installable registry bundles. Shared by build-registry and tests
 // so malicious or careless block source fails before a bundle is written and in `npm test`.
+import { readdirSync, unlinkSync } from 'node:fs'
+import { join } from 'node:path'
 import { DEFAULT_ORIGIN } from '../src/lib/dna.ts'
+
+export function pruneStaleBundles(outDir, expectedNames) {
+  const removed = []
+  for (const entry of readdirSync(outDir)) {
+    if (entry.endsWith('.json') && !expectedNames.has(entry.slice(0, -5))) {
+      unlinkSync(join(outDir, entry))
+      removed.push(entry)
+    }
+  }
+  return removed
+}
 
 const FORBIDDEN_SINKS = [
   ['eval(', /\beval\s*\(/],
@@ -22,8 +35,11 @@ const CODE_TYPES = /\.(tsx?|jsx?|mjs|cjs|css|html?)$/i
 const EXTERNAL_URL = /(?:https?|wss?):\/\/[^\s"'`)<\n]+/g
 const PROTOCOL_RELATIVE = /["'`(]\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[^\s"'`)<]*/g
 
-// Remove JS/CSS comments while preserving string and template literals, so documented forbidden
-// names in comments do not fail the build and `//` inside a string cannot hide a later URL.
+// Remove JS/CSS comments while preserving string literals, template literals, and regex literals,
+// so documented forbidden names in comments do not fail the build and `//` inside a string or
+// regex character class cannot hide code or URLs that follow.
+const REGEX_PREFIX_CHARS = '([{,;:=!&|?+-*%~^<>'
+const REGEX_PREFIX_WORDS = /(?:^|[^\w$])(?:return|case|throw|typeof|instanceof|in|of|new|delete|void|yield|await|else|do)$/
 const stripComments = (code) => {
   let out = ''
   for (let i = 0; i < code.length;) {
@@ -54,6 +70,27 @@ const stripComments = (code) => {
       }
       i += 2
       continue
+    }
+    if (ch === '/') {
+      const tail = out.replace(/\s+$/, '')
+      const last = tail[tail.length - 1] ?? ''
+      const startsRegex = !tail || REGEX_PREFIX_CHARS.includes(last) || (/[\w$]/.test(last) && REGEX_PREFIX_WORDS.test(tail))
+      if (startsRegex) {
+        const start = i
+        i++
+        let inClass = false
+        while (i < code.length) {
+          const c = code[i]
+          if (c === '\\') { i += 2; continue }
+          if (c === '\n') break
+          if (c === '[') inClass = true
+          else if (c === ']') inClass = false
+          else if (c === '/' && !inClass) { i++; break }
+          i++
+        }
+        out += code.slice(start, i)
+        continue
+      }
     }
     out += ch
     i++

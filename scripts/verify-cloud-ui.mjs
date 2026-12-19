@@ -20,6 +20,7 @@ if (!externalBase) {
     server.stderr.on('data', (chunk) => process.stderr.write(chunk))
     server.once('exit', () => { clearTimeout(timer); reject(new Error('vite preview exited before becoming ready.')) })
   })
+  process.on('exit', () => { try { server.kill() } catch { /* already stopped */ } })
 }
 
 const slugs = new Set(JSON.parse(readFileSync(new URL('../public/r/catalog.json', import.meta.url), 'utf8')).items.map((item) => item.slug))

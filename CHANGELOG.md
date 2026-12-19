@@ -2,7 +2,7 @@
 
 All notable changes to Tacto. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/). The published summary lives at `/changelog`.
 
-## [Unreleased]
+## [2.1.0] - 2026-12-19
 
 ### Added
 - **Public open-source launch**: the GitHub repository is public and the npx GitHub shortcuts for the CLI, Agent Skill, and MCP stdio work directly.
@@ -10,6 +10,9 @@ All notable changes to Tacto. Format follows [Keep a Changelog](https://keepacha
 - **Recipe-level CLI and MCP guidance**: `tacto recipes`, `tacto recipe <id>`, `tacto add --recipe <id>`, `get_layout_recipe` returning an install command, and `export_design_context` accepting `recipeId` alone all use the same `recipes.json`/`LAYOUT_RECIPES` source and validate every slug against the catalog.
 - **Portable Cloud export**: `POST /api/cloud { action: "export-spec" }` compiles an owned saved spec into `src/App.tsx`, `src/tokens.css`, `tacto.spec.json`, `tacto.dna.json`, and `AGENTS.md` plus its install command; `/cloud` shows the bundle with copy/download actions.
 - **Consumer Tacto Vision**: `tacto vision --url <url>` and the `tacto-vision` bin now ship with the package. Playwright and `@axe-core/playwright` load lazily from the target project (documented as optional peers), and the default DNA file resolves relative to the package instead of the working directory.
+- **Prerendered route HTML and real 404s**: `build` emits per-route HTML shells (111 block pages, docs, cloud, changelog, catalog, aliases) with route-specific title, description, canonical and og:url, plus a noindex `404.html`; Vercel `cleanUrls` serves them directly and returns HTTP 404 for unknown paths (no catch-all SPA rewrite).
+- **Release coherence and CI hardening**: unified version `2.1.0` across package, lockfile, changelog, server card, catalog, recipes, DNA and MCP serverInfo; CI uses `check:registry` (catching untracked generated files), timeouts, Dependabot and `verify` includes SQL probes.
+- **Third hardening pass**: Vision normalizes CJS/ESM browser dependency namespaces for `npx` consumers and widens optional peer ranges; the registry scanner preserves regex literals (no false negatives after `[/*]` classes); CLI rejects unknown flags before mutating commands (`--dryrun` safe); MCP protocol accepts `2025-06-18`; packaging closure test verifies every shipped runtime import; browser a11y and UX fixes include visible block H1, mobile catalog toolbar stacking, stable focus/live regions in catalog and Cloud, visible loading spinner, and Vision `--allow-origin` documentation.
 - **Shared flagship membership**: the 33 featured blocks are curated once in `src/blocks/showcase-data.ts` and applied identically across the homepage, `tacto list --flagship` and MCP `search_components` with `flagshipOnly`; the undocumented +0.5 flagship ranking bonus is removed from both search implementations so results stay honest.
 - **Recipe navigation**: a native recipe select in the catalog toolbar and `?recipe=` deep links filter the catalog to each layout recipe's recommended blocks, with grid spec, breakpoints, composition rules and anti-patterns in an expandable panel; the serializer preserves `cat`, `q` and `recipe` through every transition.
 - **Tailwind v4 live aliasing**: `get_design_system` and `tacto dna --format tailwind` emit `@theme` entries that alias the runtime CSS variables with hex fallbacks, so consumer utilities track token overrides and dark-mode flips instead of freezing install-time hexes.

@@ -6,8 +6,8 @@ import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, SKINS, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
 import { SLUG, fold, searchItems } from './catalog-search.mjs'
 
-export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
-export const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
+export const SERVER_INFO = { name: 'tacto-connect', version: '2.1.0' }
+export const SUPPORTED_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const HEX = /^#[0-9a-f]{6}$/i
 const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
 const COLOR_KEYS = ['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'lineStrong', 'accent', 'accentText', 'accentInk', 'ok', 'bad']
@@ -262,7 +262,7 @@ handlers.compile_design_spec = (args, ctx) => {
 }
 handlers.validate_design_spec = (args) => {
   if (!isObject(args.spec)) bad('"spec" must be a TactoSpec object.')
-  if (JSON.stringify(args.spec).length > 60000) bad('"spec" exceeds 60,000 characters.')
+  if (JSON.stringify(args.spec).length > 32000) bad('"spec" exceeds the 32 KB message limit.')
   try { return json(validateSpec(args.spec, catalogSlugs())) } catch { bad('Specification does not match the expected TactoSpec v1 schema.') }
 }
 handlers.audit_existing_css = (args) => {

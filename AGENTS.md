@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for coding agents consuming or contributing to Tacto 2.0: 111 open-source React blocks (MIT).
+Guide for coding agents consuming or contributing to Tacto 2.1: 111 open-source React blocks (MIT).
 
 ## Discovery
 
@@ -13,7 +13,7 @@ Guide for coding agents consuming or contributing to Tacto 2.0: 111 open-source 
 - `/.well-known/mcp/server-card.json`: MCP Server Card discovery manifest.
 - Zero-dependency CLI: `npx -y github:sfaaf131/bali <mcp|list|search|info|add|recipes|recipe|dna|skill|audit|vision>`. Install a recipe with `add --recipe <id>`; `recipe <id>` prints its block set, rules, and exact install command.
 - Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST /api/mcp` (Streamable HTTP). Nine tools (`search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`, `compile_design_spec`, `validate_design_spec`, `audit_existing_css`), 9 resources (+ `tacto://block/{slug}` and `tacto://dna/{skin}` templates), and 3 prompts (`pick-block`, `build-page`, `audit-ui`). `get_layout_recipe` returns an install command and `export_design_context` works with `slugs`, `recipeId`, or both.
-- Tacto Vision: `npx -y github:sfaaf131/bali vision --url <url>` (or `npm run vision -- --url <url>` in this repo). Browser dependencies are optional: install `playwright` and `@axe-core/playwright` in the target project plus `npx playwright install chromium`.
+- Tacto Vision: `npx -y github:sfaaf131/bali vision --url <url>` (or `npm run vision -- --url <url>` in this repo). Localhost and the public Tacto host are allowed by default; pass `--allow-origin <origin>` for your own deployment or remote URL. Browser dependencies are optional: install `playwright` and `@axe-core/playwright` in the target project plus `npx playwright install chromium`.
 
 ## Installation
 
@@ -46,7 +46,7 @@ npm run test:cloud-ui  # Chromium /cloud flow + axe (requires npm run build firs
 npm run test:sql       # PostgreSQL migration probes (needs TACTO_TEST_PG_URL; skips when unset)
 npm run lint           # oxlint --deny-warnings
 npm run build          # strict TypeScript + Vite
-npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, incl. /cloud), light and dark
+npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, plus /cloud), light and dark
 ```
 
 Browser-based checks need Playwright Chromium: run `npx playwright install chromium` once (`--with-deps` on Linux).

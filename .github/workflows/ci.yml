@@ -16,6 +16,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
@@ -35,9 +36,8 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci
-      - run: npm run registry
       - name: Check generated files are in sync
-        run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs scripts/billing-provider-runtime.mjs public/llms.txt public/llms-full.txt public/skill.md public/.well-known/mcp/server-card.json public/robots.txt public/sitemap.xml
+        run: npm run check:registry
       - run: npm test
       - run: npm run typecheck
       - run: npm run lint
@@ -57,6 +57,7 @@ jobs:
 
   browser-qa:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     needs: checks
     steps:
       - uses: actions/checkout@v4

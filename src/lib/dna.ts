@@ -282,7 +282,7 @@ export function toDtcgJson(dna: DnaConfig) {
     dimension: { radius: px(dna.geometry.radius), radiusSm: px(dna.geometry.radiusSm), borderWidth: px(dna.geometry.borderWidth), maxWidth: px(dna.geometry.maxWidth) },
     $extensions: {
       'dev.tacto': {
-        version: '2.0.0', id: dna.id, name: dna.name, tagline: dna.tagline, personality: dna.personality, defaultMode: dna.defaultMode,
+        version: '2.1.0', id: dna.id, name: dna.name, tagline: dna.tagline, personality: dna.personality, defaultMode: dna.defaultMode,
         motion: dna.motion, audio: dna.audio, accessibility: dna.accessibility, recommendedBlocks: dna.recommendedBlocks, avoidPatterns: dna.avoidPatterns,
       },
     },

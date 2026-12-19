@@ -125,7 +125,10 @@ function BlockBench({ block }: { block: Block }) {
 
   return (
     <section className="block-page">
-      <h1 className="sr-only">{block.name}</h1>
+      <header className="block-heading">
+        <h1>{block.name}</h1>
+        <span>{block.category} · MIT</span>
+      </header>
       <div className="bench" data-tab={tab}>
         <div className="bench-main">
           <div className="bench-bar">

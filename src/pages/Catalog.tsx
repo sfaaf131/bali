@@ -91,7 +91,7 @@ export default function Catalog() {
               <option value="">All recipes</option>
               {LAYOUT_RECIPES.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select></label>
-            <div className="field"><Search size={14} /><input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { if (q) setQ(''); e.currentTarget.blur() } }} placeholder="Filter…" aria-label="Filter blocks" />{q && <button type="button" className="field-clear" aria-label="Clear search" onClick={() => setQ('')}><X size={13} /></button>}</div>
+            <div className="field"><Search size={14} /><input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { if (q) setQ(''); e.currentTarget.blur() } }} placeholder="Filter…" aria-label="Filter blocks" />{q && <button type="button" className="field-clear" aria-label="Clear search" onClick={() => { setQState(''); inputRef.current?.focus() }}><X size={13} /></button>}</div>
           </div>
         </div>
         {recipe && (
@@ -107,11 +107,11 @@ export default function Catalog() {
             </details>
           </div>
         )}
-        {filtered && <p className="catalog-status" aria-live="polite">Showing {shown.length} of {recipe ? recipe.recommendedBlocks.length : blocks.length} blocks{recipe ? ` in ${recipe.name}` : ''}</p>}
+        <p className={`catalog-status${filtered ? '' : ' sr-only'}`} aria-live="polite">{filtered ? `Showing ${shown.length} of ${recipe ? recipe.recommendedBlocks.length : blocks.length} blocks${recipe ? ` in ${recipe.name}` : ''}` : `Showing all ${blocks.length} blocks`}</p>
         <Masonry>
           {shown.map((b) => <BlockCard key={b.slug} block={b} />)}
         </Masonry>
-        {shown.length === 0 && <div className="empty-state"><p className="center-note">No blocks match that filter.</p><button type="button" className="btn btn-sm" onClick={() => { setQState(''); setParams({}, { replace: true, preventScrollReset: true }) }}>Clear filters</button></div>}
+        {shown.length === 0 && <div className="empty-state"><p className="center-note">No blocks match that filter.</p><button type="button" className="btn btn-sm" onClick={() => { setQState(''); setParams({}, { replace: true, preventScrollReset: true }); inputRef.current?.focus() }}>Clear filters</button></div>}
       </section>
     </>
   )

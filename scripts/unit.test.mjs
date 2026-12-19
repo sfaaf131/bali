@@ -114,10 +114,11 @@ test('block sounds are valid sound names', () => {
 
 test('CI workflow runs the release gates', () => {
   const ci = read('.github/workflows/ci.yml')
-  for (const command of ['npm run registry', 'git diff --exit-code', 'npm test', 'npm run typecheck', 'npm run lint', 'npm run build', 'npm audit --audit-level=moderate', 'npm run test:vision', 'npm run audit:blocks', 'npm run test:cloud-ui', 'npm run test:sql']) assert.ok(ci.includes(command), command)
+  for (const command of ['npm run check:registry', 'npm test', 'npm run typecheck', 'npm run lint', 'npm run build', 'npm audit --audit-level=moderate', 'npm run test:vision', 'npm run audit:blocks', 'npm run test:cloud-ui', 'npm run test:sql']) assert.ok(ci.includes(command), command)
+  assert.ok(!ci.includes('git diff --exit-code'), 'CI should rely on check:registry (which catches untracked generated files), not git diff')
   const pkg = JSON.parse(read('package.json'))
   for (const script of ['check:registry', 'test:cloud-ui', 'test:sql']) assert.ok(pkg.scripts[script], `package.json script: ${script}`)
-  assert.ok(pkg.scripts.verify.includes('check:registry') && pkg.scripts.verify.includes('test:cloud-ui'), 'npm run verify must include registry sync and the cloud UI flow')
+  assert.ok(['check:registry', 'test:cloud-ui', 'test:sql', 'test:vision'].every((script) => pkg.scripts.verify.includes(script)), 'npm run verify must include registry sync, vision, cloud UI, and SQL probes')
 })
 
 test('open-source maintainer files are present', () => {

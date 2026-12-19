@@ -22,6 +22,19 @@ const readSkill = () => {
 }
 
 const VALUE_FLAGS = new Set(['dir', 'target', 'origin', 'category', 'limit', 'format', 'skin', 'recipe'])
+const GLOBAL_FLAGS = ['help', 'version', 'json', 'origin']
+const COMMAND_FLAGS = {
+  mcp: [],
+  list: ['category', 'flagship'],
+  search: ['category', 'limit'],
+  info: [],
+  add: ['dry-run', 'recipe'],
+  recipes: [],
+  recipe: [],
+  dna: ['format'],
+  skill: ['target', 'dir', 'force'],
+  audit: ['dir', 'skin'],
+}
 
 function parseFlags(argv, command) {
   const positionals = []
@@ -51,6 +64,11 @@ function parseFlags(argv, command) {
     }
     if (token === '-h') flags.help = true
     else if (token === '-v') flags.version = true
+    else fail(`Unknown option "${token}".`)
+  }
+  const allowed = new Set([...GLOBAL_FLAGS, ...(COMMAND_FLAGS[command] ?? [])])
+  for (const key of Object.keys(flags)) {
+    if (!allowed.has(key)) fail(`Unknown option "--${key}" for "${command}".`)
   }
   return { positionals, flags }
 }
@@ -330,7 +348,10 @@ if (cmd === '-v' || cmd === '--version') {
   process.stdout.write(`${PKG.version}\n`)
   process.exit(0)
 }
-{
+if (cmd === 'vision') {
+  const { runVisionCli } = await import('../scripts/tacto-vision.mjs')
+  process.exitCode = await runVisionCli(rest)
+} else {
   const { positionals, flags } = parseFlags(rest, cmd)
   if (flags.help) { process.stdout.write(HELP); process.exit(0) }
   if (flags.version) { process.stdout.write(`${PKG.version}\n`); process.exit(0) }
@@ -349,11 +370,6 @@ if (cmd === '-v' || cmd === '--version') {
     case 'dna': runDna(positionals, flags); break
     case 'skill': runSkill(flags); break
     case 'audit': runAudit(positionals, flags); break
-    case 'vision': {
-      const { runVisionCli } = await import('../scripts/tacto-vision.mjs')
-      process.exitCode = await runVisionCli(rest)
-      break
-    }
     default: fail(`Unknown command "${cmd}". Run "tacto --help" for usage.`)
   }
 }

@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
-import { assertAllowedTargetUrl, subresourceAllowed, subresourceAllowedResolved, auditUrl } from './tacto-vision.mjs'
+import { assertAllowedTargetUrl, normalizeVisionDeps, subresourceAllowed, subresourceAllowedResolved, auditUrl } from './tacto-vision.mjs'
 
 const dnaPath = new URL('../public/r/dna.json', import.meta.url).pathname
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
@@ -214,10 +215,28 @@ test('Vision CLI rejects empty viewports and measures a requested view', { timeo
   }
 })
 
+test('Vision dependency normalization accepts ESM and CJS interop namespaces', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'tacto-vision-deps-'))
+  try {
+    writeFileSync(join(dir, 'fake-playwright.cjs'), 'module.exports = { chromium: { launch() {} } }\n')
+    const requireFrom = createRequire(join(dir, 'package.json'))
+    const namespace = await import(pathToFileURL(requireFrom.resolve('./fake-playwright.cjs')).href)
+    const deps = normalizeVisionDeps(namespace, { default: { AxeBuilder: class AxeBuilder {} } })
+    assert.ok(deps, 'CJS default interop must normalize to chromium + AxeBuilder')
+    assert.equal(typeof deps.chromium.launch, 'function')
+    assert.equal(typeof deps.AxeBuilder, 'function')
+    assert.equal(normalizeVisionDeps({ chromium: { launch() {} } }, { AxeBuilder: class AxeBuilder {} })?.chromium?.launch instanceof Function, true)
+    assert.equal(normalizeVisionDeps({}, {}), null)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('tacto vision CLI forwards to Vision without loading browser dependencies for help or errors', async () => {
   const run = promisify(execFile)
   const bin = fileURLToPath(new URL('../bin/tacto.mjs', import.meta.url))
   const help = await run(process.execPath, [bin, 'vision', '--help'])
+  assert.match(help.stdout, /Tacto Vision — deterministic visual/)
   assert.match(help.stdout, /tacto vision --url/)
   await assert.rejects(run(process.execPath, [bin, 'vision'], { timeout: 15000 }), (err) => err.code === 1 && /Missing --url/.test(err.stderr))
   await assert.rejects(run(process.execPath, [bin, 'vision', '--url', 'http://127.0.0.1:9', '--out'], { timeout: 15000 }), (err) => err.code === 1 && /Missing value for --out/.test(err.stderr))

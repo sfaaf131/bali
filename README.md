@@ -16,7 +16,7 @@ Open-source interactive React blocks and a unified spring motion system, built f
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
 - **Built for coding agents**: installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`), `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, zero-dependency CLI (`bin/tacto.mjs`) with discovery, layout recipes, install, tokens, skill install, static audit and opt-in visual audit, one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
 - **Tacto Connect (MCP)**: read-only Model Context Protocol server with 9 tools, 9 resources (+ 2 templates), and 3 prompts over stdio (`npx -y github:sfaaf131/bali mcp`) and Streamable HTTP (`/api/mcp`), plus `/.well-known/mcp/server-card.json`. `export_design_context` accepts explicit slugs, a recipe ID, or both.
-- **Tacto DNA & Vision**: W3C DTCG 2025.10 tokens (`/r/dna.json`), deterministic Chromium auditor (`npx -y github:sfaaf131/bali vision --url <url>` after installing `playwright` + `@axe-core/playwright` and Chromium in your project, or `npm run vision` in this repo), and static CSS/TSX auditor (`npm run upgrade-audit`).
+- **Tacto DNA & Vision**: W3C DTCG 2025.10 tokens (`/r/dna.json`), deterministic Chromium auditor (`npx -y github:sfaaf131/bali vision --url <url>`; install `playwright` + `@axe-core/playwright` + Chromium in your project, and pass `--allow-origin <origin>` for remote URLs other than localhost or the public Tacto host; in this repo `npm run vision -- --url <url>`), and static CSS/TSX auditor (`npm run upgrade-audit -- --dir <folder>`).
 - **Optional Tacto Cloud**: feature-flagged Supabase-backed accounts, private saved specs, portable spec export (generated files, install command and `AGENTS.md` brief), credit-ledger foundations, and read-only billing status through the same-origin `/api/cloud` boundary. Stripe and managed generation remain inactive.
 - **Privacy & security first**: the public catalog has 0 cookies, 0 telemetry, and 0 third-party browser network calls; strict CSP, `sha384` SRI, static registry security scanner, and MIT license. Optional Tacto Cloud uses first-party HttpOnly auth cookies only when explicitly enabled and authenticating.
 
@@ -68,12 +68,12 @@ npm run test:cloud-ui        # Chromium cloud-route interaction & axe verificati
 npm run test:sql             # PostgreSQL migration probes (needs TACTO_TEST_PG_URL; skips when unset)
 npm run typecheck            # strict TypeScript check (tsc -b)
 npm run lint                 # oxlint --deny-warnings (0 warnings)
-npm run build                # strict TypeScript + Vite production build
-npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, incl. /cloud), light and dark
+npm run build                # strict TypeScript + Vite build + prerendered route HTML shells and 404.html
+npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, plus /cloud), light and dark
 npm run audit:browser        # multi-viewport route & axe screenshot audit
 npm run benchmark:consistency # controlled 3-condition Chromium visual consistency benchmark
 npm run check:registry       # verifies generated registry files are in sync
-npm run verify               # lint + registry sync + tests + vision + build + cloud UI
+npm run verify               # lint + registry sync + tests + vision + build + cloud UI + SQL probes (skips without TACTO_TEST_PG_URL)
 npm run mcp                  # read-only stdio MCP server
 ```
 

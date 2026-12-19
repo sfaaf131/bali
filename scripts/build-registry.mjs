@@ -1,5 +1,5 @@
 // Generates a shadcn-compatible registry in public/r from the real block sources.
-import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
 import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, resolveSiteOrigin, toDtcgJson } from '../src/lib/dna.ts'
@@ -7,11 +7,12 @@ import { ownDefs } from '../src/blocks/own-data.ts'
 import { showcase } from '../src/blocks/showcase-data.ts'
 import { benchoDetails, benchoRows } from '../src/blocks/bencho-data.ts'
 import { curatedRows } from '../src/blocks/curated-data.ts'
-import { scanRegistryItem } from './registry-security.mjs'
+import { scanRegistryItem, pruneStaleBundles } from './registry-security.mjs'
 
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8').replaceAll('\r\n', '\n')
+const pkgVersion = JSON.parse(read('package.json')).version
 const file = (path, content = read(path), target = path) => ({ path, type: 'registry:file', target, content })
 const tacto = (path) => posix.join('components/tacto', path)
 const publicSite = resolveSiteOrigin(process.env)
@@ -152,7 +153,7 @@ for (const [slug, component, title, category, description, motion, a11y, use, av
 writeFileSync(`${out}/registry.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'tacto', homepage: base || 'https://github.com/sfaaf131/bali', items: items.map(({ name, type, title, description, meta, origin }) => ({ name, type, title, description, meta: { ...meta, origin } })) }, null, 2))
 
 writeFileSync(`${out}/catalog.json`, JSON.stringify({
-  name: 'tacto', version: '2.0.0', homepage: publicSite, total: items.length,
+  name: 'tacto', version: pkgVersion, homepage: publicSite, total: items.length,
   items: items.map((i) => ({
     slug: i.name, name: i.title, file: i.file,
     ...(i.dir ? { dir: i.dir, exportName: i.exportName } : {}),
@@ -182,14 +183,9 @@ runtime('src/platform/billing.ts', 'scripts/billing-runtime.mjs', [["'./ai-engin
 runtime('src/platform/billing-provider.ts', 'scripts/billing-provider-runtime.mjs', [["'./billing.ts'", "'./billing-runtime.mjs'"]])
 runtime('src/platform/compiler.ts', 'scripts/compiler-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 runtime('src/platform/upgrade.ts', 'scripts/upgrade-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
-writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: '2.0.0', total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
+writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: pkgVersion, total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
 const expectedBundles = new Set([...items.map((item) => item.name), 'core', 'catalog', 'registry', 'dna', 'dna-presets', 'recipes'])
-for (const entry of readdirSync(out)) {
-  if (entry.endsWith('.json') && !expectedBundles.has(entry.slice(0, -5))) {
-    unlinkSync(`${out}/${entry}`)
-    console.log(`registry: removed stale ${entry}`)
-  }
-}
+for (const removed of pruneStaleBundles(out, expectedBundles)) console.log(`registry: removed stale ${removed}`)
 
 const head = `# Tacto
 
@@ -217,12 +213,12 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Registry index](${publicSite}/r/registry.json)
 - [Structured catalog manifest](${publicSite}/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](${publicSite}/r/dna.json)
-- [Layout recipes](${publicSite}/r/recipes.json) — inspect with \`npx -y github:sfaaf131/bali recipe <id>\` and install a full recipe with \`tacto add --recipe <id>\`
+- [Layout recipes](${publicSite}/r/recipes.json) — inspect with \`npx -y github:sfaaf131/bali recipe <id>\` and install a full recipe with \`npx -y github:sfaaf131/bali add --recipe <id>\`
 - [Agent Skill (SKILL.md)](${publicSite}/skill.md) — save as \`.agents/skills/tacto/SKILL.md\` or install with \`npx skills add sfaaf131/bali\`
 - [MCP Server Card](${publicSite}/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licenses.txt)
 - Read-only MCP server: \`POST ${publicSite}/api/mcp\` (Streamable HTTP, zero install) or \`npx -y github:sfaaf131/bali mcp\` (stdio).
-- Deterministic visual auditor: \`npx -y github:sfaaf131/bali vision --url <url>\` (needs \`playwright\` and \`@axe-core/playwright\` in the target project plus \`npx playwright install chromium\`; in this repo: \`npm run vision -- --url <url>\`).
+- Deterministic visual auditor: \`npx -y github:sfaaf131/bali vision --url <url>\` (allows localhost and the public Tacto host by default; pass \`--allow-origin <origin>\` for your own deployment or remote URL; needs \`playwright\` and \`@axe-core/playwright\` in the target project plus \`npx playwright install chromium\`; in this repo: \`npm run vision -- --url <url>\`).
 `)
 
 writeFileSync('public/skill.md', read('skills/tacto/SKILL.md'))
@@ -231,7 +227,7 @@ writeFileSync('public/.well-known/mcp/server-card.json', JSON.stringify({
   $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
   name: 'io.github.sfaaf131/tacto',
   title: 'Tacto Connect',
-  version: '2.0.0',
+  version: pkgVersion,
   description: 'Read-only MCP for Tacto: 111 MIT React blocks, W3C DTCG tokens, layout recipes, and CSS audit.',
   license: 'MIT',
   homepage: publicSite,

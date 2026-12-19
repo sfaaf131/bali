@@ -10,25 +10,33 @@ import { DEFAULT_ORIGIN, resolveSiteOrigin } from './dna-runtime.mjs'
 
 const DEFAULT_DNA = fileURLToPath(new URL('../public/r/dna.json', import.meta.url))
 const VISION_USAGE = 'tacto vision --url <url> [--dna path] [--out dir] [--viewports desktop,mobile] [--allow-origin origin] [--strict]'
+export function normalizeVisionDeps(playwright, axe) {
+  const chromium = playwright?.chromium ?? playwright?.default?.chromium
+  const AxeBuilder = axe?.AxeBuilder ?? axe?.default?.AxeBuilder
+  return chromium && AxeBuilder ? { chromium, AxeBuilder } : null
+}
+
 let visionDeps
 async function loadVisionDeps() {
   if (visionDeps) return visionDeps
-  const missing = []
   const load = async (name) => {
     try { return await import(name) } catch { /* fall back to the consumer project's node_modules */ }
     try {
       const fromCwd = createRequire(join(process.cwd(), 'package.json'))
       return await import(pathToFileURL(fromCwd.resolve(name)).href)
     } catch {
-      missing.push(name)
       return null
     }
   }
   const [playwright, axe] = await Promise.all([load('playwright'), load('@axe-core/playwright')])
-  if (!playwright || !axe) {
+  const deps = normalizeVisionDeps(playwright, axe)
+  if (!deps) {
+    const missing = []
+    if (!playwright?.chromium && !playwright?.default?.chromium) missing.push('playwright')
+    if (!axe?.AxeBuilder && !axe?.default?.AxeBuilder) missing.push('@axe-core/playwright')
     throw new Error(`Tacto Vision needs optional browser dependencies (${missing.join(', ')}). Install them in your project: npm install --save-dev playwright @axe-core/playwright && npx playwright install chromium`)
   }
-  visionDeps = { chromium: playwright.chromium, AxeBuilder: axe.AxeBuilder }
+  visionDeps = deps
   return visionDeps
 }
 

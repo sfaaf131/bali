@@ -148,9 +148,9 @@
 - [Registry index](https://bali-six-ebon.vercel.app/r/registry.json)
 - [Structured catalog manifest](https://bali-six-ebon.vercel.app/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](https://bali-six-ebon.vercel.app/r/dna.json)
-- [Layout recipes](https://bali-six-ebon.vercel.app/r/recipes.json) — inspect with `npx -y github:sfaaf131/bali recipe <id>` and install a full recipe with `tacto add --recipe <id>`
+- [Layout recipes](https://bali-six-ebon.vercel.app/r/recipes.json) — inspect with `npx -y github:sfaaf131/bali recipe <id>` and install a full recipe with `npx -y github:sfaaf131/bali add --recipe <id>`
 - [Agent Skill (SKILL.md)](https://bali-six-ebon.vercel.app/skill.md) — save as `.agents/skills/tacto/SKILL.md` or install with `npx skills add sfaaf131/bali`
 - [MCP Server Card](https://bali-six-ebon.vercel.app/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](https://bali-six-ebon.vercel.app/licenses.txt)
 - Read-only MCP server: `POST https://bali-six-ebon.vercel.app/api/mcp` (Streamable HTTP, zero install) or `npx -y github:sfaaf131/bali mcp` (stdio).
-- Deterministic visual auditor: `npx -y github:sfaaf131/bali vision --url <url>` (needs `playwright` and `@axe-core/playwright` in the target project plus `npx playwright install chromium`; in this repo: `npm run vision -- --url <url>`).
+- Deterministic visual auditor: `npx -y github:sfaaf131/bali vision --url <url>` (allows localhost and the public Tacto host by default; pass `--allow-origin <origin>` for your own deployment or remote URL; needs `playwright` and `@axe-core/playwright` in the target project plus `npx playwright install chromium`; in this repo: `npm run vision -- --url <url>`).

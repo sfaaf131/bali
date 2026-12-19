@@ -114,6 +114,9 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .seg-pill { box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
 /* workbench */
 .block-page { width: min(1180px, 100% - 28px); margin-inline: auto; padding: 14px 0 0; }
+.block-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin: 2px 0 10px; }
+.block-heading h1 { font: 650 clamp(24px, 3vw, 34px) var(--display); letter-spacing: -0.03em; margin: 0; }
+.block-heading span { font: 500 12px var(--mono); color: var(--muted); }
 .bench { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 0; padding: 6px; border: 0; border-radius: 30px; background: var(--card); box-shadow: none; overflow: visible; }
 .bench-main { position: relative; display: flex; flex-direction: column; min-width: 0; border: 0; background: none; border-radius: 0; overflow: visible;
   --sunken: color-mix(in srgb, var(--ink) 9%, var(--bg)); --line: color-mix(in srgb, var(--ink) 11%, var(--bg)); }
@@ -189,7 +192,9 @@ em { font: inherit; color: inherit; letter-spacing: inherit; }
 .footer-grid a.wordmark { display: inline-block; font: 600 34px var(--display); letter-spacing: -0.035em; padding: 0; color: var(--ink); }
 @media (max-width: 720px) {
   .toolbar-end { flex-wrap: wrap; width: 100%; }
-  .toolbar-end .field { flex: 1; min-width: 0; }
+  .toolbar-end .field { flex: 1 1 100%; min-width: 0; }
+  .toolbar-end .field input { flex: 1 1 auto; width: auto; min-width: 0; }
+  .recipe-field select { flex: 1 1 auto; min-width: 0; }
   .bench-bar { gap: 4px; padding: 6px; }
   .bench-bar .round { width: 32px; height: 32px; }
   .bench-bar .seg-item { padding: 0 7px; font-size: 11.5px; height: 28px; }
