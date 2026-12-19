@@ -54,7 +54,7 @@ npx -y github:sfaaf131/bali add <slug> [more-slugs...]
 3. **Optional sound**: `play(name)` from `lib/sound.ts` is muted by default; trigger only on direct user gestures, never on mount or in loops.
 4. **Theme tokens**: use CSS custom properties (`--bg`, `--surface`, `--panel`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-text`, `--ok`, `--bad`) instead of hardcoded hex colors.
 5. **Class prefix & licenses**: keep `tb-` class names on own blocks and retain `components/tacto/LICENSES.txt` when shipping third-party MIT blocks.
-6. **Privacy & security**: zero third-party network calls, zero `dangerouslySetInnerHTML`, zero cookies/telemetry.
+6. **Privacy & security**: installable blocks have zero third-party network calls, zero `dangerouslySetInnerHTML`, and zero cookies/telemetry.
 
 ## 4. MCP tool workflow
 

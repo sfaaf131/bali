@@ -12,6 +12,7 @@ const pages = [
   { to: '/docs', name: 'Documentation', hint: 'Page' },
   { to: '/docs#privacy', name: 'Privacy & security', hint: 'Page' },
   { to: '/changelog', name: 'Changelog', hint: 'Page' },
+  { to: '/cloud', name: 'Tacto Cloud', hint: 'Page' },
 ]
 
 export default function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {

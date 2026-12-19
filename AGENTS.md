@@ -38,6 +38,7 @@ npx shadcn@latest add <origin>/r/<slug>.json
 npm run registry       # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
 npm test
 npm run test:vision
+npm run test:cloud-ui  # Chromium /cloud flow + axe (requires npm run build first; included in npm run verify)
 npm run lint           # oxlint --deny-warnings
 npm run build          # strict TypeScript + Vite
 npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 7 routes per theme (3 block pages), light and dark

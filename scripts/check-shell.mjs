@@ -29,6 +29,9 @@ export async function checkMenuResize(page, base) {
   assert.equal(afterResize.activeVisible, true, 'focus landed on an invisible element')
 
   await page.keyboard.press('Tab')
+  const cloudTab = await page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
+  assert.equal(cloudTab, 'Cloud', `Tab skipped the Cloud link after resize: ${cloudTab}`)
+  await page.keyboard.press('Tab')
   const tabbed = await page.evaluate(() => ({ search: document.activeElement?.className.includes('search') ?? false, text: document.activeElement?.textContent?.trim() ?? '' }))
   assert.equal(tabbed.search, true, `Tab did not move freely to search: ${tabbed.text}`)
 
@@ -106,6 +109,11 @@ export async function checkRouteMeta(page, base) {
   await expectMeta(page, `${base}/docs/`, {
     title: 'Documentation — Tacto', robots: 'index,follow',
     description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.', canonical: `${canonicalBase}/docs/`,
+  })
+
+  await expectMeta(page, `${base}/cloud`, {
+    title: 'Tacto Cloud — Optional saved specs', robots: 'index,follow', h1: 'Optional cloud memory',
+    description: 'Optional Tacto Cloud accounts for private saved design specs, credits, and managed-generation billing foundations.', canonical: `${canonicalBase}/cloud`,
   })
 
   meta = await expectMeta(page, `${base}/b/prompt%2Dbox`, {

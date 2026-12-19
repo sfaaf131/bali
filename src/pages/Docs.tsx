@@ -80,11 +80,11 @@ function Privacy() {
   }
   return (
     <div className="docs-privacy">
-      <div><IcoShield size={18} /><h3>0 cookies & 0 telemetry</h3><p>No accounts, no analytics, and no third-party network calls: all fonts and demo photography are self-hosted on this origin.</p></div>
+      <div><IcoShield size={18} /><h3>Public catalog: 0 cookies</h3><p>The public catalog has no accounts, no analytics, and no third-party browser network calls: all fonts and demo photography are self-hosted on this origin. Optional Tacto Cloud is off by default and uses first-party HttpOnly cookies only during authentication.</p></div>
       <div><IcoFile size={18} /><h3>100% auditable CLI</h3><p>Every <code>.json</code> under <code>/r/</code> is plain readable source code scanned in tests: zero <code>eval</code>, zero obfuscation, and zero outbound network calls.</p></div>
-      <div><IcoPlug size={18} /><h3>Strict CSP & SRI</h3><p><code>script-src 'self'</code>, <code>sha384</code> SRI, <code>Referrer-Policy: no-referrer</code>, <a href="/.well-known/security.txt">security.txt</a>, rate limiting, and CSRF & prototype-pollution defenses on <code>/api/mcp</code>.</p></div>
+      <div><IcoPlug size={18} /><h3>Strict CSP & SRI</h3><p><code>script-src 'self'</code>, <code>sha384</code> SRI, <code>Referrer-Policy: no-referrer</code>, <a href="/.well-known/security.txt">security.txt</a>, rate limiting, and CSRF & prototype-pollution defenses on <code>/api/mcp</code>, <code>/api/engine</code>, and <code>/api/cloud</code>.</p></div>
       <div><IcoTerminal size={18} /><h3>Local browser control</h3>
-        <p>Only these keys are stored in <code>localStorage</code> (a transient <code>tacto-chunk-reload</code> session key may also prevent reload loops after deployments):</p>
+        <p>Only these preference keys are stored in <code>localStorage</code> (a transient <code>tacto-chunk-reload</code> session key may also prevent reload loops after deployments). Tacto Cloud tokens are never stored here; their HttpOnly cookies are cleared by signing out or deleting the cloud account:</p>
         <ul>{storageKeys.map((k) => <li key={k}><code>{k}</code></li>)}</ul>
         <button type="button" className="btn btn-sm" onClick={clear}>Clear local data</button>
         <p className="docs-status" role="status">{cleared}</p>

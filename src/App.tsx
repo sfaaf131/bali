@@ -20,6 +20,7 @@ function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>)
 const BlockPage = lazyRoute(() => import('./pages/BlockPage'))
 const Docs = lazyRoute(() => import('./pages/Docs'))
 const Changelog = lazyRoute(() => import('./pages/Changelog'))
+const Cloud = lazyRoute(() => import('./pages/Cloud'))
 
 class RouteBoundary extends Component<{ children: ReactNode }, { error: unknown }> {
   state: { error: unknown } = { error: null }
@@ -54,6 +55,7 @@ const pageMeta = [
   { path: '/blocks', title: 'Blocks — Tacto', description: `Full catalog of ${blocks.length} interactive React blocks with live previews and CLI & MCP installation.` },
   { path: '/docs', title: 'Documentation — Tacto', description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.' },
   { path: '/changelog', title: 'Changelog — Tacto', description: 'Tacto release history: new blocks, motion system updates, and registry security improvements.' },
+  { path: '/cloud', title: 'Tacto Cloud — Optional saved specs', description: 'Optional Tacto Cloud accounts for private saved design specs, credits, and managed-generation billing foundations.' },
 ]
 const blockRoute = [{ path: '/b/:slug' }]
 
@@ -138,6 +140,7 @@ export default function App() {
               <Route path="/open-source" element={<Navigate to="/docs#privacy" replace />} />
               <Route path="/precios" element={<Navigate to="/docs#privacy" replace />} />
               <Route path="/changelog" element={<Changelog />} />
+              <Route path="/cloud" element={<Cloud />} />
               <Route path="/novedades" element={<Navigate to="/changelog" replace />} />
               <Route path="*" element={
                 <section className="wrap page not-found">

@@ -10,6 +10,7 @@ This roadmap separates what ships and is verified today from work in progress or
 - Installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`, `npx skills add sfaaf131/bali`) and zero-dependency CLI (`bin/tacto.mjs`).
 - Tacto DNA (`/r/dna.json`), deterministic design compiler (`src/platform/compiler.ts`), Tacto Vision (`npm run vision`), and Tacto Upgrade (`npm run upgrade-audit`).
 - `AGENTS.md`, `/llms.txt`, `/llms-full.txt`, and `/r/catalog.json` for coding agents.
+- Optional Tacto Cloud foundation, feature-flagged off by default: Supabase Auth, private saved specs, account deletion, idempotent credit ledger, and read-only billing status. Stripe and managed generation remain inactive.
 
 ## In progress
 
@@ -18,5 +19,5 @@ This roadmap separates what ships and is verified today from work in progress or
 
 ## Principles
 
-- Everything under "Available today" stays MIT-licensed and works with zero accounts, zero cookies, and zero telemetry.
+- The public catalog and everything installable under "Available today" stays MIT-licensed and works with zero accounts, zero cookies, and zero telemetry. Tacto Cloud remains optional and never gates the open-source surface.
 - Local tooling and the read-only MCP server never depend on paid services.

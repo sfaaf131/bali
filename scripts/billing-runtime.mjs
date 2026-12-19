@@ -3,8 +3,8 @@
 // no live payment processor is active without explicit owner authorization.
 import { REFERENCE_USAGE, estimateCostUsd } from './ai-engine-runtime.mjs'
 
-                                                               
-                                                                                                                                              
+
+
 
 // Plan hypotheses: 1 credit equals one compact generation (initial draft plus up to two bounded repairs).
 export const PLAN_HYPOTHESES                       = {
@@ -14,10 +14,10 @@ export const PLAN_HYPOTHESES                       = {
   studio: { id: 'studio', name: 'Studio', priceUsd: 49, monthlyCredits: 2500, dailyCreditCap: 300, maxRequestBudgetUsd: 0.25 },
 }
 
-                                                                                                                                                                          
-                                                                                                                                       
-                                                                                                                                                                       
-                                                                                                                              
+
+
+
+
 
 export function createCreditLedger(options                                                          ) {
   const balances = new Map                ()
@@ -49,19 +49,20 @@ export function createCreditLedger(options                                      
       receipt.refunded = true
       const balance = balanceOf(receipt.userId) + receipt.credits
       balances.set(receipt.userId, balance)
-      receipt.balanceAfter = balance
+      receipt.refundBalanceAfter = balance
       return { ok: true, receipt: copy(receipt), alreadyRefunded: false }
     },
     getAccountSummary(userId        ) {
-      const mine = [...receipts.values()].filter((r) => r.userId === userId && !r.refunded)
-      return { userId, creditsRemaining: balanceOf(userId), creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, providerCostUsd: mine.reduce((n, r) => n + r.actualProviderCostUsd, 0) }
+      const all = [...receipts.values()].filter((r) => r.userId === userId)
+      const mine = all.filter((r) => !r.refunded)
+      return { userId, creditsRemaining: balanceOf(userId), creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, providerCostUsd: all.reduce((n, r) => n + r.actualProviderCostUsd, 0) }
     },
     getGlobalSpendUsd: () => globalSpend,
   }
 }
 
-                                                                                                                                                                                                                 
-                                                                                                                                                                                                                                                       
+
+
 
 const MAX_REPAIRS = 2
 const clamp = (v        , min        , max        ) => Math.max(min, Math.min(max, v))
