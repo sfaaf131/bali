@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { DEFAULT_ORIGIN } from './dna-runtime.mjs'
+import { resolveSiteOrigin } from './dna-runtime.mjs'
 
 const activeText = (page) => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
 
@@ -79,7 +79,7 @@ async function expectMeta(page, url, expected) {
 }
 
 export async function checkRouteMeta(page, base) {
-  const canonicalBase = DEFAULT_ORIGIN
+  const canonicalBase = resolveSiteOrigin(process.env)
   const notFound = {
     title: 'Page not found — Tacto', robots: 'noindex,follow', h1: 'Page not found',
     description: 'The page you are looking for does not exist on Tacto.', canonical: null,

@@ -1,14 +1,38 @@
+#!/usr/bin/env node
 // Tacto Vision: deterministic visual quality and design-identity auditor. Zero subjective scores.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { lookup } from 'node:dns/promises'
+import { createRequire } from 'node:module'
 import { isIP } from 'node:net'
-import { pathToFileURL } from 'node:url'
-import { AxeBuilder } from '@axe-core/playwright'
-import { chromium } from 'playwright'
-import { DEFAULT_ORIGIN } from './dna-runtime.mjs'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { DEFAULT_ORIGIN, resolveSiteOrigin } from './dna-runtime.mjs'
 
-const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', new URL(DEFAULT_ORIGIN).hostname]
+const DEFAULT_DNA = fileURLToPath(new URL('../public/r/dna.json', import.meta.url))
+const VISION_USAGE = 'tacto vision --url <url> [--dna path] [--out dir] [--viewports desktop,mobile] [--allow-origin origin] [--strict]'
+let visionDeps
+async function loadVisionDeps() {
+  if (visionDeps) return visionDeps
+  const missing = []
+  const load = async (name) => {
+    try { return await import(name) } catch { /* fall back to the consumer project's node_modules */ }
+    try {
+      const fromCwd = createRequire(join(process.cwd(), 'package.json'))
+      return await import(pathToFileURL(fromCwd.resolve(name)).href)
+    } catch {
+      missing.push(name)
+      return null
+    }
+  }
+  const [playwright, axe] = await Promise.all([load('playwright'), load('@axe-core/playwright')])
+  if (!playwright || !axe) {
+    throw new Error(`Tacto Vision needs optional browser dependencies (${missing.join(', ')}). Install them in your project: npm install --save-dev playwright @axe-core/playwright && npx playwright install chromium`)
+  }
+  visionDeps = { chromium: playwright.chromium, AxeBuilder: axe.AxeBuilder }
+  return visionDeps
+}
+
+const DEFAULT_HOSTS = [...new Set(['localhost', '127.0.0.1', '[::1]', new URL(DEFAULT_ORIGIN).hostname, new URL(resolveSiteOrigin(process.env)).hostname])]
 const vercelHost = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? process.env.VERCEL_URL.toLowerCase() : null)
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, isMobile: false, hasTouch: false },
@@ -199,7 +223,7 @@ function repairPromptFor(url, verdict, findings) {
   return lines.join('\n')
 }
 
-export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, viewports = ['desktop', 'mobile'], allowOrigins = [] }) {
+export async function auditUrl({ url, dnaPath = DEFAULT_DNA, outDir, viewports = ['desktop', 'mobile'], allowOrigins = [] }) {
   const target = assertAllowedTargetUrl(url, allowOrigins)
   if (!Array.isArray(viewports) || viewports.length === 0) {
     throw new Error('Specify at least one viewport: desktop or mobile.')
@@ -213,6 +237,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
   const dna = loadDna(dnaPath)
   const tokens = dna ? { ...dna.light, ...dna.dark } : {}
   if (outDir) mkdirSync(outDir, { recursive: true })
+  const { chromium, AxeBuilder } = await loadVisionDeps()
   const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
   const results = []
   try {
@@ -222,7 +247,8 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
       await context.addInitScript(OBSERVERS)
       const page = await context.newPage()
       const extras = { pageErrors: [], consoleErrors: [], badResponses: [], external: [] }
-      await page.route('**/*', async (route) => {
+      // Routes live on the context so popups opened by the audited page inherit the same policy.
+      await context.route('**/*', async (route) => {
         const request = route.request()
         try {
           const u = new URL(request.url())
@@ -233,8 +259,8 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
         } catch { return route.abort('blockedbyclient') }
         return route.continue()
       })
-      // page.route does not intercept WebSocket traffic: apply the same host policy here.
-      await page.routeWebSocket('**/*', async (ws) => {
+      // page.route does not intercept WebSocket traffic: apply the same host policy to the whole context.
+      await context.routeWebSocket('**/*', async (ws) => {
         let allowed = false
         try {
           const u = new URL(ws.url())
@@ -248,7 +274,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
       page.on('pageerror', (e) => extras.pageErrors.push(clean(e.message).slice(0, 300)))
       page.on('console', (m) => { if (m.type() === 'error') extras.consoleErrors.push(clean(m.text()).slice(0, 200)) })
       page.on('response', (r) => { if (r.status() >= 400) extras.badResponses.push(clean(`${r.status()} ${r.url()}`)) })
-      page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== target.origin) extras.external.push(u) })
+      context.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== target.origin) extras.external.push(u) })
       await page.goto(target.href, { waitUntil: 'load' })
       await page.waitForTimeout(600)
       await page.waitForFunction(() => [...document.images].filter((img) => img.loading !== 'lazy').every((img) => img.complete), undefined, { timeout: 2500 }).catch(() => {})
@@ -276,7 +302,7 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
 }
 
 function parseArgs(argv) {
-  const args = { allowOrigins: [], viewports: ['desktop', 'mobile'], dna: 'public/r/dna.json', strict: false }
+  const args = { allowOrigins: [], viewports: ['desktop', 'mobile'], dna: DEFAULT_DNA, strict: false, help: false }
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i]
     const value = () => argv[++i]
@@ -290,24 +316,32 @@ function parseArgs(argv) {
     }
     else if (flag === '--allow-origin') args.allowOrigins.push(value())
     else if (flag === '--strict') args.strict = true
+    else if (flag === '--help' || flag === '-h') args.help = true
     else throw new Error(`Unknown option: ${flag}`)
   }
   return args
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+export async function runVisionCli(argv = process.argv.slice(2), { stdout = (line) => process.stdout.write(`${line}\n`), stderr = (line) => process.stderr.write(`${line}\n`) } = {}) {
   try {
-    const args = parseArgs(process.argv.slice(2))
-    if (!args.url) throw new Error('Missing --url. Usage: npm run vision -- --url http://127.0.0.1:4173/ [--dna path] [--out dir] [--viewports desktop,mobile] [--allow-origin origin] [--strict]')
+    const args = parseArgs(argv)
+    if (args.help) { stdout(`Tacto Vision — deterministic visual, accessibility, and design-identity auditor.\n\nUsage:\n  ${VISION_USAGE}\n\nRequires playwright and @axe-core/playwright in the target project (npx playwright install chromium).`); return 0 }
+    if (!args.url) throw new Error(`Missing --url. Usage: ${VISION_USAGE}`)
+    if (args.out === undefined && argv.includes('--out')) throw new Error('Missing value for --out.')
+    if (args.dna === undefined && argv.includes('--dna')) throw new Error('Missing value for --dna.')
     const report = await auditUrl({ url: args.url, dnaPath: args.dna, outDir: args.out, viewports: args.viewports, allowOrigins: args.allowOrigins })
-    console.log(`Tacto Vision · ${report.url}`)
-    for (const [dimension, { errors, warnings }] of Object.entries(report.dimensions)) console.log(`  ${dimension}: ${errors} errors, ${warnings} warnings`)
-    console.log(`Verdict: ${report.verdict} (${report.summary.errors} errors, ${report.summary.warnings} warnings)`)
-    if (report.verdict !== 'pass') console.log(`\n${report.repairPrompt}`)
-    if (args.out) console.log(`Report: ${join(args.out, 'vision-report.json')}`)
-    process.exit(report.verdict === 'fail' || (args.strict && report.verdict === 'warn') ? 1 : 0)
+    stdout(`Tacto Vision · ${report.url}`)
+    for (const [dimension, { errors, warnings }] of Object.entries(report.dimensions)) stdout(`  ${dimension}: ${errors} errors, ${warnings} warnings`)
+    stdout(`Verdict: ${report.verdict} (${report.summary.errors} errors, ${report.summary.warnings} warnings)`)
+    if (report.verdict !== 'pass') stdout(`\n${report.repairPrompt}`)
+    if (args.out) stdout(`Report: ${join(args.out, 'vision-report.json')}`)
+    return report.verdict === 'fail' || (args.strict && report.verdict === 'warn') ? 1 : 0
   } catch (error) {
-    console.error(error.message)
-    process.exit(1)
+    stderr(error.message)
+    return 1
   }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.exit(await runVisionCli())
 }

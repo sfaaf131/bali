@@ -109,7 +109,15 @@ function startFakeSupabase() {
       if (!user) return sendJson(res, 401, { error: 'invalid token' })
       return sendJson(res, 200, { id: user.id, email: user.email })
     }
-    if (url.pathname === '/auth/v1/logout' && req.method === 'POST') return sendJson(res, 204, null)
+    if (url.pathname === '/auth/v1/logout' && req.method === 'POST') {
+      const bearer = String(req.headers.authorization ?? '').replace(/^Bearer /, '')
+      const email = access.get(bearer)
+      if (email) {
+        for (const [value, owner] of [...access]) if (owner === email) access.delete(value)
+        for (const [value, owner] of [...refresh]) if (owner === email) refresh.delete(value)
+      }
+      return sendJson(res, 204, null)
+    }
     if (url.pathname.startsWith('/auth/v1/admin/users/') && req.method === 'DELETE') {
       if (req.headers.apikey !== SECRET || req.headers.authorization !== `Bearer ${SECRET}`) return sendJson(res, 401, { error: 'admin key required' })
       const id = decodeURIComponent(url.pathname.split('/').pop() ?? '')
@@ -323,6 +331,55 @@ test('signup uses PKCE confirmation, exchange sets only HttpOnly session cookies
   const out = await call({ action: 'sign-out' }, { jar })
   assert.equal(out.res.status, 200)
   assert.ok(out.cookies.some((c) => c.startsWith('__Host-tacto-cloud-access=') && /Max-Age=0/.test(c)))
+})
+
+test('export-spec compiles saved specs to portable files and enforces ownership', async () => {
+  const jar = {}
+  await call({ action: 'sign-up', email: 'export@example.com', password: PASSWORD }, { jar })
+  const signed = await call({ action: 'sign-in', email: 'export@example.com', password: PASSWORD }, { jar })
+  applyCookies(jar, signed)
+  const spec = compileIntentToSpec({ prompt: 'Un agente de IA para revisar código y aprobar cambios', name: 'Export Console' })
+  const created = await call({ action: 'save-spec', name: spec.name, spec }, { jar })
+  assert.equal(created.res.status, 201)
+  const specId = created.json.spec.id
+  assert.equal((await call({ action: 'export-spec' }, { jar })).res.status, 400)
+  assert.equal((await call({ action: 'export-spec', specId: '44444444-4444-4444-8444-444444444444' }, { jar })).res.status, 404)
+  const otherJar = {}
+  await call({ action: 'sign-up', email: 'export-other@example.com', password: PASSWORD }, { jar: otherJar })
+  const otherSigned = await call({ action: 'sign-in', email: 'export-other@example.com', password: PASSWORD }, { jar: otherJar })
+  applyCookies(otherJar, otherSigned)
+  assert.equal((await call({ action: 'export-spec', specId }, { jar: otherJar })).res.status, 404, 'other users cannot export a spec they do not own')
+  const exported = await call({ action: 'export-spec', specId }, { jar })
+  assert.equal(exported.res.status, 200)
+  assert.equal(exported.json.specId, specId)
+  assert.equal(exported.json.name, 'Export Console')
+  assert.equal(exported.json.revision, 1)
+  assert.deepEqual(Object.keys(exported.json.files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
+  assert.match(exported.json.install, /^npx shadcn@latest add https:\/\/app\.example\/r\/[a-z0-9-]+\.json/)
+  assert.deepEqual(JSON.parse(exported.json.files['tacto.spec.json']), created.json.spec.spec)
+  assert.match(exported.json.files['src/App.tsx'], /FeelProvider/)
+  assert.ok(exported.json.files['AGENTS.md'].includes(exported.json.install))
+  assert.equal(JSON.parse(exported.json.files['tacto.dna.json']).$schema, 'https://www.designtokens.org/tr/2025.10/format/')
+  assert.ok(!exported.text.includes('access_token') && !exported.text.includes('refresh_token'))
+  assert.equal((await call({ action: 'export-spec', specId }, { jar: {}, ipSuffix: 210 })).res.status, 401)
+  assert.equal((await call({ action: 'delete-spec', specId }, { jar })).res.status, 200)
+  assert.equal((await call({ action: 'export-spec', specId }, { jar })).res.status, 404)
+})
+
+test('sign-out revokes the upstream session when only the refresh cookie survives', async () => {
+  const jar = {}
+  await call({ action: 'sign-up', email: 'signout@example.com', password: PASSWORD }, { jar })
+  const signed = await call({ action: 'sign-in', email: 'signout@example.com', password: PASSWORD }, { jar })
+  applyCookies(jar, signed)
+  const access = jar['__Host-tacto-cloud-access']
+  const refresh = jar['__Host-tacto-cloud-refresh']
+  supabase.access.delete(access)
+  delete jar['__Host-tacto-cloud-access']
+  const out = await call({ action: 'sign-out' }, { jar })
+  assert.equal(out.res.status, 200)
+  assert.ok(out.cookies.some((c) => c.startsWith('__Host-tacto-cloud-access=') && /Max-Age=0/.test(c)))
+  assert.equal(supabase.refresh.has(refresh), false, 'sign-out must revoke the refresh token upstream')
+  assert.equal([...supabase.refresh.values()].includes('signout@example.com'), false)
 })
 
 test('password sign-in works and expired access is transparently refreshed with rotation', async () => {

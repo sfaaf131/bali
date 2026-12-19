@@ -129,7 +129,7 @@ export default function App() {
       <Header />
       <main id="content" tabIndex={-1}>
         <RouteBoundary key={pathname}>
-          <Suspense fallback={<div className="page-wait" />}>
+          <Suspense fallback={<div className="page-wait" role="status" aria-live="polite"><span className="sr-only">Loading page…</span></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/blocks" element={<Catalog />} />

@@ -19,29 +19,66 @@ const FORBIDDEN_SINKS = [
 ]
 const ALLOWED_URLS = new Set(['http://www.w3.org/2000/svg'])
 const CODE_TYPES = /\.(tsx?|jsx?|mjs|cjs|css|html?)$/i
-const EXTERNAL_HTTP = /https?:\/\/[^\s"'`)<\n]+/g
+const EXTERNAL_URL = /(?:https?|wss?):\/\/[^\s"'`)<\n]+/g
 const PROTOCOL_RELATIVE = /["'`(]\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[^\s"'`)<]*/g
 
-const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/[^\n]*/g, '$1')
+// Remove JS/CSS comments while preserving string and template literals, so documented forbidden
+// names in comments do not fail the build and `//` inside a string cannot hide a later URL.
+const stripComments = (code) => {
+  let out = ''
+  for (let i = 0; i < code.length;) {
+    const ch = code[i]
+    const next = code[i + 1]
+    if (ch === '"' || ch === "'" || ch === '`') {
+      const quote = ch
+      out += ch
+      i++
+      while (i < code.length) {
+        const c = code[i]
+        out += c
+        if (c === '\\') { out += code[i + 1] ?? ''; i += 2; continue }
+        i++
+        if (c === quote) break
+      }
+      continue
+    }
+    if (ch === '/' && next === '/') {
+      while (i < code.length && code[i] !== '\n') i++
+      continue
+    }
+    if (ch === '/' && next === '*') {
+      i += 2
+      while (i < code.length && !(code[i] === '*' && code[i + 1] === '/')) {
+        if (code[i] === '\n') out += '\n'
+        i++
+      }
+      i += 2
+      continue
+    }
+    out += ch
+    i++
+  }
+  return out
+}
+
+const invalidPath = (field) => typeof field !== 'string' || !field || field.includes('\\') || field.includes('\0') || field.startsWith('/') || /^[A-Za-z]:/.test(field) || field.split('/').includes('..')
 
 export function scanRegistryItem(item) {
   const violations = []
   const allowedPrefix = `${DEFAULT_ORIGIN}/`
   for (const file of item.files ?? []) {
     for (const field of [file.path, file.target]) {
-      if (typeof field !== 'string' || field.split('/').includes('..') || field.startsWith('/')) {
-        violations.push(`${item.name}: invalid path ${String(field)}`)
-      }
+      if (invalidPath(field)) violations.push(`${item.name}: invalid path ${String(field)}`)
     }
     const target = typeof file.target === 'string' ? file.target : ''
-    const content = String(file.content ?? '')
+    const content = stripComments(String(file.content ?? ''))
     for (const [label, pattern] of FORBIDDEN_SINKS) {
       if (pattern.test(content)) violations.push(`${item.name}/${target}: forbidden ${label}`)
     }
     if (!CODE_TYPES.test(target)) continue
-    const httpUrls = [...stripComments(content).matchAll(EXTERNAL_HTTP)].map((match) => match[0])
+    const urls = [...content.matchAll(EXTERNAL_URL)].map((match) => match[0])
     const relativeUrls = [...content.matchAll(PROTOCOL_RELATIVE)].map((match) => match[0].slice(1))
-    for (const url of [...httpUrls, ...relativeUrls]) {
+    for (const url of [...urls, ...relativeUrls]) {
       if (ALLOWED_URLS.has(url) || url.startsWith(allowedPrefix)) continue
       violations.push(`${item.name}/${target}: external URL ${url.slice(0, 120)}`)
     }

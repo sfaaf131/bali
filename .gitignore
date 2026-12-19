@@ -27,6 +27,7 @@ dist-ssr
 *.sw?
 .vercel
 
-# Internal launch-mission state (not part of the public release)
+# Local workflow artifacts
+.tacto/
 .tacto-mission/
 plans/

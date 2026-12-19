@@ -7,7 +7,7 @@ import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, SKINS, analyzeSpring, toAg
 import { SLUG, fold, searchItems } from './catalog-search.mjs'
 
 export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
-const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
+export const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
 const HEX = /^#[0-9a-f]{6}$/i
 const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
 const COLOR_KEYS = ['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'lineStrong', 'accent', 'accentText', 'accentInk', 'ok', 'bad']
@@ -100,7 +100,7 @@ export const TOOLS = [
     skin: { type: 'string', enum: SKINS, default: 'tacto' },
     format: { type: 'string', enum: ['dtcg', 'css', 'tailwind', 'summary'], default: 'dtcg' },
   }),
-  tool('get_layout_recipe', 'Get layout recipe', 'Lists available layout recipes or returns one complete recipe with grid, breakpoints, and composition rules.', {
+  tool('get_layout_recipe', 'Get layout recipe', 'Lists available layout recipes or returns one complete recipe with grid, breakpoints, composition rules, and the exact install command for its recommended blocks.', {
     recipeId: { type: 'string', pattern: '^[a-z0-9-]+$', maxLength: 60 },
   }),
   tool('inspect_design_consistency', 'Inspect design consistency', 'Checks WCAG 2.2 AA contrast, spring stability, and geometric consistency for a token set with optional overrides.', {
@@ -113,12 +113,12 @@ export const TOOLS = [
     radius: { type: 'number', minimum: 0, maximum: 200 },
     radiusSm: { type: 'number', minimum: 0, maximum: 200 },
   }),
-  tool('export_design_context', 'Export design context', 'Generates a Markdown brief for a coding agent: tokens, spring, layout recipe, block constraints, and CLI command.', {
+  tool('export_design_context', 'Export design context', 'Generates a Markdown brief for a coding agent: tokens, spring, layout recipe, block constraints, and CLI command. Accepts explicit slugs, a recipeId (uses its recommended blocks), or both.', {
     slugs: { type: 'array', items: { type: 'string', pattern: '^[a-z0-9-]+$', maxLength: 80 }, minItems: 1, maxItems: 12 },
     skin: { type: 'string', enum: SKINS, default: 'tacto' },
     recipeId: { type: 'string', pattern: '^[a-z0-9-]+$', maxLength: 60 },
     origin: { type: 'string', maxLength: 200 },
-  }, ['slugs']),
+  }),
   tool('compile_design_spec', 'Compile design spec', 'Compiles a natural-language intent into a validated TactoSpec v1 referencing real catalog blocks and optional files.', {
     prompt: { type: 'string', maxLength: 600 },
     name: { type: 'string', maxLength: 80 },
@@ -196,13 +196,15 @@ const handlers = {
     }
     return json(toDtcgJson(dna))
   },
-  get_layout_recipe(args) {
+  get_layout_recipe(args, ctx) {
     const id = str(args, 'recipeId', { max: 60, pattern: SLUG })
     const list = recipes()
     if (!id) return json({ total: list.length, recipes: list.map(({ id, name, summary, density, recommendedBlocks }) => ({ id, name, summary, density, recommendedBlocks })) })
     const recipe = list.find((r) => r.id === id)
     if (!recipe) bad(`Layout recipe "${id}" does not exist. Available: ${list.map((r) => r.id).join(', ')}.`)
-    return json(recipe)
+    const install = `npx shadcn@latest add ${recipe.recommendedBlocks.map((slug) => `${ctx.origin}/r/${slug}.json`).join(' ')}`
+    const requiresCore = recipe.recommendedBlocks.some((slug) => { const item = catalog().items.find((i) => i.slug === slug); return item !== undefined && !item.dir })
+    return json({ ...recipe, install, requiresCore })
   },
   inspect_design_consistency(args) {
     const skin = str(args, 'skin', { values: SKINS }) ?? 'tacto'
@@ -222,13 +224,16 @@ const handlers = {
     return json({ skin, valid, summary, contrast, spring, issues })
   },
   export_design_context(args, ctx) {
-    const slugs = args.slugs
-    if (!Array.isArray(slugs) || slugs.length < 1 || slugs.length > 12) bad('"slugs" must be an array of 1 to 12 slugs.')
-    if (slugs.some((s) => typeof s !== 'string')) bad('"slugs" only accepts strings.')
-    const items = [...new Set(slugs)].map(findItem)
+    const slugsProvided = args.slugs !== undefined
+    if (slugsProvided && (!Array.isArray(args.slugs) || args.slugs.length < 1 || args.slugs.length > 12)) bad('"slugs" must be an array of 1 to 12 slugs.')
+    if (slugsProvided && args.slugs.some((s) => typeof s !== 'string')) bad('"slugs" only accepts strings.')
     const skin = str(args, 'skin', { values: SKINS }) ?? 'tacto'
     const recipeId = str(args, 'recipeId', { max: 60, pattern: SLUG })
-    if (recipeId && !recipes().some((r) => r.id === recipeId)) bad(`Layout recipe "${recipeId}" does not exist.`)
+    if (!slugsProvided && !recipeId) bad('Provide "slugs" and/or "recipeId".')
+    const recipe = recipeId ? recipes().find((r) => r.id === recipeId) : null
+    if (recipeId && !recipe) bad(`Layout recipe "${recipeId}" does not exist. Available: ${recipes().map((r) => r.id).join(', ')}.`)
+    const selected = slugsProvided ? args.slugs : recipe.recommendedBlocks
+    const items = [...new Set(selected)].map(findItem)
     const base = origin(args, ctx.origin)
     return text(toAgentContext(preset(skin), { origin: base, recipeId, requiresCore: items.some((i) => !i.dir), blocks: items.map((i) => ({ slug: i.slug, name: i.name, use: i.use, avoid: i.avoid, a11y: i.a11y, ai: i.ai })) }))
   },
@@ -246,11 +251,14 @@ handlers.compile_design_spec = (args, ctx) => {
   const validation = validateSpec(spec, new Set(items.map((i) => i.slug)))
   if (!includeFiles) return json({ spec, validation })
   const blockMeta = Object.fromEntries(items.map((i) => [i.slug, i]))
-  for (const slug of spec.pages[0].sections.filter((s) => s.visible).flatMap((s) => s.blocks)) {
+  const blocks = [...new Set(spec.pages[0].sections.filter((s) => s.visible).flatMap((s) => s.blocks))]
+  for (const slug of blocks) {
     const item = blockMeta[slug]
     if (!item?.file || (item.origin !== 'Tacto' && (item.dir !== slug || !item.exportName))) bad(`Missing import metadata for "${slug}".`)
   }
-  return json({ spec, validation, files: compileSpecToFiles(spec, { origin: ctx.origin, blockMeta }) })
+  const install = `npx shadcn@latest add ${blocks.map((slug) => `${ctx.origin}/r/${slug}.json`).join(' ')}`
+  const requiresCore = blocks.some((slug) => !blockMeta[slug]?.dir)
+  return json({ spec, validation, files: compileSpecToFiles(spec, { origin: ctx.origin, blockMeta }), install, requiresCore })
 }
 handlers.validate_design_spec = (args) => {
   if (!isObject(args.spec)) bad('"spec" must be a TactoSpec object.')

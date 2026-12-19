@@ -15,12 +15,13 @@ const ORIGIN = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?$/
 const SAFE_BUNDLE_URL = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?\/r\/[a-z0-9-]+\.json$/
 
 const readCatalog = () => JSON.parse(readFileSync(join(ROOT, 'public/r/catalog.json'), 'utf8'))
+const readRecipes = () => JSON.parse(readFileSync(join(ROOT, 'public/r/recipes.json'), 'utf8')).recipes ?? []
 const readSkill = () => {
   const source = join(ROOT, 'skills/tacto/SKILL.md')
   return readFileSync(existsSync(source) ? source : join(ROOT, 'public/skill.md'), 'utf8').replaceAll('\r\n', '\n')
 }
 
-const VALUE_FLAGS = new Set(['dir', 'target', 'origin', 'category', 'limit', 'format', 'skin'])
+const VALUE_FLAGS = new Set(['dir', 'target', 'origin', 'category', 'limit', 'format', 'skin', 'recipe'])
 
 function parseFlags(argv, command) {
   const positionals = []
@@ -58,16 +59,19 @@ const HELP = `tacto v${PKG.version} — 111 MIT React blocks, spring motion, and
 
 Usage:
   tacto mcp [--origin <url>]              Start read-only MCP server over stdio
-  tacto list [--category <cat>] [--origin <lib>] [--json]  List blocks in the catalog
-  tacto search <query> [--limit <n>]      Search blocks by name, slug, or description
+  tacto list [--category <cat>] [--origin <lib>] [--flagship] [--json]  List blocks (--origin filters by library, e.g. tacto)
+  tacto search <query> [--category <cat>] [--limit <n>] [--json]  Search blocks by name, slug, or description
   tacto info <slug> [--json]              Inspect metadata, rules, and install command
-  tacto add <slug...> [--dry-run]         Install blocks via shadcn CLI
+  tacto add <slug...> [--recipe <id>] [--dry-run]  Install blocks or a layout recipe via shadcn CLI
+  tacto recipes [--json]                  List the curated layout recipes
+  tacto recipe <id> [--json]              Inspect a recipe with block metadata and install command
   tacto dna [skin] [--format <fmt>]       Export tokens (dtcg | css | tailwind | summary)
   tacto skill [--target <t>] [--dir <d>]  Install SKILL.md (agents | claude | cursor | print; --force to overwrite)
   tacto audit [dir | --dir <dir>] [--skin <skin>] [--json]  Read-only static CSS/TSX audit
+  tacto vision --url <url> [--dna path] [--out dir] [--viewports desktop,mobile] [--allow-origin origin] [--strict]  Deterministic visual auditor (needs playwright + @axe-core/playwright)
 
 Options:
-  --origin <url>  Override registry origin (default: ${DEFAULT_ORIGIN})
+  --origin <url>  Registry origin for info/add/recipe/mcp (default: ${DEFAULT_ORIGIN}); for list it filters by catalog library
   --json          Output structured JSON where supported
   -v, --version   Print version
   -h, --help      Show this help
@@ -142,11 +146,70 @@ function resolveOrigin(raw) {
   return value
 }
 
-function runAdd(positionals, flags) {
-  if (!positionals.length) fail('Usage: tacto add <slug...> [--dry-run]')
+function findRecipe(raw) {
+  const id = String(raw ?? '')
+  if (!SLUG.test(id)) fail(`Invalid recipe id "${id}".`)
+  const recipe = readRecipes().find((entry) => entry.id === id)
+  if (!recipe) fail(`Unknown recipe "${id}". Run "tacto recipes" to browse.`)
+  return recipe
+}
+
+function recipePayload(recipe, flags) {
   const origin = resolveOrigin(flags.origin)
+  const catalog = readCatalog().items
+  const blocks = recipe.recommendedBlocks.map((slug) => {
+    const item = catalog.find((entry) => entry.slug === slug)
+    if (!item) fail(`Recipe "${recipe.id}" references unknown block "${slug}".`)
+    return { slug: item.slug, name: item.name, category: item.category, origin: item.origin, description: item.description, use: item.use, avoid: item.avoid, a11y: item.a11y }
+  })
+  const install = `npx shadcn@latest add ${recipe.recommendedBlocks.map((slug) => `${origin}/r/${slug}.json`).join(' ')}`
+  const requiresCore = recipe.recommendedBlocks.some((slug) => {
+    const item = catalog.find((entry) => entry.slug === slug)
+    return item !== undefined && !item.dir
+  })
+  return { ...recipe, blocks, requiresCore, install }
+}
+
+function runRecipes(flags) {
+  const list = readRecipes()
+  if (flags.json) {
+    process.stdout.write(`${JSON.stringify({ total: list.length, recipes: list.map(({ id, name, summary, density, recommendedBlocks }) => ({ id, name, summary, density, recommendedBlocks })) }, null, 2)}\n`)
+    return
+  }
+  for (const recipe of list) process.stdout.write(`${recipe.id.padEnd(24)} ${recipe.density.padEnd(10)} ${recipe.name} — ${recipe.recommendedBlocks.join(', ')}\n`)
+  process.stdout.write(`\n${list.length} recipes\n`)
+}
+
+function runRecipe(positionals, flags) {
+  const id = positionals[0]
+  if (!id || positionals.length > 1) fail('Usage: tacto recipe <id>')
+  const payload = recipePayload(findRecipe(id), flags)
+  if (flags.json) { process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`); return }
+  const lines = [
+    `${payload.name} (${payload.id}) — ${payload.density} density`,
+    payload.summary,
+    '',
+    `Blocks: ${payload.recommendedBlocks.join(', ')}`,
+    `Grid:   ${payload.gridSpec}`,
+    ...payload.breakpoints.map((b) => `Breakpoint ${b.query}: ${b.layout}`),
+    '',
+    'Composition rules:',
+    ...payload.compositionRules.map((rule) => `  - ${rule}`),
+    'Avoid:',
+    ...payload.antiPatterns.map((rule) => `  - ${rule}`),
+    '',
+    payload.requiresCore ? 'Setup: import components/tacto/blocks.css and wrap the app once in <FeelProvider>. Self-contained blocks keep their bundled styles.' : 'Setup: these blocks are self-contained; keep their bundled styles and components/tacto/LICENSES.txt.',
+    `Install: ${payload.install}`,
+  ]
+  process.stdout.write(`${lines.join('\n')}\n`)
+}
+
+function runAdd(positionals, flags) {
+  const origin = resolveOrigin(flags.origin)
+  const recipeBlocks = flags.recipe !== undefined ? findRecipe(flags.recipe).recommendedBlocks : []
+  if (!positionals.length && !recipeBlocks.length) fail('Usage: tacto add <slug...> [--recipe <id>] [--dry-run]')
   const known = new Set(readCatalog().items.map((item) => item.slug))
-  const slugs = [...new Set(positionals)]
+  const slugs = [...new Set([...recipeBlocks, ...positionals])]
   for (const slug of slugs) {
     if (!SLUG.test(slug) || !known.has(slug)) fail(`Unknown block "${slug}". Run "tacto search ${slug}" to find matching blocks.`)
   }
@@ -177,12 +240,22 @@ function runDna(positionals, flags) {
   process.stdout.write(`${JSON.stringify(toDtcgJson(dna), null, 2)}\n`)
 }
 
+function lstatIfExists(path) {
+  try {
+    return lstatSync(path)
+  } catch (error) {
+    if (error && error.code === 'ENOENT') return null
+    throw error
+  }
+}
+
 function assertNoSymlinkPath(baseDir, relativePath) {
   let current = baseDir
   for (const segment of relativePath.split('/')) {
     current = join(current, segment)
-    if (!existsSync(current)) continue
-    if (lstatSync(current).isSymbolicLink()) fail(`Refusing to follow symbolic link at ${current}.`)
+    const stat = lstatIfExists(current)
+    if (!stat) continue
+    if (stat.isSymbolicLink()) fail(`Refusing to follow symbolic link at ${current}.`)
   }
 }
 
@@ -207,13 +280,15 @@ function runSkill(flags) {
   assertNoSymlinkPath(baseDir, relativePath)
   const dest = resolve(baseDir, relativePath)
   if (!isInside(baseDir, dest)) fail('Refusing to write outside target directory.')
-  if (existsSync(dest)) {
-    if (lstatSync(dest).isSymbolicLink()) fail(`Refusing to follow symbolic link at ${dest}.`)
+  const existing = lstatIfExists(dest)
+  if (existing) {
+    if (existing.isSymbolicLink()) fail(`Refusing to follow symbolic link at ${dest}.`)
     if (!flags.force) fail(`Skill file already exists at ${dest}. Pass --force to overwrite.`)
   }
   mkdirSync(dirname(dest), { recursive: true })
   const realParent = realpathSync(dirname(dest))
   if (!isInside(baseDir, realParent) && realParent !== baseDir) fail('Refusing to write outside target directory.')
+  if (lstatIfExists(dest)?.isSymbolicLink()) fail(`Refusing to follow symbolic link at ${dest}.`)
   const body = target === 'cursor'
     ? content.replace(/^---\n[\s\S]*?\n---\n*/, '---\ndescription: Tacto 111 MIT React blocks, FeelProvider spring motion, and W3C DTCG tokens\nalwaysApply: false\n---\n\n')
     : content
@@ -269,9 +344,16 @@ if (cmd === '-v' || cmd === '--version') {
     case 'search': runSearch(positionals, flags); break
     case 'info': runInfo(positionals, flags); break
     case 'add': runAdd(positionals, flags); break
+    case 'recipes': runRecipes(flags); break
+    case 'recipe': runRecipe(positionals, flags); break
     case 'dna': runDna(positionals, flags); break
     case 'skill': runSkill(flags); break
     case 'audit': runAudit(positionals, flags); break
+    case 'vision': {
+      const { runVisionCli } = await import('../scripts/tacto-vision.mjs')
+      process.exitCode = await runVisionCli(rest)
+      break
+    }
     default: fail(`Unknown command "${cmd}". Run "tacto --help" for usage.`)
   }
 }

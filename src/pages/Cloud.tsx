@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { IcoAlert as Alert, IcoCheckCircle as CheckCircle, IcoFile as File, IcoShield as Shield } from '../ui/icons'
 import type { TactoSpec, SpecValidation } from '../platform/compiler.ts'
-import { cloud, engine, errorMessage, errorStatus, type CloudAccount, type CloudSession, type CloudStatus, type CompileSpecResult, type SignUpResult, type SpecSummary, type StoredSpec } from '../lib/cloud'
+import { cloud, engine, errorMessage, errorStatus, type CloudAccount, type CloudSession, type CloudStatus, type CompileSpecResult, type SignUpResult, type SpecExport, type SpecSummary, type StoredSpec } from '../lib/cloud'
 
 type Draft = { spec: TactoSpec; validation: SpecValidation | null; storedId?: string; storedRevision?: number }
 type AuthMode = 'sign-in' | 'sign-up'
@@ -12,6 +12,22 @@ const date = (iso: string) => {
   return Number.isNaN(time.getTime()) ? 'unknown date' : fmtDate.format(time)
 }
 const isSession = (value: SignUpResult): value is CloudSession => 'account' in value
+
+async function writeClipboard(value: string) {
+  if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable.')
+  await navigator.clipboard.writeText(value)
+}
+function downloadTextFile(name: string, content: string) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = name.replace(/[\\/]/g, '-')
+  document.body.append(anchor)
+  anchor.click()
+  anchor.remove()
+  URL.revokeObjectURL(url)
+}
 
 function AccountFacts({ account }: { account: CloudAccount }) {
   const facts = [
@@ -42,6 +58,7 @@ export default function Cloud() {
   const focusAuth = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [exported, setExported] = useState<SpecExport | null>(null)
 
   const applySession = useCallback((next: CloudSession) => {
     setSession({ user: next.user, account: next.account })
@@ -128,7 +145,7 @@ export default function Cloud() {
     setBusy('sign-out'); setError(''); setNotice('')
     try {
       await cloud<{ ok: true }>('sign-out')
-      setSession(null); setSpecs([]); setDraft(null); setPassword('')
+      setSession(null); setSpecs([]); setDraft(null); setExported(null); setPassword('')
       setDeleteOpen(false); setDeletePassword('')
       focusAuth.current = true
       setNotice('Signed out.')
@@ -141,7 +158,7 @@ export default function Cloud() {
     setBusy('delete-account'); setError(''); setNotice('')
     try {
       await cloud<{ ok: true }>('delete-account', { password: deletePassword })
-      setSession(null); setSpecs([]); setDraft(null); setPassword('')
+      setSession(null); setSpecs([]); setDraft(null); setExported(null); setPassword('')
       setDeleteOpen(false); setDeletePassword('')
       focusAuth.current = true
       setNotice('Your Tacto Cloud account and saved cloud data were deleted.')
@@ -155,6 +172,7 @@ export default function Cloud() {
     try {
       const compiled = await engine<CompileSpecResult>({ action: 'compile-spec', prompt, ...(name.trim() ? { name } : {}) })
       setDraft({ spec: compiled.spec, validation: compiled.validation })
+      setExported(null)
       setNotice('Spec compiled locally by the deterministic engine. Review it before saving.')
     } catch (compileError) {
       setError(errorMessage(compileError, 'Could not compile the spec.'))
@@ -170,6 +188,7 @@ export default function Cloud() {
         : { name: spec.name, prompt: spec.prompt, spec }
       const saved = await cloud<{ spec: StoredSpec; validation?: SpecValidation }>('save-spec', payload)
       setDraft({ spec: saved.spec.spec, validation: saved.validation ?? draft.validation, storedId: saved.spec.id, storedRevision: saved.spec.revision })
+      setExported(null)
       setName(saved.spec.name)
       setPrompt(saved.spec.prompt)
       const summary: SpecSummary = { id: saved.spec.id, name: saved.spec.name, prompt: saved.spec.prompt, revision: saved.spec.revision, created_at: saved.spec.created_at, updated_at: saved.spec.updated_at }
@@ -184,6 +203,7 @@ export default function Cloud() {
     try {
       const loaded = await cloud<{ spec: StoredSpec }>('get-spec', { specId })
       setDraft({ spec: loaded.spec.spec, validation: null, storedId: specId, storedRevision: loaded.spec.revision })
+      setExported(null)
       setName(loaded.spec.name)
       setPrompt(loaded.spec.prompt)
       setNotice(`Loaded ${loaded.spec.name}, revision ${loaded.spec.revision}.`)
@@ -197,12 +217,34 @@ export default function Cloud() {
     try {
       await cloud<{ ok: true }>('delete-spec', { specId: spec.id })
       if (draft?.storedId === spec.id) setDraft(null)
+      if (exported?.specId === spec.id) setExported(null)
       setSpecs((current) => current.filter((item) => item.id !== spec.id))
       setNotice(`Deleted ${spec.name}.`)
     } catch (deleteError) {
       setError(errorMessage(deleteError, 'Could not delete that spec.'))
     } finally { setBusy('') }
   }
+  const exportSpec = async (specId: string) => {
+    setBusy(`export-${specId}`); setError(''); setNotice('')
+    try {
+      const bundle = await cloud<SpecExport>('export-spec', { specId })
+      setExported(bundle)
+      setNotice(`Exported ${bundle.name} (revision ${bundle.revision}) as ${Object.keys(bundle.files).length} portable files.`)
+    } catch (exportError) {
+      setError(errorMessage(exportError, 'Could not export that spec.'))
+    } finally { setBusy('') }
+  }
+  const copyExport = async (value: string, label: string) => {
+    setError('')
+    try {
+      await writeClipboard(value)
+      setNotice(`${label} copied to clipboard.`)
+    } catch {
+      setError('Clipboard write failed. Use Download instead.')
+    }
+  }
+
+  const draftStoredId = draft?.storedId
 
   const messages = (
     <div className="cloud-messages" aria-live="polite">
@@ -225,7 +267,8 @@ export default function Cloud() {
           <article className="cloud-card cloud-off">
             <span className="tag" data-tier="soon">Optional</span>
             <h2 className="h3">Cloud is not enabled in this deployment</h2>
-            <p className="muted">The public catalog, registry, compiler and MCP surfaces still work without an account or database. When configured, Tacto Cloud adds saved specs and managed-generation credits through a same-origin server boundary.</p>
+            <p className="muted">The public catalog, registry, compiler and MCP surfaces still work without an account or database. When configured, Tacto Cloud adds saved specs, portable spec export, and managed-generation credits through a same-origin server boundary.</p>
+            <p className="cloud-small">Self-hosting? Enable it with the activation steps in <a href="https://github.com/sfaaf131/bali/blob/main/docs/CLOUD.md" target="_blank" rel="noopener noreferrer">docs/CLOUD.md</a>.</p>
             {messages}
             <div className="hero-actions"><Link to="/blocks" className="btn btn-solid">Browse blocks</Link><Link to="/docs" className="btn">Read docs</Link></div>
           </article>
@@ -291,6 +334,7 @@ export default function Cloud() {
                     <div><dt>Sections</dt><dd>{draft.spec.pages[0]?.sections.length ?? 0}</dd></div>
                   </dl>
                   {draft.validation && <p className="cloud-small">Validation: {draft.validation.summary.passed} passed, {draft.validation.summary.warnings} warnings, {draft.validation.summary.errors} errors.</p>}
+                  {draftStoredId && <div className="cloud-actions"><button type="button" className="btn btn-sm" onClick={() => void exportSpec(draftStoredId)} disabled={busy === `export-${draftStoredId}`}>{busy === `export-${draftStoredId}` ? 'Exporting…' : 'Export bundle'}</button></div>}
                 </div>
               )}
             </section>
@@ -307,11 +351,43 @@ export default function Cloud() {
                       <div><strong>{spec.name}</strong><span>rev {spec.revision} · updated <time dateTime={spec.updated_at}>{date(spec.updated_at)}</time></span></div>
                       <div className="cloud-row-actions">
                         <button type="button" className="btn btn-sm" onClick={() => void loadSpec(spec.id)} disabled={busy === `load-${spec.id}`}>{busy === `load-${spec.id}` ? 'Loading…' : 'Load'}</button>
+                        <button type="button" className="btn btn-sm" onClick={() => void exportSpec(spec.id)} disabled={busy === `export-${spec.id}`}>{busy === `export-${spec.id}` ? 'Exporting…' : 'Export'}</button>
                         <button type="button" className="btn btn-sm btn-quiet" onClick={() => void deleteSpec(spec)} disabled={busy === `delete-${spec.id}`}>{busy === `delete-${spec.id}` ? 'Deleting…' : 'Delete'}</button>
                       </div>
                     </li>
                   ))}
                 </ul>
+              )}
+              {exported && (
+                <div className="cloud-export" role="region" aria-labelledby="cloud-export-title">
+                  <div className="cloud-export-head">
+                    <h3 id="cloud-export-title">Portable export</h3>
+                    <span className="cloud-small">{exported.name} · revision {exported.revision} · {Object.keys(exported.files).length} files</span>
+                  </div>
+                  <p className="cloud-small">Copy or download the generated files. <code>AGENTS.md</code> bundles the agent brief and the exact install command.</p>
+                  <div className="cloud-actions">
+                    <button type="button" className="btn btn-sm" onClick={() => void copyExport(exported.files['AGENTS.md'] ?? '', 'Agent brief')} disabled={!exported.files['AGENTS.md']}>Copy agent brief</button>
+                    <button type="button" className="btn btn-sm" onClick={() => downloadTextFile('tacto-export.json', JSON.stringify({ install: exported.install, files: exported.files }, null, 2))}>Download bundle JSON</button>
+                  </div>
+                  <div className="cloud-field">
+                    <span>Install command</span>
+                    <div className="cloud-export-row">
+                      <code>{exported.install}</code>
+                      <button type="button" className="btn btn-sm" onClick={() => void copyExport(exported.install, 'Install command')}>Copy</button>
+                    </div>
+                  </div>
+                  <ul className="cloud-export-files">
+                    {Object.entries(exported.files).map(([path, content]) => (
+                      <li key={path}>
+                        <div><strong>{path}</strong><span>{content.length.toLocaleString()} chars</span></div>
+                        <div className="cloud-row-actions">
+                          <button type="button" className="btn btn-sm" onClick={() => void copyExport(content, path)} aria-label={`Copy ${path}`}>Copy</button>
+                          <button type="button" className="btn btn-sm btn-quiet" onClick={() => downloadTextFile(path, content)} aria-label={`Download ${path}`}>Download</button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </section>
           </div>

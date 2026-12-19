@@ -19,6 +19,7 @@ export type SignUpResult = CloudSession | { ok: true; confirmationRequired: true
 export type SpecSummary = { id: string; name: string; prompt: string; revision: number; created_at: string; updated_at: string }
 export type StoredSpec = SpecSummary & { user_id: string; spec: TactoSpec }
 export type CompileSpecResult = { costUsd: number; spec: TactoSpec; validation: SpecValidation }
+export type SpecExport = { specId: string; name: string; revision: number; install: string; files: Record<string, string>; validation: SpecValidation }
 
 export class CloudRequestError extends Error {
   status: number

@@ -163,6 +163,18 @@ export async function checkCombobox(page, base) {
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   assert.equal(await input.getAttribute('placeholder'), 'store-api', 'Enter did not pick the active option')
+
+  await input.fill('inf')
+  await page.waitForFunction(() => document.querySelector('.stage-frame[data-slug="combobox"] ul[role="listbox"] [data-active="true"]')?.textContent?.includes('infra'))
+  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur())
+  await page.waitForFunction(() => !document.querySelector('.stage-frame[data-slug="combobox"] ul[role="listbox"]'))
+  await input.focus()
+  await list.waitFor()
+  now = await state()
+  assert.ok(now.descendant?.endsWith('-opt-0'), `refocus with filter text must keep an in-range active option: ${now.descendant}`)
+  assert.equal(now.activeText?.trim(), 'infra', 'refocus must highlight the filtered option')
+  await page.keyboard.press('Enter')
+  assert.equal(await input.getAttribute('placeholder'), 'infra', 'Enter after refocus must pick the visible filtered option')
 }
 
 // Mount animations must play inside the workbench: a first-render AnimatePresence child freezes

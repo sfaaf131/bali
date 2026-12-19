@@ -27,12 +27,29 @@ const user = { id: '11111111-1111-4111-8111-111111111111', email: 'ui@example.co
 const account = () => ({ userId: user.id, planId: 'community', monthlyCredits: 25, dailyCreditCap: 5, creditsRemaining: 25, creditsSpent: 0, charges: 0, cycleStartedAt: new Date().toISOString(), subscription: { planId: 'community', status: 'none', currentPeriodEnd: null, cancelAtPeriodEnd: false } })
 const specs = []
 const summaries = () => specs.map(({ spec: _spec, ...summary }) => summary)
+const exportFor = (row) => {
+  const sections = row.spec.pages?.[0]?.sections ?? []
+  const blocks = [...new Set(sections.filter((section) => section.visible).flatMap((section) => section.blocks))].filter((slug) => /^[a-z0-9-]+$/.test(slug))
+  const install = `npx shadcn@latest add ${blocks.map((slug) => `https://bali-six-ebon.vercel.app/r/${slug}.json`).join(' ')}`
+  return {
+    specId: row.id, name: row.name, revision: row.revision, install,
+    files: {
+      'src/App.tsx': 'export default function App() { return null }\n',
+      'src/tokens.css': ':root { --bg: #ffffff; }\n',
+      'tacto.spec.json': JSON.stringify(row.spec, null, 2),
+      'tacto.dna.json': JSON.stringify({ $schema: 'https://www.designtokens.org/tr/2025.10/format/' }, null, 2),
+      'AGENTS.md': `# ${row.name}\n\n\`\`\`bash\n${install}\n\`\`\`\n`,
+    },
+    validation: validateSpec(row.spec, slugs),
+  }
+}
 let cloudEnabled = false
 let signedIn = false
 let deleted = false
 const json = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
 const browser = await chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1440, height: 980 } })
+await context.grantPermissions(['clipboard-read', 'clipboard-write'])
 const page = await context.newPage()
 const consoleErrors = []
 const pageErrors = []
@@ -78,6 +95,10 @@ await page.route('**/api/cloud', async (route) => {
     case 'get-spec': {
       const row = specs.find((spec) => spec.id === body.specId)
       return row ? json(route, { spec: row }) : json(route, { error: 'Spec not found.' }, 404)
+    }
+    case 'export-spec': {
+      const row = specs.find((spec) => spec.id === body.specId)
+      return row ? json(route, exportFor(row)) : json(route, { error: 'Spec not found.' }, 404)
     }
     case 'delete-spec': {
       const index = specs.findIndex((spec) => spec.id === body.specId)
@@ -156,6 +177,23 @@ try {
   await page.waitForSelector('text=Saved rev 2')
   await page.waitForSelector('text=Saved Reviewer Console v2 as revision 2.')
   assert.equal(specs[0]?.revision, 2)
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await page.waitForSelector('text=Portable export')
+  await page.waitForSelector('text=Exported Reviewer Console v2 (revision 2) as 5 portable files.')
+  assert.equal(await page.locator('.cloud-export-files li').count(), 5)
+  const installVisible = await page.locator('.cloud-export-row code').textContent()
+  assert.match(installVisible ?? '', /^npx shadcn@latest add https:\/\/bali-six-ebon\.vercel\.app\/r\/[a-z0-9-]+\.json/)
+  await page.getByRole('button', { name: 'Copy AGENTS.md' }).click()
+  await page.waitForSelector('text=AGENTS.md copied to clipboard.')
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^# Reviewer Console v2/)
+  await page.getByRole('button', { name: 'Copy agent brief' }).click()
+  await page.waitForSelector('text=Agent brief copied to clipboard.')
+  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^# Reviewer Console v2/)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download AGENTS.md' }).click(),
+  ])
+  assert.equal(download.suggestedFilename(), 'AGENTS.md')
   const axe = await new AxeBuilder({ page }).analyze()
   assert.deepEqual(axe.violations, [], JSON.stringify(axe.violations.map(({ id, impact, nodes }) => ({ id, impact, nodes: nodes.length })), null, 2))
   const storageKeys = await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)])

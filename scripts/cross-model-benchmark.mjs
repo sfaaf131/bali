@@ -9,7 +9,7 @@ import { DNA_PRESETS, toCssTokens } from './dna-runtime.mjs'
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
 import { auditUrl } from './tacto-vision.mjs'
 
-const OUT = '.tacto-mission/singularity/benchmark'
+const OUT = '.tacto/benchmark'
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
 const SCREENS = ['landing', 'dashboard', 'settings']
 const head = (title) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>${title}</title>`

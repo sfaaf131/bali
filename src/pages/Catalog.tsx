@@ -91,7 +91,7 @@ export default function Catalog() {
               <option value="">All recipes</option>
               {LAYOUT_RECIPES.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select></label>
-            <label className="field"><Search size={14} /><input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { if (q) setQ(''); e.currentTarget.blur() } }} placeholder="Filter…" aria-label="Filter blocks" />{q && <button type="button" className="field-clear" aria-label="Clear search" onClick={() => setQ('')}><X size={13} /></button>}</label>
+            <div className="field"><Search size={14} /><input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { if (q) setQ(''); e.currentTarget.blur() } }} placeholder="Filter…" aria-label="Filter blocks" />{q && <button type="button" className="field-clear" aria-label="Clear search" onClick={() => setQ('')}><X size={13} /></button>}</div>
           </div>
         </div>
         {recipe && (

@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { validateSpec } from '../scripts/compiler-runtime.mjs'
+import { compileSpecToFiles, validateSpec } from '../scripts/compiler-runtime.mjs'
 import { entitlementsForPlan } from '../scripts/billing-provider-runtime.mjs'
 import { DEFAULT_ORIGIN } from '../scripts/dna-runtime.mjs'
 
@@ -13,8 +13,9 @@ const LOCAL_REFRESH_COOKIE = 'tacto-cloud-refresh'
 const LOCAL_PKCE_COOKIE = 'tacto-cloud-pkce'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
-let catalogSlugs
-const slugs = () => (catalogSlugs ??= new Set(JSON.parse(readFileSync(fileURLToPath(new URL('../public/r/catalog.json', import.meta.url)), 'utf8')).items.map((i) => i.slug)))
+let catalogData
+const catalog = () => (catalogData ??= JSON.parse(readFileSync(fileURLToPath(new URL('../public/r/catalog.json', import.meta.url)), 'utf8')))
+const slugs = () => new Set(catalog().items.map((item) => item.slug))
 
 export class CloudError extends Error {
   constructor(status, message, { code, cookies = [] } = {}) {
@@ -46,7 +47,8 @@ export function cloudConfig(env = process.env) {
   const publishableKey = first(env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_ANON_KEY)
   const secretKey = first(env.SUPABASE_SECRET_KEY, env.SUPABASE_SERVICE_ROLE_KEY)
   const appOrigin = parseUrl(env.TACTO_ORIGIN)
-  const cap = Number(env.TACTO_CLOUD_GLOBAL_SPEND_CAP_USD ?? '100')
+  const rawCap = (env.TACTO_CLOUD_GLOBAL_SPEND_CAP_USD ?? '').trim()
+  const cap = rawCap === '' ? 100 : Number(rawCap)
   return {
     enabled,
     configured: Boolean(enabled && url && publishableKey && secretKey && appOrigin),
@@ -244,9 +246,15 @@ async function exchangeCode(config, body, req, fetchImpl) {
 
 async function signOut(config, req, fetchImpl) {
   const cookies = parseCookies(req)
-  const access = cookieValue(cookies, CLOUD_ACCESS_COOKIE, LOCAL_ACCESS_COOKIE, !secureRequest(req))
-  if (access) {
-    try { await authFetch(config, '/logout', { method: 'POST', token: access, body: {}, fetchImpl }) } catch { /* best effort */ }
+  const secure = secureRequest(req)
+  const access = cookieValue(cookies, CLOUD_ACCESS_COOKIE, LOCAL_ACCESS_COOKIE, !secure)
+  const refresh = cookieValue(cookies, CLOUD_REFRESH_COOKIE, LOCAL_REFRESH_COOKIE, !secure)
+  let token = access
+  if (!token && refresh) {
+    try { const session = await refreshSession(config, refresh, fetchImpl); token = session?.accessToken } catch { /* best effort */ }
+  }
+  if (token) {
+    try { await authFetch(config, '/logout', { method: 'POST', token, body: {}, fetchImpl }) } catch { /* best effort */ }
   }
   return [{ ok: true }, clearCloudCookies()]
 }
@@ -357,6 +365,34 @@ async function deleteSpec(config, session, body, fetchImpl) {
   return [200, { ok: true }]
 }
 
+const visibleBlockSlugs = (spec) => {
+  const page = Array.isArray(spec.pages) ? spec.pages[0] : null
+  const sections = Array.isArray(page?.sections) ? page.sections.filter((section) => section && section.visible) : []
+  const blocks = sections.flatMap((section) => Array.isArray(section.blocks) ? section.blocks : [])
+  return [...new Set(blocks)].filter((slug) => typeof slug === 'string' && /^[a-z0-9-]+$/.test(slug))
+}
+const installCommand = (spec, origin) => {
+  const blockSlugs = visibleBlockSlugs(spec)
+  return `npx shadcn@latest add ${blockSlugs.map((slug) => `${origin}/r/${slug}.json`).join(' ')}`
+}
+async function exportSpec(config, session, body, fetchImpl) {
+  const [, { spec: row }] = await getSpec(config, session, body, fetchImpl)
+  const items = catalog().items
+  let validation
+  try { validation = validateSpec(row.spec, new Set(items.map((item) => item.slug))) } catch {
+    throw new CloudError(422, 'Saved spec does not match the expected TactoSpec v1 schema.', { code: 'spec-uncompilable' })
+  }
+  if (!validation.valid) return [422, { error: 'Saved spec no longer validates against the current catalog.', validation }]
+  const blockMeta = Object.fromEntries(items.map((item) => [item.slug, item]))
+  for (const slug of visibleBlockSlugs(row.spec)) {
+    const item = blockMeta[slug]
+    if (!item?.file || (item.origin !== 'Tacto' && (item.dir !== slug || !item.exportName))) throw new CloudError(422, `Saved spec references a block without export metadata: "${slug}".`, { code: 'spec-uncompilable' })
+  }
+  let files
+  try { files = compileSpecToFiles(row.spec, { origin: config.appOrigin, blockMeta }) } catch { throw new CloudError(422, 'Saved spec could not be compiled.', { code: 'spec-uncompilable' }) }
+  return [200, { specId: row.id, name: row.name, revision: row.revision, install: installCommand(row.spec, config.appOrigin), files, validation }]
+}
+
 const normalizedCost = (value) => {
   if (!Number.isFinite(value) || value < 0) return null
   const normalized = Number(value.toFixed(6))
@@ -447,7 +483,9 @@ export async function runCloudAction(body, { req, env = process.env, fetchImpl =
       return withSession(async (session) => getSpec(config, session, body, fetchImpl))
     case 'delete-spec':
       return withSession(async (session) => deleteSpec(config, session, body, fetchImpl))
+    case 'export-spec':
+      return withSession(async (session) => exportSpec(config, session, body, fetchImpl))
     default:
-      bad('Unknown action. Use: status, sign-up, sign-in, exchange-code, sign-out, delete-account, session, account-summary, billing-status, save-spec, list-specs, get-spec, or delete-spec.')
+      bad('Unknown action. Use: status, sign-up, sign-in, exchange-code, sign-out, delete-account, session, account-summary, billing-status, save-spec, list-specs, get-spec, export-spec, or delete-spec.')
   }
 }

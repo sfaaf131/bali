@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { splitLines, tokenize } from '../src/lib/highlight.ts'
-import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, contrastRatio, parseDnaOverride, toAgentContext, toCssTokens, toDtcgColor, toDtcgJson, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
+import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, contrastRatio, parseDnaOverride, resolveSiteOrigin, toAgentContext, toCssTokens, toDtcgColor, toDtcgJson, toTailwindTheme, validateDna } from '../src/lib/dna.ts'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -986,8 +986,14 @@ test('portable copy rejects incomplete or stale input', async (t) => {
 
 test('shared utilities, motion parity, mode aliases, and block hygiene hold', () => {
   assert.equal(fold('Código de Energía'), 'codigo de energia')
+  assert.equal(resolveSiteOrigin({}), 'https://bali-six-ebon.vercel.app', 'default origin when no env is set')
+  assert.equal(resolveSiteOrigin({ TACTO_URL: 'https://custom.example/' }), 'https://custom.example', 'TACTO_URL wins with trailing slash trimmed')
+  assert.equal(resolveSiteOrigin({ VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'prod.vercel.app' }), 'https://prod.vercel.app', 'production Vercel deployment origin is honored')
+  assert.equal(resolveSiteOrigin({ VERCEL_ENV: 'production', VERCEL_PROJECT_PRODUCTION_URL: 'https://prod.example' }), 'https://prod.example', 'protocol-prefixed Vercel deployment origin is normalized')
+  assert.equal(resolveSiteOrigin({ VERCEL_ENV: 'preview', VERCEL_URL: 'preview.vercel.app' }), 'https://bali-six-ebon.vercel.app', 'preview deployments keep the canonical origin')
   const pkg = JSON.parse(read('package.json'))
-  assert.equal(pkg.dependencies.motion, pkg.dependencies['framer-motion'], 'motion and framer-motion versions must stay in lockstep')
+  const deps = { ...pkg.dependencies, ...pkg.devDependencies }
+  assert.equal(deps.motion, deps['framer-motion'], 'motion and framer-motion versions must stay in lockstep')
   assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'dark', createdAt: stamp }).dna.defaultMode, 'dark')
   assert.equal(compileIntentToSpec({ prompt: 'Metrics dashboard', mode: 'light', createdAt: stamp }).dna.defaultMode, 'light')
   assert.match(read('src/blocks/Confetti.tsx'), /useEffect\(\(\) => \(\) => \{\s*cancelAnimationFrame\(raf\.current\)/)

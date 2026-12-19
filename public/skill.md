@@ -15,6 +15,7 @@ Prefer the Tacto MCP server when connected; otherwise use the CLI or public JSON
 - **MCP stdio**: `npx -y github:sfaaf131/bali mcp`
 - **CLI search**: `npx -y github:sfaaf131/bali search "<query>"`
 - **CLI inspect**: `npx -y github:sfaaf131/bali info <slug>`
+- **CLI recipes**: `npx -y github:sfaaf131/bali recipes` and `recipe <id>`
 - **Static indexes**:
   - `https://bali-six-ebon.vercel.app/llms.txt` (concise catalog)
   - `https://bali-six-ebon.vercel.app/r/catalog.json` (structured metadata, `use`, `avoid`, `motion`, `a11y`, dependencies)
@@ -25,7 +26,7 @@ Always check each block's `use` and `avoid` guidance before installing.
 
 ## 2. Installation
 
-Install any block as editable source code via the shadcn CLI (or Tacto CLI wrapper):
+Install any block as editable source code via the shadcn CLI (or Tacto CLI wrapper). The target project must be a shadcn-initialized React + TypeScript app (`npx shadcn@latest init` creates `components.json` and the `@/` alias):
 
 ```bash
 npx shadcn@latest add https://bali-six-ebon.vercel.app/r/<slug>.json
@@ -35,6 +36,7 @@ Or with the Tacto CLI (validates slugs against the catalog first):
 
 ```bash
 npx -y github:sfaaf131/bali add <slug> [more-slugs...]
+npx -y github:sfaaf131/bali add --recipe <recipe-id>
 ```
 
 ### Setup by block type
@@ -61,7 +63,7 @@ When Tacto MCP is connected, follow this sequence:
 
 1. `search_components` — find candidate blocks by query, category (`Agents`, `Inputs`, `Feedback`, `Navigation`, `Data`, `Text`, `Backgrounds`, `Effects`, `Sections`), or `flagshipOnly`.
 2. `get_component` — read `use`, `avoid`, `motion`, `a11y`, dependencies, and install command.
-3. `get_layout_recipe` / `compile_design_spec` — plan multi-section pages with verified blocks.
+3. `get_layout_recipe` / `compile_design_spec` — plan multi-section pages with verified blocks. `get_layout_recipe` includes the exact install command, and `export_design_context` accepts `recipeId` alone to brief all recommended blocks (or pass explicit `slugs`).
 4. `get_design_system` (`dtcg` | `css` | `tailwind` | `summary`) — export theme tokens for one of the 5 skins (`tacto`, `cobalto`, `bosque`, `chicle`, `lima`). The Tailwind v4 output aliases the live runtime tokens (`--color-surface: var(--surface, #fallback)`), so consumer utilities like `bg-surface` or `text-ink` follow theme flips and token overrides; never flatten it to raw hex when the project installs the core tokens.
 5. `audit_existing_css` & `inspect_design_consistency` — check WCAG 2.2 AA contrast, hardcoded colors, radius drift, reduced-motion coverage, and spring stability before finishing.
 
@@ -72,3 +74,4 @@ After installing or customizing blocks in a consumer project:
 - Run TypeScript check (`tsc --noEmit` or `npm run typecheck`) and build.
 - Verify light and dark mode contrast and keyboard navigation (Tab, Enter/Space, Arrow keys, Escape).
 - Verify `prefers-reduced-motion: reduce` disables displacement and scale animations.
+- For deterministic visual, accessibility (axe), Core Web Vitals, overflow, and token-drift evidence, run `npx -y github:sfaaf131/bali vision --url <url>` after installing `playwright` + `@axe-core/playwright` (`npx playwright install chromium`) in the project.

@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
 const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173'
-const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto-mission/browser-audit'
+const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto/browser-audit'
 const routes = ['/', '/blocks', '/b/context-meter', '/b/prompt-box', '/docs', '/changelog', '/cloud', '/missing-route']
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },

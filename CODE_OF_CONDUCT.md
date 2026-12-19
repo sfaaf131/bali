@@ -30,7 +30,7 @@ Maintainers are responsible for clarifying and enforcing standards of acceptable
 
 ## Scope & Enforcement
 
-This Code of Conduct applies within all project spaces and public community representation. Instances of unacceptable behavior may be reported privately to the repository maintainers via GitHub. All complaints will be reviewed promptly and fairly while respecting reporter privacy.
+This Code of Conduct applies within all project spaces and public community representation. Instances of unacceptable behavior may be reported privately to the repository maintainers via GitHub — for example by opening a confidential report at [github.com/sfaaf131/bali/security/advisories/new](https://github.com/sfaaf131/bali/security/advisories/new) or contacting [@sfaaf131](https://github.com/sfaaf131) directly on GitHub. All complaints will be reviewed promptly and fairly while respecting reporter privacy and confidentiality.
 
 Maintainers follow four enforcement steps: 1) correction, 2) warning, 3) temporary ban, and 4) permanent ban.
 

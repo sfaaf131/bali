@@ -108,7 +108,11 @@ test('every CSS custom property referenced in own and curated bundles is defined
 
 test('build-registry ignores ephemeral Vercel preview URLs', () => {
   const src = read('scripts/build-registry.mjs')
-  assert.match(src, /process\.env\.VERCEL_ENV === 'production' \?/)
+  assert.match(src, /import \{[^}]*resolveSiteOrigin[^}]*\} from '\.\.\/src\/lib\/dna\.ts'/)
+  assert.match(src, /resolveSiteOrigin\(process\.env\)/)
+  const dna = read('src/lib/dna.ts')
+  assert.match(dna, /VERCEL_ENV === 'production' \?/)
+  assert.match(dna, /VERCEL_PROJECT_PRODUCTION_URL \|\| env\.VERCEL_URL/)
 })
 
 test('own blocks include the core and do not depend on localhost or another origin', () => {
@@ -387,8 +391,16 @@ test('registry bundles pass the static security scan', () => {
     'const u = "data:text/html,<script>"',
     'const u = "//evil.example/x.js"',
     'const u = "https://evil.example/x.js"',
+    'const ws = new WebSocket("wss://evil.example/socket")',
+    'const ws = new WebSocket("ws://evil.example/socket")',
   ]) assert.ok(scanFixture(hostile).length > 0, `security scanner missed: ${hostile}`)
   assert.deepEqual(scanFixture('const ok = <img src="data:image/png;base64,AAAA" /> // https://bencho.dev notice'), [])
+  assert.deepEqual(scanFixture('// eval( is documented as forbidden\nconst x = 1'), [], 'commented documentation must not fail the scan')
+  assert.deepEqual(scanFixture('/* new Function( docs */ const x = 1'), [])
+  const scanPath = (path, target = path) => scanRegistryItem({ name: 'fixture', files: [{ path, target, content: 'export default 1' }] })
+  for (const badPath of ['../escape.tsx', '/abs.tsx', 'C:\\temp\\x.tsx', 'components\\tacto\\x.tsx', 'components/../x.tsx', '//server/share/x.tsx']) {
+    assert.ok(scanPath(badPath).length > 0, `security scanner accepted path ${badPath}`)
+  }
 })
 
 test('public onboarding matches the real MCP inventory and states access gates', async () => {
@@ -437,5 +449,11 @@ test('agent skill, MCP server card, and CLI package metadata stay in sync', () =
   assert.equal(pkg.bin['tacto-ui'], 'bin/tacto.mjs')
   assert.equal(pkg.bin.tacto, 'bin/tacto.mjs')
   assert.equal(pkg.bin['tacto-mcp'], 'scripts/mcp-server.mjs')
+  assert.equal(pkg.bin['tacto-vision'], 'scripts/tacto-vision.mjs')
   assert.ok(Array.isArray(pkg.files) && pkg.files.includes('bin/tacto.mjs') && pkg.files.includes('skills/tacto/SKILL.md'))
+  assert.ok(pkg.files.includes('scripts/tacto-vision.mjs'), 'Vision must ship in the package files')
+  assert.equal(pkg.peerDependencies?.playwright !== undefined, true, 'playwright is declared as an optional peer')
+  assert.equal(pkg.peerDependenciesMeta?.playwright?.optional, true)
+  assert.equal(pkg.peerDependenciesMeta?.['@axe-core/playwright']?.optional, true)
+  assert.doesNotMatch(read('scripts/tacto-vision.mjs'), /^import .* from ['"](?:playwright|@axe-core\/playwright)['"]/m, 'browser dependencies must load lazily')
 })

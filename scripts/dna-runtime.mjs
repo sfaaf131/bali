@@ -7,6 +7,14 @@
 
 
 export const DEFAULT_ORIGIN = 'https://bali-six-ebon.vercel.app'
+// Single origin resolution for Vite metadata, registry generation, audits, Vision and API guards.
+export function resolveSiteOrigin(env                                     = (globalThis                                                              ).process?.env ?? {})         {
+  const explicit = (env.TACTO_URL ?? '').trim()
+  if (explicit) return explicit.replace(/\/+$/, '')
+  const deployment = env.VERCEL_ENV === 'production' ? (env.VERCEL_PROJECT_PRODUCTION_URL || env.VERCEL_URL || '') : ''
+  const base = deployment ? `https://${deployment.replace(/^https?:\/\//, '')}` : ''
+  return (base || DEFAULT_ORIGIN).replace(/\/+$/, '')
+}
 
 
 

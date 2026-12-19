@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawn, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -108,6 +108,10 @@ test('stdio server runs a real MCP session', async () => {
 
   const recipe = JSON.parse(body(await call(s, 'get_layout_recipe', { recipeId: 'agent-console' })))
   assert.ok(recipe.gridSpec && recipe.compositionRules.length && recipe.antiPatterns.length)
+  assert.match(recipe.install, /^npx shadcn@latest add https?:\/\/.+\/r\/[a-z0-9-]+\.json/)
+  for (const slug of recipe.recommendedBlocks) assert.ok(recipe.install.includes(`/r/${slug}.json`), slug)
+  assert.equal(recipe.install.split(' ').length, recipe.recommendedBlocks.length + 3)
+  assert.equal(typeof recipe.requiresCore, 'boolean')
   assert.equal(JSON.parse(body(await call(s, 'get_layout_recipe', {}))).total, 5)
   assert.equal((await call(s, 'get_layout_recipe', { recipeId: 'x' })).isError, true)
 
@@ -122,10 +126,17 @@ test('stdio server runs a real MCP session', async () => {
   const brief = body(await call(s, 'export_design_context', { slugs: ['context-meter', 'huddle'], recipeId: 'agent-console', origin: 'http://localhost:3000' }))
   assert.match(brief, /npx shadcn@latest add http:\/\/localhost:3000\/r\/context-meter\.json http:\/\/localhost:3000\/r\/huddle\.json/)
   assert.ok(brief.includes('## Tokens') && brief.includes('context-meter'))
+  const recipeBrief = body(await call(s, 'export_design_context', { recipeId: 'agent-console' }))
+  assert.ok(recipeBrief.includes('## Layout: Agent console') && recipeBrief.includes('## Selected blocks'))
+  for (const slug of recipe.recommendedBlocks) assert.ok(recipeBrief.includes(slug), slug)
+  assert.match(recipeBrief, new RegExp(`npx shadcn@latest add .*${recipe.recommendedBlocks[0]}\\.json`))
+  assert.equal((await call(s, 'export_design_context', {})).isError, true)
   const compiled = JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'Un dashboard de métricas para una fintech', name: 'Fintech', includeFiles: true })))
   assert.equal(compiled.spec.archetype, 'dashboard')
   assert.equal(compiled.validation.valid, true)
   assert.deepEqual(Object.keys(compiled.files), ['src/App.tsx', 'src/tokens.css', 'tacto.spec.json', 'tacto.dna.json', 'AGENTS.md'])
+  assert.match(compiled.install, /^npx shadcn@latest add https?:\/\/.+\/r\/[a-z0-9-]+\.json/)
+  assert.equal(typeof compiled.requiresCore, 'boolean')
   assert.equal(JSON.parse(body(await call(s, 'compile_design_spec', { prompt: 'x' }))).files, undefined)
   assert.equal((await call(s, 'compile_design_spec', {})).isError, true)
   assert.equal((await call(s, 'compile_design_spec', { prompt: 'x', archetype: 'blog' })).isError, true)
@@ -725,13 +736,17 @@ test('MCP validates and echoes MCP-Protocol-Version and exposes rate-limit heade
   const bad = await post(null, { 'mcp-protocol-version': 'latest' }, ping)
   assert.equal(bad.status, 400)
   assert.equal((await bad.json()).error.code, -32600)
+  for (const invalid of ['2025-06-18', '2026-99-99', '2025-13-40']) {
+    const rejected = await post(null, { 'mcp-protocol-version': invalid }, ping)
+    assert.equal(rejected.status, 400, `unsupported protocol version ${invalid} must be rejected`)
+  }
   const ok = await post(null, { 'mcp-protocol-version': '2025-03-26' }, ping)
   assert.equal(ok.status, 200)
   assert.equal(ok.headers.get('mcp-protocol-version'), '2025-03-26')
   assert.ok(Number(ok.headers.get('x-ratelimit-limit')) > 0)
   assert.ok(Number(ok.headers.get('x-ratelimit-remaining')) >= 0)
   const none = await post({ jsonrpc: '2.0', id: 2, method: 'ping' })
-  assert.equal(none.headers.get('mcp-protocol-version'), '2025-11-25')
+  assert.equal(none.headers.get('mcp-protocol-version'), '2025-03-26')
   const preflight = await fetch(url, { method: 'OPTIONS', headers: { origin: 'http://127.0.0.1:1', 'access-control-request-method': 'POST' } })
   assert.match(preflight.headers.get('access-control-expose-headers') ?? '', /MCP-Protocol-Version/)
 })
@@ -808,6 +823,16 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
       let linked = false
       try { symlinkSync(outside, join(dir, '.claude'), 'junction'); linked = true } catch { /* symlink unavailable */ }
       if (linked) assert.notEqual(run(['skill', '--target', 'claude', '--dir', dir]).status, 0)
+      const danglingTarget = join(outside, 'escaped-skill.md')
+      const danglingPath = join(dir, '.agents/skills/tacto/SKILL.md')
+      rmSync(danglingPath, { force: true })
+      let dangling = false
+      try { symlinkSync(danglingTarget, danglingPath); dangling = true } catch { /* symlink unavailable */ }
+      if (dangling) {
+        assert.notEqual(run(['skill', '--target', 'agents', '--dir', dir]).status, 0, 'dangling /skill symlink must be rejected')
+        assert.notEqual(run(['skill', '--target', 'agents', '--dir', dir, '--force']).status, 0, 'dangling symlink must be rejected even with --force')
+        assert.equal(existsSync(danglingTarget), false, 'skill installer must not create files through a dangling symlink')
+      }
     } finally {
       rmSync(outside, { recursive: true, force: true })
     }
@@ -817,6 +842,34 @@ test('tacto CLI handles discovery, dry-run install, tokens, skill installation, 
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('tacto CLI exposes layout recipes and recipe installs', () => {
+  const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
+  const list = JSON.parse(run(['recipes', '--json']).stdout)
+  assert.equal(list.total, 5)
+  assert.ok(list.recipes.some((r) => r.id === 'agent-console' && r.recommendedBlocks.length >= 4))
+  const recipe = JSON.parse(run(['recipe', 'agent-console', '--json']).stdout)
+  assert.equal(recipe.id, 'agent-console')
+  assert.equal(recipe.blocks.length, recipe.recommendedBlocks.length)
+  assert.ok(recipe.blocks.every((b) => b.name && b.category && b.description))
+  assert.match(recipe.install, /^npx shadcn@latest add https?:\/\/.+\/r\/[a-z0-9-]+\.json/)
+  for (const slug of recipe.recommendedBlocks) assert.ok(recipe.install.includes(`/r/${slug}.json`), slug)
+  const human = run(['recipe', 'agent-console'])
+  assert.equal(human.status, 0, human.stderr)
+  assert.match(human.stdout, /Composition rules:/)
+  assert.match(human.stdout, /Install: npx shadcn@latest add /)
+  const dry = run(['add', '--recipe', 'agent-console', '--dry-run'])
+  assert.equal(dry.status, 0, dry.stderr)
+  assert.equal(dry.stdout.trim(), recipe.install)
+  const mixed = run(['add', 'prompt-box', '--recipe', 'agent-console', '--dry-run'])
+  assert.equal(mixed.status, 0, mixed.stderr)
+  for (const slug of recipe.recommendedBlocks) assert.ok(mixed.stdout.includes(`/r/${slug}.json`), slug)
+  assert.equal(mixed.stdout.split('/r/prompt-box.json').length - 1, 1, 'duplicate blocks collapse to one URL')
+  assert.notEqual(run(['recipe', 'missing-recipe']).status, 0)
+  assert.notEqual(run(['add', '--recipe', '../x', '--dry-run']).status, 0)
+  assert.notEqual(run(['add', '--recipe', 'missing-recipe', '--dry-run']).status, 0)
+  assert.match(run(['recipes']).stdout, /5 recipes/)
 })
 
 test('tacto list --origin filters by catalog origin and errors honor --json', () => {
