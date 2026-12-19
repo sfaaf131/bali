@@ -5,7 +5,7 @@ import { FEELS, useFeel, type FeelName } from '../lib/feel'
 import { onRovingKey } from '../lib/roving'
 import { play } from '../lib/sound'
 
-export function CopyButton({ text, label = 'Copy', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string; label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
+export function CopyButton({ text, label = 'Copy', className = 'btn btn-quiet', icon = true, disabled, name }: { text: string | (() => Promise<string | null>); label?: string; className?: string; icon?: boolean; disabled?: boolean; name?: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const reset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(reset.current), [])
@@ -14,9 +14,14 @@ export function CopyButton({ text, label = 'Copy', className = 'btn btn-quiet', 
     if (disabled) return
     clearTimeout(reset.current)
     try {
-      await navigator.clipboard.writeText(text)
-      setStatus('copied')
-      play('pop')
+      const value = typeof text === 'function' ? await text() : text
+      if (!value) {
+        setStatus('failed')
+      } else {
+        await navigator.clipboard.writeText(value)
+        setStatus('copied')
+        play('pop')
+      }
     } catch {
       setStatus('failed')
     }

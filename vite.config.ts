@@ -1,15 +1,20 @@
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { resolveSiteOrigin } from './src/lib/dna.ts'
 
 const SITE_ORIGIN = resolveSiteOrigin(process.env)
+const BLOCK_COUNT = (() => {
+  try { return JSON.parse(readFileSync('public/r/catalog.json', 'utf8')).items.length as number }
+  catch { return 111 }
+})()
 
-// Build-time origin for canonical, Open Graph, Twitter and JSON-LD URLs so TACTO_URL drives
-// both the generated indexes and the HTML metadata.
+// Build-time origin and block count for canonical, Open Graph, Twitter and JSON-LD metadata so
+// TACTO_URL and the generated catalog drive the HTML everywhere, dev server included.
 function siteOriginHtml(): Plugin {
   return {
     name: 'site-origin-html',
-    transformIndexHtml: (html) => html.replaceAll('__SITE_ORIGIN__', SITE_ORIGIN),
+    transformIndexHtml: (html) => html.replaceAll('__SITE_ORIGIN__', SITE_ORIGIN).replaceAll('__BLOCK_COUNT__', String(BLOCK_COUNT)),
   }
 }
 

@@ -3,6 +3,7 @@
 import "./WakeSlider.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Wake slider ══════════════════════════════════════════
    A range with no thumb: a row of thin bars, solid up to the
@@ -62,7 +63,7 @@ export function WakeSlider({
 
   const loop = () => {
     const s = st.current;
-    if (s.raf) return;
+    if (s.raf || reducedMotion()) return;
     let prev = performance.now();
     const run = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000);
@@ -95,9 +96,11 @@ export function WakeSlider({
        curve that saturates, scaled by the knob */
     const push = (1 - Math.exp(-speed / 900)) * (knob.current / 60);
     const lo = Math.min(a, b), hi = Math.max(a, b);
-    for (let i = lo; i <= hi; i++) s.energy[i] = Math.max(s.energy[i], push);
-    if (b !== s.lastBar) {
-      s.lastBar = b;
+    if (!reducedMotion()) {
+      for (let i = lo; i <= hi; i++) s.energy[i] = Math.max(s.energy[i], push);
+      if (b !== s.lastBar) {
+        s.lastBar = b;
+      }
     }
     setValue(Math.round(f * 100));
     loop();

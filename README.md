@@ -11,7 +11,7 @@ Open-source interactive React blocks and a unified spring motion system, built f
 ![Tacto — Living UI blocks for coding agents](public/og.png)
 
 - **111 MIT React blocks** with unified light/dark theming, ready to copy or install via shadcn CLI (third-party MIT copyright notices are preserved in `public/licenses.txt`).
-- **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus full `prefers-reduced-motion` support.
+- **Unified spring motion system** with three presets (Calm, Elastic, Snappy) and live stiffness, damping, and mass tuning—plus `prefers-reduced-motion` support across the motion system and animated blocks.
 - **Optional Web Audio feedback utility** (`src/lib/sound.ts`), muted by default and synthesized without external audio files.
 - **Light & dark themes** powered by CSS variables, View Transitions theme switching, and editorial Bricolage Grotesque + Geist typography.
 - **Built for coding agents**: installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`), `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, zero-dependency CLI (`bin/tacto.mjs`) with discovery, layout recipes, install, tokens, skill install, static audit and opt-in visual audit, one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
@@ -73,7 +73,8 @@ npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 9
 npm run audit:browser        # multi-viewport route & axe screenshot audit
 npm run benchmark:consistency # controlled 3-condition Chromium visual consistency benchmark
 npm run check:registry       # verifies generated registry files are in sync
-npm run verify               # lint + registry sync + tests + vision + build + cloud UI + SQL probes (skips without TACTO_TEST_PG_URL)
+npm run check:html           # verifies emitted prerendered route HTML and 404.html (after build)
+npm run verify               # lint + registry sync + tests + vision + build + built HTML check + cloud UI + SQL probes (skips without TACTO_TEST_PG_URL)
 npm run mcp                  # read-only stdio MCP server
 ```
 

@@ -59,7 +59,8 @@ function BlockCard({ block }: { block: Block }) {
   const command = `npx shadcn@latest add ${window.location.origin}/r/${block.slug}.json`
   return (
     <article className="card" data-slug={block.slug} data-own={!block.dir} ref={ref}>
-      <div className="card-stage">{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} block={block}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
+      <div className="card-stage" aria-hidden="true" inert>{mountDemo && <BlockPreview block={block}>{(Demo) => <CardDemo shown={shown} opened={opened} block={block}><Demo {...defaults(block)} /></CardDemo>}</BlockPreview>}</div>
+      <Link to={`/b/${block.slug}`} className="card-stage-link" tabIndex={-1} aria-hidden="true" />
       <div className="card-veil">
         <Link to={`/b/${block.slug}`} className="card-name">{block.name}</Link>
         <CopyButton text={command} label="" className="card-lab" name={block.name} />

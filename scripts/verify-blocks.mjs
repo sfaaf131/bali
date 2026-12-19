@@ -295,6 +295,7 @@ const copyBundle = (slug) => JSON.parse(readCopyFile(`public/r/${slug}.json`))
 async function copyText(page, button) {
   const before = await page.evaluate(() => window.__copies.length)
   await button.click()
+  await page.waitForFunction((count) => window.__copies.length > count, before)
   const [count, text] = await page.evaluate(() => [window.__copies.length, window.__copies.at(-1)])
   assert.equal(count, before + 1)
   return text
@@ -305,15 +306,14 @@ async function openCopyPanel(page, tab) {
   await panel.waitFor({ state: 'visible' })
   return panel
 }
-// The copy bundle loads on intent (hover, focus, or opening a source tab), so scenarios
-// express the intent a real user cannot avoid before expecting the control to enable.
+// The copy bundle loads on intent (hover, focus, or opening a source tab). The copy CTA stays
+// focusable/enabled and awaits the source before copying, so tests just express hover intent.
 async function expectCopyReady(page) {
   await page.locator('.inspector-cta').hover()
-  await page.locator('.inspector-cta:enabled').waitFor()
 }
 async function copyBrief(page, slug) {
   await expectCopyReady(page)
-  const text = await copyText(page, page.locator('.inspector-cta:enabled'))
+  const text = await copyText(page, page.locator('.inspector-cta'))
   const panel = await openCopyPanel(page, 'agent')
   assert.ok(text === await copyText(page, panel.locator('.bench-copy')), `${slug}: agent controls disagree`)
   assert.ok(text.includes(`npx shadcn@latest add ${origin}/r/${slug}.json`), slug)
@@ -328,6 +328,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
     page.on('request', (r) => { if (new URL(r.url()).pathname === `/r/${slug}.json`) requests++ })
     await page.goto(`${base}/b/${slug}`)
     await waitForPreview(page, slug)
+    check('standalone inspector', await page.locator('.inspector .knob-static').count() === 0 && await page.locator('.inspector-note').count() === 1, `${slug}: shared spring controls must not render for a standalone block`)
     await expectCopyReady(page)
     const panel = await openCopyPanel(page, 'code')
     const { files } = copyBundle(slug)
@@ -359,6 +360,7 @@ for (const slug of ['lens-zoom', 'card-swap']) {
       return el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === 'auto' && document.documentElement.scrollWidth <= innerWidth
     }), `${slug}: raw file must scroll inside the code panel`)
     const text = await copyBrief(page, slug)
+    check('standalone copy brief', !text.includes('useFeel().setCustomSpring'), `${slug}: standalone brief must not mention the shared spring`)
     for (const { target } of files) assert.ok(text.includes(`- File: ${target}`), target)
     assert.ok(!text.includes('```tsx') && text.includes('image data'), slug)
     assert.equal(requests, 1, slug)
@@ -385,7 +387,7 @@ await scenario('portable copy retry', async (page) => {
   await page.route('**/r/prompt-box.json', (route) => route.fulfill({ status: 200, json: { ...bundle, name: 'wrong' } }), { times: 1 })
   await page.goto(`${base}/b/prompt-box`)
   await waitForPreview(page, 'prompt-box')
-  assert.ok(await page.locator('.inspector-cta').isDisabled())
+  assert.equal(await page.locator('.inspector-cta').isDisabled(), false, 'agent CTA must stay focusable before the source loads')
   await page.locator('.inspector-cta').hover()
   const cli = await copyText(page, page.getByRole('button', { name: 'Copy CLI command', exact: true }))
   assert.equal(cli, `npx shadcn@latest add ${origin}/r/prompt-box.json`)
@@ -394,7 +396,7 @@ await scenario('portable copy retry', async (page) => {
   await alert.waitFor({ state: 'visible' })
   assert.ok(await panel.locator('.bench-copy').isDisabled())
   await alert.getByRole('button', { name: 'Retry' }).click()
-  await page.locator('.inspector-cta:enabled').waitFor()
+  await panel.locator('.bench-source').first().waitFor()
   const entry = bundle.files.find((f) => f.target === 'components/tacto/PromptBox.tsx')
   assert.ok(await copyText(page, panel.getByRole('group', { name: entry.target }).locator('.bench-copy')) === entry.content)
 }, { init: clipboardInit })
@@ -536,6 +538,21 @@ await scenario('palette', async (page) => {
   const homeSelected = await page.evaluate(() => document.querySelector('.palette [aria-selected="true"]')?.textContent ?? '')
   check('palette Home/End', homeSelected.includes('Prompt box'), `Home selection: ${homeSelected}`)
   await page.keyboard.press('Escape')
+
+  // A focusable listbox used to let global shortcuts pull focus behind the modal on /blocks.
+  await page.goto(`${base}/blocks`)
+  await page.waitForSelector('.search')
+  await page.focus('.search')
+  await page.keyboard.press('Control+k')
+  await page.waitForSelector('.palette input')
+  await page.waitForFunction(() => document.activeElement?.matches('.palette input'))
+  check('palette listbox', await page.locator('#palette-list[tabindex]').count() === 0, 'listbox must not be a separate tab stop')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('/')
+  check('palette focus', await page.evaluate(() => Boolean(document.activeElement?.matches('.palette input'))), 'Tab or / moved focus out of the combobox input')
+  await page.keyboard.press('Escape')
+  await page.waitForSelector('.palette', { state: 'detached' })
+  check('palette focus', await page.evaluate(() => document.activeElement?.classList.contains('search') && !document.querySelector('.masonry input:focus')), 'closing the palette must restore the search trigger, not the catalog filter')
 })
 
 

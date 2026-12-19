@@ -1,6 +1,6 @@
 name: Propose a block
 description: Suggest a new interactive React block for the catalog.
-labels: ['block']
+labels: ['enhancement']
 body:
   - type: input
     id: name

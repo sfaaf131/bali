@@ -37,15 +37,35 @@ const PROTOCOL_RELATIVE = /["'`(]\/\/[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[^\s"'`)<]*/g
 
 // Remove JS/CSS comments while preserving string literals, template literals, and regex literals,
 // so documented forbidden names in comments do not fail the build and `//` inside a string or
-// regex character class cannot hide code or URLs that follow.
+// regex character class cannot hide code or URLs that follow. Template literals are context
+// tracked: plain template text is copied, `${...}` expressions are parsed as nested code, so a
+// nested template containing `/*` cannot enter comment mode and swallow later sinks.
 const REGEX_PREFIX_CHARS = '([{,;:=!&|?+-*%~^<>'
 const REGEX_PREFIX_WORDS = /(?:^|[^\w$])(?:return|case|throw|typeof|instanceof|in|of|new|delete|void|yield|await|else|do)$/
 const stripComments = (code) => {
   let out = ''
-  for (let i = 0; i < code.length;) {
+  const stack = [{ type: 'code', depth: 0, expr: false }]
+  const top = () => stack[stack.length - 1]
+  let i = 0
+  while (i < code.length) {
+    const frame = top()
     const ch = code[i]
     const next = code[i + 1]
-    if (ch === '"' || ch === "'" || ch === '`') {
+    if (frame.type === 'template') {
+      out += ch
+      i++
+      if (ch === '\\') {
+        if (i < code.length) { out += code[i]; i++ }
+      } else if (ch === '`') {
+        stack.pop()
+      } else if (ch === '$' && next === '{') {
+        out += next
+        i++
+        stack.push({ type: 'code', depth: 0, expr: true })
+      }
+      continue
+    }
+    if (ch === '"' || ch === "'") {
       const quote = ch
       out += ch
       i++
@@ -56,6 +76,12 @@ const stripComments = (code) => {
         i++
         if (c === quote) break
       }
+      continue
+    }
+    if (ch === '`') {
+      out += ch
+      i++
+      stack.push({ type: 'template' })
       continue
     }
     if (ch === '/' && next === '/') {
@@ -91,6 +117,17 @@ const stripComments = (code) => {
         out += code.slice(start, i)
         continue
       }
+    }
+    if (ch === '{') {
+      frame.depth++
+    } else if (ch === '}') {
+      if (frame.expr && frame.depth === 0) {
+        stack.pop()
+        out += ch
+        i++
+        continue
+      }
+      if (frame.depth > 0) frame.depth--
     }
     out += ch
     i++

@@ -92,24 +92,36 @@ function BlockBench({ block }: { block: Block }) {
   useVendoredA11yFixes(block, previewRef, `${run}:${tab}`)
   const [src, setSrc] = useState<Source | null>(null)
   const [srcError, setSrcError] = useState(false)
-  // The bundle only loads when the visitor actually opens the source or means to copy it.
+  // The bundle loads on first intent (hover/focus, opening a source tab, or pressing Copy for agent),
+  // but the copy CTA itself stays focusable and enabled: it awaits the source and then copies.
   const [srcRequested, setSrcRequested] = useState(false)
+  const pendingSrc = useRef<Promise<Source> | null>(null)
   const srcWanted = srcRequested || tab !== 'preview'
+  const ensureSource = () => {
+    if (src) return Promise.resolve(src)
+    if (!pendingSrc.current) {
+      pendingSrc.current = loadSource(block).then((source) => {
+        setSrc(source)
+        setSrcError(false)
+        return source
+      }).catch((error) => {
+        pendingSrc.current = null
+        setSrcError(true)
+        throw error
+      })
+    }
+    return pendingSrc.current
+  }
   useEffect(() => {
     if (!srcWanted || srcError) return
-    let cancelled = false
-    queueMicrotask(async () => {
-      if (cancelled) return
-      try {
-        const source = await loadSource(block)
-        if (!cancelled) setSrc(source)
-      } catch {
-        if (!cancelled) setSrcError(true)
-      }
-    })
-    return () => { cancelled = true }
+    void ensureSource().catch(() => {})
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- ensureSource is scoped to this keyed bench
   }, [block, srcError, srcWanted])
-  const prefetchSrc = () => setSrcRequested(true)
+  const prefetchSrc = () => {
+    if (srcError) return
+    setSrcRequested(true)
+    void ensureSource().catch(() => {})
+  }
 
   const i = blocks.indexOf(block)
   const prev = blocks[(i - 1 + blocks.length) % blocks.length], next = blocks[(i + 1) % blocks.length]
@@ -120,7 +132,19 @@ function BlockBench({ block }: { block: Block }) {
   const related = blocks.filter((b) => b.category === block.category && b !== block).slice(0, 3)
   const width = sizes.find((z) => z[0] === size)![1]
   const changed = block.controls.some((c) => (props[c.key] ?? c.value) !== c.value)
-  const agentText = src ? withSettings(brief, block, changed ? props : null, customSpring) : ''
+  const springApplies = !block.dir
+  const agentText = src ? withSettings(brief, block, changed ? props : null, springApplies ? customSpring : null) : ''
+  const copyAgent = async (): Promise<string | null> => {
+    setSrcRequested(true)
+    let source: Source
+    try {
+      source = await ensureSource()
+    } catch {
+      return null
+    }
+    const text = agentPrompt(block, source, window.location.origin)
+    return withSettings(text, block, changed ? props : null, springApplies ? customSpring : null)
+  }
   const setSpring = (patch: Partial<SpringConfig>) => setCustomSpring({ ...springConfig, ...patch })
 
   return (
@@ -192,21 +216,27 @@ function BlockBench({ block }: { block: Block }) {
               <input type="range" min={c.min} max={c.max} step={c.step} value={props[c.key] ?? c.value} onChange={(e) => setProps((p) => ({ ...p, [c.key]: Number(e.target.value) }))} />
             </label>
           ))}
-          <div className="knob-row knob-static"><span>Spring</span><FeelPicker id="inspector" /></div>
-          {([['Stiffness', 'stiffness', 120, 850, 10], ['Damping', 'damping', 8, 55, 1], ['Mass', 'mass', 0.5, 2.5, 0.1]] as const).map(([label, key, min, max, step]) => {
-            const v = Math.min(max, Math.max(min, springConfig[key]))
-            return (
-              <label key={key} className="knob-row" style={{ '--p': `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties}>
-                <span>{label}</span><output>{key === 'mass' ? v.toFixed(1) : Math.round(v)}</output>
-                <input type="range" min={min} max={max} step={step} value={key === 'mass' ? +v.toFixed(1) : Math.round(v)} onChange={(e) => setSpring({ [key]: Number(e.target.value) })} />
-              </label>
-            )
-          })}
-          <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
-          {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null) }}>Reset spring</button>}
+          {springApplies ? (
+            <>
+              <div className="knob-row knob-static"><span>Spring</span><FeelPicker id="inspector" /></div>
+              {([['Stiffness', 'stiffness', 120, 850, 10], ['Damping', 'damping', 8, 55, 1], ['Mass', 'mass', 0.5, 2.5, 0.1]] as const).map(([label, key, min, max, step]) => {
+                const v = Math.min(max, Math.max(min, springConfig[key]))
+                return (
+                  <label key={key} className="knob-row" style={{ '--p': `${((v - min) / (max - min)) * 100}%` } as React.CSSProperties}>
+                    <span>{label}</span><output>{key === 'mass' ? v.toFixed(1) : Math.round(v)}</output>
+                    <input type="range" min={min} max={max} step={step} value={key === 'mass' ? +v.toFixed(1) : Math.round(v)} onChange={(e) => setSpring({ [key]: Number(e.target.value) })} />
+                  </label>
+                )
+              })}
+              <dl className="spring"><div><dt>k</dt><dd>{Math.round(springConfig.stiffness)}</dd></div><div><dt>c</dt><dd>{Math.round(springConfig.damping)}</dd></div><div><dt>m</dt><dd>{springConfig.mass.toFixed(1)}</dd></div></dl>
+              {customSpring && <button type="button" className="tb-link inspector-reset" onClick={() => { setCustomSpring(null) }}>Reset spring</button>}
+            </>
+          ) : (
+            <p className="inspector-note muted">Standalone block: its animation is self-contained, so the shared spring controls do not apply.</p>
+          )}
           {changed && <button type="button" className="tb-link inspector-reset" onClick={() => { setProps(defaults(block)); setRun((r) => r + 1) }}>Reset controls</button>}
           <div className="inspector-actions" onPointerEnter={prefetchSrc} onFocus={prefetchSrc}>
-            <CopyButton text={agentText} label="Copy for agent" className="btn btn-solid full inspector-cta" disabled={!ready} />
+            <CopyButton text={copyAgent} label="Copy for agent" className="btn btn-solid full inspector-cta" />
             <CopyButton text={install(block)} label="Copy CLI command" className="btn full" />
           </div>
         </aside>

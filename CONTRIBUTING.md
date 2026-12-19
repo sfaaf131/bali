@@ -45,7 +45,7 @@ npm run build && npm run preview   # serve the production build first…
 npm run audit:blocks  # …then audit all 111 blocks + axe (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
 ```
 
-`npm run verify` chains lint, registry sync, tests, vision, build, cloud UI, and SQL probes (skips cleanly without `TACTO_TEST_PG_URL`) in one command. The full browser sweep (`npm run audit:blocks`) needs a running preview (`npm run build && npm run preview`) and runs in CI's browser-qa job.
+`npm run verify` chains lint, registry sync, tests, vision, build, built HTML checks, cloud UI, and SQL probes (skips cleanly without `TACTO_TEST_PG_URL`) in one command. The full browser sweep (`npm run audit:blocks`) needs a running preview (`npm run build && npm run preview`) and runs in CI's browser-qa job.
 
 `audit:blocks` and `audit:browser` drive the production build through Playwright, so they need a running server; both fail fast with instructions when nothing answers at the target URL. Iterating on one block? Pass slugs to narrow the sweep while still running every interaction scenario: `npm run audit:blocks -- prompt-box combobox`. Focused test files work the same way: `node --test scripts/mcp.test.mjs` or `--test-name-pattern='search'`.
 
