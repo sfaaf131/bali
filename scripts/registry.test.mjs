@@ -395,14 +395,8 @@ test('public onboarding matches the real MCP inventory and states access gates',
   assert.equal(card.capabilities.resources, resources.resources.length)
   assert.equal(card.capabilities.resourceTemplates, templates.resourceTemplates.length)
   assert.equal(card.capabilities.prompts, prompts.prompts.length)
-  for (const doc of ['public/llms.txt', 'public/skill.md', 'docs/ARCHITECTURE.md', 'RELEASE_READINESS.md']) {
-    const text = read(doc).replaceAll('\r\n', '\n')
-    const lines = text.split('\n')
-    lines.forEach((line, index) => {
-      if (!line.includes('github:sfaaf131') && !line.includes('npx skills add')) return
-      const context = `${lines[index - 1] ?? ''} ${line}`
-      assert.match(context, /requires repository access/i, `${doc}: gated command without an access note: ${line.trim().slice(0, 100)}`)
-    })
+  for (const doc of ['public/llms.txt', 'public/skill.md', 'src/pages/Docs.tsx', 'src/pages/Home.tsx']) {
+    assert.ok(!read(doc).includes('requires repository access'), `${doc}: stale private-repository caveat`)
   }
   const llms = read('public/llms.txt')
   assert.ok(llms.includes('](https://bali-six-ebon.vercel.app/skill.md)'), 'llms.txt must link the public skill guide')

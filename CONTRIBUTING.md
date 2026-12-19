@@ -33,16 +33,17 @@ After editing blocks, core files, or catalog metadata, run `npm run registry` to
 
 ```bash
 npm run registry      # regenerates public/r, llms*.txt, and the runtime mirrors
-npm test              # unit, MCP, registry, and boundary-render harness
+npm test              # registry, unit, MCP, block-props, and cloud-boundary tests
 npm run typecheck     # strict TypeScript
 npm run lint          # oxlint --deny-warnings
 npm run build         # typecheck + production bundle
+npm run test:cloud-ui # Chromium /cloud flow + axe (requires npm run build first)
 npm run test:vision   # Tacto Vision self-tests (no server needed)
 npm run build && npm run preview   # serve the production build first…
 npm run audit:blocks  # …then audit all 111 blocks + axe (defaults to http://127.0.0.1:4173; override with TACTO_BASE_URL)
 ```
 
-`npm run verify` chains the fast gates (lint, tests, vision, build) in one command.
+`npm run verify` chains the gates (lint, tests, vision, build, cloud UI) in one command.
 
 `audit:blocks` and `audit:browser` drive the production build through Playwright, so they need a running server; both fail fast with instructions when nothing answers at the target URL. Iterating on one block? Pass slugs to narrow the sweep while still running every interaction scenario: `npm run audit:blocks -- prompt-box combobox`. Focused test files work the same way: `node --test scripts/mcp.test.mjs` or `--test-name-pattern='search'`.
 

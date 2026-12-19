@@ -1,4 +1,10 @@
 const entries = [
+  { v: '2.0.x', iso: '2026-12-19', date: 'December 19, 2026', title: 'Tacto Cloud foundation & open-source launch', items: [
+    'Optional Tacto Cloud foundation, feature-flagged off by default: a same-origin /api/cloud boundary with Supabase Auth (PKCE email confirmation, rotating HttpOnly SameSite=Strict cookies), private saved specs under row-level security with optimistic revisions, self-service account deletion, an idempotent SQL credit ledger, and read-only billing status. Stripe and managed generation remain inactive.',
+    'The public catalog keeps zero cookies, zero analytics, and zero third-party browser requests; privacy copy now scopes those guarantees precisely for the optional cloud layer.',
+    'Open-source launch: the repository is public, so npx GitHub shortcuts for the CLI, Agent Skill, and MCP stdio work directly with no access caveats.',
+    'PostgreSQL migration probes, Chromium cloud-route flows, and axe WCAG 2.2 AA checks for /cloud back every release.',
+  ] },
   { v: '2.0.x', iso: '2026-12-14', date: 'December 14, 2026', title: 'Pre-launch hardening: shared flagship, recipes, security', items: [
     'One flagship membership shared across the homepage, CLI and MCP: 33 blocks curated in a single source, with the hidden ranking bonus removed so search stays honest.',
     'Layout recipe navigation in the catalog: pick a recipe from the toolbar (or land via ?recipe=) to browse its recommended blocks with grid, breakpoint and composition guidance.',
@@ -7,7 +13,7 @@ const entries = [
     'Catalog search now writes the URL once per typing pause instead of per keystroke, and MCP component responses strip embedded image bytes (one block drops from ~290 KB to 14 KB per call) while install bundles keep them verbatim.',
     'jsx-a11y linting is enabled and immediately paid off: switch controls in spring-switch expose proper accessible names. Dialog Escape behavior, spec-patch rejection and every add-section kind now have regression coverage.',
   ] },
-  { v: '2.0.x', iso: '2026-12-13', date: 'December 13, 2026', title: 'Post-launch hardening (live in production)', items: [
+  { v: '2.0.x', iso: '2026-12-13', date: 'December 13, 2026', title: 'Post-launch hardening', items: [
     'Fifteen launch corrections across MCP guidance, CLI audit targeting, spec validation, Tacto Vision, chart hovers, dark-mode contrast, generated-app defaults, public onboarding, and the restoration of every mount animation inside the workbench preview.',
     'Copied blocks survive degenerate numeric props: LineChart, BarChart, RangeSlider and Pagination clamp invalid input instead of throwing or emitting NaN, with a boundary-render harness guarding every numeric block.',
     'The compiler rejects multi-page specs explicitly instead of losing pages silently, and escapes or coerces DNA, geometry, slug and path values at emission.',

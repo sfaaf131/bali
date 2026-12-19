@@ -55,7 +55,7 @@ function QuickStart() {
       </div>
       <div role="tabpanel" id="dq-panel" aria-labelledby={`dq-tab-${tab}`}><CopyLine text={current[2]} prompt={tab === 'cli' || tab === 'stdio'} />
         {tab === 'skill' && <p className="quickstart-note">Save this guide as <code>.agents/skills/tacto/SKILL.md</code> in your project, keeping any local edits. <a href="/skill.md">Open the guide</a></p>}
-        {tab === 'stdio' && <p className="quickstart-note">Requires repository access — the HTTP endpoint above works without it.</p>}</div>
+        {tab === 'stdio' && <p className="quickstart-note">Runs locally over stdio with npx — no server or API key required.</p>}</div>
     </div>
   )
 }
@@ -137,8 +137,8 @@ export default function Docs() {
             <p className="docs-res"><b>Resources:</b> {resources.map((r) => <code key={r}>{r}</code>)}</p>
             <p className="docs-res"><b>Resource templates:</b> {templates.map((r) => <code key={r}>{r}</code>)}</p>
             <p className="docs-res"><b>Prompts:</b> {prompts.map((p) => <code key={p}>{p}</code>)}</p>
-            <Code>{`# Agent Skill: save ${origin}/skill.md as .agents/skills/tacto/SKILL.md\n# in your project (merge with any local copy instead of overwriting it)\n\n# Claude Code MCP (Streamable HTTP, zero install)\nclaude mcp add --transport http tacto ${origin}/api/mcp\n\n# The commands below require repository access:\n# npx skills add sfaaf131/bali\n# npx -y github:sfaaf131/bali skill --target agents`}</Code>
-            <Code>{`// Cursor, Windsurf, Codex, Devin: Streamable HTTP\n{ "mcpServers": { "tacto": { "url": "${origin}/api/mcp" } } }\n\n// VS Code (.vscode/mcp.json)\n{ "servers": { "tacto": { "type": "http", "url": "${origin}/api/mcp" } } }\n\n// Local stdio via npx — requires repository access\n{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`}</Code>
+            <Code>{`# Agent Skill: save ${origin}/skill.md as .agents/skills/tacto/SKILL.md\n# in your project (merge with any local copy instead of overwriting it)\n\n# Claude Code MCP (Streamable HTTP, zero install)\nclaude mcp add --transport http tacto ${origin}/api/mcp\n\n# Agent Skill install from GitHub, and local skill export\nnpx skills add sfaaf131/bali\nnpx -y github:sfaaf131/bali skill --target agents`}</Code>
+            <Code>{`// Cursor, Windsurf, Codex, Devin: Streamable HTTP\n{ "mcpServers": { "tacto": { "url": "${origin}/api/mcp" } } }\n\n// VS Code (.vscode/mcp.json)\n{ "servers": { "tacto": { "type": "http", "url": "${origin}/api/mcp" } } }\n\n// Local stdio via npx\n{ "mcpServers": { "tacto": { "command": "npx", "args": ["-y", "github:sfaaf131/bali", "mcp"] } } }`}</Code>
             <p className="docs-links"><IcoBot size={16} /> <a href="/skill.md">/skill.md</a> · <a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a> · <a href="/r/catalog.json">/r/catalog.json</a> · <a href="/.well-known/mcp/server-card.json">server-card.json</a> · <a href="https://github.com/sfaaf131/bali/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a></p>
           </section>
 

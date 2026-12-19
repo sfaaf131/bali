@@ -833,7 +833,7 @@ test('billing provider boundary keeps payments deferred', async () => {
   for (const result of [await DEFERRED_BILLING_PROVIDER.createCheckoutSession({ email: 'a@b.c', planId: 'pro' }), await DEFERRED_BILLING_PROVIDER.createPortalSession('cus_1'), await DEFERRED_BILLING_PROVIDER.handleWebhook('{}', 'firma')]) {
     assert.equal(result.ok, false)
     assert.equal(result.status, 'deferred')
-    assert.match(result.message, /deferred until explicit owner approval/)
+    assert.match(result.message, /disabled until billing is explicitly enabled/)
   }
 })
 
