@@ -425,6 +425,12 @@ test('invalid or hostile specs fail closed before touching storage and unauthent
   assert.equal(invalid.res.status, 422)
   assert.ok(invalid.json.validation.issues.some((issue) => issue.code === 'UNKNOWN_BLOCK'))
   assert.equal(supabase.specs.length, before)
+  const typographyLess = compileIntentToSpec({ prompt: 'Dashboard fintech' })
+  delete typographyLess.dna.typography
+  const uncompilable = await call({ action: 'save-spec', spec: typographyLess }, { jar })
+  assert.equal(uncompilable.res.status, 422, 'specs the compiler cannot emit must fail validation before storage')
+  assert.ok(uncompilable.json.validation.issues.some((issue) => issue.code === 'DNA_TYPOGRAPHY'))
+  assert.equal(supabase.specs.length, before)
   const oversized = await call({ action: 'save-spec', spec: { ...spec, pages: [{ ...spec.pages[0], sections: [{ ...spec.pages[0].sections[0], blocks: ['prompt-box'] }] }], extra: 'x'.repeat(25 * 1024) } }, { jar })
   assert.equal(oversized.res.status, 400)
   assert.match(oversized.json.error, /24 KB/)
@@ -437,6 +443,16 @@ test('invalid or hostile specs fail closed before touching storage and unauthent
   assert.equal(limited.json.code, 'spec-limit-reached')
   for (let i = supabase.specs.length - 1; i >= 0; i -= 1) if (supabase.specs[i].name.startsWith('quota-')) supabase.specs.splice(i, 1)
   assert.equal((await call({ action: 'list-specs' }, { jar: {}, ipSuffix: 200 })).res.status, 401)
+})
+
+test('cloudConfig fails closed on malformed global spend caps', () => {
+  assert.equal(cloudConfig({}).globalSpendingCapUsd, 100)
+  assert.equal(cloudConfig({ TACTO_CLOUD_GLOBAL_SPEND_CAP_USD: '' }).globalSpendingCapUsd, 100)
+  assert.equal(cloudConfig({ TACTO_CLOUD_GLOBAL_SPEND_CAP_USD: '0' }).globalSpendingCapUsd, 0)
+  assert.equal(cloudConfig({ TACTO_CLOUD_GLOBAL_SPEND_CAP_USD: '12.5' }).globalSpendingCapUsd, 12.5)
+  for (const value of ['-1', '5 USD', '1,000', 'abc', 'Infinity', 'NaN']) {
+    assert.equal(cloudConfig({ TACTO_CLOUD_GLOBAL_SPEND_CAP_USD: value }).globalSpendingCapUsd, 0, `${value} must fail closed`)
+  }
 })
 
 test('delete-account is authenticated, uses only the server admin boundary, clears cookies, and removes owned cloud data', async () => {

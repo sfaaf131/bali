@@ -114,7 +114,7 @@ test('block sounds are valid sound names', () => {
 
 test('CI workflow runs the release gates', () => {
   const ci = read('.github/workflows/ci.yml')
-  for (const command of ['npm run check:registry', 'npm test', 'npm run typecheck', 'npm run lint', 'npm run build', 'npm audit --audit-level=moderate', 'npm run test:vision', 'npm run audit:blocks', 'npm run test:cloud-ui', 'npm run test:sql']) assert.ok(ci.includes(command), command)
+  for (const command of ['npm run check:registry', 'npm test', 'npm run typecheck', 'npm run lint', 'npm run build', 'npm run check:html', 'npm audit --audit-level=moderate', 'npm run test:vision', 'npm run audit:blocks', 'npm run test:cloud-ui', 'npm run test:sql']) assert.ok(ci.includes(command), command)
   assert.ok(!ci.includes('git diff --exit-code'), 'CI should rely on check:registry (which catches untracked generated files), not git diff')
   const pkg = JSON.parse(read('package.json'))
   for (const script of ['check:registry', 'test:cloud-ui', 'test:sql']) assert.ok(pkg.scripts[script], `package.json script: ${script}`)
@@ -518,6 +518,14 @@ test('validateSpec catches structural, catalog and accessibility defects', () =>
   assert.equal(crowded.valid, true)
   assert.ok(validateSpec({ ...spec, schemaVersion: '9.9.9' }, known).issues.some((i) => i.code === 'SCHEMA_VERSION'))
   assert.ok(validateSpec({ ...spec, pages: [{ ...spec.pages[0], h1: ' ' }] }, known).issues.some((i) => i.code === 'PAGE_NO_H1'))
+  const noTypography = structuredClone(spec)
+  delete noTypography.dna.typography
+  const typographyResult = validateSpec(noTypography, known)
+  assert.equal(typographyResult.valid, false)
+  assert.ok(typographyResult.issues.some((i) => i.code === 'DNA_TYPOGRAPHY'))
+  assert.ok(validateSpec({ ...spec, dna: { ...spec.dna, typography: { ...spec.dna.typography, sans: ' ' } } }, known).issues.some((i) => i.code === 'DNA_TYPOGRAPHY'))
+  assert.ok(validateSpec({ ...spec, name: ' ' }, known).issues.some((i) => i.code === 'SPEC_NAME'))
+  assert.ok(validateSpec({ ...spec, prompt: 42 }, known).issues.some((i) => i.code === 'SPEC_PROMPT'))
 })
 
 test('validateSpec requires at least one page', () => {

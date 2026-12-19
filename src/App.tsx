@@ -7,7 +7,7 @@ import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import { isChunkError, reloadOnceForStaleChunk } from './lib/chunkReload'
-import { blockRouteMeta, notFoundMeta, staticPageMeta } from './lib/routes'
+import { aliasByPath, blockRouteMeta, normalizePathname, notFoundMeta, routeAliases, staticPageMeta, type RouteAlias } from './lib/routes'
 import { site } from './lib/site'
 
 function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>) {
@@ -45,9 +45,24 @@ class RouteBoundary extends Component<{ children: ReactNode }, { error: unknown 
   }
 }
 
-function RedirectWithSearch({ to }: { to: string }) {
+function AliasRedirect({ target, hash, preserveSearch }: RouteAlias) {
   const { search } = useLocation()
-  return <Navigate to={`${to}${search}`} replace />
+  return <Navigate to={`${target}${preserveSearch ? search : ''}${hash ?? ''}`} replace />
+}
+
+function NotFoundPage() {
+  return (
+    <section className="wrap page not-found">
+      <span className="tag">404</span>
+      <h1 className="h1">Page not found</h1>
+      <p className="muted">This link may have changed. Explore the full catalog or head back home.</p>
+      <div className="hero-actions">
+        <Link to="/blocks" className="btn btn-solid">Explore blocks</Link>
+        <Link to="/" className="btn">Go home</Link>
+        <Link to="/docs" className="btn btn-quiet">Documentation</Link>
+      </div>
+    </section>
+  )
 }
 
 const CANONICAL = site.url
@@ -68,6 +83,21 @@ function syncMeta(attr: 'name' | 'property', key: string, content: string) {
 export default function App() {
   const { pathname } = useLocation()
   const initialPath = useRef(true)
+  const cleanPath = normalizePathname(pathname)
+  const blockMatch = matchRoutes(blockRoute, cleanPath)?.[0]
+  const matchedBlock = blockMatch ? bySlug(blockMatch.params.slug) : undefined
+  const page = matchRoutes(pageMeta, cleanPath)?.[0]?.route as { path: string; title: string; description: string } | undefined
+  const alias = aliasByPath[cleanPath]
+  const canonicalBlock = matchedBlock && cleanPath === `/b/${matchedBlock.slug}` ? matchedBlock : undefined
+  const canonicalPage = page && cleanPath === page.path ? page : undefined
+  const canonicalAlias = alias && !canonicalBlock && !canonicalPage ? alias : undefined
+  const aliasCaseMismatch = !alias && routeAliases.some((entry) => entry.path.toLowerCase() === cleanPath.toLowerCase())
+  const known = !!(canonicalBlock || canonicalPage || canonicalAlias)
+  const forceNotFound = !known && !!(matchedBlock || page || aliasCaseMismatch)
+  const aliasTargetPage = canonicalAlias ? pageMeta.find((entry) => entry.path === canonicalAlias.target) : undefined
+  const title = canonicalBlock ? blockRouteMeta(canonicalBlock).title : canonicalPage ? canonicalPage.title : aliasTargetPage ? aliasTargetPage.title : notFoundMeta.title
+  const description = canonicalBlock ? blockRouteMeta(canonicalBlock).description : canonicalPage ? canonicalPage.description : aliasTargetPage ? aliasTargetPage.description : notFoundMeta.description
+  const canonicalPath = canonicalBlock ? `/b/${canonicalBlock.slug}` : canonicalPage ? canonicalPage.path : canonicalAlias ? canonicalAlias.target : null
   useEffect(() => {
     if (initialPath.current) { initialPath.current = false; return }
     const content = document.getElementById('content')
@@ -93,17 +123,11 @@ export default function App() {
     return () => { observer.disconnect(); clearTimeout(fallback) }
   }, [pathname])
   useEffect(() => {
-    const blockMatch = matchRoutes(blockRoute, pathname)?.[0]
-    const block = blockMatch ? bySlug(blockMatch.params.slug) : undefined
-    const page = matchRoutes(pageMeta, pathname)?.[0]?.route
-    const known = !!block || !!page
-    const title = block ? blockRouteMeta(block).title : page?.title ?? notFoundMeta.title
-    const description = block ? blockRouteMeta(block).description : page?.description ?? notFoundMeta.description
     document.title = title
     syncMeta('name', 'description', description)
     syncMeta('property', 'og:title', title)
     syncMeta('property', 'og:description', description)
-    syncMeta('property', 'og:url', `${CANONICAL}${pathname}`)
+    syncMeta('property', 'og:url', `${CANONICAL}${canonicalPath ?? '/404'}`)
     syncMeta('name', 'twitter:title', title)
     syncMeta('name', 'twitter:description', description)
     syncMeta('name', 'robots', known ? 'index,follow' : 'noindex,follow')
@@ -113,9 +137,9 @@ export default function App() {
       canonical.rel = 'canonical'
       document.head.appendChild(canonical)
     }
-    if (known) canonical.href = `${CANONICAL}${pathname}`
+    if (known && canonicalPath) canonical.href = `${CANONICAL}${canonicalPath}`
     else canonical.remove()
-  }, [pathname])
+  }, [pathname, title, description, known, canonicalPath])
 
   return (
     <>
@@ -125,32 +149,18 @@ export default function App() {
       <main id="content" tabIndex={-1}>
         <RouteBoundary key={pathname}>
           <Suspense fallback={<div className="page-wait" role="status" aria-live="polite"><span className="page-wait-spinner" aria-hidden="true" /><span className="sr-only">Loading page…</span></div>}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/blocks" element={<Catalog />} />
-              <Route path="/bloques" element={<RedirectWithSearch to="/blocks" />} />
-              <Route path="/b/:slug" element={<BlockPage />} />
-              <Route path="/lab" element={<Navigate to="/blocks" replace />} />
-              <Route path="/sonidos" element={<Navigate to="/blocks" replace />} />
-              <Route path="/docs" element={<Docs />} />
-              <Route path="/open-source" element={<Navigate to="/docs#privacy" replace />} />
-              <Route path="/precios" element={<Navigate to="/docs#privacy" replace />} />
-              <Route path="/changelog" element={<Changelog />} />
-              <Route path="/cloud" element={<Cloud />} />
-              <Route path="/novedades" element={<Navigate to="/changelog" replace />} />
-              <Route path="*" element={
-                <section className="wrap page not-found">
-                  <span className="tag">404</span>
-                  <h1 className="h1">Page not found</h1>
-                  <p className="muted">This link may have changed. Explore the full catalog or head back home.</p>
-                  <div className="hero-actions">
-                    <Link to="/blocks" className="btn btn-solid">Explore blocks</Link>
-                    <Link to="/" className="btn">Go home</Link>
-                    <Link to="/docs" className="btn btn-quiet">Documentation</Link>
-                  </div>
-                </section>
-              } />
-            </Routes>
+            {forceNotFound ? <NotFoundPage /> : (
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/blocks" element={<Catalog />} />
+                <Route path="/b/:slug" element={<BlockPage />} />
+                <Route path="/docs" element={<Docs />} />
+                <Route path="/changelog" element={<Changelog />} />
+                <Route path="/cloud" element={<Cloud />} />
+                {routeAliases.map((aliasRoute) => <Route key={aliasRoute.path} path={aliasRoute.path} element={<AliasRedirect {...aliasRoute} />} />)}
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            )}
           </Suspense>
         </RouteBoundary>
       </main>

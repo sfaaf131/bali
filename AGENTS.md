@@ -45,7 +45,8 @@ npm run test:vision
 npm run test:cloud-ui  # Chromium /cloud flow + axe (requires npm run build first; included in npm run verify)
 npm run test:sql       # PostgreSQL migration probes (needs TACTO_TEST_PG_URL; skips when unset)
 npm run lint           # oxlint --deny-warnings
-npm run build          # strict TypeScript + Vite
+npm run build          # strict TypeScript + Vite + prerendered route HTML
+npm run check:html     # verifies emitted route HTML metadata and 404.html
 npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, plus /cloud), light and dark
 ```
 

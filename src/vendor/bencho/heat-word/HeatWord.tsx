@@ -3,6 +3,7 @@
 import "./HeatWord.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Heat word ════════════════════════════════════════════
    A big word in flat, dull grey — until the hand comes. Around
@@ -380,6 +381,12 @@ export function HeatWord({
   /* the loop runs only while something is moving */
   const run = () => {
     const s = st.current;
+    if (reducedMotion()) {
+      if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
+      s.px = s.tx; s.py = s.ty; s.power = s.want; s.grow = 1;
+      paint();
+      return;
+    }
     if (s.raf) return;
     let prev = performance.now();
     const step = (t: number) => {

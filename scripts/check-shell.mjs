@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { resolveSiteOrigin } from './dna-runtime.mjs'
+
+const blockCount = JSON.parse(readFileSync(new URL('../public/r/catalog.json', import.meta.url), 'utf8')).items.length
 
 const activeText = (page) => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
 
@@ -84,10 +87,11 @@ export async function checkRouteMeta(page, base) {
     title: 'Page not found — Tacto', robots: 'noindex,follow', h1: 'Page not found',
     description: 'The page you are looking for does not exist on Tacto.', canonical: null,
   }
-  for (const path of ['/b/prompt-box/extra', '/docs-old', '/blocksfoo', '/novedades/extra']) {
+  for (const path of ['/b/prompt-box/extra', '/docs-old', '/blocksfoo', '/novedades/extra', '/BLOCKS', '/Blocks']) {
     await expectMeta(page, `${base}${path}`, notFound)
   }
   await expectMeta(page, `${base}/b/not-a-block`, { ...notFound, h1: 'Block not found' })
+  await expectMeta(page, `${base}/b/PROMPT-BOX`, { ...notFound, h1: 'Block not found' })
 
   await page.goto(`${base}/b/prompt-box/extra`)
   await page.waitForSelector('h1')
@@ -110,7 +114,17 @@ export async function checkRouteMeta(page, base) {
 
   await expectMeta(page, `${base}/docs/`, {
     title: 'Documentation — Tacto', robots: 'index,follow',
-    description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.', canonical: `${canonicalBase}/docs/`,
+    description: 'Install blocks via CLI in seconds, connect your coding agent over MCP, and audit every file.', canonical: `${canonicalBase}/docs`,
+  })
+
+  await expectMeta(page, `${base}/blocks/`, {
+    title: 'Blocks — Tacto', robots: 'index,follow',
+    description: `Full catalog of ${blockCount} interactive React blocks with live previews and CLI & MCP installation.`, canonical: `${canonicalBase}/blocks`,
+  })
+
+  await expectMeta(page, `${base}/b/prompt-box/`, {
+    title: 'Prompt box — Tacto', robots: 'index,follow', h1: 'Prompt box',
+    description: 'Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.', canonical: `${canonicalBase}/b/prompt-box`,
   })
 
   await expectMeta(page, `${base}/cloud`, {
@@ -120,7 +134,7 @@ export async function checkRouteMeta(page, base) {
 
   meta = await expectMeta(page, `${base}/b/prompt%2Dbox`, {
     title: 'Prompt box — Tacto', robots: 'index,follow',
-    description: 'Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.', canonical: `${canonicalBase}/b/prompt%2Dbox`,
+    description: 'Chat input that grows with the text, with a model picker, attachments and a button that flips from send to stop.', canonical: `${canonicalBase}/b/prompt-box`,
   })
   assert.equal(meta.h1, 'Prompt box', 'encoded slug did not render the block')
 

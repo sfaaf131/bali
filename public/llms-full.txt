@@ -3871,6 +3871,7 @@ import "./VoiceNote.css";
 import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Voice note ═══════════════════════════════════════════
    Hold to record. The pill opens into a bar and the level
@@ -3945,6 +3946,7 @@ function PlayMark({ on }: { on: boolean }) {
   useEffect(() => {
     const from = now.current;
     const to = on ? 1 : 0;
+    if (reducedMotion()) { setT(to); return; }
     const t0 = performance.now();
     let raf = 0;
     const step = (ts: number) => {
@@ -4101,6 +4103,12 @@ export function VoiceNote({
       return;
     }
     if (prog.current >= 1) prog.current = 0;
+    if (reducedMotion()) {
+      prog.current = 1;
+      paintProg();
+      setPlaying(false);
+      return;
+    }
     setPlaying(true);
     let prev = performance.now();
     const step = (ts: number) => {
@@ -7196,6 +7204,7 @@ A range made of thin bars, no handle; drag fast and the bars jump in a wake behi
 import "./WakeSlider.css";
 import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Wake slider ══════════════════════════════════════════
    A range with no thumb: a row of thin bars, solid up to the
@@ -7255,7 +7264,7 @@ export function WakeSlider({
 
   const loop = () => {
     const s = st.current;
-    if (s.raf) return;
+    if (s.raf || reducedMotion()) return;
     let prev = performance.now();
     const run = (now: number) => {
       const dt = Math.min(0.05, (now - prev) / 1000);
@@ -7288,9 +7297,11 @@ export function WakeSlider({
        curve that saturates, scaled by the knob */
     const push = (1 - Math.exp(-speed / 900)) * (knob.current / 60);
     const lo = Math.min(a, b), hi = Math.max(a, b);
-    for (let i = lo; i <= hi; i++) s.energy[i] = Math.max(s.energy[i], push);
-    if (b !== s.lastBar) {
-      s.lastBar = b;
+    if (!reducedMotion()) {
+      for (let i = lo; i <= hi; i++) s.energy[i] = Math.max(s.energy[i], push);
+      if (b !== s.lastBar) {
+        s.lastBar = b;
+      }
     }
     setValue(Math.round(f * 100));
     loop();
@@ -10036,6 +10047,7 @@ import "./Signature.css";
 import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Signature pad ════════════════════════════════════════
    Sign on the line. The ink thins as the pen moves faster and
@@ -10226,6 +10238,11 @@ export function Signature({
     clearTimeout(fold.current);
     setSigned(false);
     setSettled(false);
+    if (reducedMotion()) {
+      strokes.current = [];
+      setCut(null);
+      return;
+    }
     const n = total;
     const per = 2 + ((100 - clamp(knobs.current.rewind, 0, 100)) / 100) * 8;
     const dur = clamp(n * per, 350, 2400);
@@ -18142,6 +18159,7 @@ Dots that melt into a heatmap under the cursor; press, Enter or Space for the ne
 import "./HeatWord.css";
 import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Heat word ════════════════════════════════════════════
    A big word in flat, dull grey — until the hand comes. Around
@@ -18519,6 +18537,12 @@ export function HeatWord({
   /* the loop runs only while something is moving */
   const run = () => {
     const s = st.current;
+    if (reducedMotion()) {
+      if (s.raf) { cancelAnimationFrame(s.raf); s.raf = 0; }
+      s.px = s.tx; s.py = s.ty; s.power = s.want; s.grow = 1;
+      paint();
+      return;
+    }
     if (s.raf) return;
     let prev = performance.now();
     const step = (t: number) => {
@@ -18924,6 +18948,7 @@ A cube drawn in ink dots: the cursor drags a wake of characters across it.
 import "./AsciiWake.css";
 import "../tokens.css";
 import { useEffect, useRef } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ ASCII wake ═══════════════════════════════════════════
    A cube drawn in ink dots, the dots shrinking toward
@@ -19210,6 +19235,12 @@ export function AsciiWake({
   const run = () => {
     const s = st.current;
     if (s.raf) return;
+    if (reducedMotion()) {
+      s.near = s.inside ? 1 : 0;
+      s.rings = [];
+      paint();
+      return;
+    }
     let prev = performance.now();
     const step = (t: number) => {
       const dt = Math.min(0.05, (t - prev) / 1000);
@@ -19526,6 +19557,7 @@ Drag the line to compare two images, or use arrows, PageUp/PageDown and Home/End
 import "./Compare.css";
 import "../tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Image compare ════════════════════════════════════════
    One picture, two states of it, and a line to drag across.
@@ -19596,7 +19628,7 @@ export function Compare({
      the ends catching up with the middle. It stops itself once
      everything is still. */
   const loop = () => {
-    if (raf.current) return;
+    if (raf.current || reducedMotion()) return;
     let prev = performance.now();
     const step = (t: number) => {
       const dt = Math.min(0.033, (t - prev) / 1000);
@@ -19618,10 +19650,23 @@ export function Compare({
     };
     raf.current = requestAnimationFrame(step);
   };
-  const glide = (to: number) => { target.current = to; loop(); };
+  const snap = (v: number) => {
+    target.current = null;
+    cur.current = v;
+    const e = ends.current;
+    e.x = v; e.v = 0;
+    setP(v); setBend(0);
+  };
+  const glide = (to: number) => {
+    if (reducedMotion()) { snap(to); return; }
+    target.current = to; loop();
+  };
   /* under the finger: the knob is drawn this frame, not the next —
      only the ends are left to the loop */
-  const place = (v: number) => { target.current = null; cur.current = v; setP(v); loop(); };
+  const place = (v: number) => {
+    if (reducedMotion()) { snap(v); return; }
+    target.current = null; cur.current = v; setP(v); loop();
+  };
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const at = (cx: number) => {

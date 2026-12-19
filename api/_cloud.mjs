@@ -48,7 +48,10 @@ export function cloudConfig(env = process.env) {
   const secretKey = first(env.SUPABASE_SECRET_KEY, env.SUPABASE_SERVICE_ROLE_KEY)
   const appOrigin = parseUrl(env.TACTO_ORIGIN)
   const rawCap = (env.TACTO_CLOUD_GLOBAL_SPEND_CAP_USD ?? '').trim()
-  const cap = rawCap === '' ? 100 : Number(rawCap)
+  const parsedCap = Number(rawCap)
+  // Unset means the documented $100 default; malformed or negative overrides fail closed to $0
+  // instead of silently granting a $100 allowance to a misconfigured deployment.
+  const globalSpendingCapUsd = rawCap === '' ? 100 : Number.isFinite(parsedCap) && parsedCap >= 0 ? parsedCap : 0
   return {
     enabled,
     configured: Boolean(enabled && url && publishableKey && secretKey && appOrigin),
@@ -56,7 +59,7 @@ export function cloudConfig(env = process.env) {
     publishableKey,
     secretKey,
     appOrigin: appOrigin ?? DEFAULT_ORIGIN,
-    globalSpendingCapUsd: Number.isFinite(cap) && cap >= 0 ? cap : 100,
+    globalSpendingCapUsd,
   }
 }
 

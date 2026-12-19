@@ -4,6 +4,7 @@ import "./VoiceNote.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Voice note ═══════════════════════════════════════════
    Hold to record. The pill opens into a bar and the level
@@ -78,6 +79,7 @@ function PlayMark({ on }: { on: boolean }) {
   useEffect(() => {
     const from = now.current;
     const to = on ? 1 : 0;
+    if (reducedMotion()) { setT(to); return; }
     const t0 = performance.now();
     let raf = 0;
     const step = (ts: number) => {
@@ -234,6 +236,12 @@ export function VoiceNote({
       return;
     }
     if (prog.current >= 1) prog.current = 0;
+    if (reducedMotion()) {
+      prog.current = 1;
+      paintProg();
+      setPlaying(false);
+      return;
+    }
     setPlaying(true);
     let prev = performance.now();
     const step = (ts: number) => {

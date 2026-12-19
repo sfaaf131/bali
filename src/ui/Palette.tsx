@@ -78,7 +78,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
           <input ref={input} role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-activedescendant={items[at] ? `palette-option-${items[at].to}` : undefined} value={q} onChange={(e) => { setQ(e.target.value); setAt(0) }} placeholder="Search blocks or pages…" aria-label="Search blocks and pages" />
           <kbd>Esc</kbd>
         </div>
-        <ul id="palette-list" role="listbox" aria-label="Search results" tabIndex={0} data-lenis-prevent>
+        <ul id="palette-list" role="listbox" aria-label="Search results" data-lenis-prevent>
           {items.map((it, i) => (
             <li key={it.to} role="presentation">
               <button type="button" id={`palette-option-${it.to}`} role="option" aria-selected={i === at} tabIndex={-1} data-on={i === at} onPointerEnter={() => setAt(i)} onClick={() => pick(it.to)}>

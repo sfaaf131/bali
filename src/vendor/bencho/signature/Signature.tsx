@@ -4,6 +4,7 @@ import "./Signature.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Signature pad ════════════════════════════════════════
    Sign on the line. The ink thins as the pen moves faster and
@@ -194,6 +195,11 @@ export function Signature({
     clearTimeout(fold.current);
     setSigned(false);
     setSettled(false);
+    if (reducedMotion()) {
+      strokes.current = [];
+      setCut(null);
+      return;
+    }
     const n = total;
     const per = 2 + ((100 - clamp(knobs.current.rewind, 0, 100)) / 100) * 8;
     const dur = clamp(n * per, 350, 2400);

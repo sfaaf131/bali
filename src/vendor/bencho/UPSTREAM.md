@@ -20,21 +20,24 @@ resync must re-apply or consciously drop them:
 | File | Local change |
 | --- | --- |
 | `action-node/ActionNode.tsx` | Keyboard access and focus handling |
+| `ascii-wake/AsciiWake.tsx` | Reduced-motion paints the wake statically without the cooling loop |
 | `asset-swap/Swap.tsx` | Keyboard access and focus handling |
 | `card-swap/CardSwap.tsx`, `card-swap/CardSwap.css` | Keyboard access, focus handling, visible focus styles |
 | `emoji-reactions/Reactions.tsx` | Keyboard access |
-| `heat-word/HeatWord.tsx`, `heat-word/HeatWord.css` | Keyboard access, focus styles |
+| `heat-word/HeatWord.tsx`, `heat-word/HeatWord.css` | Keyboard access, focus styles; reduced-motion paints static heat without the animation loop |
 | `huddle/Huddle.tsx`, `huddle/Huddle.css` | Keyboard access, focus styles |
-| `image-compare/Compare.tsx` | Keyboard access |
+| `image-compare/Compare.tsx` | Keyboard access; reduced-motion snaps the divider and ends instantly |
 | `liq-create/Create.tsx` | Keyboard access |
 | `magnet-select/MagneticSelect.tsx`, `magnet-select/MagneticSelect.css` | Keyboard access, focus styles |
 | `picker/Picker.tsx`, `picker/Picker.css` | Keyboard access, focus styles |
 | `seek/Seek.tsx` | Keyboard access |
+| `signature/Signature.tsx` | Reduced-motion clears ink instantly without the rewind animation |
 | `slide-confirm/SlideConfirm.tsx` | Keyboard access |
 | `stacked-bars/StackedBars.tsx` | Keyboard access |
 | `step-player/StepPlayer.tsx`, `step-player/StepPlayer.css` | Keyboard access, focus styles |
 | `time-scrubber/Scrub.tsx` | Keyboard access |
-| `wake-slider/WakeSlider.tsx` | Keyboard access |
+| `voice-note/VoiceNote.tsx` | Reduced-motion switches the play mark and clip progress instantly |
+| `wake-slider/WakeSlider.tsx` | Keyboard access; reduced-motion keeps bars static (no wake loop) |
 | `LICENSE` | Attribution wording (not a code change) |
 
 Additional accessibility gaps that cannot be fixed in the source files without

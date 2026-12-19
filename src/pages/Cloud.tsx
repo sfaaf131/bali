@@ -56,8 +56,10 @@ export default function Cloud() {
   const deletePasswordRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const accountTitleRef = useRef<HTMLHeadingElement>(null)
+  const exportTitleRef = useRef<HTMLHeadingElement>(null)
   const focusAuth = useRef(false)
   const focusAccount = useRef(false)
+  const focusExport = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [exported, setExported] = useState<SpecExport | null>(null)
@@ -126,6 +128,13 @@ export default function Cloud() {
       accountTitleRef.current?.focus()
     }
   }, [session])
+  useEffect(() => {
+    if (focusExport.current && exported) {
+      focusExport.current = false
+      exportTitleRef.current?.focus()
+      exportTitleRef.current?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [exported])
 
   const submitAuth = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -239,6 +248,7 @@ export default function Cloud() {
     setBusy(`export-${specId}`); setError(''); setNotice('')
     try {
       const bundle = await cloud<SpecExport>('export-spec', { specId })
+      focusExport.current = true
       setExported(bundle)
       setNotice(`Exported ${bundle.name} (revision ${bundle.revision}) as ${Object.keys(bundle.files).length} portable files.`)
     } catch (exportError) {
@@ -370,7 +380,7 @@ export default function Cloud() {
               {exported && (
                 <div className="cloud-export" role="region" aria-labelledby="cloud-export-title">
                   <div className="cloud-export-head">
-                    <h3 id="cloud-export-title">Portable export</h3>
+                    <h3 id="cloud-export-title" ref={exportTitleRef} tabIndex={-1}>Portable export</h3>
                     <span className="cloud-small">{exported.name} · revision {exported.revision} · {Object.keys(exported.files).length} files</span>
                   </div>
                   <p className="cloud-small">Copy or download the generated files. <code>AGENTS.md</code> bundles the agent brief and the exact install command.</p>

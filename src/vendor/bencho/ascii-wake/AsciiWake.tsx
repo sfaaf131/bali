@@ -3,6 +3,7 @@
 import "./AsciiWake.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ ASCII wake ═══════════════════════════════════════════
    A cube drawn in ink dots, the dots shrinking toward
@@ -289,6 +290,12 @@ export function AsciiWake({
   const run = () => {
     const s = st.current;
     if (s.raf) return;
+    if (reducedMotion()) {
+      s.near = s.inside ? 1 : 0;
+      s.rings = [];
+      paint();
+      return;
+    }
     let prev = performance.now();
     const step = (t: number) => {
       const dt = Math.min(0.05, (t - prev) / 1000);

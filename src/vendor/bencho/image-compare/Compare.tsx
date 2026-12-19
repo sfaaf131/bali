@@ -3,6 +3,7 @@
 import "./Compare.css";
 import "../bencho-tokens.css";
 import { useEffect, useRef, useState } from "react";
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* ══ Image compare ════════════════════════════════════════
    One picture, two states of it, and a line to drag across.
@@ -73,7 +74,7 @@ export function Compare({
      the ends catching up with the middle. It stops itself once
      everything is still. */
   const loop = () => {
-    if (raf.current) return;
+    if (raf.current || reducedMotion()) return;
     let prev = performance.now();
     const step = (t: number) => {
       const dt = Math.min(0.033, (t - prev) / 1000);
@@ -95,10 +96,23 @@ export function Compare({
     };
     raf.current = requestAnimationFrame(step);
   };
-  const glide = (to: number) => { target.current = to; loop(); };
+  const snap = (v: number) => {
+    target.current = null;
+    cur.current = v;
+    const e = ends.current;
+    e.x = v; e.v = 0;
+    setP(v); setBend(0);
+  };
+  const glide = (to: number) => {
+    if (reducedMotion()) { snap(to); return; }
+    target.current = to; loop();
+  };
   /* under the finger: the knob is drawn this frame, not the next —
      only the ends are left to the loop */
-  const place = (v: number) => { target.current = null; cur.current = v; setP(v); loop(); };
+  const place = (v: number) => {
+    if (reducedMotion()) { snap(v); return; }
+    target.current = null; cur.current = v; setP(v); loop();
+  };
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const at = (cx: number) => {

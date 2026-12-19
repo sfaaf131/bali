@@ -44,10 +44,11 @@
     "test:vision": "node --test scripts/vision.test.mjs",
     "upgrade-audit": "node scripts/tacto-upgrade.mjs",
     "benchmark:consistency": "node scripts/cross-model-benchmark.mjs",
-    "verify": "npm run lint && npm run check:registry && npm test && npm run test:vision && npm run build && npm run test:cloud-ui && npm run test:sql",
+    "verify": "npm run lint && npm run check:registry && npm test && npm run test:vision && npm run build && npm run check:html && npm run test:cloud-ui && npm run test:sql",
     "test:cloud-ui": "node scripts/verify-cloud-ui.mjs",
     "test:sql": "node --test scripts/cloud-migration.test.mjs",
-    "check:registry": "node scripts/check-registry-sync.mjs"
+    "check:registry": "node scripts/check-registry-sync.mjs",
+    "check:html": "node --disable-warning=ExperimentalWarning scripts/check-built-html.mjs"
   },
   "dependencies": {},
   "devDependencies": {

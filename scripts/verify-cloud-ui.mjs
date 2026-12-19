@@ -181,6 +181,8 @@ try {
   await page.getByRole('button', { name: 'Export', exact: true }).click()
   await page.waitForSelector('text=Portable export')
   await page.waitForSelector('text=Exported Reviewer Console v2 (revision 2) as 5 portable files.')
+  await page.waitForFunction(() => document.activeElement?.id === 'cloud-export-title')
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'cloud-export-title', 'export moves focus to the generated panel')
   assert.equal(await page.locator('.cloud-export-files li').count(), 5)
   const installVisible = await page.locator('.cloud-export-row code').textContent()
   assert.match(installVisible ?? '', /^npx shadcn@latest add https:\/\/bali-six-ebon\.vercel\.app\/r\/[a-z0-9-]+\.json/)

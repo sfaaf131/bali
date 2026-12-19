@@ -793,6 +793,16 @@ test('the API never logs, and only the explicit cloud session boundary may set c
   }
 })
 
+test('tacto-mcp stdio bin supports --help and rejects a missing --origin value', () => {
+  const help = spawnSync(process.execPath, ['scripts/mcp-server.mjs', '--help'], { cwd: root, encoding: 'utf8', timeout: 5000 })
+  assert.equal(help.status, 0)
+  assert.match(help.stdout, /Tacto Connect/)
+  assert.equal(help.stderr, '')
+  const missing = spawnSync(process.execPath, ['scripts/mcp-server.mjs', '--origin'], { cwd: root, encoding: 'utf8', timeout: 5000 })
+  assert.equal(missing.status, 1)
+  assert.match(missing.stderr, /Missing value for --origin/)
+})
+
 test('tacto CLI handles discovery, dry-run install, tokens, skill installation, and rejects bad input', () => {
   const run = (args) => spawnSync(process.execPath, ['bin/tacto.mjs', ...args], { cwd: root, encoding: 'utf8' })
   const version = run(['--version'])
