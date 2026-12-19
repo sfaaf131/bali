@@ -15,7 +15,12 @@ function FooterWave() {
     let width = 0, height = 0, t = 0, last = 0, raf = 0, visible = false
     // Resolve theme color outside the 60fps loop; updates automatically when theme changes.
     let color = ['23', '24', '26']
-    const updateColor = () => { color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? color }
+    let palette: string[] = []
+    const BUCKETS = 32
+    const updateColor = () => {
+      color = getComputedStyle(canvas).color.match(/[\d.]+/g) ?? color
+      palette = Array.from({ length: BUCKETS }, (_, i) => `rgba(${color[0]},${color[1]},${color[2]},${((i / (BUCKETS - 1)) * 0.9).toFixed(3)})`)
+    }
     updateColor()
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1)
@@ -26,6 +31,8 @@ function FooterWave() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
       const step = 9, cols = Math.max(2, Math.floor(width / step)), rows = Math.floor(height / step)
+      const paths = Array.from({ length: BUCKETS }, () => new Path2D())
+      const counts = new Array<number>(BUCKETS).fill(0)
       for (let i = 0; i < cols; i++) {
         const u = i / (cols - 1)
         const env = Math.sin(u * Math.PI) ** 0.6
@@ -36,14 +43,23 @@ function FooterWave() {
           if (d > h + 0.04) continue
           const lift = bump * Math.exp(-(((j / rows - pointer.y) * 3) ** 2))
           const a = Math.min(0.9, 0.42 * (1 - d / (h + 0.05)) ** 0.5 * (0.35 + (0.65 * j) / rows) + lift * 0.4)
-          ctx.fillStyle = `rgba(${color[0]},${color[1]},${color[2]},${a.toFixed(3)})`
-          ctx.beginPath(); ctx.arc(i * step + step / 2, j * step + step / 2, 1.1 + a * 1.9, 0, Math.PI * 2); ctx.fill()
+          if (a <= 0) continue
+          const bucket = Math.min(BUCKETS - 1, Math.max(0, Math.round((a / 0.9) * (BUCKETS - 1))))
+          const x = i * step + step / 2, y = j * step + step / 2, r = 1.1 + a * 1.9
+          paths[bucket].moveTo(x + r, y)
+          paths[bucket].arc(x, y, r, 0, Math.PI * 2)
+          counts[bucket]++
         }
+      }
+      for (let bucket = 0; bucket < BUCKETS; bucket++) {
+        if (!counts[bucket]) continue
+        ctx.fillStyle = palette[bucket]
+        ctx.fill(paths[bucket])
       }
     }
     const frame = (now: number) => {
       raf = 0
-      if (!visible) return
+      if (!visible || reduce.matches) return
       const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now
       t += dt
       pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 7); pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 7)
@@ -53,6 +69,11 @@ function FooterWave() {
     }
     const start = () => { if (!raf && visible && !reduce.matches) { last = performance.now(); raf = requestAnimationFrame(frame) } }
     const still = () => { resize(); updateColor(); draw() }
+    const onReduce = () => {
+      if (reduce.matches && raf) { cancelAnimationFrame(raf); raf = 0 }
+      still()
+      start()
+    }
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { still(); start() } else if (raf) { cancelAnimationFrame(raf); raf = 0 } })
     const theme = new MutationObserver(() => { updateColor(); if (visible) draw() })
     const move = (e: PointerEvent) => { if (reduce.matches) return
@@ -62,8 +83,8 @@ function FooterWave() {
     io.observe(canvas); theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] })
     footer.addEventListener('pointermove', move as EventListener); footer.addEventListener('pointerleave', leave)
     window.addEventListener('resize', still)
-    reduce.addEventListener('change', still)
-    return () => { cancelAnimationFrame(raf); io.disconnect(); theme.disconnect(); footer.removeEventListener('pointermove', move as EventListener); footer.removeEventListener('pointerleave', leave); window.removeEventListener('resize', still); reduce.removeEventListener('change', still) }
+    reduce.addEventListener('change', onReduce)
+    return () => { cancelAnimationFrame(raf); io.disconnect(); theme.disconnect(); footer.removeEventListener('pointermove', move as EventListener); footer.removeEventListener('pointerleave', leave); window.removeEventListener('resize', still); reduce.removeEventListener('change', onReduce) }
   }, [])
   return <canvas ref={ref} className="footer-wave" aria-hidden />
 }

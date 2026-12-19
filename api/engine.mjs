@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url'
 import { MODEL_CATALOG, REFERENCE_USAGE, estimateCostUsd, selectModel } from '../scripts/ai-engine-runtime.mjs'
 import { PLAN_HYPOTHESES, simulateUnitEconomics } from '../scripts/billing-runtime.mjs'
 import { compileIntentToSpec, validateSpec } from '../scripts/compiler-runtime.mjs'
+import { SKINS } from '../scripts/dna-runtime.mjs'
 import { createRateLimiter, guardPost, send } from './_guard.mjs'
 
 export { createRateLimiter }
 const limiter = createRateLimiter()
-const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const KINDS = ['deterministic-check', 'component-customize', 'layout-draft', 'visual-critique', 'complex-architecture']
 const ARCHETYPES = ['dashboard', 'agent-console', 'landing', 'storefront']
 const errorBody = (_code, message) => ({ error: message })

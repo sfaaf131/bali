@@ -24,8 +24,9 @@ if (!externalBase) {
 
 const slugs = new Set(JSON.parse(readFileSync(new URL('../public/r/catalog.json', import.meta.url), 'utf8')).items.map((item) => item.slug))
 const user = { id: '11111111-1111-4111-8111-111111111111', email: 'ui@example.com' }
-const account = () => ({ userId: user.id, planId: 'community', monthlyCredits: 25, dailyCreditCap: 5, creditsRemaining: 25, creditsSpent: 0, charges: 0, providerCostUsd: 0, cycleStartedAt: new Date().toISOString(), subscription: { planId: 'community', status: 'none', currentPeriodEnd: null, cancelAtPeriodEnd: false } })
+const account = () => ({ userId: user.id, planId: 'community', monthlyCredits: 25, dailyCreditCap: 5, creditsRemaining: 25, creditsSpent: 0, charges: 0, cycleStartedAt: new Date().toISOString(), subscription: { planId: 'community', status: 'none', currentPeriodEnd: null, cancelAtPeriodEnd: false } })
 const specs = []
+const summaries = () => specs.map(({ spec: _spec, ...summary }) => summary)
 let cloudEnabled = false
 let signedIn = false
 let deleted = false
@@ -44,12 +45,19 @@ await page.route('**/api/cloud', async (route) => {
   const body = route.request().postDataJSON()
   switch (body.action) {
     case 'status': return json(route, { enabled: cloudEnabled, configured: cloudEnabled, authentication: 'optional', transport: 'same-origin' })
-    case 'session': return signedIn && !deleted ? json(route, { user, account: account() }) : json(route, { error: 'Sign in required.', code: 'auth-required' }, 401)
+    case 'session': return signedIn && !deleted ? json(route, { user, account: account(), specs: summaries() }) : json(route, { error: 'Sign in required.', code: 'auth-required' }, 401)
+    case 'sign-up':
+      if (!body.email || !body.password) return json(route, { error: 'Could not create the account.' }, 400)
+      return json(route, { ok: true, confirmationRequired: true, user })
+    case 'exchange-code':
+      if (body.authCode !== 'confirm-code') return json(route, { error: 'That confirmation link expired or was already used. Sign in again.' }, 401)
+      signedIn = true
+      return json(route, { user, account: account(), specs: summaries() })
     case 'sign-in':
       if (body.email !== user.email || body.password !== 'correct horse battery staple') return json(route, { error: 'Invalid email or password.' }, 401)
       signedIn = true
-      return json(route, { user, account: account() })
-    case 'list-specs': return signedIn ? json(route, { specs: specs.map(({ spec: _spec, ...summary }) => summary) }) : json(route, { error: 'Sign in required.' }, 401)
+      return json(route, { user, account: account(), specs: summaries() })
+    case 'list-specs': return signedIn ? json(route, { specs: summaries() }) : json(route, { error: 'Sign in required.' }, 401)
     case 'save-spec': {
       const now = new Date().toISOString()
       if (body.specId !== undefined) {
@@ -107,6 +115,22 @@ try {
   assert.equal(await page.locator('h1').textContent(), 'Optional cloud memory')
   assert.equal(await page.locator('input[type="email"]').count(), 1)
   if (process.env.TACTO_CLOUD_UI_SHOTS) await page.screenshot({ path: '/tmp/cloud-signed-out.jpg', type: 'jpeg', quality: 82, fullPage: true })
+
+  // Sign-up asks for email confirmation; the confirmation link returns with ?code= and signs in.
+  await page.click('.cloud-seg button:has-text("Create account")')
+  await page.fill('input[type="email"]', user.email)
+  await page.fill('input[type="password"]', 'correct horse battery staple')
+  await page.click('form.cloud-form button[type="submit"]')
+  await page.waitForSelector('text=Check your email and open the confirmation link in this browser.')
+  assert.equal(signedIn, false)
+  await page.goto(`${base}/cloud?code=confirm-code`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('text=Secure sign-in finished.')
+  await page.waitForSelector('text=Compile a design spec')
+  assert.equal(new URL(page.url()).pathname, '/cloud')
+  assert.equal(signedIn, true)
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click()
+  await page.waitForSelector('text=Sign in to save specs')
+  assert.equal(signedIn, false)
 
   await page.fill('input[type="email"]', user.email)
   await page.fill('input[type="password"]', 'correct horse battery staple')

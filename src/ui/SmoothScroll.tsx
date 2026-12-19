@@ -33,11 +33,33 @@ export default function SmoothScroll() {
     if (hash) {
       let id = hash.slice(1)
       try { id = decodeURIComponent(id) } catch { /* malformed hash */ }
-      const target = id ? (document.getElementById(id) ?? document.getElementById(legacyHashes[id] ?? '')) : null
-      if (!target) return
-      if (instance) instance.scrollTo(target, { offset: -90 })
-      else target.scrollIntoView()
-    } else if (instance) instance.scrollTo(0, { immediate: true })
+      const find = () => (id ? (document.getElementById(id) ?? document.getElementById(legacyHashes[id] ?? '')) : null)
+      const jump = (target: HTMLElement) => {
+        if (instance) {
+          // Lazy routes grow the page after Lenis last measured it; refresh before clamping the target.
+          instance.resize()
+          instance.scrollTo(target, { offset: -90 })
+        } else target.scrollIntoView()
+      }
+      const target = find()
+      if (target) { jump(target); return }
+      if (!id) return
+      // Lazy routes (for example /docs) mount their sections after navigation; wait for the anchor.
+      let done = false
+      let timer: number | undefined
+      const observer = new MutationObserver(() => {
+        const el = find()
+        if (!el || done) return
+        done = true
+        observer.disconnect()
+        clearTimeout(timer)
+        jump(el)
+      })
+      timer = window.setTimeout(() => observer.disconnect(), 5000)
+      observer.observe(document.getElementById('content') ?? document.body, { childList: true, subtree: true })
+      return () => { observer.disconnect(); clearTimeout(timer) }
+    }
+    if (instance) instance.scrollTo(0, { immediate: true })
     else window.scrollTo(0, 0)
   }, [pathname, hash])
   return null

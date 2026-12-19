@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium, errors } from 'playwright'
 import { ownDefs } from '../src/blocks/own-data.ts'
-import { contrastRatio, DNA_PRESETS } from '../src/lib/dna.ts'
+import { contrastRatio, DEFAULT_ORIGIN, DNA_PRESETS } from '../src/lib/dna.ts'
 import { checkHoldButton } from './check-hold-button.mjs'
 import { checkMenuResize, checkRouteMeta } from './check-shell.mjs'
 import { checkChartHover } from './check-chart-hover.mjs'
@@ -18,6 +18,11 @@ const slugs = JSON.parse(readFileSync(new URL('../public/r/registry.json', impor
 // Positional args narrow the page sweep for iteration loops: node scripts/verify-blocks.mjs prompt-box combobox
 const sweepFilter = process.argv.slice(2).filter((a) => !a.startsWith('-'))
 const sweepSlugs = sweepFilter.length ? slugs.filter((s) => sweepFilter.some((f) => s.includes(f))) : slugs
+const unmatchedFilters = sweepFilter.filter((f) => !slugs.some((s) => s.includes(f)))
+if (unmatchedFilters.length) {
+  console.error(`No blocks match filter: ${unmatchedFilters.join(', ')}`)
+  process.exit(1)
+}
 if (sweepFilter.length) console.log(`sweep filtered to ${sweepSlugs.length} of ${slugs.length} blocks: ${sweepSlugs.join(', ')}`)
 const failures = []
 const fail = (where, what) => { failures.push(`${where}: ${what}`); console.error(`FAIL ${where}: ${what}`) }
@@ -43,7 +48,7 @@ try {
   process.exit(1)
 }
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
-const newPage = async (context) => { const page = await context.newPage(); return [page, watch(page)] }
+const newPage = async (context) => { const page = await context.newPage(); await page.bringToFront(); return [page, watch(page)] }
 
 // Runs in the browser; related cards may still be suspended after the main demo mounts.
 function previewState({ slug, wait = false }) {
@@ -394,7 +399,7 @@ await scenario('portable copy retry', async (page) => {
   assert.ok(await copyText(page, panel.getByRole('group', { name: entry.target }).locator('.bench-copy')) === entry.content)
 }, { init: clipboardInit })
 
-const copyFieldCommand = 'npx shadcn@latest add https://bali-six-ebon.vercel.app/r/copy-field.json'
+const copyFieldCommand = `npx shadcn@latest add ${DEFAULT_ORIGIN}/r/copy-field.json`
 const copyHonestyFixtures = [
   { slug: 'copy-field', selector: '.tb-copy', label: `Copy: ${copyFieldCommand}`, expected: copyFieldCommand },
   { slug: 'code-block', selector: '.tb-code-copy', label: 'Copy code', expected: [
@@ -1132,6 +1137,27 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
 }, { viewport: { width: 390, height: 844 } })
 
 await scenario('mobile menu releases focus on desktop resize', (page) => checkMenuResize(page, base), { viewport: { width: 940, height: 900 } })
+await scenario('lazy route hash scroll reaches the anchor after mount', async (page) => {
+  await page.goto(`${base}/open-source`)
+  await page.waitForSelector('#privacy')
+  await page.waitForFunction(() => {
+    const el = document.getElementById('privacy')
+    if (!el) return false
+    const top = el.getBoundingClientRect().top
+    return top > -40 && top < 300
+  }, null, { timeout: 6000 })
+})
+await scenario('vendored accessibility patches survive tab remounts', async (page) => {
+  await page.goto(`${base}/b/picker`)
+  await waitForPreview(page, 'picker')
+  const patched = () => page.waitForFunction(() => document.querySelector('.stage-frame[data-slug="picker"] .pik-card[role="listbox"]')?.getAttribute('aria-label') === 'Assign people', null, { timeout: 4000 })
+  await patched()
+  await page.locator('#bench-tab-code').click()
+  await page.locator('#bench-panel-code').waitFor()
+  await page.locator('#bench-tab-preview').click()
+  await page.waitForSelector('.stage-frame[data-slug="picker"] .pik-card[role="listbox"]')
+  await patched()
+})
 await scenario('route metadata matches real routes', (page) => checkRouteMeta(page, base))
 
 const contrastReady = (page, slug) => page.locator(`.stage-frame[data-slug="${slug}"] .tb-${slug === 'progress-button' ? 'pbtn' : slug === 'hold-button' ? 'hold' : slug === 'dialog' ? 'dialog-host' : 'combo'}`).waitFor()

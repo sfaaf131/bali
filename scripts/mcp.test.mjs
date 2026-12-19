@@ -691,15 +691,19 @@ test('both endpoints reject simple-request CSRF and prototype pollution', async 
 test('both endpoints reject JSON nesting bombs and node floods', async () => {
   let deep = { a: 1 }
   for (let i = 0; i < 20; i++) deep = { n: deep }
-  const flood = { items: Array.from({ length: 300 }, (_, i) => i) }
-  const keys = Object.fromEntries(Array.from({ length: 300 }, (_, i) => [`k${i}`, i]))
+  const flood = { items: Array.from({ length: 8200 }, () => '') }
+  const keys = Object.fromEntries(Array.from({ length: 8100 }, (_, i) => [`k${i}`, i]))
   for (const [name, send] of [['mcp', post], ['engine', ask]]) {
-    for (const payload of [deep, flood, keys]) assert.equal((await send(null, {}, JSON.stringify(payload))).status, 400, name)
+    for (const payload of [deep, flood]) assert.equal((await send(null, {}, JSON.stringify(payload))).status, 400, name)
   }
   assert.equal(inspectPayload({ a: [1, 2, { b: 3 }] }).ok, true)
   assert.equal(inspectPayload(deep).reason, 'depth')
   assert.equal(inspectPayload(flood).reason, 'nodes')
+  assert.equal(inspectPayload(keys).reason, 'nodes')
   assert.equal(inspectPayload(JSON.parse('{"x":{"__proto__":{}}}')).reason, 'keys')
+  // A valid spec-sized payload (well over the old 250-node ceiling) must pass.
+  const specLike = { action: 'validate_design_spec', spec: { pages: [{ sections: Array.from({ length: 30 }, (_, i) => ({ id: `s-${i}`, kind: 'component-grid', blocks: ['prompt-box', 'context-meter'] })) }] } }
+  assert.equal(inspectPayload(specLike).ok, true)
 })
 
 test('the rate limiter keeps bounded memory and reports its headroom', () => {

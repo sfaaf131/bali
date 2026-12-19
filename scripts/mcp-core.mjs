@@ -3,13 +3,12 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { compileIntentToSpec, compileSpecToFiles, validateSpec } from './compiler-runtime.mjs'
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
-import { DNA_PRESETS, LAYOUT_RECIPES, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
+import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, SKINS, analyzeSpring, toAgentContext, toCssTokens, toDtcgJson, toTailwindTheme, validateDna } from './dna-runtime.mjs'
 import { SLUG, fold, searchItems } from './catalog-search.mjs'
 
 export const SERVER_INFO = { name: 'tacto-connect', version: '2.0.0' }
 const SUPPORTED_VERSIONS = ['2025-11-25', '2025-03-26', '2024-11-05']
 const HEX = /^#[0-9a-f]{6}$/i
-const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const ORIGINS = ['Tacto', 'Bencho', 'SmoothUI', 'Motion Primitives', 'Magic UI', 'Magic UI / Motion Primitives']
 const COLOR_KEYS = ['bg', 'surface', 'panel', 'sunken', 'ink', 'muted', 'line', 'lineStrong', 'accent', 'accentText', 'accentInk', 'ok', 'bad']
 const publicDir = new URL('../public/', import.meta.url)
@@ -390,7 +389,7 @@ export async function handleMcpMessage(msg, options = {}) {
   const { id, method } = msg
   if (typeof id !== 'string' && typeof id !== 'number') return rpcError(null, -32600, 'Request id must be a string or number.')
   const params = isObject(msg.params) ? msg.params : {}
-  const ctx = { origin: (options.origin ?? catalog().homepage ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '') }
+  const ctx = { origin: (options.origin ?? catalog().homepage ?? DEFAULT_ORIGIN).replace(/\/$/, '') }
   try {
     switch (method) {
       case 'initialize': {

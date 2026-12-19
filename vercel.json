@@ -269,8 +269,14 @@
     }
   ],
   "functions": {
-    "api/*.mjs": {
+    "api/mcp.mjs": {
       "includeFiles": "{public/r/**,public/llms.txt,public/skill.md,scripts/mcp-core.mjs,scripts/*-runtime.mjs}"
+    },
+    "api/engine.mjs": {
+      "includeFiles": "{public/r/catalog.json,scripts/*-runtime.mjs}"
+    },
+    "api/cloud.mjs": {
+      "includeFiles": "{public/r/catalog.json,scripts/*-runtime.mjs}"
     }
   }
 }

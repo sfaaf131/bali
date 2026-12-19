@@ -7,6 +7,7 @@ import SmoothScroll from './ui/SmoothScroll'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import { isChunkError, reloadOnceForStaleChunk } from './lib/chunkReload'
+import { site } from './lib/site'
 
 function lazyRoute<T extends ComponentType>(load: () => Promise<{ default: T }>) {
   return lazy(() =>
@@ -48,7 +49,7 @@ function RedirectWithSearch({ to }: { to: string }) {
   return <Navigate to={`${to}${search}`} replace />
 }
 
-const CANONICAL = 'https://bali-six-ebon.vercel.app'
+const CANONICAL = site.url
 
 const pageMeta = [
   { path: '/', title: 'Tacto — Open-source React blocks for coding agents', description: `${blocks.length} open-source React blocks and a unified motion system your coding agent can install.` },

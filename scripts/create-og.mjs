@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
+import { DEFAULT_ORIGIN } from './dna-runtime.mjs'
 
 const font = (path) => readFileSync(path).toString('base64')
 const display = font('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
@@ -37,7 +38,7 @@ h1{margin-top:62px;width:640px;font:750 62px/1.02 Bricolage;letter-spacing:-.048
 </style></head><body><canvas id="w" width="2400" height="340"></canvas><div class="wrap"><div class="brand"><span class="mark"><i></i></span>tacto</div><div class="badge">Open source · MIT · MCP</div>
 <h1>Living UI blocks for coding agents</h1>
 <p class="lead"><b>111 interactive React blocks</b>, 1-click CLI, light/dark mode &amp; MCP server. 0 cookies.</p>
-<div class="command"><span>$</span>npx shadcn@latest add https://bali-six-ebon.vercel.app/r/prompt-box.json</div>
+<div class="command"><span>$</span>npx shadcn@latest add ${DEFAULT_ORIGIN}/r/prompt-box.json</div>
 <div class="facts"><i>111 blocks</i><i>MIT</i><i>MCP</i><i>0 cookies</i></div>
 <div class="card approval"><div class="approval-top"><span>Tool approval</span><span class="ready"><i></i>Ready</span></div><div class="cmd"><span>$</span> npm run build &amp;&amp; deploy</div><div class="actions"><span class="deny">Deny</span><span class="allow">Allow</span></div></div>
 <div class="card steps"><div class="steps-top"><span>Agent steps</span><small>5 / 5</small></div><div class="progress"><i style="flex:3;background:#ff6a35"></i><i style="flex:2;background:#3ccf8a"></i><i style="flex:2;background:#ff6a35"></i><i style="flex:2;background:#3ccf8a"></i><i style="flex:1;background:#3ccf8a"></i></div><div class="step"><b>&#10003;</b>Inspect catalog</div><div class="step"><b>&#10003;</b>Install prompt-box</div><div class="step"><b>&#10003;</b>Verify WCAG 2.2 AA</div></div></div>

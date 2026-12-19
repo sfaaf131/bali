@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { DEFAULT_ORIGIN } from './dna-runtime.mjs'
 
 const activeText = (page) => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '')
 
@@ -13,6 +14,7 @@ export async function checkMenuResize(page, base) {
 
   await page.setViewportSize({ width: 941, height: 900 })
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Docs', null, { timeout: 2000 })
   const afterResize = await page.evaluate(() => ({
     veil: !!document.querySelector('.mobile-nav-veil'),
     expanded: document.querySelector('.nav-toggle')?.getAttribute('aria-expanded'),
@@ -77,7 +79,7 @@ async function expectMeta(page, url, expected) {
 }
 
 export async function checkRouteMeta(page, base) {
-  const canonicalBase = 'https://bali-six-ebon.vercel.app'
+  const canonicalBase = DEFAULT_ORIGIN
   const notFound = {
     title: 'Page not found — Tacto', robots: 'noindex,follow', h1: 'Page not found',
     description: 'The page you are looking for does not exist on Tacto.', canonical: null,

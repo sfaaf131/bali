@@ -4,6 +4,7 @@ const entries = [
     'The public catalog keeps zero cookies, zero analytics, and zero third-party browser requests; privacy copy now scopes those guarantees precisely for the optional cloud layer.',
     'Open-source launch: the repository is public, so npx GitHub shortcuts for the CLI, Agent Skill, and MCP stdio work directly with no access caveats.',
     'PostgreSQL migration probes, Chromium cloud-route flows, and axe WCAG 2.2 AA checks for /cloud back every release.',
+    'Post-launch audit hardening: session refresh cookies survive failed actions, the registry security scanner covers new sinks and URL forms during builds, Vision blocks IPv6 loopback DNS and WebSockets, cloud boot/CRUD drops extra round trips, SQL definer hardening and repeatable PostgreSQL probes land, and the Node floor, rate-limit docs and stale axe counts are aligned.',
   ] },
   { v: '2.0.x', iso: '2026-12-14', date: 'December 14, 2026', title: 'Pre-launch hardening: shared flagship, recipes, security', items: [
     'One flagship membership shared across the homepage, CLI and MCP: 33 blocks curated in a single source, with the hidden ranking bonus removed so search stays honest.',

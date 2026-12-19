@@ -59,7 +59,7 @@ function startFakeSupabase() {
   const summary = (user) => {
     const acct = account(user)
     const mine = [...receipts.values()].filter((r) => r.user_id === user.id && !r.refunded)
-    return { userId: user.id, planId: acct.planId, monthlyCredits: acct.monthlyCredits, dailyCreditCap: acct.dailyCreditCap, creditsRemaining: acct.creditsRemaining, creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, providerCostUsd: [...receipts.values()].filter((r) => r.user_id === user.id).reduce((n, r) => n + r.actual_provider_cost_usd, 0), cycleStartedAt: new Date().toISOString(), subscription: { planId: acct.planId, status: 'none', currentPeriodEnd: null } }
+    return { userId: user.id, planId: acct.planId, monthlyCredits: acct.monthlyCredits, dailyCreditCap: acct.dailyCreditCap, creditsRemaining: acct.creditsRemaining, creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, cycleStartedAt: new Date().toISOString(), subscription: { planId: acct.planId, status: 'none', currentPeriodEnd: null } }
   }
   const filters = (url) => {
     const out = {}
@@ -344,6 +344,8 @@ test('password sign-in works and expired access is transparently refreshed with 
   assert.notEqual(jar['__Host-tacto-cloud-access'], originalAccess)
   assert.notEqual(jar['__Host-tacto-cloud-refresh'], originalRefresh)
   assert.equal(session.json.user.email, 'two@example.com')
+  assert.ok(Array.isArray(session.json.specs))
+  assert.equal('providerCostUsd' in session.json.account, false)
   assert.ok(!session.text.includes('access_token') && !session.text.includes('refresh_token'))
 
   const billing = await call({ action: 'billing-status' }, { jar })
@@ -414,6 +416,23 @@ test('delete-account keeps a rotated session when password confirmation fails', 
   const session = await call({ action: 'session' }, { jar })
   assert.equal(session.res.status, 200)
   assert.equal(session.json.user.email, 'delete-refresh@example.com')
+})
+
+test('rotated session cookies survive a failing action after refresh', async () => {
+  const jar = {}
+  await call({ action: 'sign-up', email: 'refresh-fail@example.com', password: PASSWORD }, { jar })
+  const signed = await call({ action: 'sign-in', email: 'refresh-fail@example.com', password: PASSWORD }, { jar })
+  applyCookies(jar, signed)
+  const oldAccess = jar['__Host-tacto-cloud-access']
+  const oldRefresh = jar['__Host-tacto-cloud-refresh']
+  supabase.access.delete(oldAccess)
+  const missing = await call({ action: 'get-spec', specId: '44444444-4444-4444-8444-444444444444' }, { jar })
+  assert.equal(missing.res.status, 404)
+  assert.notEqual(jar['__Host-tacto-cloud-access'], oldAccess)
+  assert.notEqual(jar['__Host-tacto-cloud-refresh'], oldRefresh)
+  const session = await call({ action: 'session' }, { jar })
+  assert.equal(session.res.status, 200)
+  assert.equal(session.json.user.email, 'refresh-fail@example.com')
 })
 
 test('server-side credit ledger helpers preserve idempotency and expose failure reasons', async () => {

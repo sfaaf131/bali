@@ -5,6 +5,7 @@ export type DnaColors = {
   line: string; lineStrong: string; accent: string; accentText: string; accentInk: string; ok: string; bad: string
 }
 export type DnaSkin = 'tacto' | 'cobalto' | 'bosque' | 'chicle' | 'lima'
+export const DEFAULT_ORIGIN = 'https://bali-six-ebon.vercel.app'
 export type DnaConfig = {
   id: string
   name: string
@@ -115,6 +116,8 @@ export const DNA_PRESETS: Record<DnaSkin, DnaConfig> = {
     avoidPatterns: AVOID,
   },
 }
+
+export const SKINS = Object.keys(DNA_PRESETS) as DnaSkin[]
 
 export type LayoutRecipe = {
   id: string
@@ -417,7 +420,7 @@ ${block(dna.dark, '  ')}
 export type AgentBlock = { slug: string; name: string; use?: string; avoid?: string; a11y?: string; ai?: string }
 
 export function toAgentContext(dna: DnaConfig, options: { origin?: string; recipeId?: string; blocks?: AgentBlock[]; requiresCore?: boolean } = {}): string {
-  const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+  const origin = (options.origin ?? DEFAULT_ORIGIN).replace(/\/$/, '')
   const standalone = options.requiresCore === false
   const rules = standalone ? dna.motion.rules.filter((rule) => rule !== PROVIDER_RULE) : dna.motion.rules
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)

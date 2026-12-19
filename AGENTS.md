@@ -39,9 +39,12 @@ npm run registry       # regenerates public/r, llms*.txt, robots.txt, sitemap.xm
 npm test
 npm run test:vision
 npm run test:cloud-ui  # Chromium /cloud flow + axe (requires npm run build first; included in npm run verify)
+npm run test:sql       # PostgreSQL migration probes (needs TACTO_TEST_PG_URL; skips when unset)
 npm run lint           # oxlint --deny-warnings
 npm run build          # strict TypeScript + Vite
-npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 7 routes per theme (3 block pages), light and dark
+npm run audit:blocks   # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, incl. /cloud), light and dark
 ```
+
+Browser-based checks need Playwright Chromium: run `npx playwright install chromium` once (`--with-deps` on Linux).
 
 After changing blocks, core files, or catalog metadata, run `npm run registry` and confirm generated files are in sync. Do not modify `src/vendor/bencho/` except for documented bug or accessibility fixes.

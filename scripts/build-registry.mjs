@@ -2,11 +2,12 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
-import { DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
+import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { showcase } from '../src/blocks/showcase-data.ts'
 import { benchoDetails, benchoRows } from '../src/blocks/bencho-data.ts'
 import { curatedRows } from '../src/blocks/curated-data.ts'
+import { scanRegistryItem } from './registry-security.mjs'
 
 const out = 'public/r'
 mkdirSync(out, { recursive: true })
@@ -15,9 +16,14 @@ const file = (path, content = read(path), target = path) => ({ path, type: 'regi
 const tacto = (path) => posix.join('components/tacto', path)
 const deployment = process.env.VERCEL_ENV === 'production' ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : ''
 const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
-const publicSite = base || 'https://bali-six-ebon.vercel.app'
+const publicSite = base || DEFAULT_ORIGIN
 const showcaseSet = new Set(showcase)
-const write = (name, item) => writeFileSync(`${out}/${name}.json`, JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }, null, 2))
+const write = (name, item) => {
+  const payload = { $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }
+  const violations = scanRegistryItem(payload)
+  if (violations.length) throw new Error(`Registry security scan failed:\n${violations.join('\n')}`)
+  writeFileSync(`${out}/${name}.json`, JSON.stringify(payload, null, 2))
+}
 
 const importNames = (code) => [
   ...[...code.matchAll(/^import\s+(?:["']([^"']+)["']|[\s\S]*?\sfrom\s+["']([^"']+)["'])/gm)].map((m) => m[1] ?? m[2]),

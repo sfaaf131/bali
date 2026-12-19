@@ -4,16 +4,15 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { DNA_PRESETS, analyzeSpring, toCssTokens, toDtcgJson, toTailwindTheme } from '../scripts/dna-runtime.mjs'
+import { DEFAULT_ORIGIN as SITE_ORIGIN, DNA_PRESETS, SKINS, analyzeSpring, toCssTokens, toDtcgJson, toTailwindTheme } from '../scripts/dna-runtime.mjs'
 import { auditCoverage, auditProjectDir } from '../scripts/tacto-upgrade.mjs'
 import { SLUG, fold, searchItems } from '../scripts/catalog-search.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PKG = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
-const DEFAULT_ORIGIN = (process.env.TACTO_ORIGIN || 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+const DEFAULT_ORIGIN = (process.env.TACTO_ORIGIN || SITE_ORIGIN).replace(/\/$/, '')
 const ORIGIN = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?$/
 const SAFE_BUNDLE_URL = /^https?:\/\/[a-zA-Z0-9.-]+(?::\d+)?\/r\/[a-z0-9-]+\.json$/
-const SKINS = Object.keys(DNA_PRESETS)
 
 const readCatalog = () => JSON.parse(readFileSync(join(ROOT, 'public/r/catalog.json'), 'utf8'))
 const readSkill = () => {

@@ -4,7 +4,9 @@ const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const SECURE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'cross-origin', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }
 
 // Iterative JSON check: prototype-pollution keys, nesting depth, and node flood.
-export function inspectPayload(value, { maxDepth = 16, maxNodes = 250 } = {}) {
+// The HTTP body cap (32 KB) already bounds work; this limit leaves room for valid
+// TactoSpec payloads (up to 24 KB) while still rejecting pathological node counts.
+export function inspectPayload(value, { maxDepth = 16, maxNodes = 8000 } = {}) {
   const stack = [[value, 1]]
   let nodes = 0
   while (stack.length) {

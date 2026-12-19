@@ -43,14 +43,10 @@ export default function Cloud() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
-  const loadSpecs = useCallback(async () => {
-    const data = await cloud<{ specs: SpecSummary[] }>('list-specs')
-    setSpecs(data.specs)
+  const applySession = useCallback((next: CloudSession) => {
+    setSession({ user: next.user, account: next.account })
+    if (Array.isArray(next.specs)) setSpecs(next.specs)
   }, [])
-  const finishSession = useCallback(async (next: CloudSession) => {
-    setSession(next)
-    try { await loadSpecs() } catch { setSpecs([]) }
-  }, [loadSpecs])
 
   useEffect(() => {
     let alive = true
@@ -70,7 +66,7 @@ export default function Cloud() {
             if (!alive) return
             signedInFromLink = true
             setNotice('Secure sign-in finished.')
-            await finishSession(exchanged)
+            applySession(exchanged)
           } catch (exchangeError) {
             if (alive) setError(errorMessage(exchangeError, 'Could not finish the sign-in link.'))
           } finally {
@@ -81,7 +77,7 @@ export default function Cloud() {
           try {
             const existing = await cloud<CloudSession>('session')
             if (!alive) return
-            await finishSession(existing)
+            applySession(existing)
           } catch (sessionError) {
             if (!alive) return
             if (errorStatus(sessionError) === 401) setSession(null)
@@ -96,7 +92,7 @@ export default function Cloud() {
     }
     void boot()
     return () => { alive = false }
-  }, [finishSession])
+  }, [applySession])
   useEffect(() => { if (deleteOpen) deletePasswordRef.current?.focus() }, [deleteOpen])
   useEffect(() => {
     if (focusAuth.current && !session && status?.enabled && status.configured) {
@@ -113,14 +109,14 @@ export default function Cloud() {
         const result = await cloud<SignUpResult>('sign-up', { email, password })
         if (isSession(result)) {
           setNotice('Account created and signed in.')
-          await finishSession(result)
+          applySession(result)
         } else {
           setNotice('Check your email and open the confirmation link in this browser.')
         }
       } else {
         const result = await cloud<CloudSession>('sign-in', { email, password })
         setNotice('Signed in.')
-        await finishSession(result)
+        applySession(result)
       }
       setPassword('')
       setDeleteOpen(false); setDeletePassword('')
@@ -176,7 +172,8 @@ export default function Cloud() {
       setDraft({ spec: saved.spec.spec, validation: saved.validation ?? draft.validation, storedId: saved.spec.id, storedRevision: saved.spec.revision })
       setName(saved.spec.name)
       setPrompt(saved.spec.prompt)
-      await loadSpecs()
+      const summary: SpecSummary = { id: saved.spec.id, name: saved.spec.name, prompt: saved.spec.prompt, revision: saved.spec.revision, created_at: saved.spec.created_at, updated_at: saved.spec.updated_at }
+      setSpecs((current) => [summary, ...current.filter((item) => item.id !== summary.id)].sort((a, b) => b.updated_at.localeCompare(a.updated_at)))
       setNotice(`Saved ${saved.spec.name} as revision ${saved.spec.revision}.`)
     } catch (saveError) {
       setError(errorMessage(saveError, 'Could not save the spec.'))
@@ -200,7 +197,7 @@ export default function Cloud() {
     try {
       await cloud<{ ok: true }>('delete-spec', { specId: spec.id })
       if (draft?.storedId === spec.id) setDraft(null)
-      await loadSpecs()
+      setSpecs((current) => current.filter((item) => item.id !== spec.id))
       setNotice(`Deleted ${spec.name}.`)
     } catch (deleteError) {
       setError(errorMessage(deleteError, 'Could not delete that spec.'))

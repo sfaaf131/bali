@@ -6,6 +6,7 @@
 
 
 
+export const DEFAULT_ORIGIN = 'https://bali-six-ebon.vercel.app'
 
 
 
@@ -116,6 +117,8 @@ export const DNA_PRESETS                             = {
     avoidPatterns: AVOID,
   },
 }
+
+export const SKINS = Object.keys(DNA_PRESETS)             
 
 
 
@@ -418,7 +421,7 @@ ${block(dna.dark, '  ')}
 
 
 export function toAgentContext(dna           , options                                                                                        = {})         {
-  const origin = (options.origin ?? 'https://bali-six-ebon.vercel.app').replace(/\/$/, '')
+  const origin = (options.origin ?? DEFAULT_ORIGIN).replace(/\/$/, '')
   const standalone = options.requiresCore === false
   const rules = standalone ? dna.motion.rules.filter((rule) => rule !== PROVIDER_RULE) : dna.motion.rules
   const recipe = LAYOUT_RECIPES.find((r) => r.id === options.recipeId)
