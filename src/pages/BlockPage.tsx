@@ -132,7 +132,7 @@ function BlockBench({ block }: { block: Block }) {
             <Link to="/blocks" className="round" aria-label="Back to blocks"><ArrowLeft size={16} /></Link>
             <div className="seg" role="tablist" aria-label="Block view">
               {tabs.map(([t, label]) => (
-                <button type="button" key={t} role="tab" id={`bench-tab-${t}`} aria-controls={`bench-panel-${t}`} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="seg-item" onClick={() => { setTab(t) }} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>
+                <button type="button" key={t} role="tab" id={`bench-tab-${t}`} aria-controls={tab === t ? `bench-panel-${t}` : undefined} aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className="seg-item" onClick={() => { setTab(t) }} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>
                   {tab === t && <motion.span layoutId="bench-seg" className="seg-pill" />}<span>{label}</span>
                 </button>
               ))}
@@ -235,7 +235,7 @@ function BlockBench({ block }: { block: Block }) {
         {block.controls.length > 0 && (
           <>
             <h2 className="h3">Props</h2>
-            <div className="doc-table" tabIndex={0} aria-label="Block props"><table className="props">
+            <div className="doc-table" tabIndex={0} role="region" aria-label="Block props"><table className="props">
               <thead><tr><th>Prop</th><th>Controls</th><th>Type</th><th>Default</th><th>Range</th></tr></thead>
               <tbody>{block.controls.map((c) => <tr key={c.key}><td><code>{c.key}</code></td><td>{c.label}</td><td>number</td><td>{c.value}{c.unit ? ` ${c.unit}` : ''}</td><td>{c.min}–{c.max}</td></tr>)}</tbody>
             </table></div>

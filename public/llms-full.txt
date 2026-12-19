@@ -3011,7 +3011,7 @@ export default function Combobox({ rows = 4 }: Props) {
     else if (bottom > list.scrollTop + list.clientHeight - 1) list.scrollTop = bottom - list.clientHeight
   }, [open, active, text, rows])
   const pick = (r: string) => { setValue(r); setText(''); setOpen(false); setActive(0); play('pop') }
-  const openAtSelection = () => { setOpen(true); const selected = repos.indexOf(value); setActive(selected >= 0 ? selected : 0) }
+  const openAtSelection = () => { setOpen(true); const selected = found.indexOf(value); setActive(selected >= 0 ? selected : 0) }
   return (
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
       <label>

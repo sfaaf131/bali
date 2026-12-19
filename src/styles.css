@@ -177,6 +177,17 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .cloud-spec-list span { color: var(--muted); font-size: 13px; }
 .cloud-row-actions { display: flex; flex: none; gap: 7px; }
 .cloud-empty { color: var(--muted); font-size: 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); padding: 18px; text-align: center; }
+.cloud-export { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 18px; display: grid; gap: 14px; }
+.cloud-export-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.cloud-export-head h3 { font: 650 18px var(--display); letter-spacing: -0.02em; margin: 0; }
+.cloud-export-row { display: flex; align-items: flex-start; gap: 8px; }
+.cloud-export-row code { flex: 1 1 auto; min-width: 0; display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font: 500 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+.cloud-export-row .btn { flex: none; }
+.cloud-export-files { display: grid; border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+.cloud-export-files li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.cloud-export-files li > div:first-child { min-width: 0; display: grid; gap: 2px; }
+.cloud-export-files strong { font: 550 13px var(--mono); overflow-wrap: anywhere; }
+.cloud-export-files span { color: var(--muted); font-size: 12.5px; }
 @media (max-width: 860px) {
   .cloud-grid { grid-template-columns: 1fr; }
   .cloud-draft-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -184,7 +195,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 @media (max-width: 560px) {
   .cloud-card { padding: 19px; }
   .cloud-facts { grid-template-columns: 1fr; }
-  .cloud-spec-list li { align-items: flex-start; flex-direction: column; }
+  .cloud-spec-list li, .cloud-export-files li { align-items: flex-start; flex-direction: column; }
+  .cloud-export-row { flex-direction: column; align-items: stretch; }
 }
 
 /* footer */

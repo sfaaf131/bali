@@ -10,7 +10,7 @@ This document separates verified production components from planned optional cap
 | Registry | shadcn-compatible bundles (`/r/*.json`) and structured manifest (`/r/catalog.json`) | `public/r/`, `scripts/build-registry.mjs` | `npm run registry`, static security scan in `npm test`, real shadcn CLI E2E |
 | Tacto DNA | Portable W3C DTCG 2025.10 tokens, layout recipes, WCAG contrast & spring physics validator | `src/lib/dna.ts`, `public/r/dna.json`, `public/r/recipes.json` | `npm test` |
 | Tacto Connect | Read-only MCP server (9 tools, 9 resources + 2 templates) over stdio and Streamable HTTP (`/api/mcp`) | `scripts/mcp-core.mjs`, `scripts/mcp-server.mjs`, `api/mcp.mjs` | `scripts/mcp.test.mjs` |
-| Tacto Vision | Deterministic Chromium visual/a11y/CWV/DNA auditor | `scripts/tacto-vision.mjs` | `npm run test:vision` |
+| Tacto Vision | Deterministic Chromium visual/a11y/CWV/DNA auditor, usable in-repo and via `tacto vision` with lazy optional Playwright/Axe dependencies | `scripts/tacto-vision.mjs` | `npm run test:vision` |
 | Design compiler | Deterministic intent → `TactoSpec v1` → five portable files at $0 cost | `src/platform/compiler.ts` | `scripts/unit.test.mjs` |
 | Tacto Upgrade | Read-only static CSS & TSX auditor | `src/platform/upgrade.ts`, `scripts/tacto-upgrade.mjs` | `npm run upgrade-audit`, `scripts/unit.test.mjs` |
 | Engine API | Deterministic compilation and cost estimation; `generate` returns 503 without key | `api/engine.mjs` | `scripts/mcp.test.mjs` |

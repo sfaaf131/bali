@@ -81,6 +81,7 @@ All actions use `POST /api/cloud` with JSON `{ "action": "..." }` and inherit th
 | `save-spec` | yes | Creates or updates a validated spec. Updates require `specId` and `expectedRevision`; stale writes return `409`. |
 | `list-specs` | yes | Lists up to 50 owned spec summaries, newest first. |
 | `get-spec` | yes | Reads one owned full spec. |
+| `export-spec` | yes | Compiles one owned spec into portable files (`src/App.tsx`, `src/tokens.css`, `tacto.spec.json`, `tacto.dna.json`, `AGENTS.md`) plus the exact shadcn install command; same ownership and UUID checks as `get-spec`. |
 | `delete-spec` | yes | Deletes one owned spec. |
 | `delete-account` | yes | Requires the current password, re-verifies it through Supabase Auth, hard-deletes the Auth user through the server-only admin endpoint, and clears cookies. |
 
@@ -126,7 +127,7 @@ npm run build
 npm run test:cloud-ui
 ```
 
-`scripts/cloud.test.mjs` uses an in-process fake Supabase server. `scripts/verify-cloud-ui.mjs` drives the real React route in Chromium with same-origin API mocks and covers the disabled state, sign-up confirmation notice, PKCE code exchange, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe violations, console errors, third-party browser requests, and token-like browser storage keys. It covers public status, key non-disclosure, PKCE, cookie attributes, sign-in, refresh rotation, spec validation and concurrency, ownership, account deletion, ledger idempotency/conflict/refund behavior, and transport guards.
+`scripts/cloud.test.mjs` uses an in-process fake Supabase server. `scripts/verify-cloud-ui.mjs` drives the real React route in Chromium with same-origin API mocks and covers the disabled state, sign-up confirmation notice, PKCE code exchange, sign-in, compile, save, load, revision update, export (files, install command, clipboard, download), delete, mobile layout, account deletion, axe violations, console errors, third-party browser requests, and token-like browser storage keys. It covers public status, key non-disclosure, PKCE, cookie attributes, sign-in, refresh rotation, spec validation and concurrency, ownership, account deletion, ledger idempotency/conflict/refund behavior, and transport guards.
 
 The migration is also verified against a real PostgreSQL database with Supabase-compatible `auth` stubs by `scripts/cloud-migration.test.mjs` + `supabase/tests/tacto_cloud.test.sql` (`npm run test:sql`, gated on `TACTO_TEST_PG_URL`; CI runs it with a postgres:16 service). The probe covered account bootstrap, initial credits, charge, replay, conflicting reuse, cost-precision rejection, refund replay, immutable refund accounting, row-level security visibility/denial, concurrent idempotency-key races, spec-quota enforcement, global-cap behavior after refunds, and SECURITY DEFINER hardening (`search_path`, schema privileges, RPC grants). Full hosted Supabase behavior still requires a one-time smoke test after provisioning a real project.
 

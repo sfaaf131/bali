@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { DEFAULT_ORIGIN } from './src/lib/dna.ts'
+import { resolveSiteOrigin } from './src/lib/dna.ts'
 
-const SITE_ORIGIN = (process.env.TACTO_URL || DEFAULT_ORIGIN).replace(/\/+$/, '')
+const SITE_ORIGIN = resolveSiteOrigin(process.env)
 
 // Build-time origin for canonical, Open Graph, Twitter and JSON-LD URLs so TACTO_URL drives
 // both the generated indexes and the HTML metadata.

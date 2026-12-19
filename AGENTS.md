@@ -11,15 +11,19 @@ Guide for coding agents consuming or contributing to Tacto 2.0: 111 open-source 
 - `/llms.txt`: concise agent index. `/llms-full.txt`: complete block reference with full source code.
 - `/r/dna.json` (W3C DTCG 2025.10), `/r/dna-presets.json`, and `/r/recipes.json`: portable design tokens and layout recipes.
 - `/.well-known/mcp/server-card.json`: MCP Server Card discovery manifest.
-- Zero-dependency CLI: `npx -y github:sfaaf131/bali <mcp|list|search|info|add|dna|skill|audit>`.
-- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST /api/mcp` (Streamable HTTP). Nine tools (`search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`, `compile_design_spec`, `validate_design_spec`, `audit_existing_css`), 9 resources (+ `tacto://block/{slug}` and `tacto://dna/{skin}` templates), and 3 prompts (`pick-block`, `build-page`, `audit-ui`).
+- Zero-dependency CLI: `npx -y github:sfaaf131/bali <mcp|list|search|info|add|recipes|recipe|dna|skill|audit|vision>`. Install a recipe with `add --recipe <id>`; `recipe <id>` prints its block set, rules, and exact install command.
+- Read-only MCP server: `npx -y github:sfaaf131/bali mcp` (stdio) or `POST /api/mcp` (Streamable HTTP). Nine tools (`search_components`, `get_component`, `get_design_system`, `get_layout_recipe`, `inspect_design_consistency`, `export_design_context`, `compile_design_spec`, `validate_design_spec`, `audit_existing_css`), 9 resources (+ `tacto://block/{slug}` and `tacto://dna/{skin}` templates), and 3 prompts (`pick-block`, `build-page`, `audit-ui`). `get_layout_recipe` returns an install command and `export_design_context` works with `slugs`, `recipeId`, or both.
+- Tacto Vision: `npx -y github:sfaaf131/bali vision --url <url>` (or `npm run vision -- --url <url>` in this repo). Browser dependencies are optional: install `playwright` and `@axe-core/playwright` in the target project plus `npx playwright install chromium`.
 
 ## Installation
 
 ```bash
 npx shadcn@latest add <origin>/r/<slug>.json
+# or a whole layout recipe (resolves its recommended blocks first):
+npx -y github:sfaaf131/bali add --recipe <recipe-id>
 ```
 
+- Prerequisite: a shadcn-initialized React + TypeScript project (`npx shadcn@latest init` creates `components.json` and the `@/` alias). Registry bundles declare their own npm dependencies.
 - Tacto own blocks share a core installed under `components/tacto/`. Wrap your app once in `<FeelProvider>` (`components/tacto/lib/feel.tsx`) and import `components/tacto/blocks.css`.
 - Self-contained blocks under `components/tacto/<block>/` (MIT) include their own CSS. Keep `components/tacto/LICENSES.txt` alongside the code.
 

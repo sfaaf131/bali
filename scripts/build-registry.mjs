@@ -1,8 +1,8 @@
 // Generates a shadcn-compatible registry in public/r from the real block sources.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { posix } from 'node:path'
-import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, toDtcgJson } from '../src/lib/dna.ts'
+import { DEFAULT_ORIGIN, DNA_PRESETS, LAYOUT_RECIPES, resolveSiteOrigin, toDtcgJson } from '../src/lib/dna.ts'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { showcase } from '../src/blocks/showcase-data.ts'
 import { benchoDetails, benchoRows } from '../src/blocks/bencho-data.ts'
@@ -14,9 +14,8 @@ mkdirSync(out, { recursive: true })
 const read = (p) => readFileSync(p, 'utf8').replaceAll('\r\n', '\n')
 const file = (path, content = read(path), target = path) => ({ path, type: 'registry:file', target, content })
 const tacto = (path) => posix.join('components/tacto', path)
-const deployment = process.env.VERCEL_ENV === 'production' ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : ''
-const base = (process.env.TACTO_URL ?? (deployment ? `https://${deployment}` : '')).replace(/\/$/, '')
-const publicSite = base || DEFAULT_ORIGIN
+const publicSite = resolveSiteOrigin(process.env)
+const base = publicSite === DEFAULT_ORIGIN ? '' : publicSite
 const showcaseSet = new Set(showcase)
 const write = (name, item) => {
   const payload = { $schema: 'https://ui.shadcn.com/schema/registry-item.json', ...item }
@@ -184,6 +183,13 @@ runtime('src/platform/billing-provider.ts', 'scripts/billing-provider-runtime.mj
 runtime('src/platform/compiler.ts', 'scripts/compiler-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 runtime('src/platform/upgrade.ts', 'scripts/upgrade-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: '2.0.0', total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
+const expectedBundles = new Set([...items.map((item) => item.name), 'core', 'catalog', 'registry', 'dna', 'dna-presets', 'recipes'])
+for (const entry of readdirSync(out)) {
+  if (entry.endsWith('.json') && !expectedBundles.has(entry.slice(0, -5))) {
+    unlinkSync(`${out}/${entry}`)
+    console.log(`registry: removed stale ${entry}`)
+  }
+}
 
 const head = `# Tacto
 
@@ -211,12 +217,12 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Registry index](${publicSite}/r/registry.json)
 - [Structured catalog manifest](${publicSite}/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](${publicSite}/r/dna.json)
-- [Layout recipes](${publicSite}/r/recipes.json)
+- [Layout recipes](${publicSite}/r/recipes.json) — inspect with \`npx -y github:sfaaf131/bali recipe <id>\` and install a full recipe with \`tacto add --recipe <id>\`
 - [Agent Skill (SKILL.md)](${publicSite}/skill.md) — save as \`.agents/skills/tacto/SKILL.md\` or install with \`npx skills add sfaaf131/bali\`
 - [MCP Server Card](${publicSite}/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licenses.txt)
 - Read-only MCP server: \`POST ${publicSite}/api/mcp\` (Streamable HTTP, zero install) or \`npx -y github:sfaaf131/bali mcp\` (stdio).
-- Deterministic visual auditor: \`npm run vision -- --url <url>\`.
+- Deterministic visual auditor: \`npx -y github:sfaaf131/bali vision --url <url>\` (needs \`playwright\` and \`@axe-core/playwright\` in the target project plus \`npx playwright install chromium\`; in this repo: \`npm run vision -- --url <url>\`).
 `)
 
 writeFileSync('public/skill.md', read('skills/tacto/SKILL.md'))

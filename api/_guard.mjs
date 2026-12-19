@@ -1,4 +1,5 @@
 // Shared transport guards for Tacto API endpoints: origin, method, rate limit, body size, and payload safety.
+import { resolveSiteOrigin } from '../scripts/dna-runtime.mjs'
 export const MAX_BODY = 32768
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
 const SECURE_HEADERS = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'cross-origin', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }
@@ -24,6 +25,7 @@ export function inspectPayload(value, { maxDepth = 16, maxNodes = 8000 } = {}) {
 export const hasForbiddenKeys = (value) => inspectPayload(value, { maxDepth: Infinity, maxNodes: Infinity }).reason === 'keys'
 const ALLOWED = [/^https:\/\/bali-six-ebon\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^http:\/\/127\.0\.0\.1(:\d+)?$/]
 const vercelOrigin = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? `https://${process.env.VERCEL_URL}` : null)
+const resolvedOrigin = () => resolveSiteOrigin(process.env)
 
 export function createRateLimiter({ limit = 60, windowMs = 60_000, maxBuckets = 4096, now = () => Date.now() } = {}) {
   const hits = new Map()
@@ -52,7 +54,7 @@ const clientKey = (req) => {
   return first.replace(/[^0-9a-zA-Z.:_-]/g, '').slice(0, 64) || 'unknown'
 }
 
-export const originAllowed = (origin) => ALLOWED.some((re) => re.test(origin)) || origin === vercelOrigin() || (process.env.TACTO_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin)
+export const originAllowed = (origin) => origin === resolvedOrigin() || ALLOWED.some((re) => re.test(origin)) || origin === vercelOrigin() || (process.env.TACTO_ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean).includes(origin)
 
 export function send(res, status, headers, body) {
   res.statusCode = status

@@ -66,6 +66,7 @@ before(async () => {
     if (req.url === '/dark-attr.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(darkCorrect) }
     if (req.url === '/oscuro-attr.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(oscuroCorrect) }
     if (req.url === '/dark-attr-light-colors.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(darkLightColors) }
+    if (req.url === '/popup.html') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`${head()}<style>body{margin:0;background:#fff;color:#17181a}main{padding:16px}h1{font-size:32px}</style></head><body><main><h1>Popup policy</h1><button type="button">Abrir</button><script>window.open('http://10.0.0.1/secret')</script></main></body></html>`) }
     if (req.url === '/ok.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end(PNG) }
     res.writeHead(404); res.end('no encontrado')
   })
@@ -143,6 +144,13 @@ test('Tacto Vision measures data-theme="dark" and data-theme="oscuro" pages agai
   assert.equal(drift.expected, darkDna.bg)
 })
 
+test('Vision applies the subresource policy to popups opened by the audited page', { timeout: 120000 }, async () => {
+  const report = await auditUrl({ url: `${base}/popup.html`, dnaPath, viewports: ['mobile'] })
+  const external = report.viewports[0].findings.find((f) => f.code === 'EXTERNAL_REQUESTS')
+  assert.ok(external, `popup request to a private host must be observed: ${JSON.stringify(report.viewports[0].findings.map((f) => [f.code, f.message]))}`)
+  assert.match(external.message, /10\.0\.0\.1/)
+})
+
 test('auditUrl validates viewports before startup', { timeout: 120000 }, async () => {
   const url = `${base}/repaired.html`
   const dir = mkdtempSync(join(tmpdir(), 'tacto-vision-api-'))
@@ -204,6 +212,15 @@ test('Vision CLI rejects empty viewports and measures a requested view', { timeo
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('tacto vision CLI forwards to Vision without loading browser dependencies for help or errors', async () => {
+  const run = promisify(execFile)
+  const bin = fileURLToPath(new URL('../bin/tacto.mjs', import.meta.url))
+  const help = await run(process.execPath, [bin, 'vision', '--help'])
+  assert.match(help.stdout, /tacto vision --url/)
+  await assert.rejects(run(process.execPath, [bin, 'vision'], { timeout: 15000 }), (err) => err.code === 1 && /Missing --url/.test(err.stderr))
+  await assert.rejects(run(process.execPath, [bin, 'vision', '--url', 'http://127.0.0.1:9', '--out'], { timeout: 15000 }), (err) => err.code === 1 && /Missing value for --out/.test(err.stderr))
 })
 
 test('subresource policy applies verdicts to DNS-resolved addresses', async () => {

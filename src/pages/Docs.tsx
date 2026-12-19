@@ -16,10 +16,10 @@ const tools = [
   ['search_components', 'Search blocks by text, category, or origin.'],
   ['get_component', 'Returns source code, dependencies, and usage rules for a block.'],
   ['get_design_system', 'Exports design tokens in W3C DTCG, CSS, or Tailwind v4.'],
-  ['get_layout_recipe', 'Returns a curated layout recipe with grid and breakpoints.'],
+  ['get_layout_recipe', 'Returns a curated layout recipe with grid, breakpoints, and install command.'],
   ['inspect_design_consistency', 'Checks WCAG contrast and spring stability for a token set.'],
-  ['export_design_context', 'Generates a complete Markdown brief for a coding agent.'],
-  ['compile_design_spec', 'Compiles an intent into a validated TactoSpec and files.'],
+  ['export_design_context', 'Generates a complete Markdown brief from slugs, a recipeId, or both.'],
+  ['compile_design_spec', 'Compiles an intent into a validated TactoSpec, files, and install command.'],
   ['validate_design_spec', 'Validates a TactoSpec against the real block catalog.'],
   ['audit_existing_css', 'Statically audits existing CSS and TSX against Tacto tokens.'],
 ]
@@ -54,6 +54,7 @@ function QuickStart() {
         {tabs.map(([key, label]) => <button key={key} type="button" role="tab" id={`dq-tab-${key}`} aria-selected={tab === key} tabIndex={tab === key ? 0 : -1} aria-controls="dq-panel" onClick={() => setTab(key)} onKeyDown={(e) => onRovingKey(e, tabs.map(([k]) => k), tab, setTab)}>{label}</button>)}
       </div>
       <div role="tabpanel" id="dq-panel" aria-labelledby={`dq-tab-${tab}`}><CopyLine text={current[2]} prompt={tab === 'cli' || tab === 'stdio'} />
+        {tab === 'cli' && <p className="quickstart-note">Requires a shadcn-initialized React + TypeScript project (<code>npx shadcn@latest init</code> creates <code>components.json</code> and the <code>@/</code> alias).</p>}
         {tab === 'skill' && <p className="quickstart-note">Save this guide as <code>.agents/skills/tacto/SKILL.md</code> in your project, keeping any local edits. <a href="/skill.md">Open the guide</a></p>}
         {tab === 'stdio' && <p className="quickstart-note">Runs locally over stdio with npx — no server or API key required.</p>}</div>
     </div>
@@ -122,6 +123,7 @@ export default function Docs() {
             <QuickStart />
             <ol className="docs-steps">
               <li>Pick any block in <Link to="/blocks">/blocks</Link> and copy its CLI command.</li>
+              <li>Or install a full layout recipe with <code>npx -y github:sfaaf131/bali add --recipe &lt;id&gt;</code>; <code>tacto recipe &lt;id&gt;</code> prints its block set, rules, and exact install command.</li>
               <li>Own blocks share the global spring: import the stylesheet and wrap your app once in <code>FeelProvider</code>.</li>
               <li>Self-contained blocks with dedicated CSS work standalone and include their styles and MIT license notice.</li>
             </ol>
@@ -146,7 +148,7 @@ export default function Docs() {
             <h2>Motion system</h2>
             <p>One spring governs the entire interface. Blocks inherit it from the provider, so tuning stiffness or damping keeps every transition cohesive. Try it live:</p>
             <div className="doc-demo"><FeelPicker id="docs" /><SpringCurve /><SpringPreview /></div>
-            <div className="doc-table" tabIndex={0} aria-label="Motion presets"><table className="props">
+            <div className="doc-table" tabIndex={0} role="region" aria-label="Motion presets"><table className="props">
               <thead><tr><th>Preset</th><th>Stiffness</th><th>Damping</th><th>Best for</th></tr></thead>
               <tbody>
                 {(Object.keys(FEELS) as FeelName[]).map((f) => <tr key={f}><td>{FEELS[f].label}</td><td>{FEELS[f].stiffness}</td><td>{FEELS[f].damping}</td><td>{f === 'calm' ? 'Productivity tools and dense dashboards' : f === 'elastic' ? 'Consumer apps and interactive demos' : 'Precision controls and data views'}</td></tr>)}
