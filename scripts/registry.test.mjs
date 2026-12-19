@@ -165,7 +165,7 @@ test('robots.txt and sitemap.xml cover every public route', () => {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">[\s\S]*<\/urlset>\s*$/)
   const urls = [...xml.matchAll(/<url><loc>([^<]+)<\/loc><\/url>/g)].map(([, loc]) => new URL(loc).pathname)
   assert.equal(xml.split('<url>').length - 1, urls.length)
-  for (const route of ['/', '/blocks', '/docs', '/changelog', '/llms.txt']) assert.ok(urls.includes(route), route)
+  for (const route of ['/', '/blocks', '/docs', '/changelog', '/cloud', '/llms.txt']) assert.ok(urls.includes(route), route)
   const blockRoutes = urls.filter((route) => route.startsWith('/b/')).map((route) => route.slice(3))
   assert.deepEqual(blockRoutes.toSorted(), items.map(({ name }) => name).toSorted())
   assert.equal(new Set(urls).size, urls.length)

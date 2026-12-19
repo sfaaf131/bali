@@ -164,6 +164,7 @@ writeFileSync(`${out}/dna-presets.json`, JSON.stringify(DNA_PRESETS, null, 2))
 const runtime = (source, target, rewrites = []) => {
   let code = stripTypeScriptTypes(read(source), { mode: 'strip' })
   for (const [from, to] of rewrites) code = code.replaceAll(from, to)
+  code = code.replace(/^[ \t]+$/gm, '')
   // A cross-import without a rewrite compiles in TypeScript but emits a .ts
   // specifier the runtime cannot resolve, so coverage is checked, not manual.
   const stale = [...code.matchAll(/(?:from|import)\s*\(?\s*["']((?:\.{1,2}\/)[^"']*\.tsx?)["']/g)].map((m) => m[1])
@@ -173,6 +174,7 @@ const runtime = (source, target, rewrites = []) => {
 runtime('src/lib/dna.ts', 'scripts/dna-runtime.mjs')
 runtime('src/platform/ai-engine.ts', 'scripts/ai-engine-runtime.mjs')
 runtime('src/platform/billing.ts', 'scripts/billing-runtime.mjs', [["'./ai-engine.ts'", "'./ai-engine-runtime.mjs'"]])
+runtime('src/platform/billing-provider.ts', 'scripts/billing-provider-runtime.mjs', [["'./billing.ts'", "'./billing-runtime.mjs'"]])
 runtime('src/platform/compiler.ts', 'scripts/compiler-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 runtime('src/platform/upgrade.ts', 'scripts/upgrade-runtime.mjs', [["'../lib/dna.ts'", "'./dna-runtime.mjs'"]])
 writeFileSync(`${out}/recipes.json`, JSON.stringify({ name: 'tacto-layout-recipes', version: '2.0.0', total: LAYOUT_RECIPES.length, recipes: LAYOUT_RECIPES }, null, 2))
@@ -259,7 +261,7 @@ ${i.code.trim()}
 \`\`\`
 `).join('\n')}`)
 
-const routes = ['/', '/blocks', '/docs', '/changelog', '/llms.txt', '/skill.md', ...items.map((item) => `/b/${item.name}`)]
+const routes = ['/', '/blocks', '/docs', '/changelog', '/cloud', '/llms.txt', '/skill.md', ...items.map((item) => `/b/${item.name}`)]
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
 

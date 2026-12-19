@@ -13,6 +13,7 @@ import { checkOnboarding } from './check-onboarding.mjs'
 
 const base = (process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173').replace(/\/$/, '')
 const origin = new URL(base).origin
+const mockCloud = ['localhost', '127.0.0.1', '::1'].includes(new URL(base).hostname)
 const slugs = JSON.parse(readFileSync(new URL('../public/r/registry.json', import.meta.url), 'utf8')).items.map(({ name }) => name)
 // Positional args narrow the page sweep for iteration loops: node scripts/verify-blocks.mjs prompt-box combobox
 const sweepFilter = process.argv.slice(2).filter((a) => !a.startsWith('-'))
@@ -238,6 +239,7 @@ console.log(`blocks: ${sweepSlugs.length} mobile viewport pages checked`)
 async function scenario(name, run, { viewport = { width: 1440, height: 900 }, init, reducedMotion } = {}) {
   const context = await browser.newContext({ viewport, ...(reducedMotion ? { reducedMotion: 'reduce' } : {}) })
   if (init) await context.addInitScript(init)
+  if (mockCloud) await context.route('**/api/cloud', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ enabled: false, configured: false, authentication: 'optional', transport: 'same-origin' }) }))
   const [page, seen] = await newPage(context)
   try { await run(page) } catch (e) { fail(name, e.message) }
   report(name, { pageErrors: seen.pageErrors, consoleErrors: seen.consoleErrors })
@@ -524,7 +526,7 @@ await scenario('palette', async (page) => {
   }
   await page.keyboard.press('End')
   const endSelected = await page.evaluate(() => document.querySelector('.palette [aria-selected="true"]')?.textContent ?? '')
-  check('palette Home/End', endSelected.includes('Changelog'), `End selection: ${endSelected}`)
+  check('palette Home/End', endSelected.includes('Tacto Cloud'), `End selection: ${endSelected}`)
   await page.keyboard.press('Home')
   const homeSelected = await page.evaluate(() => document.querySelector('.palette [aria-selected="true"]')?.textContent ?? '')
   check('palette Home/End', homeSelected.includes('Prompt box'), `Home selection: ${homeSelected}`)
@@ -1122,6 +1124,7 @@ await scenario('mobile navigation contains keyboard focus', async (page) => {
   check('mobile focus', (await read()).text === 'Blocks', 'Tab did not wrap back to the first navigation link')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
   check('mobile focus', (await read()).cls.includes('nav-toggle'), 'Tab did not contain focus within the menu controls')
   await page.keyboard.press('Escape')
   await page.waitForSelector('.mobile-nav', { state: 'detached' })
@@ -1201,7 +1204,7 @@ await scenario('corrupted storage', async (page) => {
   check('corrupted storage', attrs.feel === 'elastic' && attrs.theme === 'light' && attrs.skin === 'tacto', JSON.stringify(attrs))
 }, { init: () => { for (const k of ['tacto-feel', 'tacto-theme', 'tacto-skin']) localStorage.setItem(k, 'bogus') } })
 
-const axeRoutes = ['/', '/blocks', '/blocks?recipe=agent-console', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog']
+const axeRoutes = ['/', '/blocks', '/blocks?recipe=agent-console', '/b/prompt-box', '/b/context-meter', '/b/border-beam', '/docs', '/changelog', '/cloud']
 const themes = ['light', 'dark']
 for (const theme of themes) {
   for (const route of axeRoutes) {

@@ -5,7 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 
 const baseURL = process.env.TACTO_BASE_URL ?? 'http://127.0.0.1:4173'
 const outDir = process.env.TACTO_AUDIT_OUT ?? '.tacto-mission/browser-audit'
-const routes = ['/', '/blocks', '/b/context-meter', '/b/prompt-box', '/docs', '/changelog', '/missing-route']
+const routes = ['/', '/blocks', '/b/context-meter', '/b/prompt-box', '/docs', '/changelog', '/cloud', '/missing-route']
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },
@@ -20,6 +20,7 @@ try {
   console.error('Build and serve the app first: npm run build && npm run preview  (or pass TACTO_BASE_URL).')
   process.exit(1)
 }
+const mockCloud = ['localhost', '127.0.0.1', '::1'].includes(new URL(baseURL).hostname)
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'chrome' }))
 const report = { baseURL, startedAt: new Date().toISOString(), routes: [] }
 await mkdir(outDir, { recursive: true })
@@ -27,6 +28,7 @@ await mkdir(outDir, { recursive: true })
 for (const viewport of viewports) {
   for (const route of routes) {
     const context = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, deviceScaleFactor: 1, isMobile: viewport.name === 'mobile', hasTouch: viewport.name === 'mobile' })
+    if (mockCloud) await context.route('**/api/cloud', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ enabled: false, configured: false, authentication: 'optional', transport: 'same-origin' }) }))
     const page = await context.newPage()
     const consoleMessages = []
     const pageErrors = []

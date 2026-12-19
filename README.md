@@ -9,7 +9,8 @@ Open-source interactive React blocks and a unified spring motion system, built f
 - **Built for coding agents**: installable Agent Skill (`skills/tacto/SKILL.md` / `/skill.md`), `/llms.txt`, `/llms-full.txt`, structured `/r/catalog.json`, shadcn-compatible `/r/*.json` bundles, zero-dependency CLI (`bin/tacto.mjs`), one-click **Copy for agent**, and [`AGENTS.md`](AGENTS.md).
 - **Tacto Connect (MCP)**: read-only Model Context Protocol server with 9 tools, 9 resources (+ 2 templates), and 3 prompts over stdio (`npx -y github:sfaaf131/bali mcp`) and Streamable HTTP (`/api/mcp`), plus `/.well-known/mcp/server-card.json`.
 - **Tacto DNA & Vision**: W3C DTCG 2025.10 tokens (`/r/dna.json`), deterministic Chromium auditor (`npm run vision`), and static CSS/TSX auditor (`npm run upgrade-audit`).
-- **Privacy & security first**: 0 cookies, 0 telemetry, 0 third-party network calls, strict CSP, `sha384` SRI, static registry security scanner, and MIT license.
+- **Optional Tacto Cloud**: feature-flagged Supabase-backed accounts, private saved specs, credit-ledger foundations, and read-only billing status through the same-origin `/api/cloud` boundary. Stripe and managed generation remain inactive.
+- **Privacy & security first**: the public catalog has 0 cookies, 0 telemetry, and 0 third-party browser network calls; strict CSP, `sha384` SRI, static registry security scanner, and MIT license. Optional Tacto Cloud uses first-party HttpOnly auth cookies only when explicitly enabled and authenticating.
 
 ## Quick start
 
@@ -50,8 +51,9 @@ npm ci
 npm run dev                  # http://localhost:5173
 npm run registry             # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
 npm run icons                # regenerates public/favicon.ico, icon-*.png, and apple-touch-icon.png
-npm test                     # registry, security scanner, unit, and MCP tests
+npm test                     # registry, security scanner, unit, MCP, and cloud-boundary tests
 npm run test:vision          # Tacto Vision SSRF & Chromium verification
+npm run test:cloud-ui        # Chromium cloud-route interaction & axe verification (requires npm run build first)
 npm run typecheck            # strict TypeScript check (tsc -b)
 npm run lint                 # oxlint --deny-warnings (0 warnings)
 npm run build                # strict TypeScript + Vite production build
@@ -69,7 +71,7 @@ npm run mcp                  # read-only stdio MCP server
 - `src/vendor/`: third-party MIT blocks preserved unmodified alongside their license notice.
 - `src/lib/`: `feel.tsx`, `sound.ts`, `canvas.ts`, `dna.ts`, `highlight.ts`, and `site.ts`.
 - `src/pages/`, `src/ui/`: site routes and UI components.
-- `api/`: hardened serverless endpoints (`/api/mcp`, `/api/engine`) with shared transport guards (`api/_guard.mjs`).
+- `api/`: hardened serverless endpoints (`/api/mcp`, `/api/engine`, `/api/cloud`) with shared transport guards (`api/_guard.mjs`).
 - `public/r/`: generated shadcn-compatible registry (`npm run registry`).
 - `scripts/`: registry generator, MCP server, Tacto Vision, Tacto Upgrade, OG/icon generators, and test suites.
 
@@ -81,4 +83,4 @@ npm run mcp                  # read-only stdio MCP server
 ## Documentation
 
 - [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) · [`AGENTS.md`](AGENTS.md) · [`RELEASE_READINESS.md`](RELEASE_READINESS.md)
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`LICENSE`](LICENSE) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/CLOUD.md`](docs/CLOUD.md) · [`LICENSE`](LICENSE) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)

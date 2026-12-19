@@ -13,7 +13,7 @@ export const PLAN_HYPOTHESES: Record<PlanId, Plan> = {
   studio: { id: 'studio', name: 'Studio', priceUsd: 49, monthlyCredits: 2500, dailyCreditCap: 300, maxRequestBudgetUsd: 0.25 },
 }
 
-export type Receipt = { idempotencyKey: string; userId: string; credits: number; actualProviderCostUsd: number; modelId: string; balanceAfter: number; refunded: boolean }
+export type Receipt = { idempotencyKey: string; userId: string; credits: number; actualProviderCostUsd: number; modelId: string; balanceAfter: number; refundBalanceAfter?: number; refunded: boolean }
 export type ChargeRequest = { idempotencyKey: string; userId: string; credits: number; actualProviderCostUsd: number; modelId: string }
 export type ChargeResult = { ok: true; receipt: Receipt; replayed: boolean } | { ok: false; reason: 'insufficient-credits' | 'global-cap-reached' | 'invalid-request' }
 export type RefundResult = { ok: true; receipt: Receipt; alreadyRefunded: boolean } | { ok: false; reason: 'unknown-receipt' }
@@ -48,12 +48,13 @@ export function createCreditLedger(options: { initialCredits: number; globalSpen
       receipt.refunded = true
       const balance = balanceOf(receipt.userId) + receipt.credits
       balances.set(receipt.userId, balance)
-      receipt.balanceAfter = balance
+      receipt.refundBalanceAfter = balance
       return { ok: true, receipt: copy(receipt), alreadyRefunded: false }
     },
     getAccountSummary(userId: string) {
-      const mine = [...receipts.values()].filter((r) => r.userId === userId && !r.refunded)
-      return { userId, creditsRemaining: balanceOf(userId), creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, providerCostUsd: mine.reduce((n, r) => n + r.actualProviderCostUsd, 0) }
+      const all = [...receipts.values()].filter((r) => r.userId === userId)
+      const mine = all.filter((r) => !r.refunded)
+      return { userId, creditsRemaining: balanceOf(userId), creditsSpent: mine.reduce((n, r) => n + r.credits, 0), charges: mine.length, providerCostUsd: all.reduce((n, r) => n + r.actualProviderCostUsd, 0) }
     },
     getGlobalSpendUsd: () => globalSpend,
   }

@@ -746,11 +746,11 @@ test('hostile prompts never become raw markup in the compiled files', async () =
   }
 })
 
-test('the API never logs or sets cookies', () => {
+test('the API never logs, and only the explicit cloud session boundary may set cookies', () => {
   for (const file of readdirSync(new URL('../api/', import.meta.url)).filter((f) => f.endsWith('.mjs'))) {
     const code = readFileSync(new URL(`../api/${file}`, import.meta.url), 'utf8')
     assert.doesNotMatch(code, /console\.(log|info|warn|error|debug)/, file)
-    assert.doesNotMatch(code, /set-cookie/i, file)
+    if (file !== 'cloud.mjs' && file !== '_cloud.mjs') assert.doesNotMatch(code, /set-cookie/i, file)
   }
 })
 

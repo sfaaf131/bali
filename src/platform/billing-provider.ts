@@ -2,7 +2,7 @@
 import { PLAN_HYPOTHESES } from './billing.ts'
 import type { PlanId } from './billing.ts'
 
-export type SubscriptionStatus = 'none' | 'trialing' | 'active' | 'past_due' | 'canceled'
+export type SubscriptionStatus = 'none' | 'incomplete' | 'incomplete_expired' | 'trialing' | 'active' | 'past_due' | 'canceled' | 'unpaid' | 'paused'
 export type PlanEntitlements = {
   planId: PlanId
   openSourceFeatures: string[]

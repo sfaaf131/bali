@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run registry
       - name: Check generated files are in sync
-        run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs public/llms.txt public/llms-full.txt public/skill.md public/.well-known/mcp/server-card.json public/robots.txt public/sitemap.xml
+        run: git diff --exit-code public/r scripts/dna-runtime.mjs scripts/compiler-runtime.mjs scripts/upgrade-runtime.mjs scripts/ai-engine-runtime.mjs scripts/billing-runtime.mjs scripts/billing-provider-runtime.mjs public/llms.txt public/llms-full.txt public/skill.md public/.well-known/mcp/server-card.json public/robots.txt public/sitemap.xml
       - run: npm test
       - run: npm run typecheck
       - run: npm run lint
@@ -72,3 +72,4 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           npm run audit:blocks
+          TACTO_CLOUD_UI_BASE_URL=http://127.0.0.1:4173 npm run test:cloud-ui
