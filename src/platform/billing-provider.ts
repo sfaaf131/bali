@@ -1,4 +1,4 @@
-// Payment provider boundary. Stripe and live billing remain deferred until explicit owner approval.
+// Payment provider boundary. Stripe and live billing are disabled by default until explicitly configured.
 import { PLAN_HYPOTHESES } from './billing.ts'
 import type { PlanId } from './billing.ts'
 
@@ -34,7 +34,7 @@ export function entitlementsForPlan(planId: PlanId): PlanEntitlements {
   return { planId, openSourceFeatures: [...OPEN_SOURCE], cloudFeatures: [...CLOUD[planId]], monthlyCredits: plan.monthlyCredits, dailyCreditCap: plan.dailyCreditCap, maxRequestBudgetUsd: plan.maxRequestBudgetUsd }
 }
 
-const deferred = (): DeferredResult => ({ ok: false, status: 'deferred', message: 'Stripe and live payments are deferred until explicit owner approval.' })
+const deferred = (): DeferredResult => ({ ok: false, status: 'deferred', message: 'Stripe and live payments are disabled until billing is explicitly enabled.' })
 
 export const DEFERRED_BILLING_PROVIDER: BillingProvider = {
   createCheckoutSession: async () => deferred(),

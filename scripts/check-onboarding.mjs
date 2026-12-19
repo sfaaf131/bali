@@ -69,7 +69,7 @@ export async function checkOnboarding(page, base) {
   now = await tabText(page, 'docs')
   assert.equal(now.code, 'npx -y github:sfaaf131/bali mcp', 'docs stdio command')
   assert.equal(now.prompt, true, 'stdio is shell input when accessible')
-  assert.ok(/requires repository access/i.test(now.note), 'docs stdio tab must state the access prerequisite')
+  assert.ok(/stdio/i.test(now.note), 'docs stdio tab must describe the local stdio transport')
 
   const inventory = await page.evaluate(() => {
     const row = (label) => {

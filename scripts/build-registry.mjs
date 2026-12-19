@@ -206,10 +206,10 @@ ${cats.map((c) => `### ${c}\n${items.filter((i) => i.category === c).map((i) => 
 - [Structured catalog manifest](${publicSite}/r/catalog.json)
 - [Design identity in W3C DTCG 2025.10](${publicSite}/r/dna.json)
 - [Layout recipes](${publicSite}/r/recipes.json)
-- [Agent Skill (SKILL.md)](${publicSite}/skill.md) — save as \`.agents/skills/tacto/SKILL.md\`; \`npx skills add sfaaf131/bali\` requires repository access
+- [Agent Skill (SKILL.md)](${publicSite}/skill.md) — save as \`.agents/skills/tacto/SKILL.md\` or install with \`npx skills add sfaaf131/bali\`
 - [MCP Server Card](${publicSite}/.well-known/mcp/server-card.json)
 - [Third-party licenses & attributions (MIT, CC0, Unsplash, OFL)](${publicSite}/licenses.txt)
-- Read-only MCP server: \`POST ${publicSite}/api/mcp\` (Streamable HTTP, zero install); \`npx -y github:sfaaf131/bali mcp\` (stdio) requires repository access.
+- Read-only MCP server: \`POST ${publicSite}/api/mcp\` (Streamable HTTP, zero install) or \`npx -y github:sfaaf131/bali mcp\` (stdio).
 - Deterministic visual auditor: \`npm run vision -- --url <url>\`.
 `)
 

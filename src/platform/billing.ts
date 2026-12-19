@@ -1,5 +1,5 @@
 // Tacto billing and metering models (architecture & unit-economics only):
-// no live payment processor is active without explicit owner authorization.
+// no live payment processor is active unless billing is explicitly configured.
 import { REFERENCE_USAGE, estimateCostUsd } from './ai-engine.ts'
 
 export type PlanId = 'community' | 'creator' | 'pro' | 'studio'

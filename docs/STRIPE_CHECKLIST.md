@@ -1,9 +1,9 @@
 # Stripe Activation Checklist (Deferred)
 
-Stripe and live payments are **not active**. This checklist documents what is required if the repository owner explicitly approves enabling billing. Until then, `src/platform/billing-provider.ts` returns `status: 'deferred'` for all billing operations.
+Stripe and live payments are **not active**. This checklist documents what is required before enabling billing. Until then, `src/platform/billing-provider.ts` returns `status: 'deferred'` for all billing operations.
 
 ## Before starting
-- [ ] Explicit owner approval and review of terms, tax, and invoicing obligations.
+- [ ] Review of terms, tax, and invoicing obligations before enabling live payments.
 - [ ] Verified Stripe account tested end-to-end in test mode before production rollout.
 
 ## Products & pricing

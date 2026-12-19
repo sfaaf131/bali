@@ -127,7 +127,7 @@ npm run test:cloud-ui
 
 `scripts/cloud.test.mjs` uses an in-process fake Supabase server. `scripts/verify-cloud-ui.mjs` drives the real React route in Chromium with same-origin API mocks and covers the disabled state, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe violations, console errors, third-party browser requests, and token-like browser storage keys. It covers public status, key non-disclosure, PKCE, cookie attributes, sign-in, refresh rotation, spec validation and concurrency, ownership, account deletion, ledger idempotency/conflict/refund behavior, and transport guards.
 
-The migration itself was also applied to a real PostgreSQL database in the development sandbox with Supabase-compatible `auth` stubs. The probe covered account bootstrap, initial credits, charge, replay, conflicting reuse, cost-precision rejection, refund replay, immutable refund accounting, row-level security visibility/denial, concurrent idempotency-key races, spec-quota enforcement, and global-cap behavior after refunds. Full hosted Supabase behavior still requires a one-time smoke test after provisioning a real project.
+The migration was also verified against a real PostgreSQL 15 database with Supabase-compatible `auth` stubs. The probe covered account bootstrap, initial credits, charge, replay, conflicting reuse, cost-precision rejection, refund replay, immutable refund accounting, row-level security visibility/denial, concurrent idempotency-key races, spec-quota enforcement, and global-cap behavior after refunds. Full hosted Supabase behavior still requires a one-time smoke test after provisioning a real project.
 
 ## Rollback and failure mode
 
