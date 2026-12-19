@@ -3010,13 +3010,14 @@ export default function Combobox({ rows = 4 }: Props) {
     if (row.offsetTop < list.scrollTop + 1) list.scrollTop = row.offsetTop
     else if (bottom > list.scrollTop + list.clientHeight - 1) list.scrollTop = bottom - list.clientHeight
   }, [open, active, text, rows])
-  const pick = (r: string) => { setValue(r); setText(''); setOpen(false); play('pop') }
+  const pick = (r: string) => { setValue(r); setText(''); setOpen(false); setActive(0); play('pop') }
+  const openAtSelection = () => { setOpen(true); const selected = repos.indexOf(value); setActive(selected >= 0 ? selected : 0) }
   return (
     <div className="tb-combo" onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
       <label>
         <Search size={14} />
         <input role="combobox" aria-expanded={open} aria-controls={listId} aria-activedescendant={open && found[active] ? `${listId}-opt-${active}` : undefined} aria-autocomplete="list" aria-label="Repository" placeholder={value} value={text}
-          onFocus={() => setOpen(true)} onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0) }}
+          onFocus={openAtSelection} onChange={(e) => { setText(e.target.value); setOpen(true); setActive(0) }}
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(Math.max(0, found.length - 1), a + 1)); play('tick') }
             if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); play('tick') }

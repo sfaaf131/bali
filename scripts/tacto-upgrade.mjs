@@ -3,11 +3,11 @@ import { lstatSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { auditCssAndMarkup } from './upgrade-runtime.mjs'
+import { SKINS } from './dna-runtime.mjs'
 
 const SKIP = new Set(['node_modules', '.git', 'dist', '.next', 'build', 'coverage', '.tacto-mission'])
 const MAX_FILES = 200
 const MAX_BYTES = 200 * 1024
-const SKINS = ['tacto', 'cobalto', 'bosque', 'chicle', 'lima']
 const KEEP_PROJECT_LEVEL = new Set(['INCONSISTENT_RADII', 'MISSING_REDUCED_MOTION', 'GLASSMORPHISM_OVERUSE'])
 
 const pluralize = (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`

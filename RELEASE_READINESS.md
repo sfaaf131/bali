@@ -9,13 +9,13 @@ Production URL: https://bali-six-ebon.vercel.app/ (verified live on December 19,
 | Catalog | 111 polished MIT React blocks (`npm run registry`: `registry: 111 blocks + core`; third-party MIT notices in `/licenses.txt`) |
 | Layout | Ordered, flush CSS Grid: 37 × 3 desktop, 11 × 3 Home showcase (0 orphan cards) |
 | Language | 100% English across site chrome, all 111 live demos, docs, `llms.txt`, `catalog.json`, MCP, API, and `og.png` |
-| Tests | `npm test` 157/157 (registry, security scanner, unit, MCP, block props, and cloud-boundary tests), `npm run test:vision` 8/8 |
+| Tests | `npm test` 158/158 (registry, security scanner, unit, MCP, block props, and cloud-boundary tests), `npm run test:vision` 8/8, `npm run test:sql` 2/2 against PostgreSQL 16 (or 15 locally) |
 | Lint | `oxlint --deny-warnings`: 0 errors, 0 warnings |
 | Types | TypeScript `strict: true` across both configs: 0 errors |
 | Build | 0 errors, 0 `data:font/` in CSS; automatic `<link rel="preload" as="font">` for Bricolage Grotesque & Geist |
 | Dependencies | `npm audit`: 0 vulnerabilities; `npm ci --dry-run`: clean |
 | Browser QA | `npm run audit:blocks` covers 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, including `/cloud`), light and dark. Verified under the production CSP: keyboard/focus-trap, SPA-heading focus, menu/listbox/bottom-sheet and vendored composite-control keyboard interaction, mobile-navigation containment, reduced-motion, legacy-theme, and corrupted-storage scenarios, axe WCAG 2.2 AA light & dark, 0 failures, 0 CSP errors |
-| Cloud | `npm run test:cloud-ui` drives `/cloud` in Chromium with same-origin API mocks (disabled state, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe, console errors, third-party requests, token-like storage keys). Migration verified against PostgreSQL 15 with Supabase-compatible auth stubs (ledger idempotency/concurrency, caps, refunds, RLS isolation, grants, quota trigger) |
+| Cloud | `npm run test:cloud-ui` drives `/cloud` in Chromium with same-origin API mocks (disabled state, sign-up notice, PKCE code exchange, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe, console errors, third-party requests, token-like storage keys). `npm run test:sql` applies the migration to PostgreSQL with Supabase-compatible auth stubs and asserts ledger idempotency/concurrency, caps, refunds, RLS isolation, grants, quota trigger, and SECURITY DEFINER hardening |
 | Real CLI E2E | `npx --yes shadcn@4.24.1 add` on `huddle`, `wallet-card`, and `prompt-box`: exit 0 under `components/tacto/...`; the exact final `prompt-box` package was also installed into a clean Vite consumer and passed `tsc -b && vite build` with the shared `lib/roving.ts` core |
 
 ## Security & Privacy

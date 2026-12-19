@@ -215,17 +215,25 @@ test('subresource policy applies verdicts to DNS-resolved addresses', async () =
   // receive the same verdict as the literal — otherwise wildcard-DNS services tunnel SSRF past the string checks.
   const table = {
     'loop.wildcard.test': ['127.0.0.1'],
+    'loop6.wildcard.test': ['::1'],
+    'zero6.wildcard.test': ['0:0:0:0:0:0:0:1'],
     'priv.wildcard.test': ['10.0.0.8'],
     'pub.test': ['93.184.216.34'],
     'mixed.test': ['93.184.216.34', '192.168.1.1'],
+    'mixed6.test': ['93.184.216.34', '::1'],
     'meta.test': ['169.254.169.254'],
   }
   const resolve = fakeResolver(table)
   assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:8080/admin'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'DNS-loopback must be confined like literal loopback')
+  assert.equal(await subresourceAllowedResolved(u('http://loop6.wildcard.test:8080/admin'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'DNS IPv6 loopback must be confined like literal loopback')
+  assert.equal(await subresourceAllowedResolved(u('http://zero6.wildcard.test:8080/admin'), remoteTarget, [], resolve), false, 'expanded IPv6 loopback form is blocked')
+  assert.equal(await subresourceAllowedResolved(u('http://[::1]:4173/x'), remoteTarget, [], resolve), false, 'literal IPv6 loopback is blocked for remote targets')
   assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:9000/x'), loopTarget, [], resolve), true, 'loopback targets keep their dev-fixture access via DNS names too')
+  assert.equal(await subresourceAllowedResolved(u('http://loop6.wildcard.test:9000/x'), loopTarget, [], resolve), true, 'loopback targets keep DNS IPv6 loopback access too')
   assert.equal(await subresourceAllowedResolved(u('http://priv.wildcard.test/x'), loopTarget, [], resolve), false, 'DNS-private stays blocked even for loopback targets')
   assert.equal(await subresourceAllowedResolved(u('https://pub.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), true, 'public resolutions pass')
   assert.equal(await subresourceAllowedResolved(u('https://mixed.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'any private address in the answer fails closed')
+  assert.equal(await subresourceAllowedResolved(u('https://mixed6.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'any IPv6 loopback address in the answer fails closed')
   assert.equal(await subresourceAllowedResolved(u('http://meta.test/latest/meta-data'), remoteTarget, ['https://ejemplo.dev'], resolve), false, 'DNS to link-local metadata is blocked')
   assert.equal(await subresourceAllowedResolved(u('https://unresolvable.test/x.js'), remoteTarget, ['https://ejemplo.dev'], resolve), true, 'unresolvable names pass — the browser cannot fetch them anyway')
   assert.equal(await subresourceAllowedResolved(u('http://loop.wildcard.test:8080/'), remoteTarget, ['https://ejemplo.dev', 'http://loop.wildcard.test:8080'], resolve), true, 'explicit operator opt-in still wins for DNS names')

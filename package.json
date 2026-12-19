@@ -42,8 +42,10 @@
     "test:vision": "node --test scripts/vision.test.mjs",
     "upgrade-audit": "node scripts/tacto-upgrade.mjs",
     "benchmark:consistency": "node scripts/cross-model-benchmark.mjs",
-    "verify": "npm run lint && npm test && npm run test:vision && npm run build && npm run test:cloud-ui",
-    "test:cloud-ui": "node scripts/verify-cloud-ui.mjs"
+    "verify": "npm run lint && npm run check:registry && npm test && npm run test:vision && npm run build && npm run test:cloud-ui",
+    "test:cloud-ui": "node scripts/verify-cloud-ui.mjs",
+    "test:sql": "node --test scripts/cloud-migration.test.mjs",
+    "check:registry": "node scripts/check-registry-sync.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
@@ -63,7 +65,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
@@ -84,7 +86,7 @@
   },
   "homepage": "https://bali-six-ebon.vercel.app",
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.0.0"
   },
   "keywords": [
     "react",

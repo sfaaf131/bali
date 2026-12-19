@@ -74,6 +74,7 @@ insert into public.tacto_billing_state (singleton) values (true) on conflict do 
 create or replace function public.tacto_set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -88,7 +89,7 @@ create or replace function public.tacto_enforce_spec_quota()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   perform pg_advisory_xact_lock(hashtext(new.user_id::text));
@@ -107,7 +108,7 @@ create or replace function public.tacto_sync_account(p_user_id uuid, p_email tex
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_profile public.tacto_profiles%rowtype;
@@ -162,22 +163,20 @@ create or replace function public.tacto_account_summary(p_user_id uuid, p_email 
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_account public.tacto_credit_accounts%rowtype;
   v_subscription public.tacto_subscriptions%rowtype;
   v_spent integer;
   v_charges integer;
-  v_provider_cost numeric(14, 6);
 begin
   perform public.tacto_sync_account(p_user_id, p_email);
   select * into v_account from public.tacto_credit_accounts where user_id = p_user_id;
   select * into v_subscription from public.tacto_subscriptions where user_id = p_user_id;
   select coalesce(sum(credits) filter (where not refunded), 0)::integer,
-      count(*) filter (where not refunded)::integer,
-      coalesce(sum(actual_provider_cost_usd), 0)
-    into v_spent, v_charges, v_provider_cost
+      count(*) filter (where not refunded)::integer
+    into v_spent, v_charges
   from public.tacto_credit_receipts
   where user_id = p_user_id;
 
@@ -189,7 +188,6 @@ begin
     'creditsRemaining', v_account.credits_remaining,
     'creditsSpent', v_spent,
     'charges', v_charges,
-    'providerCostUsd', v_provider_cost,
     'cycleStartedAt', v_account.cycle_started_at,
     'subscription', jsonb_build_object(
       'planId', v_subscription.plan_id,
@@ -212,7 +210,7 @@ create or replace function public.tacto_charge_credits(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_existing public.tacto_credit_receipts%rowtype;
@@ -318,7 +316,7 @@ create or replace function public.tacto_refund_credits(p_idempotency_key text)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   v_receipt public.tacto_credit_receipts%rowtype;
@@ -361,6 +359,7 @@ alter table public.tacto_stripe_events enable row level security;
 alter table public.tacto_billing_state enable row level security;
 
 revoke all on table public.tacto_profiles, public.tacto_specs, public.tacto_credit_accounts, public.tacto_credit_receipts, public.tacto_subscriptions, public.tacto_stripe_events, public.tacto_billing_state from anon, authenticated, service_role;
+revoke create on schema public from public, anon, authenticated;
 
 grant select, insert, update, delete on table public.tacto_specs to authenticated;
 grant select on table public.tacto_profiles to authenticated;

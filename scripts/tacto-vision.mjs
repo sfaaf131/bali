@@ -6,14 +6,20 @@ import { isIP } from 'node:net'
 import { pathToFileURL } from 'node:url'
 import { AxeBuilder } from '@axe-core/playwright'
 import { chromium } from 'playwright'
+import { DEFAULT_ORIGIN } from './dna-runtime.mjs'
 
-const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', 'bali-six-ebon.vercel.app']
+const DEFAULT_HOSTS = ['localhost', '127.0.0.1', '[::1]', new URL(DEFAULT_ORIGIN).hostname]
 const vercelHost = () => (/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.vercel\.app$/i.test(process.env.VERCEL_URL ?? '') ? process.env.VERCEL_URL.toLowerCase() : null)
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, isMobile: false, hasTouch: false },
   mobile: { width: 390, height: 844, isMobile: true, hasTouch: true },
 }
 
+const canonicalHost = (host) => {
+  const raw = String(host).toLowerCase().replace(/^\[|\]$/g, '')
+  if (!raw.includes(':')) return raw
+  try { return new URL(`http://[${raw}]/`).hostname.replace(/^\[|\]$/g, '') } catch { return raw }
+}
 const isLinkLocal = (host) => /^169\.254\./.test(host) || host === 'metadata.google.internal' || /^\[?fe80:/i.test(host) || host === '[fd00:ec2::254]' || /^\[?::ffff:/i.test(host)
 const isUnspecified = (host) => /^\[?(?:0*:){1,7}0?\]?$/.test(host)
 const isPrivate = (host) => /^10\./.test(host) || /^192\.168\./.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || /^0\./.test(host) || /^127\./.test(host) && host !== '127.0.0.1' || /^\[?f[cd][0-9a-f]{2}:/i.test(host)
@@ -36,7 +42,10 @@ export function assertAllowedTargetUrl(urlStr, allowOrigins = []) {
   return url
 }
 
-const isLoopbackHost = (host) => host === 'localhost' || host === '[::1]' || /^127\./.test(host)
+const isLoopbackHost = (host) => {
+  const h = canonicalHost(host)
+  return h === 'localhost' || h === '::1' || /^127\./.test(h)
+}
 
 export function subresourceAllowed(u, target, allowOrigins = []) {
   const host = u.hostname.toLowerCase()
@@ -58,9 +67,10 @@ export const resolveHost = (host) => {
   return dnsCache.get(host)
 }
 const verdictForAddress = (ip, target, explicit) => {
-  if (isLinkLocal(ip)) return false
-  if ((isPrivate(ip) || isUnspecified(ip)) && !explicit) return false
-  if (isLoopbackHost(ip) && !isLoopbackHost(target.hostname.toLowerCase()) && !explicit) return false
+  const addr = canonicalHost(ip)
+  if (isLinkLocal(addr)) return false
+  if ((isPrivate(addr) || isUnspecified(addr)) && !explicit) return false
+  if (isLoopbackHost(addr) && !isLoopbackHost(target.hostname) && !explicit) return false
   return true
 }
 export async function subresourceAllowedResolved(u, target, allowOrigins = [], resolve = resolveHost) {
@@ -222,6 +232,18 @@ export async function auditUrl({ url, dnaPath = 'public/r/dna.json', outDir, vie
           }
         } catch { return route.abort('blockedbyclient') }
         return route.continue()
+      })
+      // page.route does not intercept WebSocket traffic: apply the same host policy here.
+      await page.routeWebSocket('**/*', async (ws) => {
+        let allowed = false
+        try {
+          const u = new URL(ws.url())
+          const httpUrl = new URL(u.href)
+          httpUrl.protocol = u.protocol === 'wss:' ? 'https:' : 'http:'
+          allowed = await subresourceAllowedResolved(httpUrl, target, allowOrigins)
+        } catch { allowed = false }
+        if (allowed) ws.connectToServer()
+        else ws.close({ code: 1008, reason: 'Blocked by Tacto Vision' })
       })
       page.on('pageerror', (e) => extras.pageErrors.push(clean(e.message).slice(0, 300)))
       page.on('console', (m) => { if (m.type() === 'error') extras.consoleErrors.push(clean(m.text()).slice(0, 200)) })

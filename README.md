@@ -44,22 +44,26 @@ Self-contained blocks under `components/tacto/<block>/` ship with their own styl
 
 ## Development
 
-Requires Node 24 (recommended) or 22.18+ (`npm test` executes TypeScript files directly).
+Requires Node 24+ (`npm test` executes TypeScript files directly). Browser checks need Playwright Chromium: run `npx playwright install chromium` once after `npm ci` (add `--with-deps` on Linux).
 
 ```bash
 npm ci
+npx playwright install chromium # once: browsers for test:vision, test:cloud-ui and the audits
 npm run dev                  # http://localhost:5173
 npm run registry             # regenerates public/r, llms*.txt, robots.txt, sitemap.xml, and runtimes
 npm run icons                # regenerates public/favicon.ico, icon-*.png, and apple-touch-icon.png
 npm test                     # registry, security scanner, unit, MCP, and cloud-boundary tests
 npm run test:vision          # Tacto Vision SSRF & Chromium verification
 npm run test:cloud-ui        # Chromium cloud-route interaction & axe verification (requires npm run build first)
+npm run test:sql             # PostgreSQL migration probes (needs TACTO_TEST_PG_URL; skips when unset)
 npm run typecheck            # strict TypeScript check (tsc -b)
 npm run lint                 # oxlint --deny-warnings (0 warnings)
 npm run build                # strict TypeScript + Vite production build
-npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 7 routes per theme (3 block pages), light and dark
+npm run audit:blocks         # 111 block pages at 1440 and 320 px; axe sample: 9 routes per theme (3 block pages, incl. /cloud), light and dark
 npm run audit:browser        # multi-viewport route & axe screenshot audit
 npm run benchmark:consistency # controlled 3-condition Chromium visual consistency benchmark
+npm run check:registry       # verifies generated registry files are in sync
+npm run verify               # lint + registry sync + tests + vision + build + cloud UI
 npm run mcp                  # read-only stdio MCP server
 ```
 

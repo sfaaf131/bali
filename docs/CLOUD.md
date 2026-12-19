@@ -66,7 +66,7 @@ When `TACTO_ORIGIN` is a custom domain rather than the default production Vercel
 
 ## `/api/cloud` actions
 
-All actions use `POST /api/cloud` with JSON `{ "action": "..." }` and inherit the shared transport guard: exact origin validation, `application/json` CSRF enforcement, 32 KB body cap, prototype-pollution/nesting guards, security headers, and 60 requests/minute per IP.
+All actions use `POST /api/cloud` with JSON `{ "action": "..." }` and inherit the shared transport guard: exact origin validation, `application/json` CSRF enforcement, 32 KB body cap, prototype-pollution/nesting guards, security headers, and a 60 requests/minute per-IP in-memory limiter. The limiter is per warm serverless instance and is best-effort: add platform-level rate limits (for example Vercel Firewall rules, with stricter limits on the auth actions) and rely on Supabase Auth throttling for cross-instance protection — see `SECURITY.md`.
 
 | Action | Auth required | Result |
 | --- | --- | --- |
@@ -118,6 +118,7 @@ Run these in the repository:
 
 ```bash
 node --test scripts/cloud.test.mjs
+TACTO_TEST_PG_URL=postgresql://postgres:postgres@localhost:5432/postgres npm run test:sql
 npm test
 npm run lint
 npm run typecheck
@@ -125,9 +126,9 @@ npm run build
 npm run test:cloud-ui
 ```
 
-`scripts/cloud.test.mjs` uses an in-process fake Supabase server. `scripts/verify-cloud-ui.mjs` drives the real React route in Chromium with same-origin API mocks and covers the disabled state, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe violations, console errors, third-party browser requests, and token-like browser storage keys. It covers public status, key non-disclosure, PKCE, cookie attributes, sign-in, refresh rotation, spec validation and concurrency, ownership, account deletion, ledger idempotency/conflict/refund behavior, and transport guards.
+`scripts/cloud.test.mjs` uses an in-process fake Supabase server. `scripts/verify-cloud-ui.mjs` drives the real React route in Chromium with same-origin API mocks and covers the disabled state, sign-up confirmation notice, PKCE code exchange, sign-in, compile, save, load, revision update, delete, mobile layout, account deletion, axe violations, console errors, third-party browser requests, and token-like browser storage keys. It covers public status, key non-disclosure, PKCE, cookie attributes, sign-in, refresh rotation, spec validation and concurrency, ownership, account deletion, ledger idempotency/conflict/refund behavior, and transport guards.
 
-The migration was also verified against a real PostgreSQL 15 database with Supabase-compatible `auth` stubs. The probe covered account bootstrap, initial credits, charge, replay, conflicting reuse, cost-precision rejection, refund replay, immutable refund accounting, row-level security visibility/denial, concurrent idempotency-key races, spec-quota enforcement, and global-cap behavior after refunds. Full hosted Supabase behavior still requires a one-time smoke test after provisioning a real project.
+The migration is also verified against a real PostgreSQL database with Supabase-compatible `auth` stubs by `scripts/cloud-migration.test.mjs` + `supabase/tests/tacto_cloud.test.sql` (`npm run test:sql`, gated on `TACTO_TEST_PG_URL`; CI runs it with a postgres:16 service). The probe covered account bootstrap, initial credits, charge, replay, conflicting reuse, cost-precision rejection, refund replay, immutable refund accounting, row-level security visibility/denial, concurrent idempotency-key races, spec-quota enforcement, global-cap behavior after refunds, and SECURITY DEFINER hardening (`search_path`, schema privileges, RPC grants). Full hosted Supabase behavior still requires a one-time smoke test after provisioning a real project.
 
 ## Rollback and failure mode
 

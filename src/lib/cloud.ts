@@ -11,11 +11,10 @@ export type CloudAccount = {
   creditsRemaining: number
   creditsSpent: number
   charges: number
-  providerCostUsd: number
   cycleStartedAt: string
   subscription: CloudSubscription
 }
-export type CloudSession = { user: CloudUser; account: CloudAccount }
+export type CloudSession = { user: CloudUser; account: CloudAccount; specs?: SpecSummary[] }
 export type SignUpResult = CloudSession | { ok: true; confirmationRequired: true; user: CloudUser | null }
 export type SpecSummary = { id: string; name: string; prompt: string; revision: number; created_at: string; updated_at: string }
 export type StoredSpec = SpecSummary & { user_id: string; spec: TactoSpec }

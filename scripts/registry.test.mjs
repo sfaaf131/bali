@@ -6,6 +6,7 @@ import { test } from 'node:test'
 import { parseSync, Visitor } from 'vite'
 import { ownDefs } from '../src/blocks/own-data.ts'
 import { handleMcpMessage } from './mcp-core.mjs'
+import { scanRegistryItem } from './registry-security.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const registry = (name) => JSON.parse(read(`public/r/${name}.json`))
@@ -181,8 +182,12 @@ test('vercel.json keeps SPA rewrites and security headers aligned with public fi
   assert.equal(config.headers.find((h) => h.source === '/manifest.webmanifest').headers.find((h) => h.key === 'Content-Type').value, 'application/manifest+json; charset=utf-8')
   assert.ok(read('public/theme-init.js').includes('tacto-theme'))
   assert.ok(config.headers.some((h) => h.source === '/theme-init.js'))
-  assert.ok(config.functions['api/*.mjs'].includeFiles.includes('public/r/**'))
-  assert.ok(config.functions['api/*.mjs'].includeFiles.includes('scripts/*-runtime.mjs'))
+  assert.ok(config.functions['api/mcp.mjs'].includeFiles.includes('public/r/**'))
+  for (const fn of ['api/mcp.mjs', 'api/engine.mjs', 'api/cloud.mjs']) assert.ok(config.functions[fn].includeFiles.includes('scripts/*-runtime.mjs'), fn)
+  for (const fn of ['api/engine.mjs', 'api/cloud.mjs']) {
+    assert.ok(config.functions[fn].includeFiles.includes('public/r/catalog.json'), fn)
+    assert.ok(!config.functions[fn].includeFiles.includes('public/r/**'), `${fn} must not bundle every registry file`)
+  }
   for (const path of ['robots.txt', 'sitemap.xml', 'licenses/geist-OFL.txt', 'llms.txt', 'llms-full.txt', 'skill.md', 'licenses.txt', 'licencias.txt', 'og.png', 'manifest.webmanifest', 'r/registry.json', '.well-known/mcp/server-card.json']) {
     assert.doesNotMatch(`/${path}`, rewrite, path)
   }
@@ -362,21 +367,28 @@ test('registry bundles pass the static security scan', () => {
   const skip = new Set(['catalog', 'registry', 'dna', 'dna-presets', 'recipes'])
   const names = readdirSync(new URL('../public/r/', import.meta.url)).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).filter((n) => !skip.has(n))
   assert.ok(names.length >= 112, 'every block bundle plus core')
-  const forbidden = [/\beval\s*\(/, /new\s+Function\b/, /dangerouslySetInnerHTML/, /document\.cookie/, /navigator\.sendBeacon/, /XMLHttpRequest/]
-  const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/[^\n]*/g, '$1')
   for (const name of names) {
     const item = registry(name)
     assert.ok(item.$schema && item.name === name && item.type && Array.isArray(item.files) && item.files.length > 0, name)
-    for (const file of item.files) {
-      for (const field of [file.path, file.target]) {
-        assert.ok(typeof field === 'string' && !field.split('/').includes('..') && !field.startsWith('/'), `${name}: ${field}`)
-      }
-      if (!/\.(tsx?|css)$/.test(file.target)) continue
-      for (const re of forbidden) assert.doesNotMatch(file.content, re, `${name}/${file.target}: ${re}`)
-      const urls = [...stripComments(file.content).matchAll(/https?:\/\/[^\s"'`)<>]+/g)].map((m) => m[0]).filter((u) => u !== 'http://www.w3.org/2000/svg' && !u.startsWith('https://bali-six-ebon.vercel.app/'))
-      assert.deepEqual(urls, [], `${name}/${file.target} has external URLs`)
-    }
+    assert.deepEqual(scanRegistryItem(item), [], `${name} failed the static security scan`)
   }
+  // Negative controls: every forbidden sink and external URL form must be caught.
+  const scanFixture = (content) => scanRegistryItem({ name: 'fixture', files: [{ path: 'src/blocks/Fixture.tsx', target: 'components/tacto/Fixture.tsx', content }] })
+  for (const hostile of [
+    'eval("1")',
+    'new Function("return 1")()',
+    'Function("return this")()',
+    'el.innerHTML = value',
+    'el.outerHTML = value',
+    'el.insertAdjacentHTML("beforeend", value)',
+    'document.write(value)',
+    'setTimeout("alert(1)", 10)',
+    'const u = "javascript:alert(1)"',
+    'const u = "data:text/html,<script>"',
+    'const u = "//evil.example/x.js"',
+    'const u = "https://evil.example/x.js"',
+  ]) assert.ok(scanFixture(hostile).length > 0, `security scanner missed: ${hostile}`)
+  assert.deepEqual(scanFixture('const ok = <img src="data:image/png;base64,AAAA" /> // https://bencho.dev notice'), [])
 })
 
 test('public onboarding matches the real MCP inventory and states access gates', async () => {

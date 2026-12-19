@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { validateSpec } from '../scripts/compiler-runtime.mjs'
 import { entitlementsForPlan } from '../scripts/billing-provider-runtime.mjs'
+import { DEFAULT_ORIGIN } from '../scripts/dna-runtime.mjs'
 
 export const CLOUD_ACCESS_COOKIE = '__Host-tacto-cloud-access'
 export const CLOUD_REFRESH_COOKIE = '__Host-tacto-cloud-refresh'
@@ -10,7 +11,6 @@ export const CLOUD_PKCE_COOKIE = '__Host-tacto-cloud-pkce'
 const LOCAL_ACCESS_COOKIE = 'tacto-cloud-access'
 const LOCAL_REFRESH_COOKIE = 'tacto-cloud-refresh'
 const LOCAL_PKCE_COOKIE = 'tacto-cloud-pkce'
-const DEFAULT_ORIGIN = 'https://bali-six-ebon.vercel.app'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 let catalogSlugs
@@ -179,9 +179,16 @@ async function accountSummary(config, user, fetchImpl) {
   if (res.status >= 400 || !res.data || typeof res.data !== 'object') upstream()
   return res.data
 }
+async function sessionSnapshot(config, session, fetchImpl) {
+  const [account, list] = await Promise.all([
+    accountSummary(config, session.user, fetchImpl),
+    listSpecs(config, session, {}, fetchImpl),
+  ])
+  return { user: session.user, account, specs: list[1].specs }
+}
 async function finishSession(config, session, req, fetchImpl) {
-  const account = await accountSummary(config, session.user, fetchImpl)
-  return [{ user: session.user, account }, sessionCookies(session, secureRequest(req))]
+  const payload = await sessionSnapshot(config, session, fetchImpl)
+  return [payload, sessionCookies(session, secureRequest(req))]
 }
 
 const upstreamOrRateLimit = (status, clientStatus, clientMessage, options = {}) => {
@@ -386,8 +393,13 @@ export async function runCloudAction(body, { req, env = process.env, fetchImpl =
   requireEnabled(config)
   const withSession = async (fn) => {
     const session = await requireSession(config, req, fetchImpl)
-    const [status, payload] = await fn(session)
-    return [status, payload, session.cookies]
+    try {
+      const [status, payload] = await fn(session)
+      return [status, payload, session.cookies]
+    } catch (error) {
+      if (error instanceof CloudError && session.cookies.length) error.cookies = [...session.cookies, ...(error.cookies ?? [])]
+      throw error
+    }
   }
   switch (body.action) {
     case 'sign-up': {
@@ -416,7 +428,7 @@ export async function runCloudAction(body, { req, env = process.env, fetchImpl =
       }
     }
     case 'session':
-      return withSession(async (session) => [200, { user: session.user, account: await accountSummary(config, session.user, fetchImpl) }])
+      return withSession(async (session) => [200, await sessionSnapshot(config, session, fetchImpl)])
     case 'account-summary':
       return withSession(async (session) => [200, { account: await accountSummary(config, session.user, fetchImpl) }])
     case 'billing-status':

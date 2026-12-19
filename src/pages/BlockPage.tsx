@@ -89,7 +89,7 @@ function BlockBench({ block }: { block: Block }) {
   const [props, setProps] = useState<Record<string, number>>(() => defaults(block))
   const [run, setRun] = useState(0)
   const previewRef = useRef<HTMLDivElement>(null)
-  useVendoredA11yFixes(block, previewRef, run)
+  useVendoredA11yFixes(block, previewRef, `${run}:${tab}`)
   const [src, setSrc] = useState<Source | null>(null)
   const [srcError, setSrcError] = useState(false)
   // The bundle only loads when the visitor actually opens the source or means to copy it.
